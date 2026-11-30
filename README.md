@@ -8,6 +8,9 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 >
 > Continuing this port? Read `AGENTS.md` first — it contains the handoff
 > instructions, build workflow, source paths and known gotchas.
+>
+> Roadmap: `PORT_PLAN.md` · build history: `BUILD_LOG.md`.
+> Build once per coherent batch; device-test only at milestone gates.
 
 ## Status
 
@@ -40,9 +43,12 @@ generated placeholders, so the app stays runnable while layers are added.
 App/Engine/     loop, scene protocol, asset loader, renderer, save/state/data
 App/Minigames/  Swift ports of individual GameMaker objects
 App/Scenes/     menu, office/night loop, future room scenes
-App/UI/         on-screen action controls
+App/UI/         on-screen action controls, error-log viewer
 Assets/         curated runtime bundle + manifest.json
-Scripts/        UMT ingest + GML translation report
+Scripts/        UMT ingest, GML report, GitHub push/build helpers
+.opencode/      project commands: /continue, /build, /handoff
+PORT_PLAN.md    dependency-ordered roadmap and milestone gates
+BUILD_LOG.md    append-only build history
 ```
 
 The design deliberately avoids copying the earlier wrapper repos: those embed
@@ -71,12 +77,27 @@ cannot decode OGG natively. Without it, existing converted files are reused.
 
 ## Building the IPA (Windows, no Mac)
 
-1. Create a **public** GitHub repo and upload this folder's contents (including
-   the hidden `.github` directory).
-2. **Actions → Build Frickbear's 3 Native IPA → Run workflow.**
-3. Download the `Frickbears3Native-IPA` artifact, unzip, and sideload the IPA
-   with Sideloadly using an app-specific Apple ID password.
-4. On the iPhone: **Settings → General → VPN & Device Management → Trust**.
+One-time setup:
+
+```powershell
+winget install --id GitHub.cli
+gh auth login
+```
+
+Push one code batch, then build and download its IPA:
+
+```powershell
+.\Scripts\push-to-github.ps1 -CommitMessage "Describe the batch"
+.\Scripts\build-ipa.ps1
+```
+
+`build-ipa.ps1` dispatches the workflow, waits for the run matching the current
+branch head, and copies the IPA to `build\artifact\Frickbears3Native.ipa`.
+You can also run the workflow manually from **Actions → Build Frickbear's 3
+Native IPA → Run workflow**.
+
+Sideload the IPA with Sideloadly using an app-specific Apple ID password. On the
+iPhone: **Settings → General → VPN & Device Management → Trust**.
 
 Free Apple signing is valid for 7 days; re-sign to refresh. A paid developer
 account lasts a year.

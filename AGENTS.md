@@ -19,17 +19,21 @@ continue the port without needing the original conversation.
 ## 2. Environment facts
 
 - User is on Windows.
-- `git` and `gh` are **not available** locally. Use the GitHub REST API via
-  `Invoke-RestMethod` in PowerShell.
+- GitHub CLI is installed at `C:\Program Files\GitHub CLI\gh.exe` and is
+  authenticated as `Ouchtaken2`. It may not be on the current shell PATH;
+  `Scripts/github-auth.ps1` resolves the executable and token.
+- `git` is still not on PATH. Use `Scripts/push-to-github.ps1` (Git Data API)
+  instead of a local git repository.
 - Xcode is not available locally. Swift is compile-checked by GitHub Actions on
   `macos-latest`.
 - The repo is public:
   `https://github.com/Ouchtaken2/Thingamajiggy4444`
 - Workflow is **manual dispatch only** (`workflow_dispatch`), not push-triggered.
-- A classic PAT with `public_repo` worked. A fine-grained token returned
-  `403 Resource not accessible by personal access token`.
-- Never commit tokens. Use `$env:FB_GH_TOKEN`. If a token was pasted into chat,
-  treat it as exposed and advise the user to revoke it.
+  Use `Scripts/build-ipa.ps1` for dispatch, polling, and artifact download.
+- Push/build auth prefers the existing `gh auth login` session. An explicit
+  `$env:FB_GH_TOKEN` override still works for CI or recovery.
+- Never commit tokens or paste them into chat. If a token is exposed, treat it
+  as compromised and revoke it.
 
 ## 3. Current state (last successful build)
 
@@ -44,6 +48,9 @@ At handoff:
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - IPA is unsigned and needs Sideloadly.
+- Durable roadmap: `PORT_PLAN.md`
+- Append-only build history: `BUILD_LOG.md`
+- Repeatable commands: `/continue`, `/build`, `/handoff`
 
 Implemented layers:
 
@@ -57,6 +64,7 @@ Implemented layers:
 | Cupcake Clicker, Music Maniac | Visual slices |
 | Office loop (doors, monitor, power, temperature, clock) | `FBOfficeScene` |
 | Camera feeds/radar/navigation | 8 feeds from `sCameraViews` |
+| Persistent diagnostic log + in-game viewer | Added — ⚙ → Error Log |
 | Animatronic data table | 145 entries from `AnimatronicData.gml` |
 | Core animatronic AI | Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
@@ -69,6 +77,9 @@ Implemented layers:
 
 ```text
 project.yml                         XcodeGen spec; bundle version 2.2.2
+PORT_PLAN.md                        Dependency-ordered queue and milestones
+BUILD_LOG.md                        Append-only build history
+.opencode/commands/                 /continue, /build, /handoff prompts
 .github/workflows/build-ipa.yml     Manual unsigned IPA build
 App/AppDelegate.swift               App entry
 App/GameViewController.swift        Host, scene switching, save on resign
@@ -100,7 +111,9 @@ Scripts/
   export-port-assets.ps1            UMT CLI export recipe
   ingest-umt.ps1                    Copies curated frames + writes manifest
   reformat-gml.ps1                  Generates GML_REPORT.md for reading
+  github-auth.ps1                   Resolves gh path and existing login
   push-to-github.ps1                REST API tree/commit/push helper
+  build-ipa.ps1                     Dispatch, poll, download one batch build
 CREDITS.md                          Attribution and personal-use note
 README.md                           User-facing status
 AGENTS.md                           This file
@@ -182,59 +195,51 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 
 ### 6.3 Push to GitHub
 
-The push script uses `$env:FB_GH_TOKEN` and the REST API. It creates blobs, a
-tree, a commit, and moves `refs/heads/main`.
+`Scripts/push-to-github.ps1` uses the authenticated GitHub CLI session
+automatically. It creates blobs, a tree, a commit, and moves
+`refs/heads/main`; no local git repository is needed. `$env:FB_GH_TOKEN` is an
+optional override for CI or recovery.
 
 ```powershell
-$env:FB_GH_TOKEN = '<PAT with public_repo>'
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 & 'C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\Scripts\push-to-github.ps1' `
   -SourceDir 'C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native' `
   -CommitMessage 'Describe the change'
 ```
 
-Do not put the token in source control or in a committed file. After the push,
-clear it from the shell.
+Do not paste tokens into chat or put them in source control.
 
-### 6.4 Dispatch a build
+### 6.4 Build one batch
 
-```powershell
-$tok = $env:FB_GH_TOKEN
-$h = @{ Authorization = "Bearer $tok"; 'User-Agent' = 'fb3-native'; Accept = 'application/vnd.github+json' }
-Invoke-RestMethod -Method Post `
-  -Uri 'https://api.github.com/repos/Ouchtaken2/Thingamajiggy4444/actions/workflows/build-ipa.yml/dispatches' `
-  -Headers $h -ContentType 'application/json' -Body '{"ref":"main"}' | Out-Null
-```
-
-Find the newest run and poll it:
+Run this after a coherent code batch, not after every small edit:
 
 ```powershell
-$r = Invoke-RestMethod -Uri 'https://api.github.com/repos/Ouchtaken2/Thingamajiggy4444/actions/runs?per_page=1' -Headers $h
-Write-Host "$($r.workflow_runs[0].id) $($r.workflow_runs[0].status) $($r.workflow_runs[0].conclusion)"
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+& 'C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\Scripts\build-ipa.ps1'
 ```
 
-If it fails, download logs:
+The script dispatches `build-ipa.yml`, waits for the run whose `headSha` matches
+the current branch head, verifies success, and copies the IPA to
+`build\artifact\Frickbears3Native.ipa`.
+
+If the build fails, inspect the failed log:
 
 ```powershell
-$id = '<run id>'
-Invoke-WebRequest -Uri "https://api.github.com/repos/Ouchtaken2/Thingamajiggy4444/actions/runs/$id/logs" `
-  -Headers $h -OutFile "$env:TEMP\fb_logs.zip" -UseBasicParsing
-Expand-Archive "$env:TEMP\fb_logs.zip" "$env:TEMP\fb_logs" -Force
+gh run view <run id> --repo Ouchtaken2/Thingamajiggy4444 --log-failed
 ```
 
-Look in `build/5_Build unsigned app.txt` for `error:`.
+Look for the first `error:` in the build steps.
 
-### 6.5 Download the artifact
+### 6.5 Build and device-test policy
 
-```powershell
-$artifacts = Invoke-RestMethod `
-  -Uri 'https://api.github.com/repos/Ouchtaken2/Thingamajiggy4444/actions/runs/<run id>/artifacts' `
-  -Headers $h
-$a = $artifacts.artifacts | Where-Object name -eq 'Frickbears3Native-IPA' | Select-Object -First 1
-Invoke-WebRequest -Uri "https://api.github.com/repos/Ouchtaken2/Thingamajiggy4444/actions/artifacts/$($a.id)/zip" `
-  -Headers $h -OutFile 'build\artifact.zip' -UseBasicParsing
-Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
-```
+- Run one CI build per coherent code batch.
+- Device testing is **not** required per batch. Sideload at the milestone gates
+  listed in `PORT_PLAN.md`, or when touching input, rendering, audio, launch, or
+  save migration.
+- Do not build docs-only commits.
+- Append every dispatched build to `BUILD_LOG.md`.
+- A batch is not finished until `PORT_PLAN.md`, `AGENTS.md`, and `BUILD_LOG.md`
+  are updated.
 
 ## 7. Important semantics and gotchas
 
@@ -306,7 +311,8 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
 
 ## 8. Recommended next work queue
 
-Work dependency-first:
+`PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
+batch is:
 
 1. **Night 6 / boss routes** from `oCamera_Step_1` and `oCamera_Create_0`.
 2. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
@@ -315,10 +321,9 @@ Work dependency-first:
    Export room PNGs from the UMT GUI if backgrounds are required.
 4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-5. **Device validation**: sideload the IPA, check touch zones on real screen
-   sizes, then tune the 2D mapping of the GameMaker 3D office.
+5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
-## 9. Verification checklist for every change
+## 9. Verification checklist for each batch
 
 - [ ] Swift source added/changed with GML source noted in a comment.
 - [ ] Curated assets added to `Scripts/ingest-umt.ps1` and re-ingested.
@@ -326,7 +331,12 @@ Work dependency-first:
 - [ ] `Scripts/push-to-github.ps1` still excludes `Assets/GML`, `build`, and
       `Payload`, and still includes `Assets/Sprites`.
 - [ ] Push creates a new commit on `main`.
-- [ ] Workflow dispatched manually and reaches **completed / success**.
+- [ ] One workflow build is dispatched for the code batch and reaches
+      **completed / success**.
 - [ ] Artifact downloaded and IPA size is plausible.
+- [ ] `PORT_PLAN.md`, `AGENTS.md`, and `BUILD_LOG.md` are updated.
 - [ ] `README.md` status table updated if a layer moved from pending to done.
+- [ ] Device testing was not requested unless this batch crossed a milestone
+      gate or touched input, rendering, audio, launch, or save migration.
 - [ ] Any exposed token is revoked, not reused.
+- [ ] Docs-only commits did not trigger a build.

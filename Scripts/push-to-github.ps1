@@ -1,8 +1,11 @@
-# Pushes the prepared project to an empty GitHub repo using the Git Data API.
-# No git/gh CLI required. Reads the token from $env:FB_GH_TOKEN so it never
-# needs to be typed into a source file.
+# Pushes the prepared project to GitHub using the Git Data API.
+# No local git repository is required.
 #
-#   $env:FB_GH_TOKEN = "<PAT with repo scope>"
+# Auth is resolved by Scripts/github-auth.ps1:
+#   1. $env:FB_GH_TOKEN, if set
+#   2. the existing `gh auth login` session
+#
+#   gh auth login
 #   .\Scripts\push-to-github.ps1
 
 param(
@@ -14,10 +17,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$token = $env:FB_GH_TOKEN
-if (-not $token) {
-    throw "Set `$env:FB_GH_TOKEN to a GitHub PAT with repo scope first."
-}
+. (Join-Path $PSScriptRoot "github-auth.ps1")
+$token = Get-FBGhToken
 if (-not $SourceDir) {
     $SourceDir = Split-Path -Parent $PSScriptRoot
 }
