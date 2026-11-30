@@ -5,6 +5,9 @@ scenes, input, game loop and rendering are Swift/UIKit, and art/audio come from
 a curated slice of a GameMaker (UndertaleModTool) export.
 
 > Personal, non-commercial use. See `CREDITS.md`.
+>
+> Continuing this port? Read `AGENTS.md` first — it contains the handoff
+> instructions, build workflow, source paths and known gotchas.
 
 ## Status
 
