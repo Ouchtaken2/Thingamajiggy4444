@@ -14,6 +14,11 @@ final class FBOfficeScene: FBScene {
     private let vents = FBVentManager()
     private let windows = FBWindowManager()
 
+    /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
+    private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
+    /// Route 2 swaps the camera tablet for a handheld monitor.
+    private var bossPanelUp = false
+
     private var timer: Double = 0
     private var brightness: Double = 0.5
     private var tick = 0
@@ -33,6 +38,9 @@ final class FBOfficeScene: FBScene {
     var onExit: (() -> Void)?
 
     init() {
+        // oCamera_Create_0 route selection runs before the office defaults.
+        boss = FBBossRoute.resolve(night: state.night, route: state.route)
+
         // oCamera_Create_0 defaults, using the guard-parameter values that
         // apply to a standard numbered night.
         state.power = 100
@@ -50,7 +58,18 @@ final class FBOfficeScene: FBScene {
         state.tokens = 0
         timer = 0
         state.temperature = 0
-        brightness = 0.5
+        brightness = boss.brightness(forPhase: state.bossPhase)
+
+        // oCamera_Create_0: DrainRate = lerp(NightSpeedup, 1, 0.25), forced to 2
+        // on the Fredbear route. global.Progress starts frozen at 0.
+        state.nightSpeedup = boss.nightSpeedup
+        state.baseBrightness = boss.baseBrightness
+        state.drainRate = boss.drainRate
+        state.progress = 0
+        state.progressToMake = 360
+        state.bossTimer = 0
+        state.bossPhase = 0
+        bossPanelUp = false
 
         zones = [
             .leftDoor: CGRect(x: 16, y: 84, width: 104, height: 176),
@@ -67,6 +86,8 @@ final class FBOfficeScene: FBScene {
 
         state.maskDown = false
         state.heater = false
+        // oCamera_Create_0 resets global.AILevels on every numbered night.
+        state.aiLevels = [Int](repeating: 0, count: 201)
         ai.configure(night: state.night, difficulty: state.difficulty)
         ai.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
         vents.configure(night: state.night)
@@ -88,39 +109,54 @@ final class FBOfficeScene: FBScene {
             + (state.doors[1] ? 1 : 0)
             + (flashlight ? 1 : 0)
             + (state.fan ? 1 : 0)
-        let drainRate = 1.0
         let powerRate = 0.6
-        state.drainPower((drainRate * Double(usage) * powerRate) / 180.0)
+        state.drainPower((state.drainRate * Double(usage) * powerRate) / 180.0)
 
         if state.fan {
             state.temperature -= (2.0 / 60.0)
-        } else {
+        } else if boss.mode != .happiestDay {
+            // oCamera_Step_0 skips ambient heat while BossMode 1 is active.
             state.temperature += (0.6 / 60.0)
         }
         state.temperature = max(-40, min(40, state.temperature))
 
-        timer += dt
         state.playtime += dt
         state.runTime += dt
+        if boss.clockFrozen {
+            // BossMode 1/2 skip the clock block entirely: global.Timer stays at
+            // its start value and global.Progress stays 0.
+            state.progress = 0
+            state.bossTimer += dt
+        } else {
+            timer += dt
+            state.progress = timer
+        }
 
         let hour = min(5, Int(timer / 60))
         state.maskDown = maskDown
         state.flashlight = flashlight
-        ai.update(
-            dt: dt,
-            hour: hour,
-            camUp: state.camUp,
-            cam: state.cam,
-            doors: state.doors,
-            maskDown: maskDown
-        )
+
+        // oCamera_Step_1 exits when BossMode != 0, so the normal hourly AI
+        // schedule never runs during a boss route.
+        if !boss.isBossNight {
+            ai.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                cam: state.cam,
+                doors: state.doors,
+                maskDown: maskDown
+            )
+        }
 
         // BB/JJ write 1/60 per step to the tool timers; decay by real dt so
         // the tools stay jammed only while the character is in the office.
         state.flashlightDisabled = max(0, state.flashlightDisabled - dt)
         state.doorsDisabled = max(0, state.doorsDisabled - dt)
-        vents.update(hour: hour)
-        windows.update(hour: hour)
+        if !boss.isBossNight {
+            vents.update(hour: hour)
+            windows.update(hour: hour)
+        }
 
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
@@ -165,7 +201,9 @@ final class FBOfficeScene: FBScene {
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
             image("monitor", index: 0, at: monitorRect, surface: surface, context: context)
-            if state.camUp {
+            if bossPanelUp || (boss.handheldMonitor && state.camUp) {
+                drawBossPanel(surface: surface, context: context)
+            } else if state.camUp {
                 drawCameraView(surface: surface, context: context)
             }
         }
@@ -174,6 +212,14 @@ final class FBOfficeScene: FBScene {
             FBRenderer.fill(UIColor.black.withAlphaComponent(0.72), rect: surface, context: context)
         } else if state.power <= 0 {
             FBRenderer.fill(UIColor.black.withAlphaComponent(0.42 * (1 - brightness)),
+                            rect: surface, context: context)
+        }
+
+        // Route brightness: Happiest Day starts at 0.8 and drops to 0.5 after
+        // the first phase (oCamera_Create_0). Represented as a light vignette.
+        if boss.mode == .happiestDay && state.power > 0 {
+            let alpha = CGFloat(max(0, 1 - boss.brightness(forPhase: state.bossPhase)) * 0.35)
+            FBRenderer.fill(UIColor.black.withAlphaComponent(alpha),
                             rect: surface, context: context)
         }
 
@@ -194,24 +240,32 @@ final class FBOfficeScene: FBScene {
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
-                if state.doorsDisabled > 0 {
+                if boss.doorsDisabled {
+                    say("Doors offline")
+                } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
                 } else {
                     state.toggleDoor(0)
                     say(state.doors[0] ? "Left door closed" : "Left door open")
                 }
             case .rightDoor:
-                if state.doorsDisabled > 0 {
+                if boss.doorsDisabled {
+                    say("Doors offline")
+                } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
                 } else {
                     state.toggleDoor(1)
                     say(state.doors[1] ? "Right door closed" : "Right door open")
                 }
             case .monitor:
-                setCamUp(!state.camUp)
+                setCamUp(!monitorUp)
             case .fan:
-                state.fan.toggle()
-                say(state.fan ? "Fan on" : "Fan off")
+                if boss.fanDisabled {
+                    say("Fan offline")
+                } else {
+                    state.fan.toggle()
+                    say(state.fan ? "Fan on" : "Fan off")
+                }
             case .turnAround:
                 state.turnedAround.toggle()
                 if state.turnedAround { setCamUp(false) }
@@ -233,7 +287,7 @@ final class FBOfficeScene: FBScene {
                 say(state.heater ? "Heater on" : "Heater off")
             }
         case .primary:
-            setCamUp(!state.camUp)
+            setCamUp(!monitorUp)
         case .left:
             if state.camUp { cycleCamera(-1) }
         case .right:
@@ -257,6 +311,11 @@ final class FBOfficeScene: FBScene {
         messageTime = 1.8
     }
 
+    private func clockString(_ seconds: Double) -> String {
+        let total = max(0, Int(seconds))
+        return String(format: "%02d:%02d", total / 60, total % 60)
+    }
+
     /// oVentButton: left click moves the primary lure; R.A.S.C. (upgrade 63)
     /// also exposes the alternate lure used by the vent group.
     private func moveAudioLure() {
@@ -269,10 +328,22 @@ final class FBOfficeScene: FBScene {
     }
 
     private func setCamUp(_ up: Bool) {
+        // BossMode 1 (Happiest Day) swaps the tablet for the handheld monitor.
+        if boss.handheldMonitor {
+            guard bossPanelUp != up else { return }
+            bossPanelUp = up
+            say(up ? "Happiest Day" : "Handheld down")
+            return
+        }
         guard state.camUp != up else { return }
         state.camUp = up
         ai.monitorDidChange(up: up, maskDown: maskDown)
         say(up ? "Monitor up" : "Monitor down")
+    }
+
+    /// Effective monitor state; Happiest Day uses the handheld flag instead.
+    private var monitorUp: Bool {
+        boss.handheldMonitor ? bossPanelUp : state.camUp
     }
 
     private func cycleCamera(_ delta: Int) {
@@ -285,6 +356,29 @@ final class FBOfficeScene: FBScene {
     private func triggerJumpscare(_ id: Int) {
         jumpscareID = id
         jumpscareTimer = 1.2
+    }
+
+    /// Placeholder for the route boss content (`oHappiestDayDrawer`,
+    /// `oSalvageOpener_Manager`, `oFredbearManager`). The office-side route
+    /// rules are live in this batch; the boss minigames are a later milestone.
+    private func drawBossPanel(surface: CGRect, context: CGContext) {
+        let rect = zones[.monitor]!
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.88),
+                        rect: viewRect(rect, surface: surface), context: context)
+        text(boss.title, at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 8),
+             size: 13, color: UIColor(red: 1, green: 0.65, blue: 0.25, alpha: 1),
+             surface: surface, context: context)
+        text("PHASE \(max(1, state.bossPhase))",
+             at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 30),
+             size: 10, color: .white, surface: surface, context: context)
+        text(boss.clockFrozen ? "TIME FROZEN" : "TIME RUNNING",
+             at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 46),
+             size: 9, color: UIColor(white: 0.7, alpha: 1),
+             surface: surface, context: context)
+        text("BOSS SCENE PENDING",
+             at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 62),
+             size: 9, color: UIColor(white: 0.5, alpha: 1),
+             surface: surface, context: context)
     }
 
     private func drawCameraView(surface: CGRect, context: CGContext) {
@@ -486,6 +580,12 @@ final class FBOfficeScene: FBScene {
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
         text("N\(state.night.sortValue)", at: CGPoint(x: 400, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+        if boss.isBossNight {
+            let label = "\(boss.phaseTitle(max(1, state.bossPhase)))  \(clockString(state.bossTimer))"
+            text(label, at: CGPoint(x: 400, y: 19), size: 9,
+                 color: UIColor(red: 1, green: 0.6, blue: 0.25, alpha: 1),
+                 surface: surface, context: context)
+        }
         if state.flashlightDisabled > 0 || state.doorsDisabled > 0 {
             text("TOOLS OFFLINE", at: CGPoint(x: 440, y: 7), size: 10,
                  color: UIColor(red: 1, green: 0.45, blue: 0.35, alpha: 1),

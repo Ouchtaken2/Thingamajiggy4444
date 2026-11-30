@@ -69,8 +69,11 @@ Implemented layers:
 | Core animatronic AI | Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
 | Window/flashlight wave | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
+| Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
+| Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
+| Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
 | Other ~129 animatronics | Data-table only; behavior pending |
-| Room flow / night clear / bosses | Pending |
+| Room flow / night clear | Pending |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
 ## 4. Repository layout
@@ -95,6 +98,8 @@ App/Engine/
   FBGameState.swift                 Live global.* runtime state
   FBMinigameData.swift              Minigame registry
   FBAnimatronicData.swift           145 animatronic entries (generated)
+  FBNightSchedule.swift             Shared nightly ai_set table (nights 1–6)
+  FBBossRoute.swift                 Night 6 / Custom route selection + rules
   FBAIManager.swift                 Core 5 animatronic state machines
   FBVentManager.swift               Shared 8-character oVentParent state machine
   FBWindowManager.swift             Window/doorway flashlight wave
@@ -268,8 +273,29 @@ Look for the first `error:` in the build steps.
   NSExceptions before chaining to any previous handler.
 - `FBAIManager` simulates only animatronic IDs `0–4`. All 145 entries exist in
   `FBAnimatronicData.swift`, but the rest need behavior objects.
-- `FBAIManager.schedule` is filtered to core IDs from `oCamera_Step_1` for
-  nights 1–5. Night 6 boss/route logic is not ported.
+- `FBNightSchedule.table` is the shared `ai_set` source from
+  `oCamera_Step_1`, keyed `[night][wholeHour][animatronicID]`. All three AI
+  managers read it; do not re-add private per-manager tables.
+- GML `ai_set` only fires when the ID is in `global.AllTimeSalvages`, or on
+  Custom/Endless. The native port treats every ID as salvaged, which is why the
+  managers still merge the generic `ScheduleType == 0` ramp.
+- `get_time()` is `floor(global.Timer + TimeOffset) / 60`, so the GML triggers
+  land on exact seconds (30 s, 50 s, 60 s, …). The native managers apply the
+  whole hour bucket when `Int(timer / 60)` changes; sub-hour triggers are
+  folded into their hour.
+- `oCamera_Step_1` exits immediately when `BossMode != 0`, so normal animatronic
+  AI never activates during a boss route. `FBOfficeScene` skips the three AI
+  managers when `boss.isBossNight`.
+- `FBBossRoute.resolve` maps `Route 2 → BossMode 1` (Happiest Day),
+  `3 → BossMode 2` (Salvage), `4 → BossMode 3` (Fredbear), and only on Night 6
+  or Custom. Route 0/1 are normal office nights.
+- BossMode 1/2 freeze `global.Timer`/`global.Progress`; BossMode 3 advances the
+  clock and uses `DrainRate = 2`. `state.drainRate` is the live value.
+- BossMode 1 forces `global.BaseBrightness = 0.8` (0.5 once
+  `global.BossPhase > 1`), disables doors/fan, and swaps the tablet for the
+  handheld monitor. The boss minigame scenes themselves are not ported yet.
+- `FBGameState.route` is persisted as `_Route`; boss route selection reads it at
+  office init. There is no route-picker UI yet.
 - `sCameraViews_0…7` map to the native zero-based camera array.
 - Foxy uses camera index `2` (Pirate Cove) and the **left** door (`doors[0]`).
 - Bonnie approaches from the left; Chica from the right; Freddy picks a side
@@ -314,9 +340,10 @@ Look for the first `error:` in the build steps.
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Night 6 / boss routes** from `oCamera_Step_1` and `oCamera_Create_0`.
-2. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
+1. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
    Phantom group. Reuse `FBCamera` and `camera_viewed()` semantics.
+2. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
+   `oFredbearManager`. The office-side route rules already run.
 3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
 4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,

@@ -36,6 +36,20 @@ final class FBGameState {
     var nightSpeedup: Double = 1
     var blockedInputs = [Bool](repeating: false, count: 40)
 
+    // MARK: Boss route runtime (oCamera_Create_0 / oCamera_Step_0)
+
+    /// `global.BossPhase`. Route 2/3 advance it through their level/HP phases.
+    var bossPhase: Int = 0
+    /// `oCamera.BossTimer`, shown on the boss score screen.
+    var bossTimer: Double = 0
+    /// `global.Progress` / `global.ProgressToMake` (360 at 1x speed).
+    var progress: Double = 0
+    var progressToMake: Double = 360
+    /// `global.BaseBrightness` after the route override.
+    var baseBrightness: Double = 0.5
+    /// `DrainRate` from the selected route.
+    var drainRate: Double = 1
+
     /// global.AILevels[0..<201], shared by the hallway and vent managers.
     var aiLevels = [Int](repeating: 0, count: 201)
     /// global.AudioLureX/Y plus the R.A.S.C. alternate lure.
@@ -110,6 +124,12 @@ final class FBGameState {
         flashlight = false
         nightSpeedup = 1
         blockedInputs = [Bool](repeating: false, count: 40)
+        bossPhase = 0
+        bossTimer = 0
+        progress = 0
+        progressToMake = 360
+        baseBrightness = 0.5
+        drainRate = 1
         aiLevels = [Int](repeating: 0, count: 201)
         audioLure = (0, -1)
         audioLureAlt = (0, -1)

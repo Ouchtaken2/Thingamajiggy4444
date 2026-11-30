@@ -79,27 +79,9 @@ final class FBVentManager {
                          eyeIndex: 7, lethalInOffice: true)
     ]
 
-    /// Explicit ai_set calls for vent IDs in oCamera_Step_1. GML `case 0.5`
-    /// shares the `case 0` block, so it is folded into native hour 0.
-    private static let explicit: [Int: [Int: [Int: Int]]] = [
-        1: [1: [14: 10]],
-        2: [1: [12: 5, 14: 5], 2: [12: 8, 14: 10],
-            3: [12: 10], 4: [14: 12], 5: [12: 15]],
-        3: [0: [14: 8, 12: 7], 1: [7: 7, 15: 6, 33: 5],
-            2: [14: 12], 3: [7: 11, 15: 10, 33: 8, 12: 12],
-            4: [7: 15, 15: 15, 33: 15],
-            5: [7: 12, 15: 13, 33: 13, 12: 12]],
-        4: [0: [14: 10, 12: 8, 7: 10, 15: 10, 33: 8],
-            1: [32: 8], 2: [14: 13],
-            3: [12: 12, 7: 13, 15: 13, 33: 15],
-            5: [32: 12]],
-        5: [0: [14: 12, 12: 9, 7: 11, 15: 11, 33: 10, 32: 14],
-            2: [32: 17, 14: 16], 3: [7: 14, 15: 14, 33: 14],
-            4: [12: 14]],
-        6: [0: [14: 13, 12: 10, 7: 11, 15: 11, 33: 9, 32: 13],
-            1: [12: 14],
-            2: [7: 13, 15: 13, 33: 13, 14: 15], 3: [32: 15]]
-    ]
+    /// Explicit `ai_set` values now live in FBNightSchedule. The generic
+    /// numbered-night ramp below is still merged in, matching the previous
+    /// native approximation that treats every vent ID as salvaged.
 
     // MARK: Lifecycle
 
@@ -395,6 +377,9 @@ final class FBVentManager {
         let minLvl = max(1, lvl / 2)
         let maxLvl = lvl + 3
         let factor = 1 + (Double(state.difficulty) - 1) * 0.5
+        let specificLevels = FBNightSchedule.levels(night: nightNumber,
+                                                    throughHour: hour,
+                                                    difficulty: state.difficulty)
 
         var next = [Int: Int]()
         for h in 0...max(0, hour) {
@@ -407,9 +392,8 @@ final class FBVentManager {
             }
             for id in Self.order {
                 let generic = Int(round(base * factor))
-                let specific = Self.explicit[nightNumber]?[h]?[id] ?? 0
-                let scaledSpecific = Int(round(Double(specific) * factor))
-                next[id] = max(next[id] ?? 0, generic, scaledSpecific)
+                let specific = specificLevels[id] ?? 0
+                next[id] = max(next[id] ?? 0, generic, specific)
             }
         }
 

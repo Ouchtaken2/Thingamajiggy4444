@@ -8,9 +8,9 @@ Status values: `Done`, `Active`, `Pending`, `Blocked`.
 ## Current milestone
 
 **Finish the core night loop.** The office, cameras, five core AI characters,
-the vent group, and the window/flashlight wave are ported. The next milestone is
-Night 6/boss routing, camera-puzzle characters, and the room flow that connects
-the existing scenes.
+the vent group, the window/flashlight wave, and the Night 6/boss route
+selection are ported. The next milestone is the camera-puzzle group and the room
+flow that connects the existing scenes.
 
 ## Batch policy
 
@@ -54,7 +54,8 @@ the existing scenes.
 | Vent AI group | Done | 8 characters via `FBVentManager` |
 | Window/flashlight wave | Done | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
 | Night intro / 6 AM / game-over transitions | Pending | Room flow prerequisite |
-| Night 6 and boss routes | Pending | `oCamera_Step_1`, `oCamera_Create_0` |
+| Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
+| Night 6 and boss routes | Active | `FBBossRoute` selection, drain, frozen clock; boss minigames pending |
 | Custom/endless night scaling | Pending | After story-night routes |
 | Remaining animatronic behaviors | Pending | ~129 data-table entries |
 
@@ -110,9 +111,10 @@ the existing scenes.
 
 ## Next batch
 
-1. Port Night 6 / boss routes from `oCamera_Step_1` and `oCamera_Create_0`.
-2. Port the camera-puzzle group: Mangle, Springtrap, Marionette, Music Man, and
+1. Port the camera-puzzle group: Mangle, Springtrap, Marionette, Music Man, and
    the Phantom group.
+2. Port the Night 6/boss minigame content: `oHappiestDayDrawer`, `oSalvage`,
+   and `oFredbearManager`.
 3. Connect title → night intro → office → 6 AM/game over → menu.
 4. Convert audio and register sounds in the manifest.
 5. Sideload the milestone IPA and work through the device checklist.

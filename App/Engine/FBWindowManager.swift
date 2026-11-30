@@ -47,16 +47,9 @@ final class FBWindowManager {
 
     private static let order = [5, 13, 47]
 
-    /// ai_set lines for window IDs from oCamera_Step_1. ID 47 has no numbered
-    /// night entries in the original (e > Value_46 guard).
-    private static let explicit: [Int: [Int: [Int: Int]]] = [
-        2: [1: [13: 4], 2: [5: 5, 13: 6], 4: [5: 10, 13: 7], 5: [13: 10]],
-        3: [0: [13: 5, 5: 5], 3: [13: 8, 5: 8], 5: [13: 12, 5: 12]],
-        4: [0: [13: 6, 5: 6], 3: [13: 8, 5: 8]],
-        5: [0: [13: 7, 5: 7], 4: [13: 10, 5: 10]],
-        6: [0: [13: 8, 5: 8], 1: [13: 11, 5: 11]]
-    ]
-
+    /// Explicit `ai_set` values now live in FBNightSchedule. ID 47 has no
+    /// numbered-night entries in the original (`e > Value_46` guard), so it is
+    /// excluded from both the specific and the generic ramp.
     // MARK: Lifecycle
 
     func configure(night: FBNight) {
@@ -347,6 +340,9 @@ final class FBWindowManager {
         let minLvl = max(1, lvl / 2)
         let maxLvl = lvl + 3
         let factor = 1 + (Double(state.difficulty) - 1) * 0.5
+        let specificLevels = FBNightSchedule.levels(night: nightNumber,
+                                                    throughHour: hour,
+                                                    difficulty: state.difficulty)
 
         var next = [Int: Int]()
         for h in 0...max(0, hour) {
@@ -361,9 +357,8 @@ final class FBWindowManager {
                 // ID 47 is outside the numbered-night guard in the original.
                 guard id <= 46 else { continue }
                 let generic = Int(round(base * factor))
-                let specific = Self.explicit[nightNumber]?[h]?[id] ?? 0
-                let scaledSpecific = Int(round(Double(specific) * factor))
-                next[id] = max(max(next[id] ?? 0, generic), scaledSpecific)
+                let specific = specificLevels[id] ?? 0
+                next[id] = max(next[id] ?? 0, generic, specific)
             }
         }
 

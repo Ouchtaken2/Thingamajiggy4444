@@ -69,43 +69,9 @@ final class FBAIManager {
 
     private static let coreIDs = [0, 1, 2, 3, 4]
 
-    /// Hourly AI values from oCamera_Step_1, filtered to the five core IDs.
-    /// `ai_set` takes the maximum of the new value and the existing one, so
-    /// later hours only ever increase a character's level.
-    private static let schedule: [Int: [Int: [Int: Int]]] = [
-        1: [
-            0: [3: 3],
-            1: [1: 1],
-            2: [1: 5, 2: 3],
-            3: [0: 1, 2: 5],
-            4: [0: 2, 1: 8, 2: 8],
-            5: [0: 5, 3: 5]
-        ],
-        2: [
-            0: [1: 7, 2: 5, 3: 3, 4: 1],
-            1: [0: 5, 1: 10, 2: 8],
-            2: [3: 5, 4: 5],
-            3: [3: 5, 4: 5],
-            4: [0: 5],
-            5: [0: 12, 1: 15, 2: 15, 3: 10, 4: 10]
-        ],
-        3: [
-            0: [0: 6, 1: 8, 2: 8, 3: 8, 4: 5],
-            3: [4: 8],
-            4: [0: 10, 1: 13, 2: 13, 3: 10],
-            5: [4: 12]
-        ],
-        4: [
-            0: [0: 8, 1: 10, 2: 10, 3: 10, 4: 6],
-            3: [4: 8],
-            4: [0: 11, 1: 15, 2: 15, 3: 12]
-        ],
-        5: [
-            0: [0: 11, 1: 11, 2: 11, 3: 11, 4: 7],
-            3: [4: 10],
-            4: [0: 12, 1: 15, 2: 15, 3: 12, 4: 10]
-        ]
-    ]
+    // Hourly values come from FBNightSchedule (shared with the vent and window
+    // managers), so night 6 and the corrected night-5 hour 4 entries apply here
+    // as well. `ai_set` is max-only; FBNightSchedule accumulates that.
 
     // MARK: Lifecycle
 
@@ -378,19 +344,9 @@ final class FBAIManager {
     private func applyLevelsIfNeeded(hour: Int) {
         guard hour != appliedHour else { return }
         appliedHour = hour
-        let nightSchedule = Self.schedule[nightNumber] ?? Self.schedule[5]!
-        var next: [Int: Int] = [:]
-        for h in 0...max(0, hour) {
-            guard let hourly = nightSchedule[h] else { continue }
-            for (id, value) in hourly {
-                next[id] = max(next[id] ?? 0, value)
-            }
-        }
-
-        let factor = 1 + (Double(difficulty) - 1) * 0.5
-        levels = next.mapValues { value in
-            min(20, Int(round(Double(value) * factor)))
-        }
+        levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour,
+                                        difficulty: difficulty)
+            .filter { Self.coreIDs.contains($0.key) }
         for (id, value) in levels where state.aiLevels.indices.contains(id) {
             state.aiLevels[id] = value
         }
