@@ -53,7 +53,9 @@ if ($Branch -ne $defaultBranch) {
 
 # Collect source files. Keep this list explicit so we never upload the large
 # UMT dump or generated build output.
-$excludeDirs = @(".git", "build", "Payload", "Export_Code", "Export_Rooms", "Sprites", "SoundEffects")
+# Exclude the bulk UMT reference dump (3391 GML files) and build output, but
+# KEEP Assets/Sprites: those are the curated frames the IPA actually bundles.
+$excludeDirs = @(".git", "build", "Payload", "Export_Code", "Export_Rooms", "GML")
 $files = @()
 Get-ChildItem -LiteralPath $SourceDir -Recurse -File | ForEach-Object {
     $relative = $_.FullName.Substring($SourceDir.Length).TrimStart("\", "/")

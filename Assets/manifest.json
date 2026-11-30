@@ -1,14 +1,38 @@
-{
-  "schemaVersion": 2,
-  "displayName": "Frickbear's 3 native asset bundle",
-  "sourceBuild": "Four Layers Down 2.2.2",
-  "rooms": {},
-  "spriteSets": {
-    "tiles": { "folder": "Sprites/Fredsweeper/sFFS_Tiles", "prefix": "sFFS_Tiles_", "count": 17 },
-    "tilesSmall": { "folder": "Sprites/Fredsweeper/sFFS_TilesSmall", "prefix": "sFFS_TilesSmall_", "count": 15 },
-    "cupcake": { "folder": "Sprites/CupcakeClicker/sCC_Cupcake", "prefix": "sCC_Cupcake_", "count": 4 },
-    "musicMan": { "folder": "Sprites/MusicManiac/sMManiac_MusicMan", "prefix": "sMManiac_MusicMan_", "count": 6 },
-    "note": { "folder": "Sprites/MusicManiac/sMManiac_Note", "prefix": "sMManiac_Note_", "count": 4 }
-  },
-  "sounds": {}
+﻿{
+    "schemaVersion":  2,
+    "displayName":  "Frickbear\u0027s 3 native asset bundle",
+    "sourceBuild":  "Four Layers Down 2.2.2",
+    "rooms":  {
+
+              },
+    "spriteSets":  {
+                       "tilesSmall":  {
+                                          "prefix":  "sFFS_TilesSmall_",
+                                          "folder":  "Sprites/Fredsweeper/sFFS_TilesSmall",
+                                          "count":  15
+                                      },
+                       "musicMan":  {
+                                        "prefix":  "sMManiac_MusicMan_",
+                                        "folder":  "Sprites/MusicManiac/sMManiac_MusicMan",
+                                        "count":  6
+                                    },
+                       "note":  {
+                                    "prefix":  "sMManiac_Note_",
+                                    "folder":  "Sprites/MusicManiac/sMManiac_Note",
+                                    "count":  4
+                                },
+                       "tiles":  {
+                                     "prefix":  "sFFS_Tiles_",
+                                     "folder":  "Sprites/Fredsweeper/sFFS_Tiles",
+                                     "count":  17
+                                 },
+                       "cupcake":  {
+                                       "prefix":  "sCC_Cupcake_",
+                                       "folder":  "Sprites/CupcakeClicker/sCC_Cupcake",
+                                       "count":  4
+                                   }
+                   },
+    "sounds":  {
+
+               }
 }

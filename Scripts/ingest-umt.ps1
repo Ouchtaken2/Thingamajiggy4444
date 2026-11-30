@@ -104,7 +104,12 @@ if (-not $SkipAudio) {
             & $ffmpeg.Source -y -loglevel error -i $ogg -c:a pcm_s16le -ar 44100 $caf
             if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for $name" }
         }
-        $manifestSounds += [pscustomobject]@{ id = $name; path = "Sounds/$name.caf" }
+        # Only advertise a runtime file that actually exists. iOS cannot decode
+        # OGG natively, so without ffmpeg the sound is omitted rather than
+        # pointing at a missing CAF.
+        if (Test-Path -LiteralPath $caf) {
+            $manifestSounds += [pscustomobject]@{ id = $name; path = "Sounds/$name.caf" }
+        }
     }
 
     $music = Join-Path $srcSounds "mus_Carnie.ogg"
@@ -115,7 +120,9 @@ if (-not $SkipAudio) {
             & $ffmpeg.Source -y -loglevel error -i $music -c:a aac -b:a 128k -ar 44100 $m4a
             if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for mus_Carnie" }
         }
-        $manifestSounds += [pscustomobject]@{ id = "mus_Carnie"; path = "Sounds/mus_Carnie.m4a" }
+        if (Test-Path -LiteralPath $m4a) {
+            $manifestSounds += [pscustomobject]@{ id = "mus_Carnie"; path = "Sounds/mus_Carnie.m4a" }
+        }
     }
 }
 

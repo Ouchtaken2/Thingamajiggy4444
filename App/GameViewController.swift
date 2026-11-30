@@ -10,6 +10,9 @@ final class GameViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // SaveData.gml boots by initialising defaults then layering both save
+        // files on top. Do that once before any scene reads progression state.
+        FBGameState.shared.load()
         view.backgroundColor = .black
 
         gameView.frame = view.bounds
@@ -82,6 +85,7 @@ final class GameViewController: UIViewController {
 
     @objc private func willResignActive() {
         scene.perform(.systemPause)
+        FBGameState.shared.save()
     }
 }
 

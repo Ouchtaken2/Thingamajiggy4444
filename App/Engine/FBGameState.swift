@@ -1,0 +1,159 @@
+import Foundation
+
+/// Mirrors the live `global.*` state that the story/night objects read and write.
+/// The save payloads in FBSaveData are the persisted half of this; the fields
+/// below are the runtime half (doors, cameras, power, tokens, etc.) taken from
+/// SimpleScripts.gml, oDoor and oCamera in the 2.2.2 dump.
+final class FBGameState {
+    static let shared = FBGameState()
+
+    // MARK: Progression (persisted)
+
+    var night: FBNight = .number(1)
+    var difficulty: Int = 1
+    var guard: Int = 0
+    var route: Int = 0
+    var canContinue: Bool = false
+    var runTime: Double = 0
+    var playtime: Double = 0
+    var tokens: Int = 0
+
+    // MARK: Office runtime (not persisted)
+
+    /// GameMaker keeps power as a draining float. 100 is a full bar.
+    var power: Double = 100
+    /// global.Doors[0] is left, [1] is right (see oDoor.DoorNum).
+    var doors = [false, false]
+    var camUp = false
+    var panelUp = false
+    var fan = false
+    var cam: Int = 0
+    var tvCam = [0, 0]
+    var turnedAround = false
+    var nightSpeedup: Double = 1
+    var blockedInputs = [Bool](repeating: false, count: 40)
+
+    private(set) var runSave = FBRunSave()
+    private(set) var records = FBRecordsSave()
+
+    private init() {}
+
+    // MARK: Lifecycle
+
+    /// Equivalent to the tail of SaveData.gml: initialize_save_data(),
+    /// initialize_endless_data(), load_save(), load_permanent_data().
+    func load() {
+        runSave = FBSaveStore.loadRun() ?? FBRunSave()
+        records = FBSaveStore.loadRecords() ?? FBRecordsSave()
+
+        night = runSave.night
+        difficulty = max(1, runSave.difficulty)
+        guard = runSave.guard
+        route = runSave.route
+        canContinue = runSave.canContinue
+        runTime = runSave.runTime
+        playtime = records.playtime
+
+        // default_settings() from SaveData.gml. These are the remap keys
+        // input_check() indexes into global.Settings[0].
+        if records.settings.isEmpty {
+            records.settings = [
+                [32, 27, 87, 65, 83, 68, 83, 87, 65, 68, 90, 88, 16,
+                 49, 50, 51, 52, 53, 54, 55, 56, 81, 87, 69, 82, 32, 16],
+                [0, 0],
+                [10, 10, 10, 10, 0, 0, 0],
+                [0, 0, 4, 1, 0, 0, 0]
+            ]
+        }
+        if records.unlockedMinigames.isEmpty {
+            records.unlockedMinigames = [true, true] + [Bool](repeating: false, count: 28)
+        }
+        if records.hiScoresOverall.isEmpty {
+            records.hiScoresOverall = [Int](repeating: 0, count: 30)
+            if records.hiScoresOverall.count > 0 { records.hiScoresOverall[0] = 360 }
+            if records.hiScoresOverall.count > 4 { records.hiScoresOverall[4] = 360 }
+            if records.hiScoresOverall.count > 7 { records.hiScoresOverall[7] = 360 }
+        }
+
+        power = 100
+        doors = [false, false]
+        camUp = false
+        panelUp = false
+        fan = false
+        cam = 0
+        tvCam = [0, 0]
+        turnedAround = false
+        nightSpeedup = 1
+        blockedInputs = [Bool](repeating: false, count: 40)
+    }
+
+    /// Mirrors save_permanent_data()/create_save(). Only called when the run
+    /// ends or the player quits deliberately, so we never clobber a PC save
+    /// with half-initialised native state.
+    func save() {
+        runSave.night = night
+        runSave.difficulty = difficulty
+        runSave.guard = guard
+        runSave.route = route
+        runSave.canContinue = canContinue
+        runSave.runTime = runTime
+        records.playtime = playtime
+        FBSaveStore.save(run: runSave)
+        FBSaveStore.save(records: records)
+    }
+
+    // MARK: Input bindings
+
+    /// raw key code for an input slot, matching input_check(arg0).
+    func keyCode(for slot: Int) -> Int? {
+        guard records.settings.indices.contains(0),
+              records.settings[0].indices.contains(slot) else { return nil }
+        return records.settings[0][slot]
+    }
+
+    func isBlocked(_ slot: Int) -> Bool {
+        blockedInputs.indices.contains(slot) ? blockedInputs[slot] : false
+    }
+
+    /// block_matching_inputs() from ControlsScript.gml.
+    func blockMatchingInputs(_ slot: Int) {
+        guard let code = keyCode(for: slot) else { return }
+        for i in blockedInputs.indices where i != slot {
+            if keyCode(for: i) == code { blockedInputs[i] = true }
+        }
+    }
+
+    // MARK: Office helpers (SimpleScripts.gml)
+
+    var cameraAccessible: Bool { !turnedAround || camUp || panelUp }
+
+    func toggleDoor(_ side: Int) {
+        let index = max(0, min(1, side))
+        doors[index].toggle()
+    }
+
+    func closeDoor(_ side: Int) {
+        let index = max(0, min(1, side))
+        doors[index] = true
+    }
+
+    func openDoor(_ side: Int) {
+        let index = max(0, min(1, side))
+        doors[index] = false
+    }
+
+    func closeAllDoors() {
+        doors = [false, false]
+    }
+
+    /// global.Power -= arg0. Clamped so a drained office doesn't wrap negative.
+    func drainPower(_ amount: Double) {
+        power = max(0, power - amount)
+        if power <= 0 { power = -999 }
+    }
+
+    func addPower(_ amount: Double) {
+        if power == -999 { power = 0 }
+        power = max(0, power + amount)
+    }
+}
