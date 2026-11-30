@@ -22,6 +22,8 @@ final class FBGameState {
 
     /// GameMaker keeps power as a draining float. 100 is a full bar.
     var power: Double = 100
+    /// global.Temperature, shared by the office and heat-based animatronics.
+    var temperature: Double = 0
     /// global.Doors[0] is left, [1] is right (see oDoor.DoorNum).
     var doors = [false, false]
     var camUp = false
@@ -97,6 +99,7 @@ final class FBGameState {
         }
 
         power = 100
+        temperature = 0
         doors = [false, false]
         camUp = false
         panelUp = false

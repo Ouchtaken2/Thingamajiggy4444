@@ -123,7 +123,8 @@ final class FBWindowManager {
             }
             if state.flashlight {
                 actor.leeway += state.flashlightPower
-                let limit = 30 + (15 - 30) * (ai <= 0 ? 0 : Double(ai) / 20)
+                let ratio = ai <= 0 ? 0.0 : Double(ai) / 20
+                let limit = 30 + (15 - 30) * ratio
                 if actor.leeway >= limit {
                     actor.frame = 0
                     actor.mode = "Kill"
@@ -278,15 +279,20 @@ final class FBWindowManager {
             if state.doors[index] {
                 actor.doorClosedTime += 1.0 / 60.0
             }
+            let aim = state.flashlightAimX
+            let aimedAtDoor = abs(aim) > 400 && abs(aim) < 620
+                && Self.sign(aim) == actor.side
+            let caughtByFlashlight = actor.frame > 1
+                && actor.clatterGain > 0.25
+                && aimedAtDoor
+                && state.flashlight
+
             if actor.doorClosedTime > 0.5 {
                 actor.needsReset = true
-                state.temperature += 5 + (10 - 5) * (Double(ai) / 20)
+                let heat: Double = 5 + (10 - 5) * (Double(ai) / 20)
+                state.temperature += heat
                 clearDoorway(47, side: actor.side)
-            } else if actor.frame > 1 && actor.clatterGain > 0.25,
-                      abs(state.flashlightAimX) > 400,
-                      abs(state.flashlightAimX) < 620,
-                      Self.sign(state.flashlightAimX) == actor.side,
-                      state.flashlight {
+            } else if caughtByFlashlight {
                 actor.needsReset = true
                 state.tokens += 1
                 clearDoorway(47, side: actor.side)

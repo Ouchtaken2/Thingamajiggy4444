@@ -279,6 +279,9 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
   is `-1` or one ID; `doorOccupant` has two entries (`-1` means free).
 - Endoskeleton and Withered Foxy use `global.WindowOccupant`; Jack-O-Bonnie
   uses the doorway helpers instead. Do not let both systems book the same slot.
+- `FBGameState.temperature` is the shared `global.Temperature`; Jack-O-Bonnie
+  raises it when a closed door blocks him. Do not keep a private copy in
+  `FBOfficeScene`.
 - `FBGameState.flashlightAimX` is the projected offset from window centre
   `1344` used by every GML flashlight hit test. The native office maps logical
   X `0...640` onto `-640...640`.

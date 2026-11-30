@@ -15,7 +15,6 @@ final class FBOfficeScene: FBScene {
     private let windows = FBWindowManager()
 
     private var timer: Double = 0
-    private var temperature: Double = 0
     private var brightness: Double = 0.5
     private var tick = 0
     private var message = ""
@@ -50,7 +49,7 @@ final class FBOfficeScene: FBScene {
         state.tvCam = [1, 0]
         state.tokens = 0
         timer = 0
-        temperature = 0
+        state.temperature = 0
         brightness = 0.5
 
         zones = [
@@ -94,11 +93,11 @@ final class FBOfficeScene: FBScene {
         state.drainPower((drainRate * Double(usage) * powerRate) / 180.0)
 
         if state.fan {
-            temperature -= (2.0 / 60.0)
+            state.temperature -= (2.0 / 60.0)
         } else {
-            temperature += (0.6 / 60.0)
+            state.temperature += (0.6 / 60.0)
         }
-        temperature = max(-40, min(40, temperature))
+        state.temperature = max(-40, min(40, state.temperature))
 
         timer += dt
         state.playtime += dt
@@ -483,7 +482,7 @@ final class FBOfficeScene: FBScene {
 
         text("TOK \(state.tokens)", at: CGPoint(x: 236, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
-        text("TEMP \(Int(temperature))", at: CGPoint(x: 308, y: 7), size: 11,
+        text("TEMP \(Int(state.temperature))", at: CGPoint(x: 308, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
         text("N\(state.night.sortValue)", at: CGPoint(x: 400, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
