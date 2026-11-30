@@ -1,0 +1,51 @@
+name: Build Frickbear's 3 Native IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Build unsigned app
+        run: |
+          xcodebuild \
+            -project Frickbears3Native.xcodeproj \
+            -scheme Frickbears3Native \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Frickbears3Native.app Payload/
+
+          # XcodeGen resource bundles can be flaky with nested folders; copy the
+          # asset tree explicitly so the native asset loader always finds it.
+          mkdir -p Payload/Frickbears3Native.app/Assets
+          cp -R Assets/. Payload/Frickbears3Native.app/Assets/
+
+          test -f Payload/Frickbears3Native.app/Assets/manifest.json
+          du -sh Payload/Frickbears3Native.app/Assets
+          zip -qry Frickbears3Native.ipa Payload
+          ls -lh Frickbears3Native.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Frickbears3Native-IPA
+          path: Frickbears3Native.ipa
+          if-no-files-found: error

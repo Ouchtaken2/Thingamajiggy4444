@@ -1,0 +1,64 @@
+import UIKit
+
+/// Pixel-oriented drawing helpers. The port renders at a fixed logical surface
+/// size and scales with integer factors to keep the GameMaker look crisp.
+enum FBRenderer {
+
+    static func fitRect(logical: CGSize, in bounds: CGRect) -> CGRect {
+        guard logical.width > 0, logical.height > 0 else { return bounds }
+        let scale = min(bounds.width / logical.width, bounds.height / logical.height)
+        let width = logical.width * scale
+        let height = logical.height * scale
+        return CGRect(
+            x: bounds.midX - width / 2,
+            y: bounds.midY - height / 2,
+            width: width,
+            height: height
+        )
+    }
+
+    static func draw(_ image: UIImage, in rect: CGRect, context: CGContext) {
+        context.saveGState()
+        context.interpolationQuality = .none
+        image.draw(in: rect.integral)
+        context.restoreGState()
+    }
+
+    /// Converts a touch in view coordinates back into the scene's logical
+    /// surface so hit testing stays correct at any screen size.
+    static func logicalPoint(_ point: CGPoint, logical: CGSize, in bounds: CGRect) -> CGPoint {
+        let frame = fitRect(logical: logical, in: bounds)
+        guard frame.width > 0, frame.height > 0 else { return point }
+        return CGPoint(
+            x: (point.x - frame.origin.x) * logical.width / frame.width,
+            y: (point.y - frame.origin.y) * logical.height / frame.height
+        )
+    }
+
+    static func fill(_ color: UIColor, rect: CGRect, context: CGContext) {
+        color.setFill()
+        context.fill(rect.integral)
+    }
+
+    static func stroke(_ color: UIColor, rect: CGRect, width: CGFloat = 1, context: CGContext) {
+        color.setStroke()
+        context.setLineWidth(width)
+        context.stroke(rect.integral.insetBy(dx: 0.5, dy: 0.5))
+    }
+
+    static func text(
+        _ value: String,
+        at point: CGPoint,
+        size: CGFloat,
+        color: UIColor,
+        context: CGContext
+    ) {
+        NSString(string: value).draw(
+            at: point,
+            withAttributes: [
+                .font: UIFont.monospacedSystemFont(ofSize: size, weight: .bold),
+                .foregroundColor: color
+            ]
+        )
+    }
+}

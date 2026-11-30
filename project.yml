@@ -1,0 +1,48 @@
+name: Frickbears3Native
+
+options:
+  bundleIdPrefix: com.fanport.frickbears3native
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  Frickbears3Native:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    resources:
+      - path: Assets
+    settings:
+      configs:
+        Debug:
+          CODE_SIGNING_ALLOWED: NO
+          CODE_SIGNING_REQUIRED: NO
+          SWIFT_VERSION: "5.0"
+          PRODUCT_BUNDLE_IDENTIFIER: com.fanport.frickbears3native
+        Release:
+          CODE_SIGNING_ALLOWED: NO
+          CODE_SIGNING_REQUIRED: NO
+          SWIFT_VERSION: "5.0"
+          PRODUCT_BUNDLE_IDENTIFIER: com.fanport.frickbears3native
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: "Frickbear's 3"
+        CFBundleName: "Frickbears3Native"
+        CFBundleIdentifier: "com.fanport.frickbears3native"
+        CFBundleShortVersionString: "2.2.2"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        LSRequiresIPhoneOS: true
+        UIRequiredDeviceCapabilities:
+          - arm64
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIViewControllerBasedStatusBarAppearance: false
+        UIStatusBarHidden: true
+        ITSAppUsesNonExemptEncryption: false
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true

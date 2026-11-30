@@ -1,0 +1,17 @@
+# Generated Xcode project and build output
+*.xcodeproj/
+build/
+Payload/
+*.ipa
+
+# Local decompilation dump (large, stays on PC)
+*.win
+Export_Code/
+Export_Rooms/
+Sprites/
+SoundEffects/
+
+# Local diagnostics
+*.log
+GML_REPORT.md
+.DS_Store
