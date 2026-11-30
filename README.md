@@ -17,8 +17,11 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Freddy / Golden Fazsweep board logic | Ported from GML semantics |
 | Cupcake Clicker, Music Maniac slices | Visual scaffolding |
 | Office loop (doors, monitor, power, temperature, clock) | Native slice in `FBOfficeScene` |
-| Animatronic AI, camera feeds, full room flow | Pending |
-| 2.2.2 art + audio ingestion | Dump exported; curated frames bundled, OGG→CAF needs ffmpeg |
+| Camera feeds, radar, camera navigation | Ported — 8 feeds from `sCameraViews` |
+| Animatronic data table (`AnimatronicData.gml`) | Ported — 145 entries |
+| Core animatronic AI | Ported — Freddy, Bonnie, Chica, Foxy, Golden Freddy |
+| Remaining 140 animatronics, full room flow | Data-table ready; behaviour pending |
+| 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 
 Port order is dependency-first: save data → global state → input → data tables →
 managers → office → AI → rooms → minigames. Missing frames fall back to
