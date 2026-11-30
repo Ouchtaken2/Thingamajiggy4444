@@ -16,3 +16,5 @@ Docs-only commits do not need a build; note them separately if useful.
 
 - `9259bf15f8` — window AI handoff update.
 - `57ef727913` — error-log build metadata update.
+- `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth
+  build workflow.
