@@ -11,6 +11,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-11-30 | `bcc3d8e4b3` | `46358284027` | failure | Window/flashlight first push | — | — |
 | 2026-11-30 | `7d8fcd4713` | `46358799168` | success | Window/flashlight fix | [15349990801](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46358799168/artifacts/15349990801) | 2,171,856 |
 | 2026-11-30 | `9cc43ce8dc` | `46360039769` | success | Persistent error log + viewer | [15349638560](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46360039769/artifacts/15349638560) | 2,185,314 |
+| 2026-11-30 | `40229843fc` | `46523379142` | success | Night 6/boss route selection + shared `ai_set` schedule | [15428058783](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783) | 2,189,916 |
 
 ## Unbuilt docs commits
 

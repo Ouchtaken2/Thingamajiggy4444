@@ -39,14 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `9cc43ce8dc`
+- Last code commit built: `40229843fc`
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46360039769`
+- Successful workflow run: `46523379142`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46360039769/artifacts/15349638560`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
+- Local IPA size: `2,189,916` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
