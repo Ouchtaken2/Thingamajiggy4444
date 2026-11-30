@@ -58,6 +58,9 @@ final class GameViewController: UIViewController {
     private func handle(_ action: FBAction) {
         if case .menu = action {
             let alert = UIAlertController(title: "Frickbear's 3", message: "Native 2.2.2 port", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Night Shift", style: .default) { [weak self] _ in
+                self?.presentScene(4)
+            })
             alert.addAction(UIAlertAction(title: "Main Menu", style: .default) { [weak self] _ in
                 self?.presentScene(-1)
             })
@@ -74,6 +77,7 @@ final class GameViewController: UIViewController {
         case 1: scene = FredsweeperScene(golden: true)
         case 2: scene = CupcakeClickerScene()
         case 3: scene = MusicManiacScene()
+        case 4: scene = FBOfficeScene()
         default:
             scene = FBIntroScene()
             (scene as! FBIntroScene).onSelect = { [weak self] value in self?.presentScene(value) }
