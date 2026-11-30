@@ -10,22 +10,26 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 
 | Area | State |
 | --- | --- |
-| XcodeGen + GitHub Actions IPA build | Ready |
+| XcodeGen + GitHub Actions IPA build | Ready — produces `Frickbears3Native-IPA` |
 | 60 Hz fixed-step loop, scene/action architecture | Ready |
+| Save/load model (`SaveData.gml`), settings, input bindings | Ported |
+| Minigame registry (`MinigameData.gml`) | Ported — all 16 games + Foxy.EXE |
 | Freddy / Golden Fazsweep board logic | Ported from GML semantics |
 | Cupcake Clicker, Music Maniac slices | Visual scaffolding |
-| Office, cameras, AI, save system | Waiting on 2.2.2 GML/assets |
-| 2.2.2 art + audio ingestion | Script ready, dump pending |
+| Office loop (doors, monitor, power, temperature, clock) | Native slice in `FBOfficeScene` |
+| Animatronic AI, camera feeds, full room flow | Pending |
+| 2.2.2 art + audio ingestion | Dump exported; curated frames bundled, OGG→CAF needs ffmpeg |
 
-Before real assets are ingested, missing frames fall back to generated
-placeholders, so the app still builds and runs end to end.
+Port order is dependency-first: save data → global state → input → data tables →
+managers → office → AI → rooms → minigames. Missing frames fall back to
+generated placeholders, so the app stays runnable while layers are added.
 
 ## Layout
 
 ```
-App/Engine/     loop, scene protocol, asset loader, renderer, settings, log
+App/Engine/     loop, scene protocol, asset loader, renderer, save/state/data
 App/Minigames/  Swift ports of individual GameMaker objects
-App/Scenes/     menu and future room scenes
+App/Scenes/     menu, office/night loop, future room scenes
 App/UI/         on-screen action controls
 Assets/         curated runtime bundle + manifest.json
 Scripts/        UMT ingest + GML translation report
