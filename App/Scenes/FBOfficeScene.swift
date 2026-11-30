@@ -11,6 +11,7 @@ final class FBOfficeScene: FBScene {
     private let nightLength: Double = 360
     private let state = FBGameState.shared
     private let ai = FBAIManager()
+    private let vents = FBVentManager()
 
     private var timer: Double = 0
     private var temperature: Double = 0
@@ -24,7 +25,7 @@ final class FBOfficeScene: FBScene {
     private var jumpscareTimer: Double = 0
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -56,11 +57,18 @@ final class FBOfficeScene: FBScene {
             .fan: CGRect(x: 292, y: 12, width: 56, height: 44),
             .turnAround: CGRect(x: 236, y: 250, width: 168, height: 76),
             .mask: CGRect(x: 40, y: 288, width: 80, height: 52),
-            .flashlight: CGRect(x: 520, y: 288, width: 80, height: 52)
+            .flashlight: CGRect(x: 520, y: 288, width: 80, height: 52),
+            // Native controls for global.AudioLureX/Y and global.Heater.
+            .lure: CGRect(x: 148, y: 250, width: 72, height: 34),
+            .heater: CGRect(x: 420, y: 250, width: 72, height: 34)
         ]
 
+        state.maskDown = false
+        state.heater = false
         ai.configure(night: state.night, difficulty: state.difficulty)
         ai.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+        vents.configure(night: state.night)
+        vents.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -92,6 +100,7 @@ final class FBOfficeScene: FBScene {
         state.runTime += dt
 
         let hour = min(5, Int(timer / 60))
+        state.maskDown = maskDown
         ai.update(
             dt: dt,
             hour: hour,
@@ -100,6 +109,13 @@ final class FBOfficeScene: FBScene {
             doors: state.doors,
             maskDown: maskDown
         )
+
+        // BB/JJ write 1/60 per step to the tool timers; decay by real dt so
+        // the tools stay jammed only while the character is in the office.
+        state.flashlightDisabled = max(0, state.flashlightDisabled - dt)
+        state.doorsDisabled = max(0, state.doorsDisabled - dt)
+        vents.update(hour: hour)
+
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
             ai.pendingPowerDrain = 0
@@ -137,6 +153,8 @@ final class FBOfficeScene: FBScene {
                 }
             }
 
+            drawVentEyes(surface: surface, context: context)
+
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
             image("monitor", index: 0, at: monitorRect, surface: surface, context: context)
@@ -164,11 +182,19 @@ final class FBOfficeScene: FBScene {
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
-                state.toggleDoor(0)
-                say(state.doors[0] ? "Left door closed" : "Left door open")
+                if state.doorsDisabled > 0 {
+                    say("Doors jammed")
+                } else {
+                    state.toggleDoor(0)
+                    say(state.doors[0] ? "Left door closed" : "Left door open")
+                }
             case .rightDoor:
-                state.toggleDoor(1)
-                say(state.doors[1] ? "Right door closed" : "Right door open")
+                if state.doorsDisabled > 0 {
+                    say("Doors jammed")
+                } else {
+                    state.toggleDoor(1)
+                    say(state.doors[1] ? "Right door closed" : "Right door open")
+                }
             case .monitor:
                 setCamUp(!state.camUp)
             case .fan:
@@ -179,10 +205,20 @@ final class FBOfficeScene: FBScene {
                 if state.turnedAround { setCamUp(false) }
             case .mask:
                 maskDown.toggle()
+                state.maskDown = maskDown
                 say(maskDown ? "Mask on" : "Mask off")
             case .flashlight:
-                flashlight.toggle()
-                say(flashlight ? "Flashlight on" : "Flashlight off")
+                if state.flashlightDisabled > 0 {
+                    say("Flashlight jammed")
+                } else {
+                    flashlight.toggle()
+                    say(flashlight ? "Flashlight on" : "Flashlight off")
+                }
+            case .lure:
+                moveAudioLure()
+            case .heater:
+                state.heater.toggle()
+                say(state.heater ? "Heater on" : "Heater off")
             }
         case .primary:
             setCamUp(!state.camUp)
@@ -207,6 +243,17 @@ final class FBOfficeScene: FBScene {
     private func say(_ value: String) {
         message = value
         messageTime = 1.8
+    }
+
+    /// oVentButton: left click moves the primary lure; R.A.S.C. (upgrade 63)
+    /// also exposes the alternate lure used by the vent group.
+    private func moveAudioLure() {
+        let nextX = state.audioLure.x >= 2 ? -2 : state.audioLure.x + 1
+        state.audioLure = (nextX, -1)
+        if state.hasUpgrade(63) {
+            state.audioLureAlt = (nextX >= 0 ? -2 : 2, -1)
+        }
+        say("Lure \(nextX)")
     }
 
     private func setCamUp(_ up: Bool) {
@@ -260,7 +307,7 @@ final class FBOfficeScene: FBScene {
         text("‹   ›", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
 
-        var radarX = rect.origin.x + 8
+        var radarX = rect.maxX - 66
         for id in [0, 1, 2, 3] {
             guard ai.level(for: id) > 0 else { continue }
             let icon = CGRect(x: radarX, y: rect.maxY - 18, width: 12, height: 12)
@@ -268,11 +315,70 @@ final class FBOfficeScene: FBScene {
                   surface: surface, context: context)
             radarX += 15
         }
+
+        drawVentGrid(rect: rect, surface: surface, context: context)
+    }
+
+    /// Compact view of the 5x3 vent lattice with active vent characters and the
+    /// current audio-lure cell. The GameMaker original draws this on the camera
+    /// tablet; the native slice uses simple blocks until the UI sprites load.
+    private func drawVentGrid(rect: CGRect, surface: CGRect, context: CGContext) {
+        let origin = CGPoint(x: rect.origin.x + 8, y: rect.maxY - 32)
+        for row in 0..<3 {
+            for column in 0..<5 {
+                let x = column - 2
+                let y = row - 1
+                let cell = CGRect(x: origin.x + CGFloat(column) * 11,
+                                  y: origin.y + CGFloat(row) * 8,
+                                  width: 9, height: 6)
+                var color = UIColor(red: 0.1, green: 0.16, blue: 0.12, alpha: 0.85)
+                if (x, y) == state.audioLure {
+                    color = UIColor(red: 0.95, green: 0.8, blue: 0.25, alpha: 0.9)
+                } else if state.hasUpgrade(63) && (x, y) == state.audioLureAlt {
+                    color = UIColor(red: 0.4, green: 0.8, blue: 0.95, alpha: 0.9)
+                }
+                if vents.actors.values.contains(where: {
+                    !$0.mode.isEmpty && ($0.ventX, $0.ventY) == (x, y)
+                        && vents.level(for: $0.id) > 0 && $0.mode == "Vents"
+                }) {
+                    color = UIColor(red: 0.95, green: 0.25, blue: 0.2, alpha: 0.95)
+                }
+                FBRenderer.fill(color, rect: viewRect(cell, surface: surface), context: context)
+            }
+        }
+    }
+
+    /// Vent eyes from oVentParent_Step_0: one shared 8-frame sprite, selected
+    /// by character ID and faded by EyeDegree on either side of the office.
+    private func drawVentEyes(surface: CGRect, context: CGContext) {
+        for actor in vents.actors.values {
+            guard actor.mode == "Office" || actor.mode == "InOffice",
+                  let config = vents.config(for: actor.id) else { continue }
+            let x: CGFloat = config.id == 15 || config.id == 32 ? 240
+                : (actor.faceSide < 0 ? 88 : 474)
+            let rect = CGRect(x: x, y: 118, width: 78, height: 46)
+            let image = FBAssets.shared.frame(set: "ventEyes", index: config.eyeIndex)
+            FBRenderer.draw(image, in: viewRect(rect, surface: surface),
+                            alpha: CGFloat(max(0, min(1, actor.eyeDegree))),
+                            context: context)
+        }
+    }
+
+    private func jumpscareSet(_ id: Int) -> String {
+        switch id {
+        case 7: return "jumpToyBonnie"
+        case 12: return "jumpWitheredChica"
+        case 14: return "jumpBB"
+        case 33: return "jumpLefty"
+        case 60: return "jumpPigpatch"
+        case 61: return "jumpNeddBear"
+        default: return ai.jumpscareSpriteSet(id)
+        }
     }
 
     private func drawJumpscare(surface: CGRect, context: CGContext) {
         guard let id = jumpscareID else { return }
-        let set = ai.jumpscareSpriteSet(id)
+        let set = jumpscareSet(id)
         let elapsed = max(0, 1.2 - jumpscareTimer)
         let index = min(2, Int(elapsed * 12))
         FBRenderer.fill(UIColor.black, rect: surface, context: context)
@@ -329,6 +435,11 @@ final class FBOfficeScene: FBScene {
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
         text("N\(state.night.sortValue)", at: CGPoint(x: 400, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+        if state.flashlightDisabled > 0 || state.doorsDisabled > 0 {
+            text("TOOLS OFFLINE", at: CGPoint(x: 440, y: 7), size: 10,
+                 color: UIColor(red: 1, green: 0.45, blue: 0.35, alpha: 1),
+                 surface: surface, context: context)
+        }
 
         if messageTime > 0 {
             text(message, at: CGPoint(x: 178, y: 334), size: 12,

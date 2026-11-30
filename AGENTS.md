@@ -59,7 +59,8 @@ Implemented layers:
 | Camera feeds/radar/navigation | 8 feeds from `sCameraViews` |
 | Animatronic data table | 145 entries from `AnimatronicData.gml` |
 | Core animatronic AI | Freddy, Bonnie, Chica, Foxy, Golden Freddy |
-| Other ~140 animatronics | Data-table only; behavior pending |
+| Vent animatronic AI | Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
+| Other ~130 animatronics | Data-table only; behavior pending |
 | Room flow / night clear / bosses | Pending |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -83,6 +84,7 @@ App/Engine/
   FBMinigameData.swift              Minigame registry
   FBAnimatronicData.swift           145 animatronic entries (generated)
   FBAIManager.swift                 Core 5 animatronic state machines
+  FBVentManager.swift               Shared 8-character oVentParent state machine
 App/Scenes/
   FBIntroScene.swift                Menu
   FBOfficeScene.swift               Night loop + cameras + AI integration
@@ -260,6 +262,17 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
   in `FBOfficeScene` calls `ai.monitorDidChange()`.
 - Foxy block power drain is accumulated in `ai.pendingPowerDrain` and consumed
   by `FBOfficeScene.update()`.
+- `FBGameState.aiLevels` is the shared `global.AILevels` array. Both AI managers
+  write their own IDs into it; do not give each manager a private copy.
+- Vent characters are IDs `7, 12, 14, 15, 32, 33, 60, 61`. They all run the
+  same `oVentParent` state machine, config-driven in `FBVentManager`.
+- Lefty (33), Pigpatch (60) and Nedd Bear (61) have `FooledByMask = false`.
+- The vent grid is 5 columns (`VentX -2...2`) by 3 rows (`VentY -1...1`);
+  `VentY >= 2` means the character reached the office.
+- BB disables the flashlight and JJ disables doors while `Mode == "InOffice"`;
+  the timers live in `FBGameState.flashlightDisabled/doorsDisabled`.
+- Pigpatch/Nedd Bear have no explicit story-night `ai_set` entries, so they use
+  only the generic `ScheduleType == 0` ramp.
 - Audio conversion requires `ffmpeg`; without it `Assets/manifest.json` has an
   empty `sounds` map even though OGG files are present.
 - `ExportAllRoomsToPNG.csx` deadlocks under the UMT CLI. Use the UMT GUI if room
@@ -273,18 +286,15 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
 Work dependency-first:
 
 1. **Night 6 / boss routes** from `oCamera_Step_1` and `oCamera_Create_0`.
-2. **Vent animatronics** as a group: Toy Bonnie, Withered Chica, BB, JJ,
-   Mr. Hippo, Lefty, Pigpatch, Nedd Bear. Add audio lure and mask logic to
-   `FBGameState` first.
-3. **Window/flashlight animatronics**: Endoskeleton, Withered Foxy,
+2. **Window/flashlight animatronics**: Endoskeleton, Withered Foxy,
    Jack-O-Bonnie, etc. Add a shared window-zone model to `FBOfficeScene`.
-4. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
+3. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
    Phantom group. Reuse `FBCamera` and `camera_viewed()` semantics.
-5. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+4. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
-6. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+5. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-7. **Device validation**: sideload the IPA, check touch zones on real screen
+6. **Device validation**: sideload the IPA, check touch zones on real screen
    sizes, then tune the 2D mapping of the GameMaker 3D office.
 
 ## 9. Verification checklist for every change

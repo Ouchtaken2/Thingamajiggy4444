@@ -54,6 +54,8 @@ final class FBActor {
 /// the remaining 140 entries in FBAnimatronicData are data-table ready.
 final class FBAIManager {
 
+    private let state = FBGameState.shared
+
     var onJumpscare: ((Int) -> Void)?
     var pendingPowerDrain: Double = 0
     private(set) var actors: [Int: FBActor] = [:]
@@ -119,6 +121,9 @@ final class FBAIManager {
         freezeRemaining = 0
         timeSinceFlipped = 0
         pendingPowerDrain = 0
+        for id in Self.coreIDs where state.aiLevels.indices.contains(id) {
+            state.aiLevels[id] = 0
+        }
     }
 
     func level(for id: Int) -> Int {
@@ -385,6 +390,9 @@ final class FBAIManager {
         let factor = 1 + (Double(difficulty) - 1) * 0.5
         levels = next.mapValues { value in
             min(20, Int(round(Double(value) * factor)))
+        }
+        for (id, value) in levels where state.aiLevels.indices.contains(id) {
+            state.aiLevels[id] = value
         }
 
         for id in Self.coreIDs where (levels[id] ?? 0) > 0 && actors[id] == nil {

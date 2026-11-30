@@ -33,6 +33,20 @@ final class FBGameState {
     var nightSpeedup: Double = 1
     var blockedInputs = [Bool](repeating: false, count: 40)
 
+    /// global.AILevels[0..<201], shared by the hallway and vent managers.
+    var aiLevels = [Int](repeating: 0, count: 201)
+    /// global.AudioLureX/Y plus the R.A.S.C. alternate lure.
+    var audioLure = (x: 0, y: -1)
+    var audioLureAlt = (x: 0, y: -1)
+    /// global.Heater and global.MaskDown, consumed by oVentParent.
+    var heater = false
+    var maskDown = false
+    /// Tool disable timers written by BB and JJ while they sit in the office.
+    var flashlightDisabled: Double = 0
+    var doorsDisabled: Double = 0
+    /// Owned upgrades used by vent lure chance and escape voice lines.
+    var upgrades = Set<Int>()
+
     private(set) var runSave = FBRunSave()
     private(set) var records = FBRecordsSave()
 
@@ -85,6 +99,13 @@ final class FBGameState {
         turnedAround = false
         nightSpeedup = 1
         blockedInputs = [Bool](repeating: false, count: 40)
+        aiLevels = [Int](repeating: 0, count: 201)
+        audioLure = (0, -1)
+        audioLureAlt = (0, -1)
+        heater = false
+        maskDown = false
+        flashlightDisabled = 0
+        doorsDisabled = 0
     }
 
     /// Mirrors save_permanent_data()/create_save(). Only called when the run
@@ -126,6 +147,10 @@ final class FBGameState {
     // MARK: Office helpers (SimpleScripts.gml)
 
     var cameraAccessible: Bool { !turnedAround || camUp || panelUp }
+
+    func hasUpgrade(_ id: Int) -> Bool {
+        upgrades.contains(id)
+    }
 
     func toggleDoor(_ side: Int) {
         let index = max(0, min(1, side))

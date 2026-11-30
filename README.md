@@ -23,7 +23,9 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Camera feeds, radar, camera navigation | Ported — 8 feeds from `sCameraViews` |
 | Animatronic data table (`AnimatronicData.gml`) | Ported — 145 entries |
 | Core animatronic AI | Ported — Freddy, Bonnie, Chica, Foxy, Golden Freddy |
-| Remaining 140 animatronics, full room flow | Data-table ready; behaviour pending |
+| Vent animatronic AI | Ported — Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
+| Audio lure, heater, mask and tool-jam controls | Native office controls added |
+| Remaining 130 animatronics, full room flow | Data-table ready; behaviour pending |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 
 Port order is dependency-first: save data → global state → input → data tables →

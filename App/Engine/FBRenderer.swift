@@ -24,6 +24,15 @@ enum FBRenderer {
         context.restoreGState()
     }
 
+    /// Draw with Core Graphics alpha, used for the fading vent-eye overlay.
+    static func draw(_ image: UIImage, in rect: CGRect, alpha: CGFloat, context: CGContext) {
+        context.saveGState()
+        context.setAlpha(max(0, min(1, alpha)))
+        context.interpolationQuality = .none
+        image.draw(in: rect.integral)
+        context.restoreGState()
+    }
+
     /// Converts a touch in view coordinates back into the scene's logical
     /// surface so hit testing stays correct at any screen size.
     static func logicalPoint(_ point: CGPoint, logical: CGSize, in bounds: CGRect) -> CGPoint {

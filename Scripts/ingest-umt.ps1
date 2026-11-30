@@ -93,7 +93,15 @@ $sets = @(
     @{ Prefix = "sJumpscare_Freddy_"; Dest = "Sprites\Animatronics\sJumpscare_Freddy"; Expected = 3 },
     @{ Prefix = "sJumpscare_Bonnie_"; Dest = "Sprites\Animatronics\sJumpscare_Bonnie"; Expected = 3 },
     @{ Prefix = "sJumpscare_Chica_";  Dest = "Sprites\Animatronics\sJumpscare_Chica";  Expected = 3 },
-    @{ Prefix = "sJumpscare_Foxy_";   Dest = "Sprites\Animatronics\sJumpscare_Foxy";   Expected = 6 }
+    @{ Prefix = "sJumpscare_Foxy_";   Dest = "Sprites\Animatronics\sJumpscare_Foxy";   Expected = 6 },
+    # Vent group: one shared eye sprite (8 character indices) and jumpscares.
+    @{ Prefix = "sVentEyes_";         Dest = "Sprites\Animatronics\sVentEyes";         Expected = 8 },
+    @{ Prefix = "sJumpscare_ToyBonnie_";     Dest = "Sprites\Animatronics\sJumpscare_ToyBonnie";     Expected = 3 },
+    @{ Prefix = "sJumpscare_WitheredChica_"; Dest = "Sprites\Animatronics\sJumpscare_WitheredChica"; Expected = 3 },
+    @{ Prefix = "sJumpscare_BB_";            Dest = "Sprites\Animatronics\sJumpscare_BB";            Expected = 3 },
+    @{ Prefix = "sJumpscare_Lefty_";         Dest = "Sprites\Animatronics\sJumpscare_Lefty";         Expected = 3 },
+    @{ Prefix = "sJumpscare_Pigpatch_";      Dest = "Sprites\Animatronics\sJumpscare_Pigpatch";      Expected = 3 },
+    @{ Prefix = "sJumpscare_NeddBear_";      Dest = "Sprites\Animatronics\sJumpscare_NeddBear";      Expected = 3 }
 )
 
 $manifestSets = @()
@@ -216,6 +224,13 @@ $aliases = @{
     "jumpBonnie" = "sJumpscare_Bonnie"
     "jumpChica"  = "sJumpscare_Chica"
     "jumpFoxy"   = "sJumpscare_Foxy"
+    "ventEyes"   = "sVentEyes"
+    "jumpToyBonnie"     = "sJumpscare_ToyBonnie"
+    "jumpWitheredChica" = "sJumpscare_WitheredChica"
+    "jumpBB"            = "sJumpscare_BB"
+    "jumpLefty"         = "sJumpscare_Lefty"
+    "jumpPigpatch"      = "sJumpscare_Pigpatch"
+    "jumpNeddBear"      = "sJumpscare_NeddBear"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {
