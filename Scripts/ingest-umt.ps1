@@ -78,7 +78,22 @@ $sets = @(
     @{ Prefix = "sOfficeWallOutside_";Dest = "Sprites\Office\sOfficeWallOutside";      Expected = 3 },
     @{ Prefix = "sDoor_";             Dest = "Sprites\Office\sDoor";                   Expected = 1 },
     @{ Prefix = "sMonitorScreen_";    Dest = "Sprites\Office\sMonitorScreen";          Expected = 1 },
-    @{ Prefix = "sCamButton_";        Dest = "Sprites\Office\sCamButton";              Expected = 2 }
+    @{ Prefix = "sCamButton_";        Dest = "Sprites\Office\sCamButton";              Expected = 2 },
+    # Camera + core animatronic layer, driven by FBAIManager.
+    @{ Prefix = "sCameraViews_";      Dest = "Sprites\Office\sCameraViews";            Expected = 8 },
+    @{ Prefix = "sCameraUI_";         Dest = "Sprites\Office\sCameraUI";               Expected = 4 },
+    @{ Prefix = "sCameras_Freddy_";   Dest = "Sprites\Animatronics\sCameras_Freddy";   Expected = 6 },
+    @{ Prefix = "sCameras_Bonnie_";   Dest = "Sprites\Animatronics\sCameras_Bonnie";   Expected = 3 },
+    @{ Prefix = "sCameras_Chica_";    Dest = "Sprites\Animatronics\sCameras_Chica";    Expected = 3 },
+    @{ Prefix = "sCameras_Foxy_";     Dest = "Sprites\Animatronics\sCameras_Foxy";     Expected = 4 },
+    @{ Prefix = "sCamRadarIcon_Freddy_"; Dest = "Sprites\Animatronics\sCamRadarIcon_Freddy"; Expected = 1 },
+    @{ Prefix = "sCamRadarIcon_Bonnie_"; Dest = "Sprites\Animatronics\sCamRadarIcon_Bonnie"; Expected = 1 },
+    @{ Prefix = "sCamRadarIcon_Chica_";  Dest = "Sprites\Animatronics\sCamRadarIcon_Chica";  Expected = 1 },
+    @{ Prefix = "sCamRadarIcon_Foxy_";   Dest = "Sprites\Animatronics\sCamRadarIcon_Foxy";   Expected = 2 },
+    @{ Prefix = "sJumpscare_Freddy_"; Dest = "Sprites\Animatronics\sJumpscare_Freddy"; Expected = 3 },
+    @{ Prefix = "sJumpscare_Bonnie_"; Dest = "Sprites\Animatronics\sJumpscare_Bonnie"; Expected = 3 },
+    @{ Prefix = "sJumpscare_Chica_";  Dest = "Sprites\Animatronics\sJumpscare_Chica";  Expected = 3 },
+    @{ Prefix = "sJumpscare_Foxy_";   Dest = "Sprites\Animatronics\sJumpscare_Foxy";   Expected = 6 }
 )
 
 $manifestSets = @()
@@ -187,6 +202,20 @@ $aliases = @{
     "door"       = "sDoor"
     "monitor"    = "sMonitorScreen"
     "camButton"  = "sCamButton"
+    "cameraView" = "sCameraViews"
+    "cameraUI"   = "sCameraUI"
+    "camFreddy"  = "sCameras_Freddy"
+    "camBonnie"  = "sCameras_Bonnie"
+    "camChica"   = "sCameras_Chica"
+    "camFoxy"    = "sCameras_Foxy"
+    "radarFreddy"= "sCamRadarIcon_Freddy"
+    "radarBonnie"= "sCamRadarIcon_Bonnie"
+    "radarChica" = "sCamRadarIcon_Chica"
+    "radarFoxy"  = "sCamRadarIcon_Foxy"
+    "jumpFreddy" = "sJumpscare_Freddy"
+    "jumpBonnie" = "sJumpscare_Bonnie"
+    "jumpChica"  = "sJumpscare_Chica"
+    "jumpFoxy"   = "sJumpscare_Foxy"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {

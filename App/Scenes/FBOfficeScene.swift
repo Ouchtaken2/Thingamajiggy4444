@@ -10,6 +10,7 @@ final class FBOfficeScene: FBScene {
     private let logical = CGSize(width: 640, height: 360)
     private let nightLength: Double = 360
     private let state = FBGameState.shared
+    private let ai = FBAIManager()
 
     private var timer: Double = 0
     private var temperature: Double = 0
@@ -19,6 +20,8 @@ final class FBOfficeScene: FBScene {
     private var messageTime: Double = 0
     private var maskDown = false
     private var flashlight = false
+    private var jumpscareID: Int?
+    private var jumpscareTimer: Double = 0
 
     private enum Zone: String {
         case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight
@@ -37,8 +40,10 @@ final class FBOfficeScene: FBScene {
         state.panelUp = false
         state.fan = false
         state.turnedAround = false
-        state.cam = 1
-        state.tvCam = [2, 1]
+        // FBGameState.cam is zero-based for the native camera array; GML uses
+        // one-based Cam values, so CAM 1 is index 0 here.
+        state.cam = 0
+        state.tvCam = [1, 0]
         state.tokens = 0
         timer = 0
         temperature = 0
@@ -53,6 +58,9 @@ final class FBOfficeScene: FBScene {
             .mask: CGRect(x: 40, y: 288, width: 80, height: 52),
             .flashlight: CGRect(x: 520, y: 288, width: 80, height: 52)
         ]
+
+        ai.configure(night: state.night, difficulty: state.difficulty)
+        ai.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -82,6 +90,21 @@ final class FBOfficeScene: FBScene {
         timer += dt
         state.playtime += dt
         state.runTime += dt
+
+        let hour = min(5, Int(timer / 60))
+        ai.update(
+            dt: dt,
+            hour: hour,
+            camUp: state.camUp,
+            cam: state.cam,
+            doors: state.doors,
+            maskDown: maskDown
+        )
+        if ai.pendingPowerDrain > 0 {
+            state.drainPower(ai.pendingPowerDrain)
+            ai.pendingPowerDrain = 0
+        }
+        if jumpscareTimer > 0 { jumpscareTimer -= dt }
 
         if state.power <= 0 { brightness = min(brightness + 0.01, 1) }
     }
@@ -118,11 +141,7 @@ final class FBOfficeScene: FBScene {
             let monitorRect = zones[.monitor]!
             image("monitor", index: 0, at: monitorRect, surface: surface, context: context)
             if state.camUp {
-                image("camButton", index: (tick / 30) % 2,
-                      at: CGRect(x: 248, y: 118, width: 144, height: 92), surface: surface, context: context)
-                text("CAM \(String(format: "%02d", state.cam + 1))",
-                     at: CGPoint(x: 266, y: 132), size: 13,
-                     color: .green, surface: surface, context: context)
+                drawCameraView(surface: surface, context: context)
             }
         }
 
@@ -134,6 +153,7 @@ final class FBOfficeScene: FBScene {
         }
 
         drawHUD(surface: surface, context: context)
+        if jumpscareTimer > 0 { drawJumpscare(surface: surface, context: context) }
     }
 
     func perform(_ action: FBAction) {
@@ -150,14 +170,13 @@ final class FBOfficeScene: FBScene {
                 state.toggleDoor(1)
                 say(state.doors[1] ? "Right door closed" : "Right door open")
             case .monitor:
-                state.camUp.toggle()
-                say(state.camUp ? "Monitor up" : "Monitor down")
+                setCamUp(!state.camUp)
             case .fan:
                 state.fan.toggle()
                 say(state.fan ? "Fan on" : "Fan off")
             case .turnAround:
                 state.turnedAround.toggle()
-                if state.turnedAround { state.camUp = false }
+                if state.turnedAround { setCamUp(false) }
             case .mask:
                 maskDown.toggle()
                 say(maskDown ? "Mask on" : "Mask off")
@@ -166,7 +185,13 @@ final class FBOfficeScene: FBScene {
                 say(flashlight ? "Flashlight on" : "Flashlight off")
             }
         case .primary:
-            state.camUp.toggle()
+            setCamUp(!state.camUp)
+        case .left:
+            if state.camUp { cycleCamera(-1) }
+        case .right:
+            if state.camUp { cycleCamera(1) }
+        case .extra:
+            if state.camUp { cycleCamera(1) }
         case .systemPause:
             break
         default:
@@ -182,6 +207,77 @@ final class FBOfficeScene: FBScene {
     private func say(_ value: String) {
         message = value
         messageTime = 1.8
+    }
+
+    private func setCamUp(_ up: Bool) {
+        guard state.camUp != up else { return }
+        state.camUp = up
+        ai.monitorDidChange(up: up, maskDown: maskDown)
+        say(up ? "Monitor up" : "Monitor down")
+    }
+
+    private func cycleCamera(_ delta: Int) {
+        let count = FBCamera.allCases.count
+        state.cam = (state.cam + delta + count) % count
+        let camera = FBCamera(rawValue: state.cam) ?? .showStage
+        say("CAM \(state.cam + 1) \(camera.title)")
+    }
+
+    private func triggerJumpscare(_ id: Int) {
+        jumpscareID = id
+        jumpscareTimer = 1.2
+    }
+
+    private func drawCameraView(surface: CGRect, context: CGContext) {
+        let rect = zones[.monitor]!
+        let camera = FBCamera(rawValue: state.cam) ?? .showStage
+        image("cameraView", index: min(max(0, state.cam), 7), at: rect,
+              surface: surface, context: context)
+
+        for actor in ai.actors(on: state.cam) {
+            let count = [6, 3, 3, 4][max(0, min(3, actor.id))]
+            let index: Int
+            if actor.id == 3 {
+                let span = max(1, 360 - Double(ai.level(for: 3)) * 15)
+                index = min(count - 1, Int(actor.phase / span * Double(count)))
+            } else {
+                index = (tick / 8) % count
+            }
+            image(ai.cameraSpriteSet(actor.id), index: index,
+                  at: rect.insetBy(dx: 14, dy: 18), surface: surface, context: context)
+        }
+
+        image("cameraUI", index: (tick / 20) % 4, at: rect,
+              surface: surface, context: context)
+
+        let header = CGRect(x: rect.origin.x, y: rect.origin.y,
+                            width: rect.width, height: 18)
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.72),
+                        rect: viewRect(header, surface: surface), context: context)
+        text("CAM \(state.cam + 1) \(camera.title)",
+             at: CGPoint(x: rect.origin.x + 6, y: rect.origin.y + 4), size: 11,
+             color: .green, surface: surface, context: context)
+        text("‹   ›", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
+             color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+
+        var radarX = rect.origin.x + 8
+        for id in [0, 1, 2, 3] {
+            guard ai.level(for: id) > 0 else { continue }
+            let icon = CGRect(x: radarX, y: rect.maxY - 18, width: 12, height: 12)
+            image(ai.radarSpriteSet(id), index: 0, at: icon,
+                  surface: surface, context: context)
+            radarX += 15
+        }
+    }
+
+    private func drawJumpscare(surface: CGRect, context: CGContext) {
+        guard let id = jumpscareID else { return }
+        let set = ai.jumpscareSpriteSet(id)
+        let elapsed = max(0, 1.2 - jumpscareTimer)
+        let index = min(2, Int(elapsed * 12))
+        FBRenderer.fill(UIColor.black, rect: surface, context: context)
+        image(set, index: index, at: CGRect(x: 0, y: 0, width: 640, height: 360),
+              surface: surface, context: context)
     }
 
     private func viewRect(_ rect: CGRect, surface: CGRect) -> CGRect {
