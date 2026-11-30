@@ -79,7 +79,7 @@ App/Engine/
   FBRenderer.swift                  Pixel-oriented CGContext helpers
   FBAssets.swift                    manifest.json loader + placeholder frames
   FBSettings.swift                  Debug overlay toggles
-  FBLog.swift                       Logging
+  FBLog.swift                       Persistent info/warn/error + crash handler
   FBSaveData.swift                  Codable save models
   FBGameState.swift                 Live global.* runtime state
   FBMinigameData.swift              Minigame registry
@@ -92,6 +92,7 @@ App/Scenes/
   FBOfficeScene.swift               Night loop + cameras + AI integration
 App/Minigames/                      Fredsweeper, Cupcake, Music Maniac slices
 App/UI/TouchOverlayView.swift       On-screen action buttons
+App/UI/FBErrorLogViewController.swift  In-game log viewer
 Assets/manifest.json                Curated runtime asset index
 Assets/Sprites/                     Curated PNG frames actually bundled
 Assets/Sounds/                      OGG sources; no manifest sounds until converted
@@ -252,6 +253,14 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
   sentinel.
 - `FBAssets.frame()` falls back to a pink placeholder if a frame is missing.
   A placeholder in the app means the manifest key or file path is wrong.
+- `FBLog.error()` flushes synchronously to
+  `Documents/frickbears3-native.log`; `info`/`warn` use the same file. Reach
+  the viewer with ⚙ → Error Log, or a two-finger double-tap if the overlay is
+  hidden. `UIFileSharingEnabled` also exposes the file through the Files app.
+  Use `FBLog.caught(error, context:)` for caught errors. Missing sprite frames
+  now emit one `WARN` per logical key when the placeholder is first used.
+- `FBLog.installCrashHandlers()` is called at app launch. It records uncaught
+  NSExceptions before chaining to any previous handler.
 - `FBAIManager` simulates only animatronic IDs `0–4`. All 145 entries exist in
   `FBAnimatronicData.swift`, but the rest need behavior objects.
 - `FBAIManager.schedule` is filtered to core IDs from `oCamera_Step_1` for

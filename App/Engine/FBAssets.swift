@@ -40,7 +40,7 @@ final class FBAssets {
             self.root = url.deletingLastPathComponent()
             FBLog.info("Loaded manifest: \(self.manifest?.displayName ?? "unknown")")
         } catch {
-            FBLog.error("Manifest decode failed: \(error)")
+            FBLog.caught(error, context: "Manifest decode failed")
             self.manifest = nil
             self.root = nil
         }
@@ -67,6 +67,9 @@ final class FBAssets {
             result = UIImage(contentsOfFile: path.path)
         }
 
+        if result == nil {
+            FBLog.warn("Missing frame \(set)[\(index)] — using placeholder", source: "assets")
+        }
         let image = result ?? FBAssets.placeholder(label: "\(set)_\(index)")
         images[key] = image
         return image

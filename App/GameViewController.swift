@@ -28,6 +28,13 @@ final class GameViewController: UIViewController {
         overlay.onAction = { [weak self] action in self?.handle(action) }
         view.addSubview(overlay)
 
+        // Fallback access when the touch overlay is hidden in settings.
+        let menuTap = UITapGestureRecognizer(target: self, action: #selector(doubleTapMenu(_:)))
+        menuTap.numberOfTapsRequired = 2
+        menuTap.numberOfTouchesRequired = 2
+        menuTap.cancelsTouchesInView = false
+        view.addGestureRecognizer(menuTap)
+
         intro.onSelect = { [weak self] index in self?.presentScene(index) }
         scene.viewport = view.bounds
 
@@ -57,21 +64,41 @@ final class GameViewController: UIViewController {
 
     private func handle(_ action: FBAction) {
         if case .menu = action {
-            let alert = UIAlertController(title: "Frickbear's 3", message: "Native 2.2.2 port", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "Night Shift", style: .default) { [weak self] _ in
-                self?.presentScene(4)
-            })
-            alert.addAction(UIAlertAction(title: "Main Menu", style: .default) { [weak self] _ in
-                self?.presentScene(-1)
-            })
-            alert.addAction(UIAlertAction(title: "Close", style: .cancel))
-            present(alert, animated: true)
+            showMenu()
             return
         }
         scene.perform(action)
     }
 
+    private func showMenu() {
+        FBLog.info("Menu opened", source: "ui")
+        let alert = UIAlertController(title: "Frickbear's 3", message: "Native 2.2.2 port", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Night Shift", style: .default) { [weak self] _ in
+            self?.presentScene(4)
+        })
+        alert.addAction(UIAlertAction(title: "Main Menu", style: .default) { [weak self] _ in
+            self?.presentScene(-1)
+        })
+        alert.addAction(UIAlertAction(title: "Error Log", style: .default) { [weak self] _ in
+            self?.showErrorLog()
+        })
+        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
+        present(alert, animated: true)
+    }
+
+    private func showErrorLog() {
+        let viewer = FBErrorLogViewController()
+        viewer.modalPresentationStyle = .formSheet
+        present(viewer, animated: true)
+    }
+
+    @objc private func doubleTapMenu(_ recognizer: UITapGestureRecognizer) {
+        guard recognizer.state == .ended else { return }
+        showMenu()
+    }
+
     private func presentScene(_ index: Int) {
+        FBLog.info("Presenting scene \(index)", source: "scene")
         switch index {
         case 0: scene = FredsweeperScene(golden: false)
         case 1: scene = FredsweeperScene(golden: true)
@@ -90,6 +117,7 @@ final class GameViewController: UIViewController {
     @objc private func willResignActive() {
         scene.perform(.systemPause)
         FBGameState.shared.save()
+        FBLog.info("State saved", source: "save")
     }
 }
 
