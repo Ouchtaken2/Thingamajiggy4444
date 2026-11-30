@@ -35,12 +35,12 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `4b7faee97a`
-- Latest repo commit may be a docs-only commit after that (`ba526eecb5`).
-- Successful workflow run: `46355130642`
+- Last code commit built: `d5fc1eae40`
+- Latest repo commit may be a docs-only commit after that.
+- Successful workflow run: `46357034904`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46355130642/artifacts/15347354971`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46357034904/artifacts/15348434239`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - IPA is unsigned and needs Sideloadly.
