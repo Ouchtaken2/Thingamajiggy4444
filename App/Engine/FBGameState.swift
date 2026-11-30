@@ -11,7 +11,7 @@ final class FBGameState {
 
     var night: FBNight = .number(1)
     var difficulty: Int = 1
-    var guard: Int = 0
+    var guardID: Int = 0
     var route: Int = 0
     var canContinue: Bool = false
     var runTime: Double = 0
@@ -48,7 +48,7 @@ final class FBGameState {
 
         night = runSave.night
         difficulty = max(1, runSave.difficulty)
-        guard = runSave.guard
+        guardID = runSave.guardID
         route = runSave.route
         canContinue = runSave.canContinue
         runTime = runSave.runTime
@@ -93,7 +93,7 @@ final class FBGameState {
     func save() {
         runSave.night = night
         runSave.difficulty = difficulty
-        runSave.guard = guard
+        runSave.guardID = guardID
         runSave.route = route
         runSave.canContinue = canContinue
         runSave.runTime = runTime

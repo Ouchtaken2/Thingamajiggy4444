@@ -40,7 +40,7 @@ struct FBRunSave: Codable {
     var night: FBNight = .number(1)
     var startRoom: Int = 0
     var difficulty: Int = 1
-    var guard: Int = 0
+    var guardID: Int = 0
     var salvages: [Int] = []
     var masks: [Bool] = []
     var scraps: [Bool] = []
@@ -60,7 +60,7 @@ struct FBRunSave: Codable {
         case night = "_Night"
         case startRoom = "_StartRoom"
         case difficulty = "_Difficulty"
-        case guard = "_Guard"
+        case guardID = "_Guard"
         case salvages = "_Salvages"
         case masks = "_Masks"
         case scraps = "_Scraps"
@@ -84,7 +84,7 @@ struct FBRunSave: Codable {
         night = (try? c.decode(FBNight.self, forKey: .night)) ?? .number(1)
         startRoom = (try? c.decode(Int.self, forKey: .startRoom)) ?? 0
         difficulty = (try? c.decode(Int.self, forKey: .difficulty)) ?? 1
-        guard = (try? c.decode(Int.self, forKey: .guard)) ?? 0
+        guardID = (try? c.decode(Int.self, forKey: .guardID)) ?? 0
         salvages = (try? c.decode([Int].self, forKey: .salvages)) ?? []
         masks = (try? c.decode([Bool].self, forKey: .masks)) ?? []
         scraps = (try? c.decode([Bool].self, forKey: .scraps)) ?? []

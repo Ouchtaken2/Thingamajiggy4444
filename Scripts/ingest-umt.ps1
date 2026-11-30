@@ -65,7 +65,20 @@ $sets = @(
     @{ Prefix = "sFFS_TilesSmall_";   Dest = "Sprites\Fredsweeper\sFFS_TilesSmall";    Expected = 15 },
     @{ Prefix = "sCC_Cupcake_";       Dest = "Sprites\CupcakeClicker\sCC_Cupcake";     Expected = 4 },
     @{ Prefix = "sMManiac_MusicMan_"; Dest = "Sprites\MusicManiac\sMManiac_MusicMan";  Expected = 6 },
-    @{ Prefix = "sMManiac_Note_";     Dest = "Sprites\MusicManiac\sMManiac_Note";      Expected = 4 }
+    @{ Prefix = "sMManiac_Note_";     Dest = "Sprites\MusicManiac\sMManiac_Note";      Expected = 4 },
+    # Office / night-loop layer. These are the frames FBOfficeScene draws:
+    # static walls, the animated fan, door, monitor and camera buttons.
+    @{ Prefix = "sOfficeDark_";       Dest = "Sprites\Office\sOfficeDark";             Expected = 1 },
+    @{ Prefix = "sOfficeFan_";        Dest = "Sprites\Office\sOfficeFan";              Expected = 3 },
+    @{ Prefix = "sOfficeUI_";         Dest = "Sprites\Office\sOfficeUI";               Expected = 1 },
+    @{ Prefix = "sOfficeWallBack_";   Dest = "Sprites\Office\sOfficeWallBack";         Expected = 1 },
+    @{ Prefix = "sOfficeWallBase_";   Dest = "Sprites\Office\sOfficeWallBase";         Expected = 1 },
+    @{ Prefix = "sOfficeWallFront_";  Dest = "Sprites\Office\sOfficeWallFront";        Expected = 1 },
+    @{ Prefix = "sOfficeWallLeft_";   Dest = "Sprites\Office\sOfficeWallLeft";         Expected = 1 },
+    @{ Prefix = "sOfficeWallOutside_";Dest = "Sprites\Office\sOfficeWallOutside";      Expected = 3 },
+    @{ Prefix = "sDoor_";             Dest = "Sprites\Office\sDoor";                   Expected = 1 },
+    @{ Prefix = "sMonitorScreen_";    Dest = "Sprites\Office\sMonitorScreen";          Expected = 1 },
+    @{ Prefix = "sCamButton_";        Dest = "Sprites\Office\sCamButton";              Expected = 2 }
 )
 
 $manifestSets = @()
@@ -163,6 +176,17 @@ $aliases = @{
     "cupcake"    = "sCC_Cupcake"
     "musicMan"   = "sMManiac_MusicMan"
     "note"       = "sMManiac_Note"
+    "officeDark" = "sOfficeDark"
+    "officeFan"  = "sOfficeFan"
+    "officeUI"   = "sOfficeUI"
+    "wallBack"   = "sOfficeWallBack"
+    "wallBase"   = "sOfficeWallBase"
+    "wallFront"  = "sOfficeWallFront"
+    "wallLeft"   = "sOfficeWallLeft"
+    "wallOutside"= "sOfficeWallOutside"
+    "door"       = "sDoor"
+    "monitor"    = "sMonitorScreen"
+    "camButton"  = "sCamButton"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {

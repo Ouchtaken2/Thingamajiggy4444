@@ -6,31 +6,86 @@
 
               },
     "spriteSets":  {
-                       "tilesSmall":  {
-                                          "prefix":  "sFFS_TilesSmall_",
-                                          "folder":  "Sprites/Fredsweeper/sFFS_TilesSmall",
-                                          "count":  15
-                                      },
-                       "musicMan":  {
-                                        "prefix":  "sMManiac_MusicMan_",
-                                        "folder":  "Sprites/MusicManiac/sMManiac_MusicMan",
-                                        "count":  6
-                                    },
                        "note":  {
                                     "prefix":  "sMManiac_Note_",
                                     "folder":  "Sprites/MusicManiac/sMManiac_Note",
                                     "count":  4
                                 },
+                       "wallOutside":  {
+                                           "prefix":  "sOfficeWallOutside_",
+                                           "folder":  "Sprites/Office/sOfficeWallOutside",
+                                           "count":  3
+                                       },
                        "tiles":  {
                                      "prefix":  "sFFS_Tiles_",
                                      "folder":  "Sprites/Fredsweeper/sFFS_Tiles",
                                      "count":  17
                                  },
+                       "wallBase":  {
+                                        "prefix":  "sOfficeWallBase_",
+                                        "folder":  "Sprites/Office/sOfficeWallBase",
+                                        "count":  1
+                                    },
+                       "wallFront":  {
+                                         "prefix":  "sOfficeWallFront_",
+                                         "folder":  "Sprites/Office/sOfficeWallFront",
+                                         "count":  1
+                                     },
+                       "wallLeft":  {
+                                        "prefix":  "sOfficeWallLeft_",
+                                        "folder":  "Sprites/Office/sOfficeWallLeft",
+                                        "count":  1
+                                    },
+                       "officeUI":  {
+                                        "prefix":  "sOfficeUI_",
+                                        "folder":  "Sprites/Office/sOfficeUI",
+                                        "count":  1
+                                    },
+                       "musicMan":  {
+                                        "prefix":  "sMManiac_MusicMan_",
+                                        "folder":  "Sprites/MusicManiac/sMManiac_MusicMan",
+                                        "count":  6
+                                    },
+                       "door":  {
+                                    "prefix":  "sDoor_",
+                                    "folder":  "Sprites/Office/sDoor",
+                                    "count":  1
+                                },
+                       "camButton":  {
+                                         "prefix":  "sCamButton_",
+                                         "folder":  "Sprites/Office/sCamButton",
+                                         "count":  2
+                                     },
+                       "monitor":  {
+                                       "prefix":  "sMonitorScreen_",
+                                       "folder":  "Sprites/Office/sMonitorScreen",
+                                       "count":  1
+                                   },
+                       "wallBack":  {
+                                        "prefix":  "sOfficeWallBack_",
+                                        "folder":  "Sprites/Office/sOfficeWallBack",
+                                        "count":  1
+                                    },
+                       "officeDark":  {
+                                          "prefix":  "sOfficeDark_",
+                                          "folder":  "Sprites/Office/sOfficeDark",
+                                          "count":  1
+                                      },
                        "cupcake":  {
                                        "prefix":  "sCC_Cupcake_",
                                        "folder":  "Sprites/CupcakeClicker/sCC_Cupcake",
                                        "count":  4
-                                   }
+                                   },
+                       "tilesSmall":  {
+                                          "prefix":  "sFFS_TilesSmall_",
+                                          "folder":  "Sprites/Fredsweeper/sFFS_TilesSmall",
+                                          "count":  15
+                                      },
+                       "officeFan":  {
+                                         "prefix":  "sOfficeFan_",
+                                         "folder":  "Sprites/Office/sOfficeFan",
+                                         "count":  3
+                                     }
                    },
     "sounds":  {
 
