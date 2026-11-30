@@ -12,6 +12,7 @@ final class FBOfficeScene: FBScene {
     private let state = FBGameState.shared
     private let ai = FBAIManager()
     private let vents = FBVentManager()
+    private let windows = FBWindowManager()
 
     private var timer: Double = 0
     private var temperature: Double = 0
@@ -41,6 +42,8 @@ final class FBOfficeScene: FBScene {
         state.panelUp = false
         state.fan = false
         state.turnedAround = false
+        flashlight = false
+        state.flashlight = false
         // FBGameState.cam is zero-based for the native camera array; GML uses
         // one-based Cam values, so CAM 1 is index 0 here.
         state.cam = 0
@@ -69,6 +72,8 @@ final class FBOfficeScene: FBScene {
         ai.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
         vents.configure(night: state.night)
         vents.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
+        windows.configure(night: state.night)
+        windows.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -101,6 +106,7 @@ final class FBOfficeScene: FBScene {
 
         let hour = min(5, Int(timer / 60))
         state.maskDown = maskDown
+        state.flashlight = flashlight
         ai.update(
             dt: dt,
             hour: hour,
@@ -115,6 +121,7 @@ final class FBOfficeScene: FBScene {
         state.flashlightDisabled = max(0, state.flashlightDisabled - dt)
         state.doorsDisabled = max(0, state.doorsDisabled - dt)
         vents.update(hour: hour)
+        windows.update(hour: hour)
 
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
@@ -142,6 +149,7 @@ final class FBOfficeScene: FBScene {
             // Animated desk fan.
             let fanIndex = (tick / 6) % 3
             image("officeFan", index: fanIndex, at: zones[.fan]!, surface: surface, context: context)
+            drawWindowView(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -177,8 +185,13 @@ final class FBOfficeScene: FBScene {
     func perform(_ action: FBAction) {
         switch action {
         case .pointer(let point, let phase):
-            guard phase == .began else { return }
             let p = FBRenderer.logicalPoint(point, logical: logical, in: viewport)
+            if flashlight || phase == .began {
+                // Map the 640-wide logical office onto the GML projected X
+                // range centred on 1344, which every flashlight check uses.
+                state.flashlightAimX = (p.x - 320) * 2
+            }
+            guard phase == .began else { return }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
@@ -364,8 +377,47 @@ final class FBOfficeScene: FBScene {
         }
     }
 
+    /// Front-window layer for the first flashlight wave. The GameMaker original
+    /// uses projected 3D coordinates; the native slice uses a fixed window rect.
+    private func drawWindowView(surface: CGRect, context: CGContext) {
+        let windowRect = CGRect(x: 248, y: 52, width: 144, height: 72)
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.55),
+                        rect: viewRect(windowRect, surface: surface), context: context)
+
+        if let endo = windows.actors[5],
+           endo.mode != "Down" && endo.mode != "Reset" {
+            let index = max(0, min(3, Int(endo.spriteFrame)))
+            image("endoWindow", index: index, at: windowRect,
+                  surface: surface, context: context)
+        }
+
+        if state.windowOccupant == 13, let foxy = windows.actors[13] {
+            let body = CGRect(x: 270, y: 78, width: 100, height: 46)
+            let head = CGRect(x: 286, y: 56, width: 68, height: 40)
+            let arm = CGRect(x: 248 + CGFloat(foxy.armX / 8),
+                             y: 66 + CGFloat(foxy.armY / 12),
+                             width: 66, height: 34)
+            image("foxyBody", index: 0, at: body, surface: surface, context: context)
+            let headIndex = foxy.mode == "Die" ? 3 : (foxy.mode == "Clench" ? 2 : 1)
+            image("foxyHead", index: min(3, headIndex), at: head,
+                  surface: surface, context: context)
+            image("foxyArm", index: foxy.mode == "Clench" ? 1 : 0, at: arm,
+                  surface: surface, context: context)
+        }
+
+        if let jack = windows.actors[47], jack.attacking {
+            let x: CGFloat = jack.side < 0 ? 96 : 474
+            image("jackHead", index: 0,
+                  at: CGRect(x: x, y: 134, width: 70, height: 56),
+                  surface: surface, context: context)
+        }
+    }
+
     private func jumpscareSet(_ id: Int) -> String {
         switch id {
+        case 5: return "jumpEndo"
+        case 13: return "jumpWitheredFoxy"
+        case 47: return "jumpJackOBonnie"
         case 7: return "jumpToyBonnie"
         case 12: return "jumpWitheredChica"
         case 14: return "jumpBB"

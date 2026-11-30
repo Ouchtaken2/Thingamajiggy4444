@@ -30,6 +30,7 @@ final class FBGameState {
     var cam: Int = 0
     var tvCam = [0, 0]
     var turnedAround = false
+    var flashlight = false
     var nightSpeedup: Double = 1
     var blockedInputs = [Bool](repeating: false, count: 40)
 
@@ -46,6 +47,12 @@ final class FBGameState {
     var doorsDisabled: Double = 0
     /// Owned upgrades used by vent lure chance and escape voice lines.
     var upgrades = Set<Int>()
+    /// global.WindowOccupant and global.DoorOccupant (one window, two doors).
+    var windowOccupant: Int = -1
+    var doorOccupant = [-1, -1]
+    /// oCamera.FlashlightPower and the projected horizontal aim offset.
+    var flashlightPower: Double = 1
+    var flashlightAimX: Double = 0
 
     private(set) var runSave = FBRunSave()
     private(set) var records = FBRecordsSave()
@@ -97,6 +104,7 @@ final class FBGameState {
         cam = 0
         tvCam = [0, 0]
         turnedAround = false
+        flashlight = false
         nightSpeedup = 1
         blockedInputs = [Bool](repeating: false, count: 40)
         aiLevels = [Int](repeating: 0, count: 201)
@@ -106,6 +114,10 @@ final class FBGameState {
         maskDown = false
         flashlightDisabled = 0
         doorsDisabled = 0
+        windowOccupant = -1
+        doorOccupant = [-1, -1]
+        flashlightPower = 1
+        flashlightAimX = 0
     }
 
     /// Mirrors save_permanent_data()/create_save(). Only called when the run

@@ -101,7 +101,17 @@ $sets = @(
     @{ Prefix = "sJumpscare_BB_";            Dest = "Sprites\Animatronics\sJumpscare_BB";            Expected = 3 },
     @{ Prefix = "sJumpscare_Lefty_";         Dest = "Sprites\Animatronics\sJumpscare_Lefty";         Expected = 3 },
     @{ Prefix = "sJumpscare_Pigpatch_";      Dest = "Sprites\Animatronics\sJumpscare_Pigpatch";      Expected = 3 },
-    @{ Prefix = "sJumpscare_NeddBear_";      Dest = "Sprites\Animatronics\sJumpscare_NeddBear";      Expected = 3 }
+    @{ Prefix = "sJumpscare_NeddBear_";      Dest = "Sprites\Animatronics\sJumpscare_NeddBear";      Expected = 3 },
+    # Window / flashlight wave: shared window actor plus doorway runner.
+    @{ Prefix = "sEndoskeleton_";       Dest = "Sprites\Animatronics\sEndoskeleton";       Expected = 4 },
+    @{ Prefix = "sWitheredFoxyHead_";   Dest = "Sprites\Animatronics\sWitheredFoxyHead";   Expected = 4 },
+    @{ Prefix = "sWitheredFoxyBody_";   Dest = "Sprites\Animatronics\sWitheredFoxyBody";   Expected = 1 },
+    @{ Prefix = "sWitheredFoxyArm_";    Dest = "Sprites\Animatronics\sWitheredFoxyArm";    Expected = 2 },
+    @{ Prefix = "sJackOBonnie_Head_";   Dest = "Sprites\Animatronics\sJackOBonnie_Head";   Expected = 1 },
+    @{ Prefix = "sJackOBonnie_Arm_";    Dest = "Sprites\Animatronics\sJackOBonnie_Arm";    Expected = 1 },
+    @{ Prefix = "sJumpscare_Endoskeleton_";   Dest = "Sprites\Animatronics\sJumpscare_Endoskeleton";   Expected = 3 },
+    @{ Prefix = "sJumpscare_WitheredFoxy_";   Dest = "Sprites\Animatronics\sJumpscare_WitheredFoxy";   Expected = 3 },
+    @{ Prefix = "sJumpscare_JackOBonnie_";    Dest = "Sprites\Animatronics\sJumpscare_JackOBonnie";    Expected = 3 }
 )
 
 $manifestSets = @()
@@ -231,6 +241,15 @@ $aliases = @{
     "jumpLefty"         = "sJumpscare_Lefty"
     "jumpPigpatch"      = "sJumpscare_Pigpatch"
     "jumpNeddBear"      = "sJumpscare_NeddBear"
+    "endoWindow"   = "sEndoskeleton"
+    "foxyHead"     = "sWitheredFoxyHead"
+    "foxyBody"     = "sWitheredFoxyBody"
+    "foxyArm"      = "sWitheredFoxyArm"
+    "jackHead"     = "sJackOBonnie_Head"
+    "jackArm"      = "sJackOBonnie_Arm"
+    "jumpEndo"          = "sJumpscare_Endoskeleton"
+    "jumpWitheredFoxy"  = "sJumpscare_WitheredFoxy"
+    "jumpJackOBonnie"   = "sJumpscare_JackOBonnie"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {

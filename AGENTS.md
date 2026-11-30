@@ -60,7 +60,8 @@ Implemented layers:
 | Animatronic data table | 145 entries from `AnimatronicData.gml` |
 | Core animatronic AI | Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
-| Other ~130 animatronics | Data-table only; behavior pending |
+| Window/flashlight wave | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
+| Other ~129 animatronics | Data-table only; behavior pending |
 | Room flow / night clear / bosses | Pending |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -85,6 +86,7 @@ App/Engine/
   FBAnimatronicData.swift           145 animatronic entries (generated)
   FBAIManager.swift                 Core 5 animatronic state machines
   FBVentManager.swift               Shared 8-character oVentParent state machine
+  FBWindowManager.swift             Window/doorway flashlight wave
 App/Scenes/
   FBIntroScene.swift                Menu
   FBOfficeScene.swift               Night loop + cameras + AI integration
@@ -273,6 +275,15 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
   the timers live in `FBGameState.flashlightDisabled/doorsDisabled`.
 - Pigpatch/Nedd Bear have no explicit story-night `ai_set` entries, so they use
   only the generic `ScheduleType == 0` ramp.
+- Window/doorway slots are shared runtime state: `FBGameState.windowOccupant`
+  is `-1` or one ID; `doorOccupant` has two entries (`-1` means free).
+- Endoskeleton and Withered Foxy use `global.WindowOccupant`; Jack-O-Bonnie
+  uses the doorway helpers instead. Do not let both systems book the same slot.
+- `FBGameState.flashlightAimX` is the projected offset from window centre
+  `1344` used by every GML flashlight hit test. The native office maps logical
+  X `0...640` onto `-640...640`.
+- `oWitheredFoxy` logic lives in Draw in the GML export; `FBWindowManager`
+  steps it from `FBOfficeScene.update()` instead.
 - Audio conversion requires `ffmpeg`; without it `Assets/manifest.json` has an
   empty `sounds` map even though OGG files are present.
 - `ExportAllRoomsToPNG.csx` deadlocks under the UMT CLI. Use the UMT GUI if room
@@ -286,15 +297,13 @@ Expand-Archive 'build\artifact.zip' 'build\artifact' -Force
 Work dependency-first:
 
 1. **Night 6 / boss routes** from `oCamera_Step_1` and `oCamera_Create_0`.
-2. **Window/flashlight animatronics**: Endoskeleton, Withered Foxy,
-   Jack-O-Bonnie, etc. Add a shared window-zone model to `FBOfficeScene`.
-3. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
+2. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
    Phantom group. Reuse `FBCamera` and `camera_viewed()` semantics.
-4. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
-5. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-6. **Device validation**: sideload the IPA, check touch zones on real screen
+5. **Device validation**: sideload the IPA, check touch zones on real screen
    sizes, then tune the 2D mapping of the GameMaker 3D office.
 
 ## 9. Verification checklist for every change
