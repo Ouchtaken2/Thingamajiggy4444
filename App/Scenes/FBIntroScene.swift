@@ -48,7 +48,7 @@ final class FBIntroScene: FBScene {
                         size: 11 * scale, color: .white, context: context)
 
         for (index, entry) in entries.enumerated() {
-            let y = frame.origin.y + (56 + index * 20) * scale
+            let y = frame.origin.y + CGFloat(56 + index * 20) * scale
             let color: UIColor = index == selection
                 ? UIColor(red: 1, green: 0.85, blue: 0.3, alpha: 1)
                 : UIColor(white: 0.78, alpha: 1)

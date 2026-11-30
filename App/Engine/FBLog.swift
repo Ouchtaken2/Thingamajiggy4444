@@ -31,7 +31,7 @@ enum FBLog {
             let entry = "\(stamp) \(line)\n"
             if let handle = try? FileHandle(forWritingTo: url) {
                 defer { try? handle.close() }
-                try? handle.seekToEnd()
+                _ = try? handle.seekToEnd()
                 handle.write(Data(entry.utf8))
             } else {
                 try? entry.write(to: url, atomically: true, encoding: .utf8)

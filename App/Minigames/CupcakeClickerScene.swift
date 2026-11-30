@@ -27,7 +27,7 @@ final class CupcakeClickerScene: FBScene {
         case .primary, .extra:
             count += 1
             frame = (frame + 1) % 4
-        case .pointer(let point, let phase):
+        case .pointer(_, let phase):
             guard phase == .began else { return }
             count += 1
             frame = (frame + 1) % 4
