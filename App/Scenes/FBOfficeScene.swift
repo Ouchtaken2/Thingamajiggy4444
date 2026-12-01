@@ -17,8 +17,14 @@ final class FBOfficeScene: FBScene {
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
-    /// Route 2 swaps the camera tablet for a handheld monitor.
+    /// Boss routes swap the camera tablet for a route panel. Route 2 describes
+    /// it as a handheld monitor; the other two routes reuse the tablet frame.
     private var bossPanelUp = false
+    /// Set when the active route's final phase is cleared.
+    private var bossCompleted = false
+    private var bossResultNote = ""
+    /// Host hand-off: the office stays alive while a boss minigame is shown.
+    var onBossMinigame: ((FBBossMode) -> Void)?
 
     private var timer: Double = 0
     private var brightness: Double = 0.5
@@ -52,6 +58,9 @@ final class FBOfficeScene: FBScene {
     init() {
         // oCamera_Create_0 route selection runs before the office defaults.
         boss = FBBossRoute.resolve(night: state.night, route: state.route)
+
+        bossCompleted = false
+        bossResultNote = ""
 
         // oCamera_Create_0 defaults, using the guard-parameter values that
         // apply to a standard numbered night.
@@ -117,7 +126,7 @@ final class FBOfficeScene: FBScene {
     func update(_ dt: TimeInterval) {
         tick += 1
 
-        if gameOver {
+        if gameOver || bossCompleted {
             // Keep the jumpscare animation running, then hold the final frame.
             if jumpscareTimer > 0 { jumpscareTimer -= dt }
             return
@@ -232,7 +241,7 @@ final class FBOfficeScene: FBScene {
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
             image("monitor", index: 0, at: monitorRect, surface: surface, context: context)
-            if bossPanelUp || (boss.handheldMonitor && state.camUp) {
+            if bossPanelUp {
                 drawBossPanel(surface: surface, context: context)
             } else if state.camUp {
                 drawCameraView(surface: surface, context: context)
@@ -255,6 +264,9 @@ final class FBOfficeScene: FBScene {
         }
 
         drawHUD(surface: surface, context: context)
+        if bossCompleted {
+            drawBossComplete(surface: surface, context: context)
+        }
         if jumpscareTimer > 0 {
             drawJumpscare(surface: surface, context: context)
         } else if gameOver {
@@ -276,8 +288,9 @@ final class FBOfficeScene: FBScene {
     }
 
     func perform(_ action: FBAction) {
-        // A jumpscare ends the run until the host menu opens a fresh scene.
-        guard !gameOver else { return }
+        // A jumpscare or completed route ends the run until the host menu opens
+        // a fresh scene.
+        guard !gameOver, !bossCompleted else { return }
         switch action {
         case .pointer(let point, let phase):
             let p = FBRenderer.logicalPoint(point, logical: logical, in: viewport)
@@ -292,6 +305,11 @@ final class FBOfficeScene: FBScene {
                camera.musicBox != nil, musicResetRect.contains(p) {
                 camera.resetMusicBox()
                 say("Music box rewound")
+                return
+            }
+            // Boss routes expose their content from the monitor/tablet panel.
+            if boss.isBossNight, bossPanelUp, bossStartRect.contains(p) {
+                startBossMinigame()
                 return
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
@@ -344,7 +362,11 @@ final class FBOfficeScene: FBScene {
                 say(state.heater ? "Heater on" : "Heater off")
             }
         case .primary:
-            setCamUp(!monitorUp)
+            if boss.isBossNight && bossPanelUp {
+                startBossMinigame()
+            } else {
+                setCamUp(!monitorUp)
+            }
         case .left:
             if state.camUp { cycleCamera(-1) }
         case .right:
@@ -385,11 +407,12 @@ final class FBOfficeScene: FBScene {
     }
 
     private func setCamUp(_ up: Bool) {
-        // BossMode 1 (Happiest Day) swaps the tablet for the handheld monitor.
-        if boss.handheldMonitor {
+        // Boss routes use the office monitor/tablet frame as their content panel
+        // instead of the camera feed.
+        if boss.isBossNight {
             guard bossPanelUp != up else { return }
             bossPanelUp = up
-            say(up ? "Happiest Day" : "Handheld down")
+            say(up ? "\(boss.title) panel up" : "Panel down")
             return
         }
         guard state.camUp != up else { return }
@@ -398,9 +421,9 @@ final class FBOfficeScene: FBScene {
         say(up ? "Monitor up" : "Monitor down")
     }
 
-    /// Effective monitor state; Happiest Day uses the handheld flag instead.
+    /// Effective monitor state; boss routes use the route panel instead.
     private var monitorUp: Bool {
-        boss.handheldMonitor ? bossPanelUp : state.camUp
+        boss.isBossNight ? bossPanelUp : state.camUp
     }
 
     private func cycleCamera(_ delta: Int) {
@@ -416,12 +439,12 @@ final class FBOfficeScene: FBScene {
 
     /// oPhantoms_Step_0 forces the monitor down when Aggro reaches 1.
     private func forceMonitorDown() {
-        if boss.handheldMonitor {
+        if boss.isBossNight {
             bossPanelUp = false
         } else {
             state.camUp = false
         }
-        ai.monitorDidChange(up: false, maskDown: maskDown)
+        if !boss.isBossNight { ai.monitorDidChange(up: false, maskDown: maskDown) }
         say("MONITOR LOST")
     }
 
@@ -435,9 +458,8 @@ final class FBOfficeScene: FBScene {
         jumpscareTimer = 1.2
     }
 
-    /// Placeholder for the route boss content (`oHappiestDayDrawer`,
-    /// `oSalvageOpener_Manager`, `oFredbearManager`). The office-side route
-    /// rules are live in this batch; the boss minigames are a later milestone.
+    /// Route boss content hand-off. The minigame itself runs in its own scene,
+    /// but the office owns the panel that launches it and the phase result.
     private func drawBossPanel(surface: CGRect, context: CGContext) {
         let rect = zones[.monitor]!
         FBRenderer.fill(UIColor.black.withAlphaComponent(0.88),
@@ -445,17 +467,67 @@ final class FBOfficeScene: FBScene {
         text(boss.title, at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 8),
              size: 13, color: UIColor(red: 1, green: 0.65, blue: 0.25, alpha: 1),
              surface: surface, context: context)
-        text("PHASE \(max(1, state.bossPhase))",
+        let phase = max(1, state.bossPhase)
+        let phaseCount = max(1, FBBossMinigameRules.phases(for: boss.mode))
+        text("PHASE \(phase)/\(phaseCount)",
              at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 30),
              size: 10, color: .white, surface: surface, context: context)
         text(boss.clockFrozen ? "TIME FROZEN" : "TIME RUNNING",
              at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 46),
              size: 9, color: UIColor(white: 0.7, alpha: 1),
              surface: surface, context: context)
-        text("BOSS SCENE PENDING",
-             at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 62),
-             size: 9, color: UIColor(white: 0.5, alpha: 1),
+        if !bossResultNote.isEmpty {
+            text(bossResultNote,
+                 at: CGPoint(x: rect.origin.x + 8, y: rect.origin.y + 62),
+                 size: 9, color: UIColor(white: 0.75, alpha: 1),
+                 surface: surface, context: context)
+        }
+        let start = bossStartRect
+        FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 1),
+                        rect: viewRect(start, surface: surface), context: context)
+        text("ENTER", at: CGPoint(x: start.origin.x + 8, y: start.origin.y + 3),
+             size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private var bossStartRect: CGRect {
+        let rect = zones[.monitor] ?? .zero
+        return CGRect(x: rect.minX + 8, y: rect.maxY - 24,
+                      width: rect.width - 16, height: 18)
+    }
+
+    private func startBossMinigame() {
+        guard !bossCompleted else { return }
+        say("Entering \(boss.title)")
+        onBossMinigame?(boss.mode)
+    }
+
+    func applyBossResult(_ result: FBBossResult) {
+        guard boss.isBossNight, !gameOver else { return }
+        bossResultNote = result.detail
+        if result.success {
+            state.bossPhase += 1
+            state.tokens += max(0, result.score / 100)
+            brightness = boss.brightness(forPhase: state.bossPhase)
+            let needed = FBBossMinigameRules.phases(for: boss.mode)
+            if state.bossPhase >= needed {
+                bossCompleted = true
+                state.progress = 0
+                say("ROUTE COMPLETE")
+            } else {
+                say("PHASE \(state.bossPhase) CLEAR")
+            }
+        } else {
+            triggerJumpscare(0)
+        }
+    }
+
+    private func drawBossComplete(surface: CGRect, context: CGContext) {
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.72), rect: surface, context: context)
+        text("ROUTE COMPLETE", at: CGPoint(x: 214, y: 150), size: 22,
+             color: UIColor(red: 0.45, green: 0.9, blue: 0.5, alpha: 1),
              surface: surface, context: context)
+        text(boss.title, at: CGPoint(x: 270, y: 182), size: 12,
+             color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
     }
 
     /// Office-side bits of the camera-puzzle group: Mangle's sticky note

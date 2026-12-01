@@ -114,11 +114,47 @@ final class GameViewController: UIViewController {
         case 1: scene = FredsweeperScene(golden: true)
         case 2: scene = CupcakeClickerScene()
         case 3: scene = MusicManiacScene()
-        case 4: scene = FBOfficeScene()
+        case 4: presentOffice()
         default:
             scene = FBIntroScene()
             (scene as! FBIntroScene).onSelect = { [weak self] value in self?.presentScene(value) }
         }
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func presentOffice() {
+        let office = FBOfficeScene()
+        office.onBossMinigame = { [weak self] mode in
+            self?.presentBossMinigame(mode, from: office)
+        }
+        scene = office
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func presentBossMinigame(_ mode: FBBossMode, from office: FBOfficeScene) {
+        let game: FBBossMinigameScene
+        switch mode {
+        case .happiestDay: game = HappiestDayScene()
+        case .salvage: game = SalvageScene()
+        case .fredbear: game = FredbearScene()
+        case .none: return
+        }
+        game.onComplete = { [weak self] result in
+            office.applyBossResult(result)
+            self?.activate(office)
+        }
+        scene = game
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func activate(_ next: FBScene) {
+        scene = next
         scene.viewport = view.bounds
         gameView.scene = scene
         gameView.setNeedsDisplay()
