@@ -53,6 +53,21 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Local work in progress (do not treat as shipped)
+
+The camera-puzzle batch is **written locally but not pushed and not built**.
+No workflow run has been dispatched for it. The changed/new local files are:
+
+- `App/Engine/FBCameraManager.swift` (new)
+- `App/Engine/FBGameState.swift` (`savedCam`)
+- `App/Scenes/FBOfficeScene.swift` (manager wiring, rendering, input, game-over)
+- `Scripts/ingest-umt.ps1` + `Assets/manifest.json` + 15 curated sprite sets
+
+Before continuing this batch: push those files as one code commit, dispatch
+**one** `Scripts/build-ipa.ps1` run, fix any Swift errors, and only then mark
+the camera-puzzle rows Done. If the push does not include them, the repo still
+contains only the Night 6/boss-route code from `40229843fc`.
+
 Implemented layers:
 
 | Area | State |
@@ -72,6 +87,7 @@ Implemented layers:
 | Window/flashlight wave | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
 | Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
+| Camera-puzzle AI | Local only — Mangle, Springtrap, Marionette, Music Man, Phantoms; written, not pushed or built |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
 | Other ~129 animatronics | Data-table only; behavior pending |
 | Room flow / night clear | Pending |
@@ -104,6 +120,7 @@ App/Engine/
   FBAIManager.swift                 Core 5 animatronic state machines
   FBVentManager.swift               Shared 8-character oVentParent state machine
   FBWindowManager.swift             Window/doorway flashlight wave
+  FBCameraManager.swift             Camera-puzzle group (LOCAL, unpushed/unbuilt)
 App/Scenes/
   FBIntroScene.swift                Menu
   FBOfficeScene.swift               Night loop + cameras + AI integration
@@ -154,6 +171,17 @@ Export_Code/gml_Object_oBonnie_Step_0.gml
 Export_Code/gml_Object_oChica_Step_0.gml
 Export_Code/gml_Object_oFoxy_Step_0.gml
 Export_Code/gml_Object_oGoldenFreddy_Step_0.gml
+Export_Code/gml_Object_oMangle_Create_0.gml
+Export_Code/gml_Object_oMangle_Step_0.gml
+Export_Code/gml_Object_oPhantoms_Create_0.gml
+Export_Code/gml_Object_oPhantoms_Step_0.gml
+Export_Code/gml_Object_oMarionette_Create_0.gml
+Export_Code/gml_Object_oMarionette_Step_0.gml
+Export_Code/gml_Object_oMusicMan_Create_0.gml
+Export_Code/gml_Object_oMusicMan_Step_0.gml
+Export_Code/gml_Object_oSpringtrap_Create_0.gml
+Export_Code/gml_Object_oSpringtrap_Step_0.gml
+Export_Code/gml_Object_oCamButtonSpecial_Step_0.gml
 ```
 
 UMT CLI location:
@@ -336,13 +364,41 @@ Look for the first `error:` in the build steps.
   web build plus a small native demo. Use them only as a reference for build
   mechanics/GML semantics, never as the app architecture.
 
+Camera-puzzle notes (local code, unbuilt):
+
+- `FBCameraManager` is the **fifth** AI manager. IDs are Mangle 9, Marionette 16,
+  Phantoms 19, Springtrap 20, Music Man 31. Like the other managers it reads
+  `FBNightSchedule`; never give it a private `ai_set` table. The office skips it
+  on boss nights along with the other three managers.
+- `FBGameState.savedCam` mirrors `global.SavedCam` and is **one-based**.
+  `oCamButton_Step_0` writes the *newly selected* camera into it, and
+  `oCamera_Step_0` restores it when the monitor goes down. `cycleCamera()` in
+  the local office code updates it after changing `state.cam`; Mangle skips it
+  when choosing a hiding spot.
+- `FBCameraManager.marionetteCamera` is `5` because GML CAM 6 is native index 5.
+  The `FBCamera` enum names at indices 5/6 are swapped relative to the GML feed
+  order, so do not use `.kitchen` for the music-box reset button.
+- Phantom `currentCams` is indexed by **one-based camera number**; the value is
+  a phantom id in `0...6` (`0` = none). The jumpscare sheet packs six triples
+  into 18 frames, so the index is `phantomID * 3 + animationFrame`.
+- Music Man AI `21` is the mute sentinel; the actor stays idle. Audio is not
+  wired yet, so cues are visual only. Music Man never jumpscares.
+- `FBOfficeScene` now has a `gameOver` latch: the first jumpscare freezes the
+  office and shows a game-over panel until the host menu opens a fresh Night
+  Shift scene. This replaces a restarted jumpscare animation.
+- `Scripts/push-to-github.ps1` uploads **every file** under `-SourceDir`. For a
+  docs-only push, point `-SourceDir` at a temp folder containing only the docs
+  you want to change; the Git Data `base_tree` keeps all other repo files.
+
 ## 8. Recommended next work queue
 
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Camera puzzle animatronics**: Mangle, Springtrap, Marionette, Music Man,
-   Phantom group. Reuse `FBCamera` and `camera_viewed()` semantics.
+1. **Land the local camera-puzzle batch**: push the changed/new files listed
+   in §3 as one code commit, run exactly one `Scripts/build-ipa.ps1` build, fix
+   any compile errors, and record the run in `BUILD_LOG.md`. The code itself is
+   already written.
 2. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
    `oFredbearManager`. The office-side route rules already run.
 3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.

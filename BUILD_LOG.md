@@ -13,9 +13,18 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-11-30 | `9cc43ce8dc` | `46360039769` | success | Persistent error log + viewer | [15349638560](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46360039769/artifacts/15349638560) | 2,185,314 |
 | 2026-11-30 | `40229843fc` | `46523379142` | success | Night 6/boss route selection + shared `ai_set` schedule | [15428058783](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783) | 2,189,916 |
 
+## Not dispatched
+
+- 2026-11-30 — camera-puzzle batch (Mangle, Springtrap, Marionette, Music Man,
+  Phantoms) is written locally but not pushed. No build was requested, so there
+  is no run ID or artifact for it. The last successful build remains
+  `46523379142`. No other successful or failed runs are missing from the table.
+
 ## Unbuilt docs commits
 
 - `9259bf15f8` — window AI handoff update.
 - `57ef727913` — error-log build metadata update.
 - `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth
   build workflow.
+- Camera-puzzle handoff update — documents the local, unbuilt camera batch;
+  no build dispatched for this docs-only commit.

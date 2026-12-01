@@ -9,8 +9,10 @@ Status values: `Done`, `Active`, `Pending`, `Blocked`.
 
 **Finish the core night loop.** The office, cameras, five core AI characters,
 the vent group, the window/flashlight wave, and the Night 6/boss route
-selection are ported. The next milestone is the camera-puzzle group and the room
-flow that connects the existing scenes.
+selection are ported and built. The camera-puzzle group is **written locally but
+not pushed and not built**; landing it is the immediate next step. After that,
+the milestone continues with boss minigame content and the room flow that
+connects the existing scenes.
 
 ## Batch policy
 
@@ -55,7 +57,7 @@ flow that connects the existing scenes.
 | Window/flashlight wave | Done | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
 | Night intro / 6 AM / game-over transitions | Pending | Room flow prerequisite |
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
-| Night 6 and boss routes | Active | `FBBossRoute` selection, drain, frozen clock; boss minigames pending |
+| Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content is Phase 3/next batch |
 | Custom/endless night scaling | Pending | After story-night routes |
 | Remaining animatronic behaviors | Pending | ~129 data-table entries |
 
@@ -63,12 +65,12 @@ flow that connects the existing scenes.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Mangle | Pending | Camera-view dependent behavior |
-| Springtrap | Pending | Camera/room route behavior |
-| Marionette | Pending | Music box / camera interaction |
-| Music Man | Pending | Camera and audio interaction |
-| Phantom group | Pending | Camera/office disruption effects |
-| Shared scheduler for non-vent, non-window actors | Pending | Reuse `aiLevels`; avoid private copies |
+| Mangle | Active | Local `FBCameraManager` code; unpushed/unbuilt |
+| Springtrap | Active | Local camera route + kill state; unpushed/unbuilt |
+| Marionette | Active | Local music box + CAM 6 reset button; unpushed/unbuilt |
+| Music Man | Active | Local visual head/cue only; audio pending, unpushed/unbuilt |
+| Phantom group | Active | Local multi-camera aggro/jumpscare; unpushed/unbuilt |
+| Shared scheduler for non-vent, non-window actors | Done | `FBNightSchedule` reused by all five managers |
 
 ## Phase 3 — Rooms and flow
 
@@ -111,8 +113,9 @@ flow that connects the existing scenes.
 
 ## Next batch
 
-1. Port the camera-puzzle group: Mangle, Springtrap, Marionette, Music Man, and
-   the Phantom group.
+1. Land the already-written camera-puzzle code: push one code commit, run one
+   `Scripts/build-ipa.ps1` build, fix any Swift errors, and mark the Phase 2
+   rows Done only after the run succeeds.
 2. Port the Night 6/boss minigame content: `oHappiestDayDrawer`, `oSalvage`,
    and `oFredbearManager`.
 3. Connect title → night intro → office → 6 AM/game over → menu.
