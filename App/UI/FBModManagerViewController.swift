@@ -162,7 +162,7 @@ final class FBModManagerViewController: UITableViewController {
             UIColor(white: 0.18, alpha: 1).setFill()
             context.fill(CGRect(origin: .zero, size: size))
             UIColor(white: 0.5, alpha: 1).setStroke()
-            context.stroke(CGRect(origin: .zero, size: size.insetBy(dx: 0.5, dy: 0.5)))
+            context.stroke(CGRect(origin: .zero, size: size).insetBy(dx: 0.5, dy: 0.5))
             NSString(string: label).draw(
                 at: CGPoint(x: 15, y: 10),
                 withAttributes: [

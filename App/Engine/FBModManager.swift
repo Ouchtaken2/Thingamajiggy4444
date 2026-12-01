@@ -285,7 +285,7 @@ final class FBModManager {
     /// Moves a mod in the priority list. Earlier mods win conflicting keys.
     func move(id: String, to index: Int) {
         lock.lock()
-        guard let mod = mods.first(where: { $0.id == id }) else {
+        guard mods.contains(where: { $0.id == id }) else {
             lock.unlock()
             return
         }
