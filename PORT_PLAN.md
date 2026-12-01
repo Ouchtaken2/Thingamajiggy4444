@@ -10,9 +10,9 @@ Status values: `Done`, `Active`, `Pending`, `Blocked`.
 **Finish the core night loop.** The office, cameras, five core AI characters,
 the vent group, the window/flashlight wave, Night 6/boss route selection, and
 the camera-puzzle group are all ported and built (`52ab7fdd10`). A native mod
-layer is also built (`151587de6b`). The milestone continues with boss
-minigame content and the room flow that connects the existing scenes, followed
-by the remaining animatronic behaviors.
+layer is also built (`151587de6b`). Boss route minigame content is now built
+(`e40583b53f`: Happiest Day, Salvage and Nightmare scenes). The milestone
+continues with room flow, remaining animatronic behaviors and audio.
 
 ## Batch policy
 
@@ -57,7 +57,7 @@ by the remaining animatronic behaviors.
 | Window/flashlight wave | Done | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
 | Night intro / 6 AM / game-over transitions | Pending | Room flow prerequisite |
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
-| Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content is Phase 3/next batch |
+| Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
 | Remaining animatronic behaviors | Pending | ~124 data-table entries; 21 IDs now have behavior |
 
@@ -90,6 +90,7 @@ by the remaining animatronic behaviors.
 | Freddy / Golden Fazsweep board | Done | GML semantics ported |
 | Cupcake Clicker | Active | Visual slice exists; finish rules |
 | Music Maniac | Active | Visual slice exists; finish rules |
+| Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
 | Remaining minigame gameplay | Pending | Registry is already ported |
 
 ## Phase 5 — Audio
@@ -126,12 +127,12 @@ by the remaining animatronic behaviors.
 
 ## Next batch
 
-1. Port the Night 6/boss minigame content: `oHappiestDayDrawer`, `oSalvage`,
-   and `oFredbearManager`. The office-side route rules are already live.
-2. Connect title → night intro → office → 6 AM/game over → menu.
-3. Port the next AI group from the data table (electrobab, scrap baby, Sparky,
+1. Connect title → night intro → office → 6 AM/game over → menu.
+2. Port the next AI group from the data table (electrobab, scrap baby, Sparky,
    Popgoes, MXES and friends) using `FBNightSchedule` and `character_active`.
-4. Convert audio and register sounds in the manifest, then wire converted mod
+3. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.
+4. Refine boss minigame fidelity against the GML routes (assets, scoring,
+   phase transitions).
 5. Sideload the milestone IPA and work through the device checklist, including
    the ⚙ → Mods screen and enable/disable flow.

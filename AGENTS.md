@@ -39,30 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `151587de6b` (after the mod UI API fix)
+- Last code commit built: `e40583b53f` (boss route minigame content)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46569802103`
+- Successful workflow run: `46580136908`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46569802103/artifacts/15450235836`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46580136908/artifacts/15455200236`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,664,998` bytes (unsigned).
+- Local IPA size: `2,677,813` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (native mod support)
+### Latest code batch (boss route content)
 
-A native mod layer is live: `FBModManager` scans bundled and Documents mod
-roots, reads `config.sfb3`/`fb3-native.json`, persists enable state and
-priority, and supplies sprite/room/sound overrides to `FBAssets`. The ⚙ menu
-has a Mods screen for metadata, warnings and reordering.
-`Scripts/ingest-mods.ps1` imports Simple FB3 Manager-style zips/folders into
-`Assets/Mods`. The first push (`839766cc20`) failed because `guard` was used as
-an enum case; `674df5f343` fixed that but used `CGSize.insetBy`, and
-`151587de6b` fixed the rect API and built green.
+Boss route minigames are now playable native scenes: `HappiestDayScene`,
+`SalvageScene` and `FredbearScene` (Nightmare microgame route). `FBOfficeScene`
+ gained a route panel, launch callback and `applyBossResult()` so phase success
+advances `state.bossPhase`, while failure triggers a jumpscare. `GameViewController`
+switches between the office and the selected boss scene and returns to the same
+office instance. The first push for this batch built green (`e40583b53f`).
+Native mod support remains built in `151587de6b`.
 
 Implemented layers:
 
@@ -85,7 +84,7 @@ Implemented layers:
 | Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
-| Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
+| Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
 | Other ~124 animatronics | Data-table only; behavior pending |
 | Room flow / night clear | Pending |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
@@ -428,14 +427,12 @@ Native mod notes:
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
-   `oFredbearManager`. The office-side route rules already run.
-2. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+1. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
+2. **Remaining AI**: electrobab, scrap baby, Sparky, Popgoes, MXES and friends.
 3. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-4. **Mod playback refinement**: convert mod OGGs to CAF/M4A and wire explicit
-   `sound:` overrides into the audio events once audio exists.
+4. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
 5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch

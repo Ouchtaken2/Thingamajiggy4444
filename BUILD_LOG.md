@@ -17,6 +17,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-01 | `839766cc20` | `46568976239` | failure | Native mod first push — `guard` used as enum case | — | — |
 | 2026-12-01 | `674df5f343` | `46569490090` | failure | Mod keyword fix — `CGSize.insetBy` does not exist | — | — |
 | 2026-12-01 | `151587de6b` | `46569802103` | success | Native mod support — loader, UI, overrides and ingest helper | [15450235836](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46569802103/artifacts/15450235836) | 2,664,998 |
+| 2026-12-01 | `e40583b53f` | `46580136908` | success | Boss route content — Happiest Day, Salvage and Nightmare scenes | [15455200236](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46580136908/artifacts/15455200236) | 2,677,813 |
 
 ## Not dispatched
 
