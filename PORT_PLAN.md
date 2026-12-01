@@ -14,8 +14,9 @@ layer is also built (`151587de6b`). Boss route minigame content is now built
 (`e40583b53f`: Happiest Day, Salvage and Nightmare scenes). Native room flow
 is now built (`e43b33c97e`: title, night intro, office night end, clear/game
 over and progression). A first extended camera-AI group is now built
-(`5f94f21bc0`: Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S.). The
-milestone continues with the remaining animatronic behaviors and audio.
+(`5f94f21bc0`: Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S.), followed by
+a doorway/office-illusion group (`6a596604fa`: Molten Freddy, Twisted Wolf).
+The milestone continues with the remaining animatronic behaviors and audio.
 
 ## Batch policy
 
@@ -62,7 +63,7 @@ milestone continues with the remaining animatronic behaviors and audio.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
-| Remaining animatronic behaviors | Active | 5 camera-based IDs (35, 43, 45, 56, 71) ported in `5f94f21bc0`; ~119 entries remain |
+| Remaining animatronic behaviors | Active | 7 IDs (34, 35, 36, 43, 45, 56, 71) ported in `5f94f21bc0`/`6a596604fa`; ~117 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 

@@ -39,29 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `5f94f21bc0` (extended camera AI group)
+- Last code commit built: `6a596604fa` (Molten Freddy and Twisted Wolf)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46582761061`
+- Successful workflow run: `46583618664`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46582761061/artifacts/15456250243`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46583618664/artifacts/15455876842`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,818,898` bytes (unsigned).
+- Local IPA size: `2,901,683` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (extended camera AI)
+### Latest code batch (doorway and office illusion)
 
-A new `FBExtendedAIManager` ports five camera-based animatronics: Scrap Baby
-(35), Sparky (43), Popgoes (45), Electrobab (56) and M.X.E.S. (71). It uses
-`FBNightSchedule` levels and the office's controlled-shock button, including
-Scrap Baby power drain, Sparky bark/kill timers, Popgoes printer timer,
-Electrobab power-outage repair and MXES camera travel. Jumpscare sprites for
-the five were added to the curated manifest. This batch built green
-(`5f94f21bc0` after one property-name fix).
+`FBRemainingAIManager` ports Molten Freddy (34) and Twisted Wolf (36). Molten
+Freddy attacks from a hallway and is stopped by closing the correct door;
+Twisted Wolf appears in the office and is dismissed by clicking its illusion
+disc. Both use `FBNightSchedule` levels and the office jumpscare path. Jumpscare
+sprites for both were added to the curated manifest. This batch built green
+(`6a596604fa`).
 
 Implemented layers:
 
@@ -85,8 +84,9 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~119 animatronics | Data-table only; behavior pending |
+| Other ~117 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
+| Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
