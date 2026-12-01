@@ -71,6 +71,11 @@
                                            "folder":  "Sprites/Animatronics/sCamRadarIcon_Bonnie",
                                            "count":  1
                                        },
+                       "jumpMrHugs":  {
+                                          "prefix":  "sJumpscare_MrHugs_",
+                                          "folder":  "Sprites/Animatronics/sJumpscare_MrHugs",
+                                          "count":  3
+                                      },
                        "radarChica":  {
                                           "prefix":  "sCamRadarIcon_Chica_",
                                           "folder":  "Sprites/Animatronics/sCamRadarIcon_Chica",
@@ -171,6 +176,11 @@
                                               "folder":  "Sprites/Animatronics/sJumpscare_Marionette",
                                               "count":  3
                                           },
+                       "jumpJackOChica":  {
+                                              "prefix":  "sJumpscare_JackOChica_",
+                                              "folder":  "Sprites/Animatronics/sJumpscare_JackOChica",
+                                              "count":  3
+                                          },
                        "wallFront":  {
                                          "prefix":  "sOfficeWallFront_",
                                          "folder":  "Sprites/Office/sOfficeWallFront",
@@ -239,6 +249,11 @@
                        "camBonnie":  {
                                          "prefix":  "sCameras_Bonnie_",
                                          "folder":  "Sprites/Animatronics/sCameras_Bonnie",
+                                         "count":  3
+                                     },
+                       "jumpCandy":  {
+                                         "prefix":  "sJumpscare_Candy_",
+                                         "folder":  "Sprites/Animatronics/sJumpscare_Candy",
                                          "count":  3
                                      },
                        "wallOutside":  {

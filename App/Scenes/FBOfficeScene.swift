@@ -16,6 +16,7 @@ final class FBOfficeScene: FBScene {
     private let camera = FBCameraManager()
     private let extended = FBExtendedAIManager()
     private let remaining = FBRemainingAIManager()
+    private let windowThreats = FBWindowThreatManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -139,6 +140,8 @@ final class FBOfficeScene: FBScene {
     extended.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     remaining.configure(night: state.night, difficulty: state.difficulty)
     remaining.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    windowThreats.configure(night: state.night, difficulty: state.difficulty)
+    windowThreats.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -256,6 +259,11 @@ final class FBOfficeScene: FBScene {
                 cam: state.cam,
                 doors: state.doors
             )
+            windowThreats.update(
+                dt: dt,
+                hour: hour,
+                maskDown: maskDown
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -303,6 +311,7 @@ final class FBOfficeScene: FBScene {
             drawVentEyes(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
+            drawWindowThreatLayer(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -386,6 +395,10 @@ final class FBOfficeScene: FBScene {
                     say("Twisted Wolf dismissed")
                     return
                 }
+            }
+            if windowThreats.clickMrHugs(at: p, in: viewport) {
+                say("Mr Hugs hit")
+                return
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
@@ -621,6 +634,19 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawWindowThreatLayer(surface: CGRect, context: CGContext) {
+        if windowThreats.isActive {
+            text("WINDOW THREAT", at: CGPoint(x: 470, y: 200), size: 9,
+                 color: UIColor(red: 0.9, green: 0.4, blue: 0.8, alpha: 1),
+                 surface: surface, context: context)
+        }
+        let rect = windowThreats.mrHugsHitRect
+        if windowThreats.mrHugsHitRect != .zero {
+            FBRenderer.fill(UIColor(red: 0.8, green: 0.2, blue: 0.9, alpha: 0.35),
+                            rect: viewRect(rect, surface: surface), context: context)
+        }
     }
 
     private func drawRemainingOfficeLayer(surface: CGRect, context: CGContext) {
@@ -876,6 +902,9 @@ final class FBOfficeScene: FBScene {
         case 20: return "jumpSpringtrap"
         case 35: return "jumpScrapBaby"
         case 43: return "jumpSparky"
+        case 44: return "jumpCandy"
+        case 48: return "jumpJackOChica"
+        case 58: return "jumpMrHugs"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
         case 47: return "jumpJackOBonnie"
