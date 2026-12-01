@@ -37,6 +37,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Remaining ~119 animatronics | Data-table ready; behaviour pending |
 | Extended camera AI | Ported — Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S. in `5f94f21bc0` |
 | Doorway/office illusion AI | Ported — Molten Freddy, Twisted Wolf in `6a596604fa` |
+| Window threat AI | Ported — Candy, Jack-O-Chica, Mr Hugs in `235a6b9028` |
 | Room flow / night progression | Ported — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 

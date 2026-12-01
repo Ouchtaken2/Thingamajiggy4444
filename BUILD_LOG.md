@@ -21,6 +21,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-01 | `e43b33c97e` | `46581389838` | success | Native room flow — title, night intro, clear/game over, progression | [15454194293](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46581389838/artifacts/15454194293) | 2,690,129 |
 | 2026-12-01 | `5f94f21bc0` | `46582761061` | success | Extended camera AI — Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S. | [15456250243](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46582761061/artifacts/15456250243) | 2,818,898 |
 | 2026-12-01 | `6a596604fa` | `46583618664` | success | Doorway/office illusion AI — Molten Freddy and Twisted Wolf | [15455876842](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46583618664/artifacts/15455876842) | 2,901,683 |
+| 2026-12-01 | `235a6b9028` | `46584516942` | success | Window threat AI — Candy, Jack-O-Chica, Mr Hugs | [15456138558](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46584516942/artifacts/15456138558) | 2,987,724 |
 
 ## Not dispatched
 
