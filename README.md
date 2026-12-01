@@ -34,10 +34,11 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms |
 | Nightly `ai_set` schedule (`oCamera_Step_1`) | Ported — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection (`oCamera_Create_0`) | Ported — drain, brightness, frozen clock; boss minigames in `e40583b53f` |
-| Remaining ~119 animatronics | Data-table ready; behaviour pending |
+| Remaining ~111 animatronics | Data-table ready; behaviour pending |
 | Extended camera AI | Ported — Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S. in `5f94f21bc0` |
 | Doorway/office illusion AI | Ported — Molten Freddy, Twisted Wolf in `6a596604fa` |
-| Window threat AI | Ported — Candy, Jack-O-Chica, Mr Hugs in `235a6b9028` |
+| Window threat AI | Ported - Candy, Jack-O-Chica, Mr Hugs in `235a6b9028` |
+| Funtime/Ballora AI | Ported - Funtime Freddy, Funtime Foxy, Ballora, Helpy timing in `4e4af8a055` |
 | Room flow / night progression | Ported — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 

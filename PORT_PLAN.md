@@ -16,8 +16,10 @@ is now built (`e43b33c97e`: title, night intro, office night end, clear/game
 over and progression). A first extended camera-AI group is now built
 (`5f94f21bc0`: Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S.), followed by
 a doorway/office-illusion group (`6a596604fa`: Molten Freddy, Twisted Wolf), and a
-window-threat group (`235a6b9028`: Candy, Jack-O-Chica, Mr Hugs). The milestone
-continues with the remaining animatronic behaviors and audio.
+window-threat group (`235a6b9028`: Candy, Jack-O-Chica, Mr Hugs), and a
+Funtime/Ballora group (`4e4af8a055`: Funtime Freddy, Funtime Foxy, Ballora, plus
+Helpy timing). The milestone continues with the remaining animatronic behaviors
+and audio.
 
 ## Batch policy
 
@@ -64,7 +66,7 @@ continues with the remaining animatronic behaviors and audio.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
-| Remaining animatronic behaviors | Active | 10 IDs (34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`; ~114 entries remain |
+| Remaining animatronic behaviors | Active | 13 IDs (27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`; Helpy (30) is timing-only; ~111 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 

@@ -39,28 +39,31 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `235a6b9028` (window threat AI group)
+- Last code commit built: `4e4af8a055` (Funtime/Ballora/Helpy AI group)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46584516942`
+- Successful workflow run: `46741404619`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46584516942/artifacts/15456138558`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,987,724` bytes (unsigned).
+- Local IPA size: `2,994,479` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (window threats)
+### Latest code batch (Funtime/Ballora/Helpy)
 
-`FBWindowThreatManager` ports Candy (44), Jack-O-Chica (48) and Mr Hugs (58).
-Candy requires the mask during her visible phase, Jack-O-Chica heats the
-building when her jack-o-lantern looks at the player, and Mr Hugs must be
-clicked before crossing the window. All three use `FBNightSchedule` levels and
-the office jumpscare path. Jumpscare sprites for all three were added to the
-curated manifest. This batch built green (`235a6b9028`).
+`FBCircusAIManager` ports Funtime Freddy (27), Funtime Foxy (28), Ballora (29)
+and Helpy (30). Funtime Freddy waits, appears in a hallway and rushes an open
+door; Funtime Foxy has a scheduled showtime that requires the right door closed;
+Ballora seeds four camera slices that must all be clicked; Helpy keeps its
+pop-up cadence but has no native pop-up window yet. All use `FBNightSchedule`
+levels and the office jumpscare path. Jumpscare sprites for 27/28/29 were added
+to the curated manifest. The first dispatch failed because no macOS runner was
+acquired (infrastructure), not on code; the re-dispatch built green
+(`4e4af8a055`).
 
 Implemented layers:
 
@@ -84,10 +87,11 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~114 animatronics | Data-table only; behavior pending |
+| Other ~111 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
+| Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done — `FBCircusAIManager` in `4e4af8a055` |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -119,6 +123,10 @@ App/Engine/
   FBVentManager.swift               Shared 8-character oVentParent state machine
   FBWindowManager.swift             Window/doorway flashlight wave
   FBCameraManager.swift             Five camera-puzzle actors
+  FBExtendedAIManager.swift         Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S.
+  FBRemainingAIManager.swift        Molten Freddy, Twisted Wolf
+  FBWindowThreatManager.swift       Candy, Jack-O-Chica, Mr Hugs
+  FBCircusAIManager.swift           Funtime Freddy, Funtime Foxy, Ballora, Helpy
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -394,6 +402,24 @@ Camera-puzzle notes:
 - Do not name a local `FBCamera` value `camera` inside `FBOfficeScene`; it
   shadows the `FBCameraManager` property and failed CI once. Use `feed` for the
   camera feed enum.
+
+Funtime/Ballora notes:
+
+- `FBCircusAIManager` runs Funtime Freddy 27, Funtime Foxy 28, Ballora 29 and
+  Helpy 30. It books `state.doorOccupant` for Funtime Freddy, so do not let
+  another manager occupy the same side at the same time.
+- Funtime Freddy's GML waits in *frame* units (`Frame += 1/60` per step); the
+  native port advances `frame` by `dt` in seconds instead, so thresholds are
+  divided by 60. Do not mix the two units in a later edit.
+- Funtime Foxy's `Showtime` is compared against `global.Timer` seconds; native
+  code uses `state.progress`. The block requires the **right** door (`doors[1]`)
+  and `delay_showtime` rounds to 15 s with a 405 s ceiling, matching GML.
+- Ballora's `SliceLocations` is indexed by **one-based** GML camera number
+  (`1...8`, index 0 unused). `clickBallora(gmlCam:)` expects `state.cam + 1`.
+  Four slices spawn at once; clearing all four stops the warning and timer.
+- Helpy (30) only has cadence parity; there is no native pop-up window system
+  yet, so no UI effect is expected. Helpy never jumpscares.
+- No jump-scare key exists for Helpy; `jumpscareSet` only maps 27/28/29.
 
 Native mod notes:
 
