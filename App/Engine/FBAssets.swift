@@ -25,6 +25,7 @@ final class FBAssets {
     let manifest: FBManifest?
     private let root: URL?
     private var images: [String: UIImage] = [:]
+    private var loggedOverrides: Set<String> = []
 
     init(bundle: Bundle = .main) {
         guard let url = bundle.url(forResource: "manifest", withExtension: "json", subdirectory: "Assets")
@@ -47,6 +48,11 @@ final class FBAssets {
     }
 
     func roomImage(_ id: String) -> UIImage? {
+        if let override = FBModManager.shared.overrideURL(room: id),
+           let image = UIImage(contentsOfFile: override.path) {
+            logOverrideOnce("room:\(id)")
+            return image
+        }
         guard let path = manifest?.rooms[id], let root else { return nil }
         return UIImage(contentsOfFile: root.appendingPathComponent(path).path)
     }
@@ -58,7 +64,13 @@ final class FBAssets {
         if let cached = images[key] { return cached }
 
         var result: UIImage?
-        if let spec = manifest?.spriteSets[set],
+        if let override = FBModManager.shared.overrideURL(sprite: set, index: index) {
+            result = UIImage(contentsOfFile: override.path)
+            if result != nil { logOverrideOnce(key) }
+        }
+
+        if result == nil,
+           let spec = manifest?.spriteSets[set],
            let root,
            index >= 0, index < spec.count {
             let path = root
@@ -75,9 +87,24 @@ final class FBAssets {
         return image
     }
 
+    /// Drops cached frames and override notices after mod state changes.
+    func clearCache() {
+        images.removeAll()
+        loggedOverrides.removeAll()
+    }
+
     func soundURL(_ id: String) -> URL? {
+        if let override = FBModManager.shared.overrideURL(sound: id) {
+            logOverrideOnce("sound:\(id)")
+            return override
+        }
         guard let path = manifest?.sounds[id], let root else { return nil }
         return root.appendingPathComponent(path)
+    }
+
+    private func logOverrideOnce(_ key: String) {
+        guard loggedOverrides.insert(key).inserted else { return }
+        FBLog.info("Using mod override for \(key)", source: "mods")
     }
 
     private static func placeholder(label: String) -> UIImage {

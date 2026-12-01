@@ -25,6 +25,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Office loop (doors, monitor, power, temperature, clock) | Native slice in `FBOfficeScene` |
 | Camera feeds, radar, camera navigation | Ported — 8 feeds from `sCameraViews` |
 | Diagnostic log + in-game viewer | Added — ⚙ menu → Error Log; file in Documents |
+| Native mod support | Added — ⚙ menu → Mods; `config.sfb3` skins/offices/addons + asset overrides |
 | Animatronic data table (`AnimatronicData.gml`) | Ported — 145 entries |
 | Core animatronic AI | Ported — Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Ported — Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
@@ -46,9 +47,9 @@ generated placeholders, so the app stays runnable while layers are added.
 App/Engine/     loop, scene protocol, asset loader, renderer, save/state/data
 App/Minigames/  Swift ports of individual GameMaker objects
 App/Scenes/     menu, office/night loop, future room scenes
-App/UI/         on-screen action controls, error-log viewer
-Assets/         curated runtime bundle + manifest.json
-Scripts/        UMT ingest, GML report, GitHub push/build helpers
+App/UI/         on-screen action controls, error-log and mod-manager viewers
+Assets/         curated runtime bundle + manifest.json + Assets/Mods slot
+Scripts/        UMT/mod ingest, GML report, GitHub push/build helpers
 .opencode/      project commands: /continue, /build, /handoff
 PORT_PLAN.md    dependency-ordered roadmap and milestone gates
 BUILD_LOG.md    append-only build history
@@ -77,6 +78,24 @@ values and scenes draw into a `CGContext` at a fixed logical resolution.
 
 `ffmpeg` on PATH converts OGG → CAF (SFX) and OGG → M4A (music) because iOS
 cannot decode OGG natively. Without it, existing converted files are reused.
+
+## Mods
+
+The native port understands the useful data format from Simple FB3 Manager
+(`config.sfb3`, `skins/`, `offices/`, `addons/`) without executing GameMaker
+bytecode. Put extracted mods in `Documents/FB3Mods/` with the Files app, or add
+them to `Assets/Mods/` before a build with:
+
+```powershell
+.\Scripts\ingest-mods.ps1 -Package "C:\Downloads\55_bear5.zip"
+```
+
+Open **⚙ → Mods** to enable/disable mods, change priority, inspect metadata and
+see warnings. Enabled mods override native sprite-set keys declared in
+`fb3-native.json` (or inferred from standard skin/office folder layouts).
+`data.win`, xdelta and `Audiogroup*.dat` patches are detected and ignored: the
+native app has no GameMaker runtime to patch. OGG audio is listed but needs
+conversion to CAF/M4A before playback can be wired.
 
 ## Building the IPA (Windows, no Mac)
 

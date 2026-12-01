@@ -9,5 +9,9 @@
   informed by the public `Ouchtaken2/Thingamajiggy2222` and
   `Ouchtaken2/Thingamajiggy3333` repositories. No source files were copied from
   them; this project is a fresh native implementation.
+- Native mod folder compatibility follows the `config.sfb3`, `skins/`, `offices/`
+  and `addons/` conventions documented by Simple FB3 Manager
+  (https://gamebanana.com/tools/22267). No tool source code was copied; the
+  native loader is an independent Swift implementation of the data format.
 
 Do not distribute the original game assets or this build commercially.

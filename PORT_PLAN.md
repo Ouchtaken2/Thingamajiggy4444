@@ -9,9 +9,10 @@ Status values: `Done`, `Active`, `Pending`, `Blocked`.
 
 **Finish the core night loop.** The office, cameras, five core AI characters,
 the vent group, the window/flashlight wave, Night 6/boss route selection, and
-the camera-puzzle group are all ported and built (`52ab7fdd10`). The milestone
-continues with boss minigame content and the room flow that connects the
-existing scenes, followed by the remaining animatronic behaviors.
+the camera-puzzle group are all ported and built (`52ab7fdd10`). A native mod
+layer is now implemented as its own batch. The milestone continues with boss
+minigame content and the room flow that connects the existing scenes, followed
+by the remaining animatronic behaviors.
 
 ## Batch policy
 
@@ -100,7 +101,20 @@ existing scenes, followed by the remaining animatronic behaviors.
 | Manifest sound registration | Pending | `sounds` map stays empty until conversion |
 | Audio event wiring | Pending | Depends on converted assets |
 
-## Phase 6 — Device validation and release
+## Phase 6 — Native mod support
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| Discover bundled `Assets/Mods` and user `Documents/FB3Mods` roots | Active | `FBModManager`; awaiting first build |
+| `config.sfb3` / `fb3-native.json` parsing | Active | Comments, `folder`, `thumbnail`, `requiredFiles`, `replace` |
+| Enable/disable and priority persistence | Active | `Documents/fb3-mods.json` |
+| Sprite/room/sound asset overrides | Active | Hooked into `FBAssets`; cache invalidation included |
+| In-game Mods screen | Active | ⚙ menu → Mods; metadata, warnings, reorder |
+| Archive/folder import helper | Active | `Scripts/ingest-mods.ps1`; verified with Bear5 sample |
+| GameMaker patch formats (`data.win`, xdelta, `Audiogroup*.dat`) | Rejected by design | Detected and reported, never executed |
+| Full audio mod playback | Pending | Needs converted CAF/M4A and audio event wiring |
+
+## Phase 7 — Device validation and release
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -112,10 +126,12 @@ existing scenes, followed by the remaining animatronic behaviors.
 
 ## Next batch
 
-1. Port the Night 6/boss minigame content: `oHappiestDayDrawer`, `oSalvage`,
+1. Build and verify the native mod-support batch (`FBModManager`, Mods UI,
+   `ingest-mods.ps1`), then update the handoff docs with the result.
+2. Port the Night 6/boss minigame content: `oHappiestDayDrawer`, `oSalvage`,
    and `oFredbearManager`. The office-side route rules are already live.
-2. Connect title → night intro → office → 6 AM/game over → menu.
-3. Port the next AI group from the data table (electrobab, scrap baby, Sparky,
+3. Connect title → night intro → office → 6 AM/game over → menu.
+4. Port the next AI group from the data table (electrobab, scrap baby, Sparky,
    Popgoes, MXES and friends) using `FBNightSchedule` and `character_active`.
-4. Convert audio and register sounds in the manifest.
-5. Sideload the milestone IPA and work through the device checklist.
+5. Convert audio and register sounds in the manifest.
+6. Sideload the milestone IPA and work through the device checklist.

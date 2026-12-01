@@ -81,6 +81,7 @@ Implemented layers:
 | Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
+| Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; awaiting build |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
 | Other ~124 animatronics | Data-table only; behavior pending |
 | Room flow / night clear | Pending |
@@ -101,7 +102,7 @@ App/Engine/
   FBGameLoop.swift                  CADisplayLink, fixed 1/60 s steps
   FBScene.swift                     Scene protocol + FBAction
   FBRenderer.swift                  Pixel-oriented CGContext helpers
-  FBAssets.swift                    manifest.json loader + placeholder frames
+  FBAssets.swift                    manifest loader, placeholder frames, mod overrides
   FBSettings.swift                  Debug overlay toggles
   FBLog.swift                       Persistent info/warn/error + crash handler
   FBSaveData.swift                  Codable save models
@@ -114,18 +115,22 @@ App/Engine/
   FBVentManager.swift               Shared 8-character oVentParent state machine
   FBWindowManager.swift             Window/doorway flashlight wave
   FBCameraManager.swift             Five camera-puzzle actors
+  FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
   FBOfficeScene.swift               Night loop + cameras + AI integration
 App/Minigames/                      Fredsweeper, Cupcake, Music Maniac slices
 App/UI/TouchOverlayView.swift       On-screen action buttons
 App/UI/FBErrorLogViewController.swift  In-game log viewer
+App/UI/FBModManagerViewController.swift  In-game mod list and toggles
 Assets/manifest.json                Curated runtime asset index
+Assets/Mods/                        Optional bundled mod slot (README only now)
 Assets/Sprites/                     Curated PNG frames actually bundled
 Assets/Sounds/                      OGG sources; no manifest sounds until converted
 Scripts/
   export-port-assets.ps1            UMT CLI export recipe
   ingest-umt.ps1                    Copies curated frames + writes manifest
+  ingest-mods.ps1                   Imports FB3-style mod zips/folders into Assets/Mods
   reformat-gml.ps1                  Generates GML_REPORT.md for reading
   github-auth.ps1                   Resolves gh path and existing login
   push-to-github.ps1                REST API tree/commit/push helper
@@ -386,18 +391,44 @@ Camera-puzzle notes:
   shadows the `FBCameraManager` property and failed CI once. Use `feed` for the
   camera feed enum.
 
+Native mod notes:
+
+- `FBModManager.shared` scans `Assets/Mods` in the bundle and
+  `Documents/FB3Mods` in the Files app. It creates the Documents root on scan.
+  User-installed mods stay outside the signed IPA.
+- `config.sfb3` may contain JavaScript-style comments; `stripJSONComments()`
+  handles them. `folder`, `thumbnail` and `requiredFiles` are read. A scalar
+  string in `requiredFiles` is accepted as a one-item array.
+- `fb3-native.json` is the explicit mapping layer. Keys are `sprite:<set>`,
+  `sprite:<set>:<frame>`, `room:<id>` or `sound:<id>`; unprefixed keys are
+  sprite sets. Values are paths relative to the mod folder, and an array maps
+  successive frames. Earlier mods in the priority list win.
+- Heuristic skin overrides only cover native sprite sets listed in
+  `FBModManager.nativeSetsByAnimatronicID`. Folder prefixes are one-based GML
+  IDs, so `55_Bear5_Updated` targets zero-based ID 54. Yenndo has no native AI
+  or sprite set yet, so explicit mappings to existing sets (for example
+  `tiles`) are required for that sample to change rendering.
+- `data.win`, `.xdelta` and `Audiogroup*.dat` are detected and reported, never
+  executed. OGG files are kept as references; iOS needs CAF/M4A for playback.
+- Mod state lives in `Documents/fb3-mods.json`. Toggling or reordering calls
+  `FBAssets.shared.clearCache()`; `FBAssets.frame()` checks overrides before
+  the bundled manifest and falls back to the pink placeholder if a mapping is
+  wrong.
+
 ## 8. Recommended next work queue
 
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
+1. **Native mod batch verification**: build the `FBModManager` batch, fix any
+   Swift errors, update build metadata, then continue with game content.
+2. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
    `oFredbearManager`. The office-side route rules already run.
-2. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
-3. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-4. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
+5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch
 

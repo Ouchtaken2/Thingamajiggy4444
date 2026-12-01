@@ -82,6 +82,9 @@ final class GameViewController: UIViewController {
         alert.addAction(UIAlertAction(title: "Error Log", style: .default) { [weak self] _ in
             self?.showErrorLog()
         })
+        alert.addAction(UIAlertAction(title: "Mods", style: .default) { [weak self] _ in
+            self?.showModManager()
+        })
         alert.addAction(UIAlertAction(title: "Close", style: .cancel))
         present(alert, animated: true)
     }
@@ -90,6 +93,13 @@ final class GameViewController: UIViewController {
         let viewer = FBErrorLogViewController()
         viewer.modalPresentationStyle = .formSheet
         present(viewer, animated: true)
+    }
+
+    private func showModManager() {
+        FBLog.info("Mod manager opened", source: "ui")
+        let host = UINavigationController(rootViewController: FBModManagerViewController())
+        host.modalPresentationStyle = .formSheet
+        present(host, animated: true)
     }
 
     @objc private func doubleTapMenu(_ recognizer: UITapGestureRecognizer) {
