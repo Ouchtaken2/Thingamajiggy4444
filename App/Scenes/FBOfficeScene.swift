@@ -37,8 +37,16 @@ final class FBOfficeScene: FBScene {
     private var jumpscareTimer: Double = 0
     /// Set when a jumpscare fires. The GML hands the room over to oJumpscare
     /// and restarts the night; the native slice freezes the office instead and
-    /// lets the host menu reopen Night Shift.
+    /// lets the host reopen Night Shift.
     private var gameOver = false
+    /// Set when the night is cleared or a boss route is completed.
+    private var nightEnded = false
+    private var nightEndCalled = false
+    private var nightEndTimer: Double = 0
+    private var gameOverEndTimer: Double = 0
+    private var routeCompleteTimer: Double = 0
+    /// Host hand-off for the room flow.
+    var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
         case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater
@@ -61,6 +69,11 @@ final class FBOfficeScene: FBScene {
 
         bossCompleted = false
         bossResultNote = ""
+        nightEnded = false
+        nightEndCalled = false
+        nightEndTimer = 0
+        gameOverEndTimer = 0
+        routeCompleteTimer = 0
 
         // oCamera_Create_0 defaults, using the guard-parameter values that
         // apply to a standard numbered night.
@@ -126,9 +139,31 @@ final class FBOfficeScene: FBScene {
     func update(_ dt: TimeInterval) {
         tick += 1
 
-        if gameOver || bossCompleted {
-            // Keep the jumpscare animation running, then hold the final frame.
+        if gameOver {
             if jumpscareTimer > 0 { jumpscareTimer -= dt }
+            if !nightEndCalled {
+                gameOverEndTimer -= dt
+                if gameOverEndTimer <= 0 {
+                    nightEndCalled = true
+                    onNightEnd?(false)
+                }
+            }
+            return
+        }
+        if nightEnded {
+            nightEndTimer -= dt
+            if nightEndTimer <= 0 && !nightEndCalled {
+                nightEndCalled = true
+                onNightEnd?(true)
+            }
+            return
+        }
+        if bossCompleted {
+            routeCompleteTimer -= dt
+            if routeCompleteTimer <= 0 && !nightEndCalled {
+                nightEndCalled = true
+                onNightEnd?(true)
+            }
             return
         }
 
@@ -164,6 +199,10 @@ final class FBOfficeScene: FBScene {
         }
 
         let hour = min(5, Int(timer / 60))
+        if !nightEnded && !bossCompleted && timer >= nightLength {
+            nightEnded = true
+            nightEndTimer = 2
+        }
         state.maskDown = maskDown
         state.flashlight = flashlight
 
@@ -456,6 +495,7 @@ final class FBOfficeScene: FBScene {
         gameOver = true
         jumpscareID = id
         jumpscareTimer = 1.2
+        gameOverEndTimer = 1.5
     }
 
     /// Route boss content hand-off. The minigame itself runs in its own scene,
@@ -512,6 +552,7 @@ final class FBOfficeScene: FBScene {
             if state.bossPhase >= needed {
                 bossCompleted = true
                 state.progress = 0
+                routeCompleteTimer = 2
                 say("ROUTE COMPLETE")
             } else {
                 say("PHASE \(state.bossPhase) CLEAR")

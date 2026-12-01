@@ -5,8 +5,7 @@ final class GameViewController: UIViewController {
     private let gameView = FBGameView()
     private let overlay = TouchOverlayView()
     private let loop = FBGameLoop()
-    private var scene: FBScene = FBIntroScene()
-    private var intro: FBIntroScene { scene as! FBIntroScene }
+    private var scene: FBScene = FBTitleScene()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -35,7 +34,7 @@ final class GameViewController: UIViewController {
         menuTap.cancelsTouchesInView = false
         view.addGestureRecognizer(menuTap)
 
-        intro.onSelect = { [weak self] index in self?.presentScene(index) }
+        presentTitle()
         scene.viewport = view.bounds
 
         loop.onStep = { [weak self] dt in self?.scene.update(dt) }
@@ -116,8 +115,8 @@ final class GameViewController: UIViewController {
         case 3: scene = MusicManiacScene()
         case 4: presentOffice()
         default:
-            scene = FBIntroScene()
-            (scene as! FBIntroScene).onSelect = { [weak self] value in self?.presentScene(value) }
+            presentTitle()
+            return
         }
         scene.viewport = view.bounds
         gameView.scene = scene
@@ -128,6 +127,13 @@ final class GameViewController: UIViewController {
         let office = FBOfficeScene()
         office.onBossMinigame = { [weak self] mode in
             self?.presentBossMinigame(mode, from: office)
+        }
+        office.onNightEnd = { [weak self] won in
+            if won {
+                self?.nightCleared()
+            } else {
+                self?.presentGameOver()
+            }
         }
         scene = office
         scene.viewport = view.bounds
@@ -155,6 +161,89 @@ final class GameViewController: UIViewController {
 
     private func activate(_ next: FBScene) {
         scene = next
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func presentTitle() {
+        let titleScene = FBTitleScene()
+        titleScene.onNewGame = { [weak self] in self?.startNewGame() }
+        titleScene.onContinue = { [weak self] in self?.continueGame() }
+        titleScene.onMinigames = { [weak self] in self?.presentMinigames() }
+        scene = titleScene
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func startNewGame() {
+        let state = FBGameState.shared
+        state.night = .number(1)
+        state.difficulty = 1
+        state.guardID = 0
+        state.route = 0
+        state.tokens = 0
+        state.canContinue = true
+        state.save()
+        presentNightIntro()
+    }
+
+    private func continueGame() {
+        if FBGameState.shared.canContinue {
+            presentNightIntro()
+        } else {
+            presentTitle()
+        }
+    }
+
+    private func presentMinigames() {
+        let introScene = FBIntroScene()
+        introScene.onSelect = { [weak self] value in self?.presentScene(value) }
+        scene = introScene
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func presentNightIntro() {
+        let introScene = FBNightIntroScene(night: FBGameState.shared.night)
+        introScene.onComplete = { [weak self] in self?.presentOffice() }
+        scene = introScene
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func nightCleared() {
+        let state = FBGameState.shared
+        let nightNumber: Int
+        switch state.night {
+        case .number(let value): nightNumber = value
+        case .mode: nightNumber = 0
+        }
+        let finalNight = nightNumber >= 6
+        if finalNight {
+            state.canContinue = false
+        } else if case .number(let value) = state.night {
+            state.night = .number(value + 1)
+        }
+        state.save()
+
+        let clearScene = FBNightClearScene(finalNight: finalNight)
+        clearScene.onNext = { [weak self] in self?.presentNightIntro() }
+        clearScene.onMenu = { [weak self] in self?.presentTitle() }
+        scene = clearScene
+        scene.viewport = view.bounds
+        gameView.scene = scene
+        gameView.setNeedsDisplay()
+    }
+
+    private func presentGameOver() {
+        let gameOverScene = FBGameOverScene()
+        gameOverScene.onRetry = { [weak self] in self?.presentNightIntro() }
+        gameOverScene.onMenu = { [weak self] in self?.presentTitle() }
+        scene = gameOverScene
         scene.viewport = view.bounds
         gameView.scene = scene
         gameView.setNeedsDisplay()
