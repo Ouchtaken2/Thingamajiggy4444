@@ -25,7 +25,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Office loop (doors, monitor, power, temperature, clock) | Native slice in `FBOfficeScene` |
 | Camera feeds, radar, camera navigation | Ported — 8 feeds from `sCameraViews` |
 | Diagnostic log + in-game viewer | Added — ⚙ menu → Error Log; file in Documents |
-| Native mod support | Added — ⚙ menu → Mods; `config.sfb3` skins/offices/addons + asset overrides |
+| Native mod support | Added — ⚙ menu → Mods; `config.sfb3` skins/offices/addons + asset overrides; built in `151587de6b` |
 | Animatronic data table (`AnimatronicData.gml`) | Ported — 145 entries |
 | Core animatronic AI | Ported — Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Ported — Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |

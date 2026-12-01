@@ -39,27 +39,30 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `52ab7fdd10` (after the shadowing fix)
+- Last code commit built: `151587de6b` (after the mod UI API fix)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46559117757`
+- Successful workflow run: `46569802103`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46559117757/artifacts/15445820134`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46569802103/artifacts/15450235836`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,569,411` bytes (unsigned).
+- Local IPA size: `2,664,998` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (camera-puzzle)
+### Latest code batch (native mod support)
 
-Camera-puzzle actors are live: Mangle, Springtrap, Marionette, Music Man and
-the Phantom group, with 15 curated sprite sets plus office wiring
-(`FBCameraManager`, `FBOfficeScene`, `FBGameState.savedCam`). The first push
-(`a6834b994e`) failed to compile because a local `camera` variable shadowed the
-manager property; `52ab7fdd10` renamed it to `feed` and built green.
+A native mod layer is live: `FBModManager` scans bundled and Documents mod
+roots, reads `config.sfb3`/`fb3-native.json`, persists enable state and
+priority, and supplies sprite/room/sound overrides to `FBAssets`. The ⚙ menu
+has a Mods screen for metadata, warnings and reordering.
+`Scripts/ingest-mods.ps1` imports Simple FB3 Manager-style zips/folders into
+`Assets/Mods`. The first push (`839766cc20`) failed because `guard` was used as
+an enum case; `674df5f343` fixed that but used `CGSize.insetBy`, and
+`151587de6b` fixed the rect API and built green.
 
 Implemented layers:
 
@@ -81,7 +84,7 @@ Implemented layers:
 | Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
-| Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; awaiting build |
+| Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
 | Other ~124 animatronics | Data-table only; behavior pending |
 | Room flow / night clear | Pending |
@@ -414,20 +417,25 @@ Native mod notes:
   `FBAssets.shared.clearCache()`; `FBAssets.frame()` checks overrides before
   the bundled manifest and falls back to the pink placeholder if a mapping is
   wrong.
+- Do not use `guard` as a Swift enum case either (`FBModKind.customGuard` is the
+  safe name). The first mod build failed on `case guard`.
+- Keep `.ps1` files ASCII or write them with a UTF-8 BOM. Windows PowerShell 5.1
+  read the em dash in `ingest-mods.ps1` as ANSI, which produced a smart quote
+  and broke parsing; it is now a plain hyphen.
 
 ## 8. Recommended next work queue
 
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Native mod batch verification**: build the `FBModManager` batch, fix any
-   Swift errors, update build metadata, then continue with game content.
-2. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
+1. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
    `oFredbearManager`. The office-side route rules already run.
-3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+2. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
-4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+3. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
+4. **Mod playback refinement**: convert mod OGGs to CAF/M4A and wire explicit
+   `sound:` overrides into the audio events once audio exists.
 5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch

@@ -14,6 +14,9 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-11-30 | `40229843fc` | `46523379142` | success | Night 6/boss route selection + shared `ai_set` schedule | [15428058783](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783) | 2,189,916 |
 | 2026-12-01 | `a6834b994e` | `46558688511` | failure | Camera-puzzle first push — `camera` local shadowed manager property | — | — |
 | 2026-12-01 | `52ab7fdd10` | `46559117757` | success | Camera-puzzle fix — renamed local to `feed` | [15445820134](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46559117757/artifacts/15445820134) | 2,569,411 |
+| 2026-12-01 | `839766cc20` | `46568976239` | failure | Native mod first push — `guard` used as enum case | — | — |
+| 2026-12-01 | `674df5f343` | `46569490090` | failure | Mod keyword fix — `CGSize.insetBy` does not exist | — | — |
+| 2026-12-01 | `151587de6b` | `46569802103` | success | Native mod support — loader, UI, overrides and ingest helper | [15450235836](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46569802103/artifacts/15450235836) | 2,664,998 |
 
 ## Not dispatched
 
@@ -31,3 +34,6 @@ Docs-only commits do not need a build; note them separately if useful.
   build dispatched for that docs-only commit.
 - Camera-puzzle build metadata update — records runs `46558688511` and
   `46559117757`; no build dispatched for this docs-only commit.
+- Native mod build metadata update — records runs `46568976239`,
+  `46569490090` and `46569802103`; no build dispatched for this docs-only
+  commit.
