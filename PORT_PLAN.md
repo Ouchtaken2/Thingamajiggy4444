@@ -13,8 +13,9 @@ the camera-puzzle group are all ported and built (`52ab7fdd10`). A native mod
 layer is also built (`151587de6b`). Boss route minigame content is now built
 (`e40583b53f`: Happiest Day, Salvage and Nightmare scenes). Native room flow
 is now built (`e43b33c97e`: title, night intro, office night end, clear/game
-over and progression). The milestone continues with remaining animatronic
-behaviors and audio.
+over and progression). A first extended camera-AI group is now built
+(`5f94f21bc0`: Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S.). The
+milestone continues with the remaining animatronic behaviors and audio.
 
 ## Batch policy
 
@@ -61,7 +62,7 @@ behaviors and audio.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
-| Remaining animatronic behaviors | Pending | ~124 data-table entries; 21 IDs now have behavior |
+| Remaining animatronic behaviors | Active | 5 camera-based IDs (35, 43, 45, 56, 71) ported in `5f94f21bc0`; ~119 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 
@@ -129,12 +130,12 @@ behaviors and audio.
 
 ## Next batch
 
-1. Connect title → night intro → office → 6 AM/game over → menu.
-2. Port the next AI group from the data table (electrobab, scrap baby, Sparky,
-   Popgoes, MXES and friends) using `FBNightSchedule` and `character_active`.
-3. Convert audio and register sounds in the manifest, then wire converted mod
+1. Port the next remaining animatronic group from the data table using
+   `FBNightSchedule` and `character_active`.
+2. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.
-4. Refine boss minigame fidelity against the GML routes (assets, scoring,
+3. Refine boss minigame fidelity against the GML routes (assets, scoring,
    phase transitions).
+4. Custom/endless night scaling and route selection UI.
 5. Sideload the milestone IPA and work through the device checklist, including
    the ⚙ → Mods screen and enable/disable flow.

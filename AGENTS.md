@@ -39,29 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `e43b33c97e` (native room flow)
+- Last code commit built: `5f94f21bc0` (extended camera AI group)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46581389838`
+- Successful workflow run: `46582761061`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46581389838/artifacts/15454194293`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46582761061/artifacts/15456250243`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,690,129` bytes (unsigned).
+- Local IPA size: `2,818,898` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (room flow)
+### Latest code batch (extended camera AI)
 
-Native room flow is now live: `FBTitleScene`, `FBNightIntroScene`,
-`FBNightClearScene` and `FBGameOverScene` connect title → night intro → office →
-6 AM/game over → menu. `FBOfficeScene` now calls `onNightEnd` on survival or
-jumpscare, and `GameViewController` advances `state.night`, saves progression
-and launches the next night. Boss routes reuse the same night-end path. This
-batch built green (`e43b33c97e`).
-Native mod support remains built in `151587de6b`.
+A new `FBExtendedAIManager` ports five camera-based animatronics: Scrap Baby
+(35), Sparky (43), Popgoes (45), Electrobab (56) and M.X.E.S. (71). It uses
+`FBNightSchedule` levels and the office's controlled-shock button, including
+Scrap Baby power drain, Sparky bark/kill timers, Popgoes printer timer,
+Electrobab power-outage repair and MXES camera travel. Jumpscare sprites for
+the five were added to the curated manifest. This batch built green
+(`5f94f21bc0` after one property-name fix).
 
 Implemented layers:
 
@@ -85,7 +85,8 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~124 animatronics | Data-table only; behavior pending |
+| Other ~119 animatronics | Data-table only; behavior pending |
+| Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -427,7 +428,7 @@ Native mod notes:
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Remaining AI**: electrobab, scrap baby, Sparky, Popgoes, MXES and friends.
+1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
