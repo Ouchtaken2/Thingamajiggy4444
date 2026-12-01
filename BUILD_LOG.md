@@ -12,13 +12,14 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-11-30 | `7d8fcd4713` | `46358799168` | success | Window/flashlight fix | [15349990801](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46358799168/artifacts/15349990801) | 2,171,856 |
 | 2026-11-30 | `9cc43ce8dc` | `46360039769` | success | Persistent error log + viewer | [15349638560](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46360039769/artifacts/15349638560) | 2,185,314 |
 | 2026-11-30 | `40229843fc` | `46523379142` | success | Night 6/boss route selection + shared `ai_set` schedule | [15428058783](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783) | 2,189,916 |
+| 2026-12-01 | `a6834b994e` | `46558688511` | failure | Camera-puzzle first push — `camera` local shadowed manager property | — | — |
+| 2026-12-01 | `52ab7fdd10` | `46559117757` | success | Camera-puzzle fix — renamed local to `feed` | [15445820134](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46559117757/artifacts/15445820134) | 2,569,411 |
 
 ## Not dispatched
 
-- 2026-11-30 — camera-puzzle batch (Mangle, Springtrap, Marionette, Music Man,
-  Phantoms) is written locally but not pushed. No build was requested, so there
-  is no run ID or artifact for it. The last successful build remains
-  `46523379142`. No other successful or failed runs are missing from the table.
+- 2026-11-30 — the camera-puzzle batch started as local-only work; it was later
+  pushed and built, as recorded in the rows above. No other successful or failed
+  runs are missing from the table.
 
 ## Unbuilt docs commits
 
@@ -26,5 +27,7 @@ Docs-only commits do not need a build; note them separately if useful.
 - `57ef727913` — error-log build metadata update.
 - `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth
   build workflow.
-- Camera-puzzle handoff update — documents the local, unbuilt camera batch;
-  no build dispatched for this docs-only commit.
+- Camera-puzzle handoff update — documented the then-local camera batch; no
+  build dispatched for that docs-only commit.
+- Camera-puzzle build metadata update — records runs `46558688511` and
+  `46559117757`; no build dispatched for this docs-only commit.

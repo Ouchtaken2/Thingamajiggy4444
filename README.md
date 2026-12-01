@@ -30,9 +30,10 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Vent animatronic AI | Ported — Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
 | Audio lure, heater, mask and tool-jam controls | Native office controls added |
 | Window/flashlight wave | Ported — Endoskeleton, Withered Foxy, Jack-O-Bonnie |
+| Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms |
 | Nightly `ai_set` schedule (`oCamera_Step_1`) | Ported — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection (`oCamera_Create_0`) | Ported — drain, brightness, frozen clock; boss minigames pending |
-| Remaining 129 animatronics, full room flow | Data-table ready; behaviour pending |
+| Remaining 124 animatronics, full room flow | Data-table ready; behaviour pending |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 
 Port order is dependency-first: save data → global state → input → data tables →

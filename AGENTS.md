@@ -39,34 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `40229843fc`
+- Last code commit built: `52ab7fdd10` (after the shadowing fix)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46523379142`
+- Successful workflow run: `46559117757`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46523379142/artifacts/15428058783`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46559117757/artifacts/15445820134`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,189,916` bytes (unsigned).
+- Local IPA size: `2,569,411` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Local work in progress (do not treat as shipped)
+### Latest code batch (camera-puzzle)
 
-The camera-puzzle batch is **written locally but not pushed and not built**.
-No workflow run has been dispatched for it. The changed/new local files are:
-
-- `App/Engine/FBCameraManager.swift` (new)
-- `App/Engine/FBGameState.swift` (`savedCam`)
-- `App/Scenes/FBOfficeScene.swift` (manager wiring, rendering, input, game-over)
-- `Scripts/ingest-umt.ps1` + `Assets/manifest.json` + 15 curated sprite sets
-
-Before continuing this batch: push those files as one code commit, dispatch
-**one** `Scripts/build-ipa.ps1` run, fix any Swift errors, and only then mark
-the camera-puzzle rows Done. If the push does not include them, the repo still
-contains only the Night 6/boss-route code from `40229843fc`.
+Camera-puzzle actors are live: Mangle, Springtrap, Marionette, Music Man and
+the Phantom group, with 15 curated sprite sets plus office wiring
+(`FBCameraManager`, `FBOfficeScene`, `FBGameState.savedCam`). The first push
+(`a6834b994e`) failed to compile because a local `camera` variable shadowed the
+manager property; `52ab7fdd10` renamed it to `feed` and built green.
 
 Implemented layers:
 
@@ -87,9 +80,9 @@ Implemented layers:
 | Window/flashlight wave | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
 | Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
-| Camera-puzzle AI | Local only — Mangle, Springtrap, Marionette, Music Man, Phantoms; written, not pushed or built |
+| Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Pending — office rules only |
-| Other ~129 animatronics | Data-table only; behavior pending |
+| Other ~124 animatronics | Data-table only; behavior pending |
 | Room flow / night clear | Pending |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -120,7 +113,7 @@ App/Engine/
   FBAIManager.swift                 Core 5 animatronic state machines
   FBVentManager.swift               Shared 8-character oVentParent state machine
   FBWindowManager.swift             Window/doorway flashlight wave
-  FBCameraManager.swift             Camera-puzzle group (LOCAL, unpushed/unbuilt)
+  FBCameraManager.swift             Five camera-puzzle actors
 App/Scenes/
   FBIntroScene.swift                Menu
   FBOfficeScene.swift               Night loop + cameras + AI integration
@@ -364,7 +357,7 @@ Look for the first `error:` in the build steps.
   web build plus a small native demo. Use them only as a reference for build
   mechanics/GML semantics, never as the app architecture.
 
-Camera-puzzle notes (local code, unbuilt):
+Camera-puzzle notes:
 
 - `FBCameraManager` is the **fifth** AI manager. IDs are Mangle 9, Marionette 16,
   Phantoms 19, Springtrap 20, Music Man 31. Like the other managers it reads
@@ -389,23 +382,22 @@ Camera-puzzle notes (local code, unbuilt):
 - `Scripts/push-to-github.ps1` uploads **every file** under `-SourceDir`. For a
   docs-only push, point `-SourceDir` at a temp folder containing only the docs
   you want to change; the Git Data `base_tree` keeps all other repo files.
+- Do not name a local `FBCamera` value `camera` inside `FBOfficeScene`; it
+  shadows the `FBCameraManager` property and failed CI once. Use `feed` for the
+  camera feed enum.
 
 ## 8. Recommended next work queue
 
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Land the local camera-puzzle batch**: push the changed/new files listed
-   in §3 as one code commit, run exactly one `Scripts/build-ipa.ps1` build, fix
-   any compile errors, and record the run in `BUILD_LOG.md`. The code itself is
-   already written.
-2. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
+1. **Boss minigame content**: `oHappiestDayDrawer`, `oSalvage`,
    `oFredbearManager`. The office-side route rules already run.
-3. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
+2. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
    Export room PNGs from the UMT GUI if backgrounds are required.
-4. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+3. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
+4. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch
 
