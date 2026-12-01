@@ -135,6 +135,9 @@ $sets = @(
   @{ Prefix = "sJumpscare_TwistedWolf_";  Dest = "Sprites\Animatronics\sJumpscare_TwistedWolf";  Expected = 3 },
   @{ Prefix = "sJumpscare_Candy_";        Dest = "Sprites\Animatronics\sJumpscare_Candy";        Expected = 3 },
   @{ Prefix = "sJumpscare_JackOChica_";   Dest = "Sprites\Animatronics\sJumpscare_JackOChica";   Expected = 3 },
+  @{ Prefix = "sJumpscare_FuntimeFreddy_"; Dest = "Sprites\Animatronics\sJumpscare_FuntimeFreddy"; Expected = 6 },
+  @{ Prefix = "sJumpscare_FuntimeFoxy_";   Dest = "Sprites\Animatronics\sJumpscare_FuntimeFoxy";   Expected = 3 },
+  @{ Prefix = "sJumpscare_Ballora_";       Dest = "Sprites\Animatronics\sJumpscare_Ballora";       Expected = 3 },
   @{ Prefix = "sJumpscare_MrHugs_";       Dest = "Sprites\Animatronics\sJumpscare_MrHugs";       Expected = 3 },
     @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
@@ -297,6 +300,9 @@ $aliases = @{
     "jumpTwistedWolf"   = "sJumpscare_TwistedWolf"
     "jumpCandy"         = "sJumpscare_Candy"
     "jumpJackOChica"    = "sJumpscare_JackOChica"
+    "jumpFuntimeFreddy" = "sJumpscare_FuntimeFreddy"
+    "jumpFuntimeFoxy"   = "sJumpscare_FuntimeFoxy"
+    "jumpBallora"       = "sJumpscare_Ballora"
     "jumpMrHugs"        = "sJumpscare_MrHugs"
     "musicManHead"      = "sMusicManHead"
 }

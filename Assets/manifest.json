@@ -81,6 +81,11 @@
                                           "folder":  "Sprites/Animatronics/sCamRadarIcon_Chica",
                                           "count":  1
                                       },
+                       "camSpringtrap":  {
+                                             "prefix":  "sCameras_Springtrap_",
+                                             "folder":  "Sprites/Animatronics/sCameras_Springtrap",
+                                             "count":  5
+                                         },
                        "cameraView":  {
                                           "prefix":  "sCameraViews_",
                                           "folder":  "Sprites/Office/sCameraViews",
@@ -156,11 +161,11 @@
                                           "folder":  "Sprites/Animatronics/sMangleStickyNote",
                                           "count":  9
                                       },
-                       "officeDark":  {
-                                          "prefix":  "sOfficeDark_",
-                                          "folder":  "Sprites/Office/sOfficeDark",
-                                          "count":  1
-                                      },
+                       "officeFan":  {
+                                         "prefix":  "sOfficeFan_",
+                                         "folder":  "Sprites/Office/sOfficeFan",
+                                         "count":  3
+                                     },
                        "endoWindow":  {
                                           "prefix":  "sEndoskeleton_",
                                           "folder":  "Sprites/Animatronics/sEndoskeleton",
@@ -246,6 +251,16 @@
                                         "folder":  "Sprites/Office/sOfficeWallBack",
                                         "count":  1
                                     },
+                       "officeDark":  {
+                                          "prefix":  "sOfficeDark_",
+                                          "folder":  "Sprites/Office/sOfficeDark",
+                                          "count":  1
+                                      },
+                       "jumpBallora":  {
+                                           "prefix":  "sJumpscare_Ballora_",
+                                           "folder":  "Sprites/Animatronics/sJumpscare_Ballora",
+                                           "count":  3
+                                       },
                        "camBonnie":  {
                                          "prefix":  "sCameras_Bonnie_",
                                          "folder":  "Sprites/Animatronics/sCameras_Bonnie",
@@ -256,6 +271,11 @@
                                          "folder":  "Sprites/Animatronics/sJumpscare_Candy",
                                          "count":  3
                                      },
+                       "jumpFuntimeFoxy":  {
+                                               "prefix":  "sJumpscare_FuntimeFoxy_",
+                                               "folder":  "Sprites/Animatronics/sJumpscare_FuntimeFoxy",
+                                               "count":  3
+                                           },
                        "wallOutside":  {
                                            "prefix":  "sOfficeWallOutside_",
                                            "folder":  "Sprites/Office/sOfficeWallOutside",
@@ -266,11 +286,11 @@
                                         "folder":  "Sprites/Office/sOfficeWallLeft",
                                         "count":  1
                                     },
-                       "camSpringtrap":  {
-                                             "prefix":  "sCameras_Springtrap_",
-                                             "folder":  "Sprites/Animatronics/sCameras_Springtrap",
-                                             "count":  5
-                                         },
+                       "jumpFuntimeFreddy":  {
+                                                 "prefix":  "sJumpscare_FuntimeFreddy_",
+                                                 "folder":  "Sprites/Animatronics/sJumpscare_FuntimeFreddy",
+                                                 "count":  6
+                                             },
                        "radarPhantoms":  {
                                              "prefix":  "sCamRadarIcon_Phantoms_",
                                              "folder":  "Sprites/Animatronics/sCamRadarIcon_Phantoms",
@@ -350,12 +370,7 @@
                                                "prefix":  "sJumpscare_TwistedWolf_",
                                                "folder":  "Sprites/Animatronics/sJumpscare_TwistedWolf",
                                                "count":  3
-                                           },
-                       "officeFan":  {
-                                         "prefix":  "sOfficeFan_",
-                                         "folder":  "Sprites/Office/sOfficeFan",
-                                         "count":  3
-                                     }
+                                           }
                    },
     "sounds":  {
 

@@ -17,6 +17,7 @@ final class FBOfficeScene: FBScene {
     private let extended = FBExtendedAIManager()
     private let remaining = FBRemainingAIManager()
     private let windowThreats = FBWindowThreatManager()
+    private let circus = FBCircusAIManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -142,6 +143,8 @@ final class FBOfficeScene: FBScene {
     remaining.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     windowThreats.configure(night: state.night, difficulty: state.difficulty)
     windowThreats.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    circus.configure(night: state.night, difficulty: state.difficulty)
+    circus.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -264,6 +267,11 @@ final class FBOfficeScene: FBScene {
                 hour: hour,
                 maskDown: maskDown
             )
+            circus.update(
+                dt: dt,
+                hour: hour,
+                doors: state.doors
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -312,6 +320,7 @@ final class FBOfficeScene: FBScene {
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
+            drawCircusLayer(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -398,6 +407,10 @@ final class FBOfficeScene: FBScene {
             }
             if windowThreats.clickMrHugs(at: p, in: viewport) {
                 say("Mr Hugs hit")
+                return
+            }
+            if state.camUp && circus.clickBallora(gmlCam: state.cam + 1) {
+                say("Minireena cleared")
                 return
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
@@ -634,6 +647,14 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawCircusLayer(surface: CGRect, context: CGContext) {
+        if circus.isActive {
+            text("CIRCUS THREAT", at: CGPoint(x: 470, y: 212), size: 9,
+                 color: UIColor(red: 0.95, green: 0.8, blue: 0.25, alpha: 1),
+                 surface: surface, context: context)
+        }
     }
 
     private func drawWindowThreatLayer(surface: CGRect, context: CGContext) {
@@ -900,6 +921,9 @@ final class FBOfficeScene: FBScene {
         case 16: return "jumpMarionette"
         case 19: return "jumpPhantoms"
         case 20: return "jumpSpringtrap"
+        case 27: return "jumpFuntimeFreddy"
+        case 28: return "jumpFuntimeFoxy"
+        case 29: return "jumpBallora"
         case 35: return "jumpScrapBaby"
         case 43: return "jumpSparky"
         case 44: return "jumpCandy"
