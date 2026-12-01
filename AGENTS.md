@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `e40583b53f` (boss route minigame content)
+- Last code commit built: `e43b33c97e` (native room flow)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46580136908`
+- Successful workflow run: `46581389838`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46580136908/artifacts/15455200236`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46581389838/artifacts/15454194293`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,677,813` bytes (unsigned).
+- Local IPA size: `2,690,129` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (boss route content)
+### Latest code batch (room flow)
 
-Boss route minigames are now playable native scenes: `HappiestDayScene`,
-`SalvageScene` and `FredbearScene` (Nightmare microgame route). `FBOfficeScene`
- gained a route panel, launch callback and `applyBossResult()` so phase success
-advances `state.bossPhase`, while failure triggers a jumpscare. `GameViewController`
-switches between the office and the selected boss scene and returns to the same
-office instance. The first push for this batch built green (`e40583b53f`).
+Native room flow is now live: `FBTitleScene`, `FBNightIntroScene`,
+`FBNightClearScene` and `FBGameOverScene` connect title → night intro → office →
+6 AM/game over → menu. `FBOfficeScene` now calls `onNightEnd` on survival or
+jumpscare, and `GameViewController` advances `state.night`, saves progression
+and launches the next night. Boss routes reuse the same night-end path. This
+batch built green (`e43b33c97e`).
 Native mod support remains built in `151587de6b`.
 
 Implemented layers:
@@ -86,7 +86,7 @@ Implemented layers:
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
 | Other ~124 animatronics | Data-table only; behavior pending |
-| Room flow / night clear | Pending |
+| Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
 ## 4. Repository layout
@@ -427,12 +427,11 @@ Native mod notes:
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Room flow**: title → night intro → night → 6 AM/night clear → menu.
-   Export room PNGs from the UMT GUI if backgrounds are required.
-2. **Remaining AI**: electrobab, scrap baby, Sparky, Popgoes, MXES and friends.
-3. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
+1. **Remaining AI**: electrobab, scrap baby, Sparky, Popgoes, MXES and friends.
+2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
-4. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
+3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
+4. **Custom/endless nights**: night scaling and route selection UI.
 5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch

@@ -11,8 +11,10 @@ Status values: `Done`, `Active`, `Pending`, `Blocked`.
 the vent group, the window/flashlight wave, Night 6/boss route selection, and
 the camera-puzzle group are all ported and built (`52ab7fdd10`). A native mod
 layer is also built (`151587de6b`). Boss route minigame content is now built
-(`e40583b53f`: Happiest Day, Salvage and Nightmare scenes). The milestone
-continues with room flow, remaining animatronic behaviors and audio.
+(`e40583b53f`: Happiest Day, Salvage and Nightmare scenes). Native room flow
+is now built (`e43b33c97e`: title, night intro, office night end, clear/game
+over and progression). The milestone continues with remaining animatronic
+behaviors and audio.
 
 ## Batch policy
 
@@ -26,7 +28,7 @@ continues with room flow, remaining animatronic behaviors and audio.
 
 ## Milestone test gates
 
-- [ ] Night 6 / boss routes + camera-puzzle group + room flow are implemented.
+- [x] Night 6 / boss routes + camera-puzzle group + room flow are implemented.
 - [ ] Audio is converted and registered in `Assets/manifest.json`.
 - [ ] A release-candidate IPA has been sideloaded and checked for touch layout,
       performance, audio, save/load, and night transitions.
@@ -55,7 +57,7 @@ continues with room flow, remaining animatronic behaviors and audio.
 | Core AI: Freddy, Bonnie, Chica, Foxy, Golden Freddy | Done | `FBAIManager` |
 | Vent AI group | Done | 8 characters via `FBVentManager` |
 | Window/flashlight wave | Done | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
-| Night intro / 6 AM / game-over transitions | Pending | Room flow prerequisite |
+| Night intro / 6 AM / game-over transitions | Done | Native room flow in `e43b33c97e` |
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
@@ -76,11 +78,11 @@ continues with room flow, remaining animatronic behaviors and audio.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Title / intro room flow | Pending | Existing intro scene is a slice |
-| Night intro sequence | Pending | GML room/object sequencing |
-| Office scene transitions | Pending | Night start, power-out, jumpscare, 6 AM |
-| Night-clear and progression screens | Pending | Save data already exists |
-| Boss/custom-night room flow | Pending | Depends on Night 6 routes |
+| Title / intro room flow | Done | `FBTitleScene` in `e43b33c97e` |
+| Night intro sequence | Done | `FBNightIntroScene` in `e43b33c97e` |
+| Office scene transitions | Done | Night start, 6 AM, game over in `e43b33c97e` |
+| Night-clear and progression screens | Done | `FBNightClearScene` in `e43b33c97e` |
+| Boss/custom-night room flow | Done | Boss route uses office night end in `e43b33c97e` |
 | Room backgrounds | Blocked | Requires UMT GUI `ExportAllRoomsToPNG.csx` |
 
 ## Phase 4 — Minigames

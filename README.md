@@ -34,7 +34,8 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms |
 | Nightly `ai_set` schedule (`oCamera_Step_1`) | Ported — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection (`oCamera_Create_0`) | Ported — drain, brightness, frozen clock; boss minigames in `e40583b53f` |
-| Remaining 124 animatronics, full room flow | Data-table ready; behaviour pending |
+| Remaining 124 animatronics | Data-table ready; behaviour pending |
+| Room flow / night progression | Ported — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
 
 Port order is dependency-first: save data → global state → input → data tables →
