@@ -30,6 +30,9 @@ final class FBGameState {
     var panelUp = false
     var fan = false
     var cam: Int = 0
+    /// global.SavedCam, one-based like GML. Mangle skips both the live camera
+    /// and the previously selected one when it picks its next hiding spot.
+    var savedCam: Int = 1
     var tvCam = [0, 0]
     var turnedAround = false
     var flashlight = false
@@ -119,6 +122,7 @@ final class FBGameState {
         panelUp = false
         fan = false
         cam = 0
+        savedCam = 1
         tvCam = [0, 0]
         turnedAround = false
         flashlight = false

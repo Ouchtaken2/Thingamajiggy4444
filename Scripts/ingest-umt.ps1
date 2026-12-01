@@ -111,7 +111,23 @@ $sets = @(
     @{ Prefix = "sJackOBonnie_Arm_";    Dest = "Sprites\Animatronics\sJackOBonnie_Arm";    Expected = 1 },
     @{ Prefix = "sJumpscare_Endoskeleton_";   Dest = "Sprites\Animatronics\sJumpscare_Endoskeleton";   Expected = 3 },
     @{ Prefix = "sJumpscare_WitheredFoxy_";   Dest = "Sprites\Animatronics\sJumpscare_WitheredFoxy";   Expected = 3 },
-    @{ Prefix = "sJumpscare_JackOBonnie_";    Dest = "Sprites\Animatronics\sJumpscare_JackOBonnie";    Expected = 3 }
+    @{ Prefix = "sJumpscare_JackOBonnie_";    Dest = "Sprites\Animatronics\sJumpscare_JackOBonnie";    Expected = 3 },
+    # Camera-puzzle group: Mangle, Phantoms, Marionette, Music Man, Springtrap.
+    @{ Prefix = "sCameras_Mangle_";         Dest = "Sprites\Animatronics\sCameras_Mangle";         Expected = 1 },
+    @{ Prefix = "sMangleStickyNote_";       Dest = "Sprites\Animatronics\sMangleStickyNote";       Expected = 9 },
+    @{ Prefix = "sCamRadarIcon_Mangle_";    Dest = "Sprites\Animatronics\sCamRadarIcon_Mangle";    Expected = 1 },
+    @{ Prefix = "sJumpscare_Mangle_";       Dest = "Sprites\Animatronics\sJumpscare_Mangle";       Expected = 3 },
+    @{ Prefix = "sCameras_Phantoms_";       Dest = "Sprites\Animatronics\sCameras_Phantoms";       Expected = 6 },
+    @{ Prefix = "sCamRadarIcon_Phantoms_";  Dest = "Sprites\Animatronics\sCamRadarIcon_Phantoms";  Expected = 6 },
+    @{ Prefix = "sJumpscare_Phantoms_";     Dest = "Sprites\Animatronics\sJumpscare_Phantoms";     Expected = 18 },
+    @{ Prefix = "sCameras_Marionette_";     Dest = "Sprites\Animatronics\sCameras_Marionette";     Expected = 2 },
+    @{ Prefix = "sMarionetteWarning_";      Dest = "Sprites\Animatronics\sMarionetteWarning";      Expected = 2 },
+    @{ Prefix = "sCamRadarIcon_Marionette_";Dest = "Sprites\Animatronics\sCamRadarIcon_Marionette";Expected = 1 },
+    @{ Prefix = "sJumpscare_Marionette_";   Dest = "Sprites\Animatronics\sJumpscare_Marionette";   Expected = 3 },
+    @{ Prefix = "sCameras_Springtrap_";     Dest = "Sprites\Animatronics\sCameras_Springtrap";     Expected = 5 },
+    @{ Prefix = "sCamRadarIcon_Springtrap_";Dest = "Sprites\Animatronics\sCamRadarIcon_Springtrap";Expected = 1 },
+    @{ Prefix = "sJumpscare_Springtrap_";   Dest = "Sprites\Animatronics\sJumpscare_Springtrap";   Expected = 3 },
+    @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
 
 $manifestSets = @()
@@ -250,6 +266,21 @@ $aliases = @{
     "jumpEndo"          = "sJumpscare_Endoskeleton"
     "jumpWitheredFoxy"  = "sJumpscare_WitheredFoxy"
     "jumpJackOBonnie"   = "sJumpscare_JackOBonnie"
+    "camMangle"         = "sCameras_Mangle"
+    "stickyNote"        = "sMangleStickyNote"
+    "radarMangle"       = "sCamRadarIcon_Mangle"
+    "jumpMangle"        = "sJumpscare_Mangle"
+    "camPhantoms"       = "sCameras_Phantoms"
+    "radarPhantoms"     = "sCamRadarIcon_Phantoms"
+    "jumpPhantoms"      = "sJumpscare_Phantoms"
+    "camMarionette"     = "sCameras_Marionette"
+    "marionetteWarning" = "sMarionetteWarning"
+    "radarMarionette"   = "sCamRadarIcon_Marionette"
+    "jumpMarionette"    = "sJumpscare_Marionette"
+    "camSpringtrap"     = "sCameras_Springtrap"
+    "radarSpringtrap"   = "sCamRadarIcon_Springtrap"
+    "jumpSpringtrap"    = "sJumpscare_Springtrap"
+    "musicManHead"      = "sMusicManHead"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {

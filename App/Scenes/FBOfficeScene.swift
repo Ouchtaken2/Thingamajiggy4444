@@ -13,6 +13,7 @@ final class FBOfficeScene: FBScene {
     private let ai = FBAIManager()
     private let vents = FBVentManager()
     private let windows = FBWindowManager()
+    private let camera = FBCameraManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -28,12 +29,23 @@ final class FBOfficeScene: FBScene {
     private var flashlight = false
     private var jumpscareID: Int?
     private var jumpscareTimer: Double = 0
+    /// Set when a jumpscare fires. The GML hands the room over to oJumpscare
+    /// and restarts the night; the native slice freezes the office instead and
+    /// lets the host menu reopen Night Shift.
+    private var gameOver = false
 
     private enum Zone: String {
         case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater
     }
 
     private var zones: [Zone: CGRect] = [:]
+
+    /// Native stand-in for the "Reset Music" camera button (`oCamButtonSpecial`).
+    private var musicResetRect: CGRect {
+        guard let monitor = zones[.monitor] else { return .zero }
+        return CGRect(x: monitor.minX + 6, y: monitor.maxY - 22,
+                      width: 64, height: 16)
+    }
 
     var onExit: (() -> Void)?
 
@@ -54,6 +66,7 @@ final class FBOfficeScene: FBScene {
         // FBGameState.cam is zero-based for the native camera array; GML uses
         // one-based Cam values, so CAM 1 is index 0 here.
         state.cam = 0
+        state.savedCam = 1
         state.tvCam = [1, 0]
         state.tokens = 0
         timer = 0
@@ -94,12 +107,21 @@ final class FBOfficeScene: FBScene {
         vents.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
         windows.configure(night: state.night)
         windows.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
+        camera.configure(night: state.night, difficulty: state.difficulty)
+        camera.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+        camera.onMonitorForceDown = { [weak self] in self?.forceMonitorDown() }
     }
 
     // MARK: FBScene
 
     func update(_ dt: TimeInterval) {
         tick += 1
+
+        if gameOver {
+            // Keep the jumpscare animation running, then hold the final frame.
+            if jumpscareTimer > 0 { jumpscareTimer -= dt }
+            return
+        }
 
         if messageTime > 0 { messageTime -= dt }
 
@@ -156,6 +178,14 @@ final class FBOfficeScene: FBScene {
         if !boss.isBossNight {
             vents.update(hour: hour)
             windows.update(hour: hour)
+            camera.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                cam: state.cam,
+                flashlight: flashlight,
+                doors: state.doors
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -197,6 +227,7 @@ final class FBOfficeScene: FBScene {
             }
 
             drawVentEyes(surface: surface, context: context)
+            drawCameraPuzzleOfficeLayer(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -224,10 +255,29 @@ final class FBOfficeScene: FBScene {
         }
 
         drawHUD(surface: surface, context: context)
-        if jumpscareTimer > 0 { drawJumpscare(surface: surface, context: context) }
+        if jumpscareTimer > 0 {
+            drawJumpscare(surface: surface, context: context)
+        } else if gameOver {
+            drawGameOver(surface: surface, context: context)
+        }
+    }
+
+    /// Placeholder for the GML game-over room (`oJumpscare` destroys the office
+    /// and oMenu takes over). Night flow is a later milestone.
+    private func drawGameOver(surface: CGRect, context: CGContext) {
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.88), rect: surface, context: context)
+        text("GAME OVER", at: CGPoint(x: 236, y: 148), size: 26,
+             color: UIColor(red: 0.9, green: 0.2, blue: 0.15, alpha: 1),
+             surface: surface, context: context)
+        text("Use the overlay menu to restart Night Shift.",
+             at: CGPoint(x: 176, y: 190), size: 11,
+             color: UIColor(white: 0.75, alpha: 1),
+             surface: surface, context: context)
     }
 
     func perform(_ action: FBAction) {
+        // A jumpscare ends the run until the host menu opens a fresh scene.
+        guard !gameOver else { return }
         switch action {
         case .pointer(let point, let phase):
             let p = FBRenderer.logicalPoint(point, logical: logical, in: viewport)
@@ -237,6 +287,13 @@ final class FBOfficeScene: FBScene {
                 state.flashlightAimX = (p.x - 320) * 2
             }
             guard phase == .began else { return }
+            // oCamButtonSpecial: "Reset Music" only appears on CAM 6.
+            if state.camUp, state.cam == FBCameraManager.marionetteCamera,
+               camera.musicBox != nil, musicResetRect.contains(p) {
+                camera.resetMusicBox()
+                say("Music box rewound")
+                return
+            }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
@@ -349,11 +406,31 @@ final class FBOfficeScene: FBScene {
     private func cycleCamera(_ delta: Int) {
         let count = FBCamera.allCases.count
         state.cam = (state.cam + delta + count) % count
+        // oCamButton_Step_0 stores the newly selected cam in SavedCam, which
+        // oCamera_Step_0 restores when the monitor goes down. Mangle therefore
+        // only skips the camera the player was watching when it picks a spot.
+        state.savedCam = state.cam + 1
         let camera = FBCamera(rawValue: state.cam) ?? .showStage
         say("CAM \(state.cam + 1) \(camera.title)")
     }
 
+    /// oPhantoms_Step_0 forces the monitor down when Aggro reaches 1.
+    private func forceMonitorDown() {
+        if boss.handheldMonitor {
+            bossPanelUp = false
+        } else {
+            state.camUp = false
+        }
+        ai.monitorDidChange(up: false, maskDown: maskDown)
+        say("MONITOR LOST")
+    }
+
     private func triggerJumpscare(_ id: Int) {
+        // Managers can keep requesting a jumpscare while their state lingers
+        // (oSpringtrap stays in "Kill"). Keep the first request so the 1.2 s
+        // animation is not restarted every frame, then freeze the office.
+        guard !gameOver else { return }
+        gameOver = true
         jumpscareID = id
         jumpscareTimer = 1.2
     }
@@ -381,6 +458,27 @@ final class FBOfficeScene: FBScene {
              surface: surface, context: context)
     }
 
+    /// Office-side bits of the camera-puzzle group: Mangle's sticky note
+    /// (`oMangle_Create_0`) and Music Man's spring head (`oMusicMan_Step_0`).
+    private func drawCameraPuzzleOfficeLayer(surface: CGRect, context: CGContext) {
+        if let m = camera.mangle, m.currentCam > 0 {
+            let note = CGRect(x: 452, y: 214, width: 34, height: 34)
+            image("stickyNote", index: m.currentCam, at: note,
+                  surface: surface, context: context)
+        }
+        if let mm = camera.musicMan {
+            // oMusicMan_Step_0 pins the head to HeadX 1344, HeadY 448 +
+            // HeadYOffset. The projected office is about 1440 wide, so the
+            // native 640-wide surface scales it by 640 / 1440.
+            let scale = 640.0 / 1440.0
+            let headY = (448 + mm.headOffset) * scale
+            let head = CGRect(x: 1344 * scale - 26, y: headY - 26,
+                              width: 52, height: 52)
+            image("musicManHead", index: 0, at: head,
+                  surface: surface, context: context)
+        }
+    }
+
     private func drawCameraView(surface: CGRect, context: CGContext) {
         let rect = zones[.monitor]!
         let camera = FBCamera(rawValue: state.cam) ?? .showStage
@@ -400,6 +498,8 @@ final class FBOfficeScene: FBScene {
                   at: rect.insetBy(dx: 14, dy: 18), surface: surface, context: context)
         }
 
+        drawPuzzleActors(rect: rect, surface: surface, context: context)
+
         image("cameraUI", index: (tick / 20) % 4, at: rect,
               surface: surface, context: context)
 
@@ -413,16 +513,92 @@ final class FBOfficeScene: FBScene {
         text("‹   ›", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
 
-        var radarX = rect.maxX - 66
-        for id in [0, 1, 2, 3] {
-            guard ai.level(for: id) > 0 else { continue }
-            let icon = CGRect(x: radarX, y: rect.maxY - 18, width: 12, height: 12)
-            image(ai.radarSpriteSet(id), index: 0, at: icon,
+        var radarIcons: [(set: String, index: Int)] = []
+        for id in [0, 1, 2, 3] where ai.level(for: id) > 0 {
+            radarIcons.append((ai.radarSpriteSet(id), 0))
+        }
+        // oCamButton_Draw_0 radar entries for the camera-puzzle group.
+        if let m = camera.mangle, m.currentCam > 0 {
+            radarIcons.append(("radarMangle", 0))
+        }
+        if let s = camera.springtrap {
+            radarIcons.append(("radarSpringtrap", 0))
+        }
+        if let p = camera.phantoms {
+            for camIndex in 1...FBCamera.allCases.count {
+                guard p.currentCams.indices.contains(camIndex) else { continue }
+                let value = p.currentCams[camIndex]
+                guard value > 0, value <= p.amount else { continue }
+                radarIcons.append(("radarPhantoms", value - 1))
+            }
+        }
+        var radarX = rect.maxX - 12 - CGFloat(radarIcons.count) * 12
+        for icon in radarIcons {
+            image(icon.set, index: icon.index,
+                  at: CGRect(x: radarX, y: rect.maxY - 18, width: 10, height: 10),
                   surface: surface, context: context)
-            radarX += 15
+            radarX += 12
         }
 
         drawVentGrid(rect: rect, surface: surface, context: context)
+    }
+
+    /// Camera sprites owned by FBCameraManager. Each mirrors the matching
+    /// `draw_on_cam` call in the 2.2.2 Draw events.
+    private func drawPuzzleActors(rect: CGRect, surface: CGRect, context: CGContext) {
+        let gmlCam = state.cam + 1
+        let inlay = rect.insetBy(dx: 14, dy: 18)
+
+        if let m = camera.mangle, m.currentCam == gmlCam {
+            image("camMangle", index: 0, at: inlay, surface: surface, context: context)
+        }
+
+        if let p = camera.phantoms, p.currentCams.indices.contains(gmlCam) {
+            let phantom = p.currentCams[gmlCam]
+            if phantom > 0 && phantom <= p.amount {
+                // oPhantoms_Other_11: random_range(0.25, 0.5) + Aggro / 2.
+                let alpha = Double.random(in: 0.25...0.5) + (p.aggro / 2)
+                FBRenderer.draw(
+                    FBAssets.shared.frame(set: "camPhantoms", index: phantom - 1),
+                    in: viewRect(inlay, surface: surface),
+                    alpha: CGFloat(max(0.1, min(1, alpha))),
+                    context: context
+                )
+            }
+        }
+
+        if let s = camera.springtrap, s.stageCamera == gmlCam {
+            image("camSpringtrap", index: min(4, max(0, s.stage)), at: inlay,
+                  surface: surface, context: context)
+        }
+
+        if let box = camera.musicBox, state.cam == FBCameraManager.marionetteCamera {
+            image("camMarionette", index: box.timer <= 10 ? 1 : 0, at: inlay,
+                  surface: surface, context: context)
+            drawMusicResetButton(rect: rect, surface: surface, context: context)
+        }
+
+        // oMarionette_WarningDrawer: the warning icon blinks on the camera list
+        // while the box is under ten seconds.
+        if let box = camera.musicBox, box.warning,
+           state.cam != FBCameraManager.marionetteCamera {
+            let icon = CGRect(x: rect.maxX - 34, y: rect.minY + 20, width: 24, height: 18)
+            image("marionetteWarning", index: 1, at: icon, surface: surface, context: context)
+        }
+    }
+
+    private func drawMusicResetButton(rect: CGRect, surface: CGRect, context: CGContext) {
+        guard let box = camera.musicBox else { return }
+        let r = viewRect(musicResetRect, surface: surface)
+        FBRenderer.fill(UIColor(red: 0.12, green: 0.2, blue: 0.14, alpha: 0.9),
+                        rect: r, context: context)
+        FBRenderer.stroke(UIColor(red: 0.5, green: 0.9, blue: 0.6, alpha: 1),
+                          rect: r, context: context)
+        let label = String(format: "RESET %.0fs", max(0, box.timer))
+        text(label, at: CGPoint(x: musicResetRect.origin.x + 4,
+                                y: musicResetRect.origin.y + 3),
+             size: 8, color: UIColor(red: 0.6, green: 1, blue: 0.7, alpha: 1),
+             surface: surface, context: context)
     }
 
     /// Compact view of the 5x3 vent lattice with active vent characters and the
@@ -509,7 +685,11 @@ final class FBOfficeScene: FBScene {
     private func jumpscareSet(_ id: Int) -> String {
         switch id {
         case 5: return "jumpEndo"
+        case 9: return "jumpMangle"
         case 13: return "jumpWitheredFoxy"
+        case 16: return "jumpMarionette"
+        case 19: return "jumpPhantoms"
+        case 20: return "jumpSpringtrap"
         case 47: return "jumpJackOBonnie"
         case 7: return "jumpToyBonnie"
         case 12: return "jumpWitheredChica"
@@ -525,7 +705,15 @@ final class FBOfficeScene: FBScene {
         guard let id = jumpscareID else { return }
         let set = jumpscareSet(id)
         let elapsed = max(0, 1.2 - jumpscareTimer)
-        let index = min(2, Int(elapsed * 12))
+        let frame = min(2, Int(elapsed * 12))
+        let index: Int
+        if id == FBCameraManager.phantomsID {
+            // oPhantoms packs six body/head triples into one 18-frame sheet.
+            let phantom = camera.phantoms?.jumpscareIndex ?? 0
+            index = min(17, max(0, phantom * 3 + frame))
+        } else {
+            index = frame
+        }
         FBRenderer.fill(UIColor.black, rect: surface, context: context)
         image(set, index: index, at: CGRect(x: 0, y: 0, width: 640, height: 360),
               surface: surface, context: context)
@@ -576,6 +764,16 @@ final class FBOfficeScene: FBScene {
 
         text("TOK \(state.tokens)", at: CGPoint(x: 236, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+        if let box = camera.musicBox {
+            // oMarionette_WarningDrawer: the player only sees the countdown.
+            let urgency = box.timer <= 10
+            let color: UIColor = urgency
+                ? UIColor(red: 1, green: 0.35, blue: 0.3, alpha: 1)
+                : UIColor(red: 0.55, green: 0.9, blue: 0.6, alpha: 1)
+            text(String(format: "MUSIC %.0f", max(0, box.timer)),
+                 at: CGPoint(x: 236, y: 19), size: 10, color: color,
+                 surface: surface, context: context)
+        }
         text("TEMP \(Int(state.temperature))", at: CGPoint(x: 308, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
         text("N\(state.night.sortValue)", at: CGPoint(x: 400, y: 7), size: 11,
