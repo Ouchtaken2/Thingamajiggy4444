@@ -18,7 +18,7 @@ import UIKit
 enum FBModKind: String, Codable {
     case skin
     case office
-    case guard
+    case customGuard
     case customAnimatronic
     case unsupported
 
@@ -26,7 +26,7 @@ enum FBModKind: String, Codable {
         switch self {
         case .skin: return "Animatronic skin"
         case .office: return "Office"
-        case .guard: return "Custom guard"
+        case .customGuard: return "Custom guard"
         case .customAnimatronic: return "Custom animatronic"
         case .unsupported: return "Unsupported"
         }
@@ -503,7 +503,7 @@ final class FBModManager {
         switch raw {
         case "skins", "skin": return .skin
         case "offices", "office": return .office
-        case "addons", "guards", "guard", "security guards", "security_guards": return .guard
+        case "addons", "guards", "guard", "security guards", "security_guards": return .customGuard
         case "animatronics", "characters": return .customAnimatronic
         default: break
         }
@@ -511,7 +511,7 @@ final class FBModManager {
         if fileExists(folder.appendingPathComponent("properties.txt"))
             || fileExists(folder.appendingPathComponent("extras_info.txt"))
             || fileExists(folder.appendingPathComponent("portrait.png")) {
-            return .guard
+            return .customGuard
         }
         if numericPrefix(folder.lastPathComponent) != nil,
            isDirectory(folder.appendingPathComponent("sprites", isDirectory: true)) {
@@ -524,7 +524,7 @@ final class FBModManager {
     }
 
     private static func nameFromData(folder: URL, kind: FBModKind) -> String? {
-        let file = kind == .guard ? "properties.txt" : "data.txt"
+        let file = kind == .customGuard ? "properties.txt" : "data.txt"
         return string("Name", in: object(at: folder.appendingPathComponent(file, isDirectory: false)))
     }
 
@@ -545,7 +545,7 @@ final class FBModManager {
             candidates += ["sprites/icon.png", "sprites/portrait.png", "icon.png"]
         case .office:
             candidates += ["icon.png", "sprites/icon.png"]
-        case .guard:
+        case .customGuard:
             candidates += ["portrait.png", "icon.png"]
         case .customAnimatronic, .unsupported:
             candidates += ["icon.png", "sprites/icon.png", "portrait.png"]
