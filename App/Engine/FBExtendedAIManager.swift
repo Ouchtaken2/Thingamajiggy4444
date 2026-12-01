@@ -33,6 +33,7 @@ final class FBExtendedAIManager {
         var shockTimer: Double = 0
         var poweroutFrames: Double = 0
         var poweroutSoundPlayed = false
+        var warning = false
     }
 
     final class Sparky {
@@ -43,6 +44,7 @@ final class FBExtendedAIManager {
         var randomizer = Double.random(in: 0.8...1.2)
         var shockTimer: Double = 0
         var lastCam = 1
+        var shakeSpeed: Double = 0
     }
 
     final class Popgoes {
