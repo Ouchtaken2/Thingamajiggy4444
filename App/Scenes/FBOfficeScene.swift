@@ -14,6 +14,7 @@ final class FBOfficeScene: FBScene {
     private let vents = FBVentManager()
     private let windows = FBWindowManager()
     private let camera = FBCameraManager()
+    private let extended = FBExtendedAIManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -49,7 +50,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -116,7 +117,8 @@ final class FBOfficeScene: FBScene {
             .flashlight: CGRect(x: 520, y: 288, width: 80, height: 52),
             // Native controls for global.AudioLureX/Y and global.Heater.
             .lure: CGRect(x: 148, y: 250, width: 72, height: 34),
-            .heater: CGRect(x: 420, y: 250, width: 72, height: 34)
+            .heater: CGRect(x: 420, y: 250, width: 72, height: 34),
+            .shock: CGRect(x: 250, y: 210, width: 140, height: 24)
         ]
 
         state.maskDown = false
@@ -132,6 +134,8 @@ final class FBOfficeScene: FBScene {
         camera.configure(night: state.night, difficulty: state.difficulty)
         camera.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
         camera.onMonitorForceDown = { [weak self] in self?.forceMonitorDown() }
+    extended.configure(night: state.night, difficulty: state.difficulty)
+    extended.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -234,11 +238,23 @@ final class FBOfficeScene: FBScene {
                 flashlight: flashlight,
                 doors: state.doors
             )
+            extended.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                cam: state.cam,
+                flashlight: flashlight,
+                doors: state.doors
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
             ai.pendingPowerDrain = 0
+        }
+        if extended.pendingPowerDrain > 0 {
+            state.drainPower(extended.pendingPowerDrain)
+            extended.pendingPowerDrain = 0
         }
         if jumpscareTimer > 0 { jumpscareTimer -= dt }
 
@@ -302,6 +318,9 @@ final class FBOfficeScene: FBScene {
                             rect: surface, context: context)
         }
 
+        if state.camUp && !boss.isBossNight {
+            drawShockButton(surface: surface, context: context)
+        }
         drawHUD(surface: surface, context: context)
         if bossCompleted {
             drawBossComplete(surface: surface, context: context)
@@ -399,6 +418,14 @@ final class FBOfficeScene: FBScene {
             case .heater:
                 state.heater.toggle()
                 say(state.heater ? "Heater on" : "Heater off")
+            case .shock:
+                if !state.camUp {
+                    say("Monitor required")
+                } else if extended.controlledShock(gmlCam: state.cam + 1) {
+                    say("Controlled shock")
+                } else {
+                    say("No shock target")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -569,6 +596,14 @@ final class FBOfficeScene: FBScene {
              surface: surface, context: context)
         text(boss.title, at: CGPoint(x: 270, y: 182), size: 12,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+    }
+
+    private func drawShockButton(surface: CGRect, context: CGContext) {
+        let rect = zones[.shock] ?? CGRect(x: 250, y: 210, width: 140, height: 24)
+        FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 1),
+                        rect: viewRect(rect, surface: surface), context: context)
+        text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
+             size: 9, color: .black, surface: surface, context: context)
     }
 
     /// Office-side bits of the camera-puzzle group: Mangle's sticky note
@@ -805,6 +840,10 @@ final class FBOfficeScene: FBScene {
         case 16: return "jumpMarionette"
         case 19: return "jumpPhantoms"
         case 20: return "jumpSpringtrap"
+        case 35: return "jumpScrapBaby"
+        case 43: return "jumpSparky"
+        case 45: return "jumpPopgoes"
+        case 71: return "jumpMXES"
         case 47: return "jumpJackOBonnie"
         case 7: return "jumpToyBonnie"
         case 12: return "jumpWitheredChica"

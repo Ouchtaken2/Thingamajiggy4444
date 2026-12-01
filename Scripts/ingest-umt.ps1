@@ -127,6 +127,10 @@ $sets = @(
     @{ Prefix = "sCameras_Springtrap_";     Dest = "Sprites\Animatronics\sCameras_Springtrap";     Expected = 5 },
     @{ Prefix = "sCamRadarIcon_Springtrap_";Dest = "Sprites\Animatronics\sCamRadarIcon_Springtrap";Expected = 1 },
     @{ Prefix = "sJumpscare_Springtrap_";   Dest = "Sprites\Animatronics\sJumpscare_Springtrap";   Expected = 3 },
+  @{ Prefix = "sJumpscare_ScrapBaby_";    Dest = "Sprites\Animatronics\sJumpscare_ScrapBaby";    Expected = 3 },
+  @{ Prefix = "sJumpscare_Sparky_";      Dest = "Sprites\Animatronics\sJumpscare_Sparky";      Expected = 3 },
+  @{ Prefix = "sJumpscare_Popgoes_";     Dest = "Sprites\Animatronics\sJumpscare_Popgoes";     Expected = 3 },
+  @{ Prefix = "sJumpscare_MXES_";        Dest = "Sprites\Animatronics\sJumpscare_MXES";        Expected = 3 },
     @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
 
@@ -280,6 +284,10 @@ $aliases = @{
     "camSpringtrap"     = "sCameras_Springtrap"
     "radarSpringtrap"   = "sCamRadarIcon_Springtrap"
     "jumpSpringtrap"    = "sJumpscare_Springtrap"
+    "jumpScrapBaby"     = "sJumpscare_ScrapBaby"
+    "jumpSparky"        = "sJumpscare_Sparky"
+    "jumpPopgoes"       = "sJumpscare_Popgoes"
+    "jumpMXES"          = "sJumpscare_MXES"
     "musicManHead"      = "sMusicManHead"
 }
 $resolved = @{}
