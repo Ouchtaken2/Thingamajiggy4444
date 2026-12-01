@@ -410,8 +410,8 @@ final class FBOfficeScene: FBScene {
         // oCamera_Step_0 restores when the monitor goes down. Mangle therefore
         // only skips the camera the player was watching when it picks a spot.
         state.savedCam = state.cam + 1
-        let camera = FBCamera(rawValue: state.cam) ?? .showStage
-        say("CAM \(state.cam + 1) \(camera.title)")
+        let feed = FBCamera(rawValue: state.cam) ?? .showStage
+        say("CAM \(state.cam + 1) \(feed.title)")
     }
 
     /// oPhantoms_Step_0 forces the monitor down when Aggro reaches 1.
@@ -481,7 +481,9 @@ final class FBOfficeScene: FBScene {
 
     private func drawCameraView(surface: CGRect, context: CGContext) {
         let rect = zones[.monitor]!
-        let camera = FBCamera(rawValue: state.cam) ?? .showStage
+        // Name this local `feed` so it does not shadow the FBCameraManager
+        // property used by drawPuzzleActors below.
+        let feed = FBCamera(rawValue: state.cam) ?? .showStage
         image("cameraView", index: min(max(0, state.cam), 7), at: rect,
               surface: surface, context: context)
 
@@ -507,7 +509,7 @@ final class FBOfficeScene: FBScene {
                             width: rect.width, height: 18)
         FBRenderer.fill(UIColor.black.withAlphaComponent(0.72),
                         rect: viewRect(header, surface: surface), context: context)
-        text("CAM \(state.cam + 1) \(camera.title)",
+        text("CAM \(state.cam + 1) \(feed.title)",
              at: CGPoint(x: rect.origin.x + 6, y: rect.origin.y + 4), size: 11,
              color: .green, surface: surface, context: context)
         text("‹   ›", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
