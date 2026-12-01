@@ -131,6 +131,8 @@ $sets = @(
   @{ Prefix = "sJumpscare_Sparky_";      Dest = "Sprites\Animatronics\sJumpscare_Sparky";      Expected = 3 },
   @{ Prefix = "sJumpscare_Popgoes_";     Dest = "Sprites\Animatronics\sJumpscare_Popgoes";     Expected = 3 },
   @{ Prefix = "sJumpscare_MXES_";        Dest = "Sprites\Animatronics\sJumpscare_MXES";        Expected = 3 },
+  @{ Prefix = "sJumpscare_MoltenFreddy_"; Dest = "Sprites\Animatronics\sJumpscare_MoltenFreddy"; Expected = 3 },
+  @{ Prefix = "sJumpscare_TwistedWolf_";  Dest = "Sprites\Animatronics\sJumpscare_TwistedWolf";  Expected = 3 },
     @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
 
@@ -288,6 +290,8 @@ $aliases = @{
     "jumpSparky"        = "sJumpscare_Sparky"
     "jumpPopgoes"       = "sJumpscare_Popgoes"
     "jumpMXES"          = "sJumpscare_MXES"
+    "jumpMoltenFreddy"  = "sJumpscare_MoltenFreddy"
+    "jumpTwistedWolf"   = "sJumpscare_TwistedWolf"
     "musicManHead"      = "sMusicManHead"
 }
 $resolved = @{}

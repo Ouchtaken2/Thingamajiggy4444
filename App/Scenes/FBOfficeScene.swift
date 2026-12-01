@@ -15,6 +15,7 @@ final class FBOfficeScene: FBScene {
     private let windows = FBWindowManager()
     private let camera = FBCameraManager()
     private let extended = FBExtendedAIManager()
+    private let remaining = FBRemainingAIManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -136,6 +137,8 @@ final class FBOfficeScene: FBScene {
         camera.onMonitorForceDown = { [weak self] in self?.forceMonitorDown() }
     extended.configure(night: state.night, difficulty: state.difficulty)
     extended.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    remaining.configure(night: state.night, difficulty: state.difficulty)
+    remaining.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -246,6 +249,13 @@ final class FBOfficeScene: FBScene {
                 flashlight: flashlight,
                 doors: state.doors
             )
+            remaining.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                cam: state.cam,
+                doors: state.doors
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -292,6 +302,7 @@ final class FBOfficeScene: FBScene {
 
             drawVentEyes(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
+            drawRemainingOfficeLayer(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -369,6 +380,12 @@ final class FBOfficeScene: FBScene {
             if boss.isBossNight, bossPanelUp, bossStartRect.contains(p) {
                 startBossMinigame()
                 return
+            }
+            if remaining.twistedInOffice {
+                if remaining.clickTwisted(at: p, in: viewport) {
+                    say("Twisted Wolf dismissed")
+                    return
+                }
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
@@ -604,6 +621,23 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawRemainingOfficeLayer(surface: CGRect, context: CGContext) {
+        if remaining.moltenAttacking {
+            let side = remaining.moltenSide
+            let x: CGFloat = side < 0 ? 80 : 500
+            text("MOLTEN", at: CGPoint(x: x, y: 250), size: 12,
+                 color: UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 1),
+                 surface: surface, context: context)
+        }
+        if remaining.twistedInOffice {
+            let rect = remaining.twistedDiscRect
+            FBRenderer.fill(UIColor(red: 0.8, green: 0.2, blue: 0.9, alpha: 0.8),
+                            rect: viewRect(rect, surface: surface), context: context)
+            text("DISC", at: CGPoint(x: rect.origin.x + 14, y: rect.origin.y + 22),
+                 size: 10, color: .white, surface: surface, context: context)
+        }
     }
 
     /// Office-side bits of the camera-puzzle group: Mangle's sticky note
@@ -849,6 +883,8 @@ final class FBOfficeScene: FBScene {
         case 12: return "jumpWitheredChica"
         case 14: return "jumpBB"
         case 33: return "jumpLefty"
+        case 34: return "jumpMoltenFreddy"
+        case 36: return "jumpTwistedWolf"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
         default: return ai.jumpscareSpriteSet(id)
