@@ -39,32 +39,36 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `edf49912f1` (Nightmare group)
+- Last code commit built: `36f6673a8f` (FNAF-2 office group)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46781824495`
+- Successful workflow run: `46787527481`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46781824495/artifacts/15556238401`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46787527481/artifacts/15558794748`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,290,661` bytes (unsigned).
+- Local IPA size: `3,464,655` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Nightmare group)
+### Latest code batch (FNAF-2 office group)
 
-`FBNightmareAIManager` ports Plushtrap (21), Nightmare Fredbear (22), Nightmare
-BB (23) and Nightmarionne (24). Plushtrap appears on monitor flips, crosses the
-window, commits to a door and must be flashed down the matching hallway while
-that door is open. Nightmare Fredbear builds a jaw overlay from office
-temperature and jumpscares when the jaw closes. Nightmare BB spawns on camera
-changes, takes repeated clicks and slips away when cleared. Nightmarionne
-descends in the office and raises Aggro while the player looks toward its side
-with the cameras down. All four use `FBNightSchedule` levels and the office
-jumpscare path. Jumpscare/body sprites and manifest aliases were added for the
-group. The first dispatch built green (`edf49912f1`).
+`FBWitheredAIManager` ports Toy Chica (8) with her cupcake, Withered Freddy (10),
+Withered Bonnie (11), Shadow Freddy (17) and RWQFSFASXC (18). Toy Chica places a
+cupcake on one of five office sight lines while the monitor is up; it must be
+clicked before `15 - AI/2` seconds run out, and the mask slows the timer for
+left-wall cupcakes. Withered Freddy walks the back wall, reverses when a closed
+door or another doorway occupant blocks him, and builds a kill timer at an open
+door. Withered Bonnie appears in the office with the monitor down and must be
+covered by the mask until his 4 s stare ends; the office forces the monitor back
+down while he is present. Shadow Freddy runs a one-shot power-out illusion that
+lightens/flickers the office and blocks Withered Bonnie from entering. RWQFSFASXC
+fades in and must be burned with the flashlight aimed at the left of the office
+before Anger reaches 1. All five read `FBNightSchedule`, and kills route through
+the office `jumpscareSet`. Body/jumpscare sprites and manifest aliases were added
+for the group. The first dispatch built green (`36f6673a8f`).
 
 Implemented layers:
 
@@ -88,12 +92,13 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~107 animatronics | Data-table only; behavior pending |
+| Other ~102 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
 | Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done — `FBCircusAIManager` in `4e4af8a055` |
 | Nightmare AI (21, 22, 23, 24) | Done — `FBNightmareAIManager` in `edf49912f1` |
+| FNAF-2 office AI (8, 10, 11, 17, 18) | Done — `FBWitheredAIManager` in `36f6673a8f` |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -130,6 +135,7 @@ App/Engine/
   FBWindowThreatManager.swift       Candy, Jack-O-Chica, Mr Hugs
   FBCircusAIManager.swift           Funtime Freddy, Funtime Foxy, Ballora, Helpy
   FBNightmareAIManager.swift        Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne
+  FBWitheredAIManager.swift         Toy Chica + cupcake, Withered Freddy/Bonnie, Shadow Freddy, RWQ
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -451,6 +457,53 @@ Nightmare notes:
 - Plushtrap and Nightmarionne draw in the office layer; Nightmare BB draws on
   his stored camera feed and gets a `radarNightmareBB` radar icon.
 
+FNAF-2 office group notes:
+
+- `FBWitheredAIManager` runs Toy Chica 8, Withered Freddy 10, Withered Bonnie 11,
+  Shadow Freddy 17 and RWQFSFASXC 18. It reads `FBNightSchedule` and routes kills
+  through the office `jumpscareSet` (`8/10/11/18`; Shadow Freddy has no
+  jumpscare). The office skips it on boss nights with every other AI manager.
+- Withered Freddy's `Autoblock` uses `doorway_available()` with its default
+  `arg1 = true`, so a closed door is **not** an autoblock: closed doors flip
+  direction, reset `Frame = -580`, set `Delay = 60` and award a token. Only
+  another doorway occupant produces the 30-frame autoblock and skips the token.
+  Do not simplify this to `closed || occupant`.
+- Freddy walks `frame -580 → 460` at `lerp(0.5, 1.5, ai/20)` per 1/60 s and kills
+  after `lerp(180, 90, ai/20)` frames at an open, unoccupied door. Draw X is
+  `1344 + Direction * Frame / 2`; `FBRenderer` mirrors the limb sprites for the
+  left walk.
+- Toy Chica's five cupcake X values come from `oWall_Create_0`
+  `ToyChica_CupcakePositions` (`10, 93, 723, 1100, 1402`) plus the `+576` spawn
+  offset. `CupX < 1088` is the left wall, `> 1600` the right wall; only
+  cupcakes with `1344 - x > 300` get the mask timer bonus.
+- A cupcake is only clearable while `mode == "Wait"`; clicking starts the
+  30-frame fade-out (`image_alpha = 2`). The GML kill check is
+  `ceil(DeathTimer) == 0`, and the timer drains twice as fast with the monitor
+  up.
+- `FBOfficeScene` passes `nightmarionneSide` and `mrHippoInOffice` into the
+  manager so `oToyChica_Step_0` can reroll occupied cupcake slots. The side
+  comes from `nightmares.nightmarionne`, Mr Hippo from
+  `vents.actors[32]?.mode == "Office"`. ID 82's avoidance loop is not ported
+  because ID 82 has no native actor.
+- Withered Bonnie's `Attack` lasts 4 s only while the monitor is down. Exposure
+  accrues one frame per step when neither the mask nor the monitor is up, and
+  the jump fires if it exceeds `lerp(120, 60, ai/20)`. The manager calls
+  `onCameraBlocked` every frame the monitor is open, standing in for
+  `disable_camera(1/30)`.
+- Shadow Freddy is a one-shot actor: `oShadowFreddy_CleanUp_0` destroys it after
+  the power-out, so `finished` latches for the night. While `PowerOut`,
+  `shadowLightOverride` replaces the office's private brightness; do not add a
+  second brightness field.
+- RWQ's flash test is `abs((1344 + state.flashlightAimX) - 1100) < 256` with the
+  monitor down and not turned around. `Anger` starts at `-0.5`, drains by
+  `FlashlightPower / 180` per frame while flashed, and rises by
+  `((1 + AI/10) / 3) * (1 + max(0, temperature/20)) / 1200`; at `>= 1` it
+  jumpscares.
+- `FBRenderer.draw(_:in:alpha:flippedHorizontally:context:)` mirrors Withered
+  Freddy's limbs. `FBWitheredAIManager.Part` rects are native 640×360 logical
+  coordinates using the 832-origin projection
+  (`(gmlX - 832) * 640/1024`), not the older `640/1440` scale.
+
 Native mod notes:
 
 - `FBModManager.shared` scans `Assets/Mods` in the bundle and
@@ -486,8 +539,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   The Nightmare group (21–24) is done; keep working through the remaining
-   ~107 IDs, prioritising IDs that appear in `FBNightSchedule`.
+   The FNAF-2 office group (8, 10, 11, 17, 18) and the Nightmare group (21–24)
+   are done; keep working through the remaining ~102 IDs, prioritising IDs that
+   appear in `FBNightSchedule`.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
