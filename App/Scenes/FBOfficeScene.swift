@@ -24,6 +24,8 @@ final class FBOfficeScene: FBScene {
     private let withered = FBWitheredAIManager()
     /// Schedule objective/overlay group: Toy Freddy, Circus Baby, Malhare.
     private let objective = FBScheduleObjectiveManager()
+    /// Special threats: Lolbit, Nightmare Mangle, Yenndo, Bonnet.
+    private let special = FBSpecialThreatManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -39,6 +41,7 @@ final class FBOfficeScene: FBScene {
     private var timer: Double = 0
     private var brightness: Double = 0.5
     private var tick = 0
+    private var lastPointer: CGPoint = .zero
     private var message = ""
     private var messageTime: Double = 0
     private var maskDown = false
@@ -160,6 +163,11 @@ final class FBOfficeScene: FBScene {
     withered.onCameraBlocked = { [weak self] in self?.forceMonitorDown() }
     objective.configure(night: state.night, difficulty: state.difficulty)
     objective.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    special.configure(night: state.night, difficulty: state.difficulty)
+    special.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    special.onDisableAudioLure = { [weak self] _, slot in
+        if slot == 1 { self?.state.audioLureAlt = (0, -1) } else { self?.state.audioLure = (0, -1) }
+    }
     }
 
     // MARK: FBScene
@@ -329,6 +337,12 @@ final class FBOfficeScene: FBScene {
                 timer = max(timer, 358)
                 state.progress = timer
             }
+            special.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                turnedAround: state.turnedAround
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -377,6 +391,7 @@ final class FBOfficeScene: FBScene {
             drawVentEyes(surface: surface, context: context)
             drawWitheredFrontLayer(surface: surface, context: context)
             drawRodneyLayer(surface: surface, context: context)
+            drawSpecialThreatLayer(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
@@ -450,7 +465,21 @@ final class FBOfficeScene: FBScene {
                 // range centred on 1344, which every flashlight check uses.
                 state.flashlightAimX = (p.x - 320) * 2
             }
+            if phase == .moved {
+                special.bonnetPointerDrag(to: p)
+                lastPointer = p
+                return
+            }
+            if phase == .ended || phase == .cancelled {
+                special.bonnetPointerUp(from: p, previous: lastPointer)
+                lastPointer = p
+                return
+            }
             guard phase == .began else { return }
+            lastPointer = p
+            if !state.camUp, special.bonnetPointerDown(at: p) {
+                return
+            }
             // oCamButtonSpecial: "Reset Music" only appears on CAM 6.
             if state.camUp, state.cam == FBCameraManager.marionetteCamera,
                camera.musicBox != nil, musicResetRect.contains(p) {
@@ -489,6 +518,12 @@ final class FBOfficeScene: FBScene {
             if state.camUp, zones[.monitor]?.contains(p) == true,
                nightmares.clickNightmareBB(gmlCam: state.cam + 1) {
                 say("Nightmare BB hit")
+                return
+            }
+            if state.camUp, special.nightmareMangleActive,
+               CGRect(x: 470, y: 292, width: 90, height: 20).contains(p) {
+                special.clickNightmareMangleLure(slot: 0)
+                say("NM lure set")
                 return
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
@@ -749,6 +784,17 @@ final class FBOfficeScene: FBScene {
         drawPart("rodneyNeck", index: 0, x: neckX, y: neckY, w: 60, h: 60)
         let hs = max(0.4, headSize)
         drawPart("rodneyHead", index: objective.rodneyHeadImage, x: headX, y: headY, w: 70 / hs, h: 70 * hs)
+    }
+
+    private func drawSpecialThreatLayer(surface: CGRect, context: CGContext) {
+        if special.yenndoVisible {
+            let rect = CGRect(x: 430, y: 120, width: 90, height: 140)
+            image("yenndoOffice", index: special.yenndoImageIndex, at: rect, surface: surface, context: context)
+        }
+        if special.bonnetVisible {
+            let r = special.bonnetRect
+            image("bonnet", index: 0, at: r, surface: surface, context: context)
+        }
     }
 
     private func drawCircusLayer(surface: CGRect, context: CGContext) {
@@ -1099,6 +1145,17 @@ final class FBOfficeScene: FBScene {
             let color: UIColor = flips <= 3 ? .red : (flips <= 10 ? .orange : UIColor(white: 0.85, alpha: 1))
             text("FLIPS \(flips)", at: CGPoint(x: rect.maxX - 74, y: rect.origin.y + 22),
                  size: 9, color: color, surface: surface, context: context)
+        }
+
+        // Nightmare Mangle (49): vent-lure sentinel and progress.
+        if special.nightmareMangleActive {
+            let prog = special.nightmareMangleProgress
+            let c: UIColor = prog > 0.75 ? .red : UIColor(red: 0.8, green: 0.9, blue: 1, alpha: 1)
+            text(String(format: "NM %.0f%%", prog * 100), at: CGPoint(x: rect.origin.x + 6, y: rect.origin.y + 22),
+                 size: 9, color: c, surface: surface, context: context)
+            text("NM LURE", at: CGPoint(x: rect.maxX - 70, y: rect.maxY - 36),
+                 size: 9, color: UIColor(red: 0.4, green: 1, blue: 0.8, alpha: 1),
+                 surface: surface, context: context)
         }
     }
 

@@ -43,7 +43,20 @@ function Invoke-Api {
         $params.ContentType = "application/json"
         $params.Body = ($Body | ConvertTo-Json -Depth 30 -Compress)
     }
-    return Invoke-RestMethod @params
+    $maxAttempts = 6
+    for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+        try {
+            return Invoke-RestMethod @params
+        } catch {
+            $status = $null
+            try { $status = [int]$_.Exception.Response.StatusCode } catch {}
+            $retryable = $status -eq 403 -or $status -eq 429 -or $status -eq 502 -or $status -eq 503
+            if (-not $retryable -or $attempt -eq $maxAttempts) { throw }
+            $delay = [Math]::Min(60, [Math]::Pow(2, $attempt))
+            Write-Host "  API $status on $Path; retrying in ${delay}s ($attempt/$maxAttempts)..."
+            Start-Sleep -Seconds $delay
+        }
+    }
 }
 
 $repoInfo = Invoke-Api -Method Get -Path ""
@@ -82,6 +95,7 @@ foreach ($file in $files) {
         sha  = $blob.sha
     }
     Write-Host "  blob $($file.Path)"
+    Start-Sleep -Milliseconds 75
 }
 
 $parentSha = $null

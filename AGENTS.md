@@ -49,10 +49,28 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,477,957` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 27/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 31/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Special threats - Lolbit, Nightmare Mangle, Yenndo, Bonnet)
+
+`FBSpecialThreatManager` ports four animatronics (2.2.3 GML `oLolbit_*`,
+`oNightmareMangle_*`, `oYenndo_*`, `oBonnet_*`):
+
+- **Lolbit (25, schedule)**: schedule-tracked active state only; shop price modifier
+  not wired because native shop is not ported.
+- **Nightmare Mangle (49)**: vent-path progress toward jumpscare; audio lure sentinel
+  (87,87) pushes progress back and disables lure on contact. Simplified NM lure button
+  in camera HUD.
+- **Yenndo (54)**: appears on camera-facing/monitor-flip transitions, timer to jumpscare
+  unless player turns back or mask is used; cooldown applied on escape. Camera-facing
+  approximated from `turnedAround`.
+- **Bonnet (55)**: timed popup; grab/drag/throw pointer interaction; thrown offscreen
+  clears attack timer. Drawn as simplified overlay/placeholder.
+
+Build: pending (this batch).
 
 ### Latest code batch (Schedule passive/overlay AI - Chipper, Rodney)
 
@@ -151,7 +169,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~97 animatronics | Data-table only; behavior pending |
+| Other ~93 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -637,9 +655,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Chipper (42) and Rodney (46) join the previously ported groups; keep working
-   through the remaining ~97 IDs, prioritising IDs that appear in `FBNightSchedule`
-   (e.g. 25, 38, 39, 40, 41, 49).
+   Lolbit (25), Nightmare Mangle (49), Yenndo (54), Bonnet (55) added; keep working
+   through the remaining ~93 IDs, prioritising IDs that appear in `FBNightSchedule`
+   (e.g. 38, 39, 40, 41, 50).
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
