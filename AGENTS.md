@@ -49,10 +49,24 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,496,345` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 38/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 40/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Hallway/door pressure - Big Top, Ralph)
+
+`FBHallwayManager` ports two pressure threats (2.2.3 GML `oBigTop_*`, `oRalph_*`),
+simplified for native:
+
+- **Big Top (75)**: doorway pry state machine; occupies an available door side,
+  escalates to attack, and must be pushed back by pressing the door button on that
+  side before kill timer expires. Simplified visuals/timing.
+- **Ralph (88)**: camera-path progression; watching his current camera freezes
+  progress, reaching right door with door open triggers jumpscare, otherwise loops
+  back. Simplified camera map/radar presentation.
+
+Build: pending (this batch).
 
 ### Latest code batch (Extra window threats - Roxy, Monty)
 
@@ -196,7 +210,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~86 animatronics | Data-table only; behavior pending |
+| Other ~84 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -206,6 +220,7 @@ Implemented layers:
 | Schedule objective AI (6, 26, 37) | Done — `FBScheduleObjectiveManager` Toy Freddy, Circus Baby/Bidybabs, Malhare |
 | Popup threats (38, 39) | Done — `FBPopupThreatManager` Dreadbear, LolzHax (simplified) |
 | Extra window threats (67, 68) | Done — `FBExtraWindowManager` Roxy, Monty (simplified) |
+| Hallway/door pressure (75, 88) | Done — `FBHallwayManager` Big Top, Ralph (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -247,6 +262,7 @@ App/Engine/
   FBSpecialThreatManager.swift      Lolbit, Nightmare Mangle, Yenndo, Bonnet
   FBPopupThreatManager.swift        Dreadbear, LolzHax
   FBExtraWindowManager.swift        Roxy, Monty
+  FBHallwayManager.swift            Big Top, Ralph
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -687,9 +703,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Roxy (67) and Monty (68) added as simplified window threats; remaining schedule IDs
-   40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs with clear
-   office/camera/vent/turnaround mechanics.
+   Big Top (75) and Ralph (88) added as simplified door/camera pressure threats; remaining
+   schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs
+   with clear office/camera/vent/turnaround mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

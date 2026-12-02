@@ -30,6 +30,8 @@ final class FBOfficeScene: FBScene {
     private let popup = FBPopupThreatManager()
     /// Extra window threats: Roxy, Monty.
     private let extraWindow = FBExtraWindowManager()
+    /// Hallway/door pressure: Big Top, Ralph.
+    private let hallway = FBHallwayManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -176,6 +178,8 @@ final class FBOfficeScene: FBScene {
     popup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     extraWindow.configure(night: state.night, difficulty: state.difficulty)
     extraWindow.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    hallway.configure(night: state.night, difficulty: state.difficulty)
+    hallway.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -357,6 +361,7 @@ final class FBOfficeScene: FBScene {
                 windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBPopupThreatManager.dreadbearID
             )
             extraWindow.update(dt: dt, hour: hour)
+            hallway.update(dt: dt, hour: hour, camUp: state.camUp, cam: state.cam)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -560,7 +565,9 @@ final class FBOfficeScene: FBScene {
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
-                if boss.doorsDisabled {
+                if hallway.pushBigTop(side: 0) {
+                    say("Pushed Big Top")
+                } else if boss.doorsDisabled {
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
@@ -569,7 +576,9 @@ final class FBOfficeScene: FBScene {
                     say(state.doors[0] ? "Left door closed" : "Left door open")
                 }
             case .rightDoor:
-                if boss.doorsDisabled {
+                if hallway.pushBigTop(side: 1) {
+                    say("Pushed Big Top")
+                } else if boss.doorsDisabled {
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
@@ -866,6 +875,15 @@ final class FBOfficeScene: FBScene {
             text("FLASH GOGGLES", at: CGPoint(x: 280, y: 174), size: 8,
                  color: UIColor(red: 0.7, green: 1, blue: 0.7, alpha: 1), surface: surface, context: context)
         }
+        if hallway.bigTopActive, !state.camUp {
+            let side = hallway.bigTop.side
+            let x: CGFloat = side < 0 ? 40 : 520
+            let r = CGRect(x: x, y: 180, width: 80, height: 100)
+            FBRenderer.fill(UIColor(red: 0.5, green: 0.1, blue: 0.5, alpha: 0.7),
+                            rect: viewRect(r, surface: surface), context: context)
+            text("BIG TOP", at: CGPoint(x: x + 8, y: 220), size: 10, color: .white, surface: surface, context: context)
+            text("PRESS DOOR", at: CGPoint(x: x + 4, y: 234), size: 8, color: .yellow, surface: surface, context: context)
+        }
     }
 
     private func drawCircusLayer(surface: CGRect, context: CGContext) {
@@ -1085,6 +1103,11 @@ final class FBOfficeScene: FBScene {
         }
         if nightmares.nightmareBB.active {
             radarIcons.append(("radarNightmareBB", 0))
+        }
+        if hallway.ralphActive && hallway.ralphCamera == state.cam + 1 {
+            text("RALPH", at: CGPoint(x: rect.origin.x + 6, y: rect.maxY - 20), size: 10,
+                 color: UIColor(red: 0.7, green: 0.9, blue: 1.0, alpha: 1),
+                 surface: surface, context: context)
         }
         var radarX = rect.maxX - 12 - CGFloat(radarIcons.count) * 12
         for icon in radarIcons {
@@ -1363,6 +1386,8 @@ final class FBOfficeScene: FBScene {
         case 54: return "jumpYenndo"
         case 67: return "jumpRoxy"
         case 68: return "jumpMonty"
+        case 75: return "jumpBigTop"
+        case 88: return "jumpRalph"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
         default: return ai.jumpscareSpriteSet(id)
