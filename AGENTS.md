@@ -593,3 +593,26 @@ batch is:
       gate or touched input, rendering, audio, launch, or save migration.
 - [ ] Any exposed token is revoked, not reused.
 - [ ] Docs-only commits did not trigger a build.
+
+## 10. 2.2.3 hotfix changelog assessment (game update 2.2.2 -> 2.2.3)
+
+- Hotfix 2.2.3 (GAMEPLAY): right-TV camera feed bug; window blinds hitbox shrink;
+  Foxy anticheese token bug; Mangle instant jumpscare on AI jump-in;
+  Ennard static cue; Bonnet/Happy Frog layering; Dreadbear bowl gating;
+  Helpy popup priority; Mimic static; DJ Music Man music softlock;
+  Foxy.EXE softlocks/shop replacement; Ralph layering; minigame camera font;
+  Endo Chase reset payout; 4LD shop crash; Ultra Picker; animatronic-selection
+  crash; Upgrade Cadet dialogue; Nightmare jumpscare crash; Salvage sprite phase;
+  Foxy.EXE theme loop disable; typos; Foxy.EXE easter egg.
+- Hotfix 2.2.3 (MODDING): custom-guard receive dialogue; Tipsy Tapper patron order;
+  developer skin-reset feature; MXES/Monty/Blank custom jumpscare crashes;
+  Scraptrap short tasks + computer-screen sprites; Glamrock Chica toppings;
+  Happy Frog `voc_solved` rename; Blank template fix; modded gallery skip bug;
+  Vlad & Clara TV animations in gallery.
+
+Assessment: fixes inside already-ported office/camera layers (TV feed effect,
+window blinds hitbox, layering, Dreadbear bowl gating, Mangle jumpscare) could
+in principle ship as a small patch batch, but any real code change still requires
+one full CI IPA rebuild by project policy; fixes in unported systems (audio, Foxy.EXE,
+Endo Chase, custom-guard dialogue, mod gallery) are out of scope until those layers
+land.
