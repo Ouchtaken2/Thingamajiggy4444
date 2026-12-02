@@ -39,17 +39,17 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `ef12dd311b` (Schedule objective AI - Toy Freddy, Circus Baby, Malhare)
+- Last code commit built: `0373bc75a1` (Schedule passive/overlay AI - Chipper, Rodney)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46801832986`
+- Successful workflow run: `46803037395`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46801832986/artifacts/15566098593`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46803037395/artifacts/15567645900`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,475,938` bytes (unsigned).
+- Local IPA size: `3,477,957` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; animatronic behavior coverage still partial).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 27/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
@@ -66,7 +66,7 @@ Extended `FBScheduleObjectiveManager` with two more FBNightSchedule IDs (2.2.3 G
   quip-timer) without audio/subtitles; simplified draw layer uses placeholder sprite
   sets. No jumpscare.
 
-Build: pending (this batch).
+Build result: run `46803037395` on commit `0373bc75a1` **succeeded**; IPA `3,477,957` bytes unsigned.
 
 ### Latest code batch (Schedule objective AI - Toy Freddy, Circus Baby, Malhare)
 
