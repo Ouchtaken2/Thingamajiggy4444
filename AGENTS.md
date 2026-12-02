@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `0373bc75a1` (Schedule passive/overlay AI - Chipper, Rodney)
+- Last code commit built: `f5ae330ca8` (Special threats AI - Lolbit, Nightmare Mangle, Yenndo, Bonnet)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46803037395`
+- Successful workflow run: `46805288277`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46803037395/artifacts/15567645900`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46805288277/artifacts/15567883443`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,477,957` bytes (unsigned).
+- Local IPA size: `3,483,144` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 31/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -70,7 +70,7 @@ At handoff:
 - **Bonnet (55)**: timed popup; grab/drag/throw pointer interaction; thrown offscreen
   clears attack timer. Drawn as simplified overlay/placeholder.
 
-Build: pending (this batch).
+Build result: run `46805288277` on commit `f5ae330ca8` **succeeded**; IPA `3,483,144` bytes unsigned.
 
 ### Latest code batch (Schedule passive/overlay AI - Chipper, Rodney)
 
@@ -214,7 +214,8 @@ App/Engine/
   FBCircusAIManager.swift           Funtime Freddy, Funtime Foxy, Ballora, Helpy
   FBNightmareAIManager.swift        Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne
   FBWitheredAIManager.swift         Toy Chica + cupcake, Withered Freddy/Bonnie, Shadow Freddy, RWQ
-  FBScheduleObjectiveManager.swift  Toy Freddy, Circus Baby/Bidybabs, Malhare
+  FBScheduleObjectiveManager.swift  Toy Freddy, Circus Baby/Bidybabs, Malhare, Chipper, Rodney
+  FBSpecialThreatManager.swift      Lolbit, Nightmare Mangle, Yenndo, Bonnet
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
