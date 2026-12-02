@@ -40,6 +40,8 @@ final class FBOfficeScene: FBScene {
     private let glamrock = FBGlamrockFreddyManager()
     /// The Reagent (84): hallway/cam threat with simplified wet-floor block.
     private let reagent = FBReagentManager()
+    /// Captain Cobalt (76): doorway puppet pirates + flashlight stun.
+    private let captainCobalt = FBCaptainCobaltManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -196,6 +198,8 @@ final class FBOfficeScene: FBScene {
     glamrock.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     reagent.configure(night: state.night, difficulty: state.difficulty)
     reagent.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    captainCobalt.configure(night: state.night, difficulty: state.difficulty)
+    captainCobalt.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -387,6 +391,11 @@ final class FBOfficeScene: FBScene {
             bon.update(dt: dt, hour: hour)
             glamrock.update(dt: dt, hour: hour)
             reagent.update(dt: dt, hour: hour)
+            captainCobalt.update(
+                dt: dt, hour: hour,
+                flashlight: flashlight, flashX: state.flashlightAimX,
+                camUp: state.camUp, doors: state.doors
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -431,6 +440,7 @@ final class FBOfficeScene: FBScene {
             drawWitheredBackLayer(surface: surface, context: context)
             drawBonLayer(surface: surface, context: context)
             drawReagentLayer(surface: surface, context: context)
+            drawCaptainCobaltLayer(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -848,6 +858,21 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawCaptainCobaltLayer(surface: CGRect, context: CGContext) {
+        guard captainCobalt.isActive, !state.turnedAround, !state.camUp else { return }
+        for p in captainCobalt.puppets {
+            let x: CGFloat = p.side < 0 ? 120 : 520
+            let r = CGRect(x: x - 24, y: 196, width: 48, height: 72)
+            let color = p.flashed ? UIColor(red: 0.8, green: 0.8, blue: 1.0, alpha: 0.5) : UIColor(red: 0.2, green: 0.4, blue: 0.7, alpha: 0.75)
+            FBRenderer.fill(color, rect: viewRect(r, surface: surface), context: context)
+            text("CC", at: CGPoint(x: r.minX + 14, y: r.minY + 8), size: 9, color: .white, surface: surface, context: context)
+            if p.flashMeter > 0 {
+                let bar = CGRect(x: r.minX + 6, y: r.maxY - 10, width: CGFloat(min(1, p.flashMeter)) * 36, height: 5)
+                FBRenderer.fill(UIColor.yellow, rect: viewRect(bar, surface: surface), context: context)
+            }
+        }
     }
 
     private func drawReagentLayer(surface: CGRect, context: CGContext) {
@@ -1492,6 +1517,7 @@ final class FBOfficeScene: FBScene {
         case 67: return "jumpRoxy"
         case 68: return "jumpMonty"
         case 75: return "jumpBigTop"
+        case 76: return "jumpCaptainCobalt"
         case 88: return "jumpRalph"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
