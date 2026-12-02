@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b5cb43a302` (Screen overlay threats AI - White Tiger, Doofas, Endoplush)
+- Last code commit built: `8fbd03803d` (Overlay threat AI - Freddy Frostbear, wind/snow cursor push)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46811035609`
+- Successful workflow run: `46978482249`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46811035609/artifacts/15571590902`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46978482249/artifacts/15660980064`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,508,725` bytes (unsigned).
+- Local IPA size: `3,511,423` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 44/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -64,7 +64,7 @@ At handoff:
   screen overlay. No jumpscare (GML has none). Cursor push is applied to `lastPointer`
   and `flashlightAimX` instead of `display_mouse_set`.
 
-Build: pending (this batch).
+Build result: run `46976417674` failed on `bee58855d2` (`lerp` missing in `FBOverlayThreatManager`); fixed in `8fbd03803d`, run `46978482249` **succeeded**; IPA `3,511,423` bytes unsigned.
 
 ### Latest code batch (Screen overlay threats - White Tiger, Doofas, Endoplush)
 
