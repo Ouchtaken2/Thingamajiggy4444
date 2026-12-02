@@ -36,6 +36,8 @@ final class FBOfficeScene: FBScene {
     private let overlays = FBOverlayThreatManager()
     /// Bon (82): office corner aggro + back-office shock reset.
     private let bon = FBBonManager()
+    /// Glamrock Freddy (66): doorway lean/quip, door-slam triggers Gregory.
+    private let glamrock = FBGlamrockFreddyManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -187,6 +189,8 @@ final class FBOfficeScene: FBScene {
     overlays.configure(night: state.night, difficulty: state.difficulty)
     bon.configure(night: state.night, difficulty: state.difficulty)
     bon.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    glamrock.configure(night: state.night, difficulty: state.difficulty)
+    glamrock.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -376,6 +380,7 @@ final class FBOfficeScene: FBScene {
                 state.flashlightAimX = (Double(lastPointer.x) - 320) * 2
             }
             bon.update(dt: dt, hour: hour)
+            glamrock.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -594,8 +599,11 @@ final class FBOfficeScene: FBScene {
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
+                } else if glamrock.functionallyHit && glamrock.doorSide == -1 {
+                    say("Door blocked")
                 } else {
                     state.toggleDoor(0)
+                    if state.doors[0] { glamrock.onDoorClosed(side: 0) }
                     say(state.doors[0] ? "Left door closed" : "Left door open")
                 }
             case .rightDoor:
@@ -605,8 +613,11 @@ final class FBOfficeScene: FBScene {
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
                     say("Doors jammed")
+                } else if glamrock.functionallyHit && glamrock.doorSide == 1 {
+                    say("Door blocked")
                 } else {
                     state.toggleDoor(1)
+                    if state.doors[1] { glamrock.onDoorClosed(side: 1) }
                     say(state.doors[1] ? "Right door closed" : "Right door open")
                 }
             case .monitor:
@@ -926,6 +937,18 @@ final class FBOfficeScene: FBScene {
                             rect: viewRect(r, surface: surface), context: context)
             text("BIG TOP", at: CGPoint(x: x + 8, y: 220), size: 10, color: .white, surface: surface, context: context)
             text("PRESS DOOR", at: CGPoint(x: x + 4, y: 234), size: 8, color: .yellow, surface: surface, context: context)
+        }
+        if glamrock.isVisible, !state.camUp {
+            let s = glamrock.doorSide
+            let x: CGFloat = s < 0 ? 120 : 440
+            let r = CGRect(x: x, y: 170, width: 80, height: 110)
+            let color = glamrock.functionallyHit
+                ? UIColor(red: 0.8, green: 0.2, blue: 0.1, alpha: 0.75)
+                : UIColor(red: 0.95, green: 0.55, blue: 0.15, alpha: 0.65)
+            FBRenderer.fill(color, rect: viewRect(r, surface: surface), context: context)
+            text("G.FREDDY", at: CGPoint(x: x + 6, y: 210), size: 9, color: .white, surface: surface, context: context)
+            let hint = glamrock.functionallyHit ? "GREGORY!" : (glamrock.leaningIn ? "DON'T CLOSE" : "APPROACH")
+            text(hint, at: CGPoint(x: x + 4, y: 224), size: 8, color: .yellow, surface: surface, context: context)
         }
     }
 
@@ -1415,6 +1438,7 @@ final class FBOfficeScene: FBScene {
         case 44: return "jumpCandy"
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
+        case 66: return "jumpGlamrockFreddy"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
         case 82: return "jumpBon"
