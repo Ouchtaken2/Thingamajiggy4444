@@ -53,6 +53,21 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest code batch (Music Maniac finish rules)
+
+`MusicManiacScene` now finishes the Carnie rhythm minigame rules ported from the
+Hotfix 2.2.3 GML (`oCarnieMinigame_*`, `oMinigame_MusicManiac_*`,
+`get_carnie_scores`) in the freshly decompiled source:
+
+- Beat clock at `BPM = 150`; `CurrentBeat = TrackPos * (BPM / 60)`; notes scroll via
+  `NoteOffset = (CurrentBeat - floor(CurrentBeat)) * 32`.
+- Player presses set `BeatOffset = abs(CurrentBeat - floor(CurrentBeat) - 0.5)`; on-beat
+  presses score toward `TargetScore`.
+- The `oCarnieMinigame_Step_0.gml` win branch (score >= target) latches `targetHit` and
+  pays the token prize through the shared token counter; `TimeLimit` expiry latches
+  `minigameFailed`.
+- HUD draws score-vs-target, timer, and fail state.
+
 ### Latest code batch (FNAF-2 office group)
 
 `FBWitheredAIManager` ports Toy Chica (8) with her cupcake, Withered Freddy (10),
@@ -576,9 +591,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   The FNAF-2 office group (8, 10, 11, 17, 18) and the Nightmare group (21–24)
-   are done; keep working through the remaining ~102 IDs, prioritising IDs that
-   appear in `FBNightSchedule`.
+   The FNAF-2 office group (8, 10, 11, 17, 18), the Nightmare group (21–24) and the
+   Music Maniac/Carnie rhythm minigame are done; keep working through the
+   remaining ~102 IDs, prioritising IDs that appear in `FBNightSchedule`.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

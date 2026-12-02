@@ -105,7 +105,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | --- | --- | --- |
 | Freddy / Golden Fazsweep board | Done | GML semantics ported |
 | Cupcake Clicker | Done (build pending runner) | GML rules ported: score, meter, token grant, rising cupcake, high scores |
-| Music Maniac | Active | Visual slice exists; finish rules |
+| Music Maniac | Done | Carnie rhythm rules finished: beat clock, BeatOffset scoring, TimeLimit/TargetScore win-fail; token prize via shared counter |
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
 | Remaining minigame gameplay | Pending | Registry is already ported |
 
