@@ -28,6 +28,8 @@ final class FBOfficeScene: FBScene {
     private let special = FBSpecialThreatManager()
     /// Popup/window threats: Dreadbear, LolzHax.
     private let popup = FBPopupThreatManager()
+    /// Extra window threats: Roxy, Monty.
+    private let extraWindow = FBExtraWindowManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -172,6 +174,8 @@ final class FBOfficeScene: FBScene {
     }
     popup.configure(night: state.night, difficulty: state.difficulty)
     popup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    extraWindow.configure(night: state.night, difficulty: state.difficulty)
+    extraWindow.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -352,6 +356,7 @@ final class FBOfficeScene: FBScene {
                 hour: hour,
                 windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBPopupThreatManager.dreadbearID
             )
+            extraWindow.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -844,6 +849,22 @@ final class FBOfficeScene: FBScene {
                             rect: viewRect(rightBowl, surface: surface), context: context)
             text("CANDY L", at: CGPoint(x: 182, y: 262), size: 8, color: .white, surface: surface, context: context)
             text("CANDY R", at: CGPoint(x: 412, y: 262), size: 8, color: .white, surface: surface, context: context)
+        }
+        if extraWindow.roxyActive, !state.camUp {
+            let r = CGRect(x: 275, y: 110, width: 90, height: 120)
+            FBRenderer.fill(UIColor(red: 0.4, green: 0.4, blue: 0.45, alpha: 0.75),
+                            rect: viewRect(r, surface: surface), context: context)
+            text("ROXY", at: CGPoint(x: 302, y: 160), size: 11, color: .white, surface: surface, context: context)
+            text("LOOK AT HER", at: CGPoint(x: 284, y: 174), size: 8,
+                 color: UIColor(red: 1, green: 0.7, blue: 0.7, alpha: 1), surface: surface, context: context)
+        }
+        if extraWindow.montyActive, !state.camUp {
+            let r = CGRect(x: 275, y: 110, width: 90, height: 120)
+            FBRenderer.fill(UIColor(red: 0.2, green: 0.45, blue: 0.2, alpha: 0.75),
+                            rect: viewRect(r, surface: surface), context: context)
+            text("MONTY", at: CGPoint(x: 298, y: 160), size: 11, color: .white, surface: surface, context: context)
+            text("FLASH GOGGLES", at: CGPoint(x: 280, y: 174), size: 8,
+                 color: UIColor(red: 0.7, green: 1, blue: 0.7, alpha: 1), surface: surface, context: context)
         }
     }
 
@@ -1340,6 +1361,8 @@ final class FBOfficeScene: FBScene {
         case 38: return "jumpDreadbear"
         case 49: return "jumpNightmareMangle"
         case 54: return "jumpYenndo"
+        case 67: return "jumpRoxy"
+        case 68: return "jumpMonty"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
         default: return ai.jumpscareSpriteSet(id)
