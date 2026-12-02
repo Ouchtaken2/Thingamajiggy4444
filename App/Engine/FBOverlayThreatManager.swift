@@ -95,7 +95,7 @@ final class FBOverlayThreatManager {
         doofas = Doofas()
         endoplush = Endoplush()
         let ai = state.aiLevels[Self.frostbearID]
-        if ai > 0 { frostbear.waitTime = lerp(30, 15, Double(ai) / 20.0) * Double.random(in: 0.9...1.1) }
+        if ai > 0 { frostbear.waitTime = (30.0 - 15.0 * Double(ai) / 20.0) * Double.random(in: 0.9...1.1) }
     }
 
     @discardableResult
