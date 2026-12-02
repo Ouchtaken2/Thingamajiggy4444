@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `611155c128` (Office corner threat AI - Bon aggro and shock reset)
+- Last code commit built: `1f81d6ad5e` (Doorway threat AI - Glamrock Freddy lean/slam Gregory jumpscare)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46981124378`
+- Successful workflow run: `46990096138`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46981124378/artifacts/15660037144`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46990096138/artifacts/15662954020`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,514,665` bytes (unsigned).
+- Local IPA size: `3,517,689` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 46/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -64,7 +64,7 @@ simplified for native:
   leaning in triggers a slam/Gregory jumpscare after a short delay; door is forced
   open/blocked during the hit state. Simplified: no 3D body rig or voice audio.
 
-Build: pending (this batch).
+Build result: run `46987568885` on `1f81d6ad5e` was cancelled (infrastructure, no steps); re-dispatched same commit, run `46990096138` **succeeded**; IPA `3,517,689` bytes unsigned.
 
 ### Latest code batch (Office corner threat - Bon)
 
