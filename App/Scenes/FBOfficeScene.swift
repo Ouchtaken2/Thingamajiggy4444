@@ -18,6 +18,7 @@ final class FBOfficeScene: FBScene {
     private let remaining = FBRemainingAIManager()
     private let windowThreats = FBWindowThreatManager()
     private let circus = FBCircusAIManager()
+    private let nightmares = FBNightmareAIManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -145,6 +146,9 @@ final class FBOfficeScene: FBScene {
     windowThreats.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     circus.configure(night: state.night, difficulty: state.difficulty)
     circus.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    nightmares.configure(night: state.night, difficulty: state.difficulty)
+    nightmares.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    nightmares.onPlushtrapScare = { [weak self] in self?.say("Plushtrap scared") }
     }
 
     // MARK: FBScene
@@ -272,6 +276,16 @@ final class FBOfficeScene: FBScene {
                 hour: hour,
                 doors: state.doors
             )
+            nightmares.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                gmlCam: state.cam + 1,
+                flashlight: flashlight,
+                flashX: state.flashlightAimX,
+                doors: state.doors,
+                turnedAround: state.turnedAround
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -321,6 +335,7 @@ final class FBOfficeScene: FBScene {
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
             drawCircusLayer(surface: surface, context: context)
+            drawNightmareLayer(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -411,6 +426,11 @@ final class FBOfficeScene: FBScene {
             }
             if state.camUp && circus.clickBallora(gmlCam: state.cam + 1) {
                 say("Minireena cleared")
+                return
+            }
+            if state.camUp, zones[.monitor]?.contains(p) == true,
+               nightmares.clickNightmareBB(gmlCam: state.cam + 1) {
+                say("Nightmare BB hit")
                 return
             }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
@@ -670,6 +690,54 @@ final class FBOfficeScene: FBScene {
         }
     }
 
+    private func drawNightmareLayer(surface: CGRect, context: CGContext) {
+        // oPlushtrap: window/door head. The GML positions are projected around
+        // BaseX 1344; the 640-wide native office scales that by 640 / 1440.
+        let p = nightmares.plushtrap
+        if p.mode == "Window" || p.mode == "Door" || p.mode == "KILL" {
+            let scale = 640.0 / 1440.0
+            let baseX = 1344.0 * scale
+            let px = baseX + p.x * Double(p.side) * scale
+            let py = (p.mode == "Door" ? 300.0 : 250.0) + p.y * Double(p.side) * scale
+            let rect = CGRect(x: CGFloat(px) - 24, y: CGFloat(py) - 24,
+                              width: 48, height: 48)
+            image("plushtrapHead", index: p.mode == "Door" ? 1 : 0, at: rect,
+                  surface: surface, context: context)
+            text("PLUSHTRAP", at: CGPoint(x: rect.minX, y: rect.minY - 12), size: 8,
+                 color: UIColor(red: 0.95, green: 0.55, blue: 0.2, alpha: 1),
+                 surface: surface, context: context)
+        }
+
+        // oNightmarionne: torso/head/arms in front of the office wall. The
+        // projected X is 1344 + 512 * Side; Height climbs during Descend.
+        let n = nightmares.nightmarionne
+        if n.mode != "Idle" {
+            let scale = 640.0 / 1440.0
+            let torsoX = 1344.0 * scale + 512.0 * Double(n.side) * scale
+            let torsoY = (448.0 + n.height) * scale
+            let body = CGRect(x: CGFloat(torsoX) - 30, y: CGFloat(torsoY) - 60,
+                              width: 60, height: 120)
+            let alpha: CGFloat = n.mode == "Return" ? 0.6 : 1
+            let assets = FBAssets.shared
+            FBRenderer.draw(assets.frame(set: "nightmarionneBody", index: 0),
+                            in: viewRect(body, surface: surface), alpha: alpha,
+                            context: context)
+            let head = CGRect(x: body.midX - 26, y: body.minY - 46, width: 52, height: 52)
+            let headIndex = n.lookedAt ? 2 : n.headState
+            FBRenderer.draw(assets.frame(set: "nightmarionneHead", index: headIndex),
+                            in: viewRect(head, surface: surface), alpha: alpha,
+                            context: context)
+            for armSide in [-1.0, 1.0] {
+                let arm = CGRect(x: body.midX + CGFloat(armSide) * 40 - 14,
+                                 y: body.minY + 24, width: 28, height: 78)
+                FBRenderer.draw(assets.frame(set: "nightmarionneArm",
+                                             index: armSide < 0 ? 0 : 1),
+                                in: viewRect(arm, surface: surface), alpha: alpha,
+                                context: context)
+            }
+        }
+    }
+
     private func drawRemainingOfficeLayer(surface: CGRect, context: CGContext) {
         if remaining.moltenAttacking {
             let side = remaining.moltenSide
@@ -763,6 +831,9 @@ final class FBOfficeScene: FBScene {
                 radarIcons.append(("radarPhantoms", value - 1))
             }
         }
+        if nightmares.nightmareBB.active {
+            radarIcons.append(("radarNightmareBB", 0))
+        }
         var radarX = rect.maxX - 12 - CGFloat(radarIcons.count) * 12
         for icon in radarIcons {
             image(icon.set, index: icon.index,
@@ -815,6 +886,42 @@ final class FBOfficeScene: FBScene {
            state.cam != FBCameraManager.marionetteCamera {
             let icon = CGRect(x: rect.maxX - 34, y: rect.minY + 20, width: 24, height: 18)
             image("marionetteWarning", index: 1, at: icon, surface: surface, context: context)
+        }
+
+        // oNightmareBB_Other_11: head + eyes drawn on his stored camera. The
+        // GML projects Height along Direction -30; the native office scales
+        // the 1440-wide projection down to 640.
+        let bb = nightmares.nightmareBB
+        if bb.active && bb.camera == gmlCam {
+            let scale = 640.0 / 1440.0
+            let hx = CGFloat(bb.height * 0.5 * scale)
+            let hy = CGFloat(bb.height * 0.866 * scale)
+            let shake = CGFloat(max(0, bb.shakiness))
+            let jitterX = CGFloat.random(in: -shake...shake)
+            let jitterY = CGFloat.random(in: -shake...shake)
+            let head = CGRect(x: inlay.midX - 34 + hx + jitterX,
+                              y: inlay.midY - 34 + hy + jitterY,
+                              width: 68, height: 68)
+            image("camNightmareBB", index: 0, at: head, surface: surface, context: context)
+            image("camNightmareBBEye", index: 0, at: head, surface: surface, context: context)
+            text("CLICK \(max(0, bb.hitsLeft))", at: CGPoint(x: head.minX, y: head.maxY),
+                 size: 8, color: UIColor(red: 0.95, green: 0.5, blue: 0.2, alpha: 1),
+                 surface: surface, context: context)
+        }
+
+        // oNightmareFredbear: JawLevel = power(FredbearLevel, 1.5). The GML
+        // draws the jaw over the whole camera view as heat pressure builds.
+        let jaw = nightmares.fredbearJawLevel
+        if jaw > 0.01 {
+            let height = CGFloat(jaw) * rect.height * 0.7
+            let jawRect = CGRect(x: rect.minX, y: rect.maxY - height,
+                                 width: rect.width, height: height)
+            FBRenderer.draw(
+                FBAssets.shared.frame(set: "fredbearJaw", index: jaw > 0.5 ? 1 : 0),
+                in: viewRect(jawRect, surface: surface),
+                alpha: CGFloat(0.35 + 0.65 * jaw),
+                context: context
+            )
         }
     }
 
@@ -921,6 +1028,10 @@ final class FBOfficeScene: FBScene {
         case 16: return "jumpMarionette"
         case 19: return "jumpPhantoms"
         case 20: return "jumpSpringtrap"
+        case 21: return "jumpPlushtrap"
+        case 22: return "jumpNightmareFredbear"
+        case 23: return "jumpNightmareBB"
+        case 24: return "jumpNightmarionne"
         case 27: return "jumpFuntimeFreddy"
         case 28: return "jumpFuntimeFoxy"
         case 29: return "jumpBallora"

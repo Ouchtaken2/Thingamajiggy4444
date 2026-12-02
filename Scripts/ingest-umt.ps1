@@ -139,6 +139,20 @@ $sets = @(
   @{ Prefix = "sJumpscare_FuntimeFoxy_";   Dest = "Sprites\Animatronics\sJumpscare_FuntimeFoxy";   Expected = 3 },
   @{ Prefix = "sJumpscare_Ballora_";       Dest = "Sprites\Animatronics\sJumpscare_Ballora";       Expected = 3 },
   @{ Prefix = "sJumpscare_MrHugs_";       Dest = "Sprites\Animatronics\sJumpscare_MrHugs";       Expected = 3 },
+  # Nightmare group: Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne.
+  @{ Prefix = "sPlushtrapHead_";           Dest = "Sprites\Animatronics\sPlushtrapHead";           Expected = 2 },
+  @{ Prefix = "sPlushtrapEar_";            Dest = "Sprites\Animatronics\sPlushtrapEar";            Expected = 2 },
+  @{ Prefix = "sJumpscare_Plushtrap_";     Dest = "Sprites\Animatronics\sJumpscare_Plushtrap";     Expected = 3 },
+  @{ Prefix = "sFredbearJaw_";             Dest = "Sprites\Animatronics\sFredbearJaw";             Expected = 2 },
+  @{ Prefix = "sJumpscare_NightmareFredbear_"; Dest = "Sprites\Animatronics\sJumpscare_NightmareFredbear"; Expected = 3 },
+  @{ Prefix = "sCameras_NightmareBB_";     Dest = "Sprites\Animatronics\sCameras_NightmareBB";     Expected = 2 },
+  @{ Prefix = "sCameras_NightmareBBEye_";  Dest = "Sprites\Animatronics\sCameras_NightmareBBEye";  Expected = 2 },
+  @{ Prefix = "sCamRadarIcon_NightmareBB_";Dest = "Sprites\Animatronics\sCamRadarIcon_NightmareBB";Expected = 1 },
+  @{ Prefix = "sJumpscare_NightmareBB_";   Dest = "Sprites\Animatronics\sJumpscare_NightmareBB";   Expected = 3 },
+  @{ Prefix = "sNightmarionneHead_";       Dest = "Sprites\Animatronics\sNightmarionneHead";       Expected = 3 },
+  @{ Prefix = "sNightmarionneTorso_";      Dest = "Sprites\Animatronics\sNightmarionneTorso";      Expected = 1 },
+  @{ Prefix = "sNightmarionneArm_";        Dest = "Sprites\Animatronics\sNightmarionneArm";        Expected = 4 },
+  @{ Prefix = "sJumpscare_Nightmarionne_"; Dest = "Sprites\Animatronics\sJumpscare_Nightmarionne"; Expected = 3 },
     @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
 
@@ -305,6 +319,19 @@ $aliases = @{
     "jumpBallora"       = "sJumpscare_Ballora"
     "jumpMrHugs"        = "sJumpscare_MrHugs"
     "musicManHead"      = "sMusicManHead"
+    "plushtrapHead"     = "sPlushtrapHead"
+    "plushtrapEar"      = "sPlushtrapEar"
+    "jumpPlushtrap"     = "sJumpscare_Plushtrap"
+    "fredbearJaw"       = "sFredbearJaw"
+    "jumpNightmareFredbear" = "sJumpscare_NightmareFredbear"
+    "camNightmareBB"    = "sCameras_NightmareBB"
+    "camNightmareBBEye" = "sCameras_NightmareBBEye"
+    "radarNightmareBB"  = "sCamRadarIcon_NightmareBB"
+    "jumpNightmareBB"   = "sJumpscare_NightmareBB"
+    "nightmarionneHead" = "sNightmarionneHead"
+    "nightmarionneBody" = "sNightmarionneTorso"
+    "nightmarionneArm"  = "sNightmarionneArm"
+    "jumpNightmarionne" = "sJumpscare_Nightmarionne"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {
