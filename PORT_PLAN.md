@@ -73,7 +73,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 48 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 54, 55, 56, 58, 65, 66, 67, 68, 71, 75, 76, 77, 79, 82, 84, 88, 90) ported across manager batches; Helpy (30) is timing-only; ~76 entries remain behavior-unported |
+| Remaining animatronic behaviors | Active | 49 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 54, 55, 56, 58, 63, 65, 66, 67, 68, 71, 75, 76, 77, 79, 82, 84, 88, 90) ported across manager batches; Helpy (30) is timing-only; ~75 entries remain behavior-unported |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 
@@ -144,8 +144,8 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 ## Next batch
 
 1. Port the next remaining animatronic group from the data table using
-   `FBNightSchedule` and `character_active`. Captain Cobalt (76) added as a simplified
-   doorway puppet + flashlight threat; continue with feasible remaining IDs with clear
+   `FBNightSchedule` and `character_active`. Scraptrap (63) added as a simplified
+   turnaround task-panel threat; continue with feasible remaining IDs with clear
    office/camera/vent/turnaround mechanics.
 2. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.

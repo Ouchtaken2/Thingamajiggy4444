@@ -42,6 +42,8 @@ final class FBOfficeScene: FBScene {
     private let reagent = FBReagentManager()
     /// Captain Cobalt (76): doorway puppet pirates + flashlight stun.
     private let captainCobalt = FBCaptainCobaltManager()
+    /// Scraptrap (63): back-office task panel before kill timer.
+    private let scraptrap = FBScraptrapManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -78,7 +80,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -147,7 +149,9 @@ final class FBOfficeScene: FBScene {
             .lure: CGRect(x: 148, y: 250, width: 72, height: 34),
             .heater: CGRect(x: 420, y: 250, width: 72, height: 34),
             .shock: CGRect(x: 250, y: 210, width: 140, height: 24),
-            .wetFloor: CGRect(x: 148, y: 218, width: 72, height: 30)
+            .wetFloor: CGRect(x: 148, y: 218, width: 72, height: 30),
+            .scraptrapPanel: CGRect(x: 236, y: 236, width: 96, height: 30),
+            .scraptrapTask: CGRect(x: 248, y: 300, width: 144, height: 24)
         ]
 
         state.maskDown = false
@@ -200,6 +204,8 @@ final class FBOfficeScene: FBScene {
     reagent.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     captainCobalt.configure(night: state.night, difficulty: state.difficulty)
     captainCobalt.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    scraptrap.configure(night: state.night, difficulty: state.difficulty)
+    scraptrap.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -396,6 +402,7 @@ final class FBOfficeScene: FBScene {
                 flashlight: flashlight, flashX: state.flashlightAimX,
                 camUp: state.camUp, doors: state.doors
             )
+            scraptrap.update(dt: dt, hour: hour, timer: timer)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -424,6 +431,12 @@ final class FBOfficeScene: FBScene {
         if state.turnedAround {
             text("THE OFFICE IS BEHIND YOU", at: CGPoint(x: 178, y: 286), size: 15,
                  color: UIColor(white: 0.55, alpha: 1), surface: surface, context: context)
+            if scraptrap.isActive, let rect = zones[.scraptrapPanel] {
+                FBRenderer.fill(UIColor(red: 0.4, green: 0.5, blue: 0.7, alpha: 1),
+                                rect: viewRect(rect, surface: surface), context: context)
+                text("PANEL", at: CGPoint(x: rect.minX + 24, y: rect.minY + 10), size: 10, color: .white, surface: surface, context: context)
+            }
+            drawScraptrapPanel(surface: surface, context: context)
             if bon.isVisible {
                 drawShockButton(surface: surface, context: context)
                 let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
@@ -679,6 +692,14 @@ final class FBOfficeScene: FBScene {
             case .wetFloor:
                 reagent.toggleWetFloorSide()
                 say(reagent.wetFloorSide < 0 ? "Wet floor left" : "Wet floor right")
+            case .scraptrapPanel:
+                scraptrap.togglePanel()
+                say(scraptrap.tabletUp ? "Panel up" : "Panel down")
+            case .scraptrapTask:
+                if scraptrap.tabletUp && scraptrap.taskRunning == nil {
+                    scraptrap.startNextTask()
+                    say("Task started")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -858,6 +879,21 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawScraptrapPanel(surface: CGRect, context: CGContext) {
+        guard scraptrap.isActive, scraptrap.tabletUp, state.turnedAround else { return }
+        let panel = CGRect(x: 220, y: 270, width: 200, height: 80)
+        FBRenderer.fill(UIColor(white: 0.12, alpha: 0.95), rect: viewRect(panel, surface: surface), context: context)
+        FBRenderer.stroke(UIColor(red: 0.6, green: 0.7, blue: 0.9, alpha: 1), rect: viewRect(panel, surface: surface), context: context)
+        let tasksLeft = scraptrap.tasks.count
+        let running = scraptrap.taskRunning != nil ? String(format: " %.0f%%", scraptrap.taskProgress) : ""
+        text("SCRAPTRAP \(tasksLeft)\(running)", at: CGPoint(x: panel.minX + 8, y: panel.minY + 8), size: 10, color: .white, surface: surface, context: context)
+        if let first = scraptrap.tasks.first, let rect = zones[.scraptrapTask] {
+            FBRenderer.fill(UIColor(red: 0.3, green: 0.4, blue: 0.55, alpha: 1), rect: viewRect(rect, surface: surface), context: context)
+            let title = String(first.title.prefix(18))
+            text(title, at: CGPoint(x: rect.minX + 4, y: rect.minY + 7), size: 9, color: .white, surface: surface, context: context)
+        }
     }
 
     private func drawCaptainCobaltLayer(surface: CGRect, context: CGContext) {
@@ -1499,6 +1535,7 @@ final class FBOfficeScene: FBScene {
         case 44: return "jumpCandy"
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
+        case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
