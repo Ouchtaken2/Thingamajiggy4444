@@ -22,6 +22,8 @@ final class FBOfficeScene: FBScene {
     /// FNAF-2 office group: Toy Chica, Withered Freddy, Withered Bonnie,
     /// Shadow Freddy and RWQFSFASXC.
     private let withered = FBWitheredAIManager()
+    /// Schedule objective/overlay group: Toy Freddy, Circus Baby, Malhare.
+    private let objective = FBScheduleObjectiveManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -156,6 +158,8 @@ final class FBOfficeScene: FBScene {
     withered.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     // oWitheredBonnie calls disable_camera(1/30) every Attack frame.
     withered.onCameraBlocked = { [weak self] in self?.forceMonitorDown() }
+    objective.configure(night: state.night, difficulty: state.difficulty)
+    objective.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -224,6 +228,10 @@ final class FBOfficeScene: FBScene {
 
         let hour = min(5, Int(timer / 60))
         if !nightEnded && !bossCompleted && timer >= nightLength {
+            // GML jumpscare_at_6AM: Toy Freddy / Circus Baby win-prevent checks.
+            if !boss.isBossNight && (objective.toyFreddyJumpscareAt6AM() || objective.circusBabyJumpscareAt6AM()) {
+                return
+            }
             nightEnded = true
             nightEndTimer = 2
         }
@@ -306,6 +314,19 @@ final class FBOfficeScene: FBScene {
                     ? nightmares.nightmarionne.side : nil,
                 mrHippoInOffice: vents.actors[32]?.mode == "Office"
             )
+            objective.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                cam: state.cam
+            )
+            if state.camUp && objective.shouldDisableCamera(camUp: state.camUp) {
+                forceMonitorDown()
+            }
+            if objective.toyFreddy.rushTo6AM {
+                timer = max(timer, 358)
+                state.progress = timer
+            }
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -458,6 +479,10 @@ final class FBOfficeScene: FBScene {
                 say("Minireena cleared")
                 return
             }
+            if state.camUp, objective.clickBidybab(gmlCam: state.cam + 1) {
+                say("Bidybab caught")
+                return
+            }
             if state.camUp, zones[.monitor]?.contains(p) == true,
                nightmares.clickNightmareBB(gmlCam: state.cam + 1) {
                 say("Nightmare BB hit")
@@ -576,6 +601,7 @@ final class FBOfficeScene: FBScene {
         }
         guard state.camUp != up else { return }
         state.camUp = up
+        if up { objective.onCameraFlipUp() }
         ai.monitorDidChange(up: up, maskDown: maskDown)
         say(up ? "Monitor up" : "Monitor down")
     }
@@ -1005,6 +1031,48 @@ final class FBOfficeScene: FBScene {
                 alpha: CGFloat(0.35 + 0.65 * jaw),
                 context: context
             )
+        }
+
+        drawObjectiveCameraOverlays(gmlCam: gmlCam, rect: rect, inlay: inlay,
+                                    surface: surface, context: context)
+    }
+
+    private func drawObjectiveCameraOverlays(gmlCam: Int, rect: CGRect, inlay: CGRect,
+                                             surface: CGRect, context: CGContext) {
+        // Toy Freddy (oToyFreddy_Other_11): draw on CAM 7 when active.
+        if gmlCam == 7 && objective.level(for: FBScheduleObjectiveManager.toyFreddyID) > 0 {
+            let tf = objective.toyFreddy
+            let idx = tf.active ? 0 : 1
+            image("camToyFreddy", index: idx, at: inlay, surface: surface, context: context)
+            let status = tf.active ? "TF \(tf.beatenAmount)/\(tf.beatenScores.count)" : "TF OK"
+            text(status, at: CGPoint(x: rect.origin.x + 6, y: rect.maxY - 20),
+                 size: 9, color: UIColor(red: 0.9, green: 0.8, blue: 0.3, alpha: 1),
+                 surface: surface, context: context)
+        }
+
+        // Circus Baby / Bidybabs (oBaby_Other_11, oBidybab_Other_11).
+        if gmlCam == 7 && objective.circusBabyActive {
+            image("camBaby", index: 0, at: inlay, surface: surface, context: context)
+            let left = objective.bidybabsLeft
+            text("BIDY \(left)", at: CGPoint(x: rect.maxX - 60, y: rect.maxY - 20),
+                 size: 9, color: UIColor(red: 1, green: 0.6, blue: 0.8, alpha: 1),
+                 surface: surface, context: context)
+        }
+        if objective.circusBabyActive {
+            for (i, bab) in objective.circusBaby.bidybabs.enumerated() where bab.camera == gmlCam {
+                let bx = inlay.origin.x + CGFloat((i % 4) * 36 + 12)
+                let by = inlay.origin.y + CGFloat((i / 4) * 28 + 10)
+                let marker = CGRect(x: bx, y: by, width: 24, height: 24)
+                image("bidybab", index: bab.spriteIndex % 4, at: marker, surface: surface, context: context)
+            }
+        }
+
+        // Malhare (oMalhare): flip countdown shown on monitor.
+        if objective.malhareActive {
+            let flips = objective.malhareFlipsLeft
+            let color: UIColor = flips <= 3 ? .red : (flips <= 10 ? .orange : UIColor(white: 0.85, alpha: 1))
+            text("FLIPS \(flips)", at: CGPoint(x: rect.maxX - 74, y: rect.origin.y + 22),
+                 size: 9, color: color, surface: surface, context: context)
         }
     }
 

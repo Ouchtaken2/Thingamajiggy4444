@@ -73,8 +73,21 @@ final class FBGameState {
     var flashlightPower: Double = 1
     var flashlightAimX: Double = 0
 
+    /// Per-run minigame hi-scores (`global.HiScores`), used by Toy Freddy and
+    /// minigame score checks. Index matches FBMinigameData / GML order.
+    var hiScores: [Int] = FBGameState.defaultHiScores()
+
     private(set) var runSave = FBRunSave()
     private(set) var records = FBRecordsSave()
+
+    static func defaultHiScores() -> [Int] {
+        // initialize_minigame_scores() in MinigameData.gml
+        var scores = [Int](repeating: 0, count: 30)
+        if scores.count > 0 { scores[0] = 360 }
+        if scores.count > 4 { scores[4] = 360 }
+        if scores.count > 7 { scores[7] = 1200 }
+        return scores
+    }
 
     private init() {}
 
@@ -135,6 +148,7 @@ final class FBGameState {
         baseBrightness = 0.5
         drainRate = 1
         aiLevels = [Int](repeating: 0, count: 201)
+        hiScores = Self.defaultHiScores()
         audioLure = (0, -1)
         audioLureAlt = (0, -1)
         heater = false

@@ -53,6 +53,29 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest code batch (Schedule objective AI - Toy Freddy, Circus Baby, Malhare)
+
+`FBScheduleObjectiveManager` ports three FBNightSchedule-driven objective actors
+from the 2.2.3 GML (`oToyFreddy_*`, `oBaby_*`, `oBidybab_*`, `oMalhare_*`,
+`get_toyfreddy_scores`):
+
+- **Toy Freddy (6)**: compares `global.HiScores` against GML `get_toyfreddy_scores(AI)`
+  targets each frame; timer-based minigames (0,4,7) use the `target > hi` rule,
+  others `target < hi`. Beating the objective deactivates him; at AI 21 it rushes
+  the clock toward 6 AM. If still active at 6 AM, `jumpscare_at_6AM()` fires.
+- **Circus Baby (26)**: spawns `AI` Bidybabs across 8 cameras (4 slots each) on
+  first active update; clicking a camera with a Bidybab removes one. Any remaining
+  Bidybabs at 6 AM trigger `jumpscare_at_6AM()`.
+- **Malhare (37)**: flip cap `ceil((35-round(AI/2))/NightSpeedup)`; monitor-up
+  edge decrements `FlipsLeft`. At 0 with camera down, `disable_camera` equivalent
+  forces monitor down. AI 21 caps to 1 flip and grants the GML camera-up power
+  refund.
+- Office wiring: 6AM objective check before night clear, cam-up hook, cam-up disable,
+  Bidybab camera click, and CAM 7/flip HUD overlays. `FBGameState.hiScores` added
+  (per-run `global.HiScores` defaults).
+
+Build: pending (pushed in this batch).
+
 ### Latest code batch (Music Maniac finish rules)
 
 `MusicManiacScene` now finishes the Carnie rhythm minigame rules ported from the
@@ -113,13 +136,14 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~102 animatronics | Data-table only; behavior pending |
+| Other ~99 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
 | Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done — `FBCircusAIManager` in `4e4af8a055` |
 | Nightmare AI (21, 22, 23, 24) | Done — `FBNightmareAIManager` in `edf49912f1` |
 | FNAF-2 office AI (8, 10, 11, 17, 18) | Done — `FBWitheredAIManager` in `36f6673a8f` |
+| Schedule objective AI (6, 26, 37) | Done — `FBScheduleObjectiveManager` Toy Freddy, Circus Baby/Bidybabs, Malhare |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -157,6 +181,7 @@ App/Engine/
   FBCircusAIManager.swift           Funtime Freddy, Funtime Foxy, Ballora, Helpy
   FBNightmareAIManager.swift        Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne
   FBWitheredAIManager.swift         Toy Chica + cupcake, Withered Freddy/Bonnie, Shadow Freddy, RWQ
+  FBScheduleObjectiveManager.swift  Toy Freddy, Circus Baby/Bidybabs, Malhare
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -597,9 +622,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   The FNAF-2 office group (8, 10, 11, 17, 18), the Nightmare group (21–24) and the
-   Music Maniac/Carnie rhythm minigame are done; keep working through the
-   remaining ~102 IDs, prioritising IDs that appear in `FBNightSchedule`.
+   Toy Freddy (6), Circus Baby (26) and Malhare (37) join the previously ported
+   groups; keep working through the remaining ~99 IDs, prioritising IDs that
+   appear in `FBNightSchedule` (e.g. 25, 38, 39, 40-42, 46).
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

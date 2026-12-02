@@ -73,7 +73,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 22 IDs (8, 10, 11, 17, 18, 21, 22, 23, 24, 27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`/`edf49912f1`/`36f6673a8f`; Helpy (30) is timing-only; ~102 entries remain |
+| Remaining animatronic behaviors | Active | 25 IDs (6, 8, 10, 11, 17, 18, 21, 22, 23, 24, 26, 27, 28, 29, 34, 35, 36, 37, 43, 44, 45, 48, 56, 58, 71) ported across manager batches; Helpy (30) is timing-only; ~99 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 
@@ -144,8 +144,8 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 ## Next batch
 
 1. Port the next remaining animatronic group from the data table using
-   `FBNightSchedule` and `character_active`. The Nightmare group (21–24) is
-   done; continue with the remaining IDs that have story-night schedules.
+   `FBNightSchedule` and `character_active`. Toy Freddy (6), Circus Baby (26) and
+   Malhare (37) are now ported; continue with remaining schedule IDs (e.g. 25, 38, 39, 40-42, 46).
 2. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.
 3. Refine boss minigame fidelity against the GML routes (assets, scoring,
