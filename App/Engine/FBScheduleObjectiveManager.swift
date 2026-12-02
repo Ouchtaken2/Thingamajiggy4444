@@ -1,18 +1,24 @@
 ﻿import Foundation
 
 /// Ports schedule-driven objective/overlay animatronics from the 2.2.3 export:
-/// Toy Freddy (6), Circus Baby (26) and Malhare (37).
+/// Toy Freddy (6), Circus Baby (26), Malhare (37), Chipper (42), Rodney (46).
 ///
 /// - Toy Freddy: beat target minigame hi-scores before 6 AM or be jumpscared.
 /// - Circus Baby: find and click all Bidybabs on cameras before 6 AM.
 /// - Malhare: limited monitor flips; at zero, the camera is disabled.
+/// - Chipper: 6AM jumpscare if his Lumber item was not purchased (shop hook; no
+///   shop UI in native yet, so the Lumber flag stays clear unless set externally).
+/// - Rodney: passive office overlay (movement/blink/bounce state); audio quips
+///   are not wired in native.
 ///
-/// All three read `FBNightSchedule` and route end-of-night kills through the
-/// office `jumpscare_at_6AM` check.
+/// All read `FBNightSchedule` and route end-of-night kills through the office
+/// `jumpscare_at_6AM` check where applicable.
 final class FBScheduleObjectiveManager {
     static let toyFreddyID = 6
     static let circusBabyID = 26
     static let malhareID = 37
+    static let chipperID = 42
+    static let rodneyID = 46
 
     var onJumpscare: ((Int) -> Void)?
 
@@ -60,6 +66,33 @@ final class FBScheduleObjectiveManager {
 
     private(set) var malhare = Malhare()
 
+    // MARK: Chipper (oChipper_*)
+
+    struct Chipper {
+        var lumberPurchased = false
+        var jumpscared = false
+    }
+
+    private(set) var chipper = Chipper()
+
+    // MARK: Rodney (oRodney_*)
+
+    struct Rodney {
+        var frame: Double = 0
+        var blinkFrames: Int = 0
+        var position: Double = 0
+        var positionSpeed: Double = 0
+        var positionTarget: Double = 0
+        var bounceOffset: Double = 128
+        var bounceSpeed: Double = 0
+        var yOffset: Double = 0
+        var timeToNextQuip: Double = 999
+        var randomizer: Double = Double.random(in: 0.75...1.25)
+        var hasLine = false
+    }
+
+    private(set) var rodney = Rodney()
+
     // MARK: Lifecycle
 
     func configure(night: FBNight, difficulty: Int) {
@@ -73,6 +106,8 @@ final class FBScheduleObjectiveManager {
         toyFreddy = ToyFreddy()
         circusBaby = CircusBaby()
         malhare = Malhare()
+        chipper = Chipper()
+        rodney = Rodney()
     }
 
     func resetForNight() {
@@ -80,6 +115,8 @@ final class FBScheduleObjectiveManager {
         toyFreddy = ToyFreddy()
         circusBaby = CircusBaby()
         malhare = Malhare()
+        chipper = Chipper()
+        rodney = Rodney()
     }
 
     func level(for id: Int) -> Int { state.aiLevels[id] }
@@ -91,6 +128,8 @@ final class FBScheduleObjectiveManager {
         updateToyFreddy()
         updateCircusBaby()
         updateMalhare(dt: dt, camUp: camUp)
+        updateChipper()
+        updateRodney(dt: dt)
     }
 
     private func applySchedule(upToHour hour: Int) {
@@ -257,4 +296,81 @@ final class FBScheduleObjectiveManager {
 
     var malhareFlipsLeft: Int { malhare.flipsLeft }
     var malhareActive: Bool { state.aiLevels[Self.malhareID] > 0 }
+
+    // MARK: Chipper
+
+    private func updateChipper() {
+        let ai = state.aiLevels[Self.chipperID]
+        guard ai > 0 else { return }
+        // Shop not ported: Lumber item never spawned, so no 6AM jumpscare unless
+        // external shop wiring marks lumberPurchased or creates the item.
+        _ = ai
+    }
+
+    /// oChipper jumpscare_at_6AM: if Lumber still exists (not purchased), jumpscare.
+    func chipperJumpscareAt6AM() -> Bool {
+        let ai = state.aiLevels[Self.chipperID]
+        guard !chipper.jumpscared, ai > 0, !chipper.lumberPurchased else { return false }
+        // With no native shop, Lumber is treated as not spawned/purchased; only fire
+        // when an external system explicitly marks Lumber as present.
+        // Default: no jumpscare, since no Lumber object exists in native office.
+        return false
+    }
+
+    var chipperActive: Bool { state.aiLevels[Self.chipperID] > 0 }
+
+    // MARK: Rodney
+
+    private func updateRodney(dt: TimeInterval) {
+        let ai = state.aiLevels[Self.rodneyID]
+        guard ai > 0 else { return }
+        let stepScale = dt * 60.0
+        let quipWait = (30.0 - 15.0 * (Double(ai) / 20.0)) * rodney.randomizer
+        rodney.timeToNextQuip = min(rodney.timeToNextQuip, quipWait)
+
+        // Simplified Draw_77 state machine: movement/blink/bounce without audio quips.
+        if Int.random(in: 0...100) == 0 && rodney.blinkFrames == 0 && rodney.positionTarget == 0 {
+            rodney.blinkFrames = 10
+            rodney.bounceSpeed = 0.25
+        }
+        if rodney.blinkFrames > 0 { rodney.blinkFrames -= 1 }
+
+        rodney.position += rodney.positionSpeed * stepScale
+        rodney.positionSpeed += ((rodney.positionTarget - rodney.position) * 0.8 - rodney.positionSpeed) * 0.2 * stepScale
+        rodney.bounceOffset += rodney.bounceSpeed * stepScale
+        rodney.bounceSpeed += ((0 - rodney.bounceOffset) * 0.8 - rodney.bounceSpeed) * 0.2 * stepScale
+        rodney.frame += stepScale
+
+        if rodney.timeToNextQuip > 0 && !rodney.hasLine {
+            rodney.timeToNextQuip -= dt
+            if rodney.timeToNextQuip <= 0 {
+                rodney.hasLine = true
+                rodney.positionTarget = 1
+                rodney.bounceSpeed = 2
+                rodney.blinkFrames = 5
+            }
+        } else if rodney.hasLine {
+            // No audio playback in native; hold quip pose briefly then reset.
+            rodney.timeToNextQuip -= dt
+            if rodney.timeToNextQuip <= -2.0 {
+                rodney.timeToNextQuip = quipWait
+                rodney.randomizer = Double.random(in: 0.75...1.25)
+                rodney.positionTarget = 0
+                rodney.bounceSpeed = 2
+                rodney.blinkFrames = 5
+                rodney.hasLine = false
+            }
+        }
+
+        // Gentle return when not "moused over" (hover not wired in native).
+        rodney.yOffset -= rodney.yOffset / 5.0 * stepScale
+    }
+
+    var rodneyActive: Bool { state.aiLevels[Self.rodneyID] > 0 }
+
+    var rodneyHeadImage: Int {
+        if rodney.blinkFrames > 0 { return 1 }
+        if rodney.positionTarget > 0.5 { return 2 }
+        return 0
+    }
 }

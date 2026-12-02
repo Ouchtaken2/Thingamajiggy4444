@@ -228,8 +228,10 @@ final class FBOfficeScene: FBScene {
 
         let hour = min(5, Int(timer / 60))
         if !nightEnded && !bossCompleted && timer >= nightLength {
-            // GML jumpscare_at_6AM: Toy Freddy / Circus Baby win-prevent checks.
-            if !boss.isBossNight && (objective.toyFreddyJumpscareAt6AM() || objective.circusBabyJumpscareAt6AM()) {
+            // GML jumpscare_at_6AM: Toy Freddy / Circus Baby / Chipper win-prevent checks.
+            if !boss.isBossNight && (objective.toyFreddyJumpscareAt6AM()
+                || objective.circusBabyJumpscareAt6AM()
+                || objective.chipperJumpscareAt6AM()) {
                 return
             }
             nightEnded = true
@@ -374,6 +376,7 @@ final class FBOfficeScene: FBScene {
 
             drawVentEyes(surface: surface, context: context)
             drawWitheredFrontLayer(surface: surface, context: context)
+            drawRodneyLayer(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
@@ -723,6 +726,29 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawRodneyLayer(surface: CGRect, context: CGContext) {
+        guard objective.rodneyActive else { return }
+        let r = objective.rodney
+        let bodyX = 642.0
+        let bodyY = 360.0 + sin((r.frame + 30) * .pi / 180) * 2 + r.bounceOffset + r.yOffset
+        let bodyAngle = 0.0
+        let neckX = bodyX + (-22.0) * cos(bodyAngle * .pi / 180) - (-12.0) * sin(bodyAngle * .pi / 180)
+        let neckY = bodyY + (-22.0) * sin(bodyAngle * .pi / 180) + (-12.0) * cos(bodyAngle * .pi / 180)
+        let neckAngle = (sin(r.frame * .pi / 180) * 5 + 8) * (1 - r.position) + (sin(r.frame * .pi / 180) * 3) * r.position + r.bounceOffset
+        let headX = neckX + (-46.0) * cos(neckAngle * .pi / 180) - (-53.0) * sin(neckAngle * .pi / 180)
+        let headY = neckY + (-46.0) * sin(neckAngle * .pi / 180) + (-53.0) * cos(neckAngle * .pi / 180)
+        let headSize = 1.0 + (r.bounceOffset / 20.0)
+
+        func drawPart(_ set: String, index: Int, x: Double, y: Double, w: Double, h: Double) {
+            let rect = CGRect(x: x - w / 2, y: y - h / 2, width: w, height: h)
+            image(set, index: index, at: rect, surface: surface, context: context)
+        }
+        drawPart("rodneyBody", index: 0, x: bodyX, y: bodyY, w: 90, h: 90)
+        drawPart("rodneyNeck", index: 0, x: neckX, y: neckY, w: 60, h: 60)
+        let hs = max(0.4, headSize)
+        drawPart("rodneyHead", index: objective.rodneyHeadImage, x: headX, y: headY, w: 70 / hs, h: 70 * hs)
     }
 
     private func drawCircusLayer(surface: CGRect, context: CGContext) {
