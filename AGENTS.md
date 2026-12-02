@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b335fcd7e9` (Hallway/door pressure AI - Big Top, Ralph)
+- Last code commit built: `b5cb43a302` (Screen overlay threats AI - White Tiger, Doofas, Endoplush)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46809794350`
+- Successful workflow run: `46811035609`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46809794350/artifacts/15570860503`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46811035609/artifacts/15571590902`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,501,170` bytes (unsigned).
+- Local IPA size: `3,508,725` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 43/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -66,7 +66,7 @@ At handoff:
 - **Endoplush (90)**: cursor-chasing overlay; contact drains power with burnout/cooldown
   timing. Uses last pointer position.
 
-Build: pending (this batch).
+Build result: run `46811035609` on commit `b5cb43a302` **succeeded**; IPA `3,508,725` bytes unsigned.
 
 ### Latest code batch (Hallway/door pressure - Big Top, Ralph)
 
