@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `fc6be9d513` (Hallway/cam threat AI - The Reagent (84) with simplified WetFloorBot)
+- Last code commit built: `0ff8de2ac7` (Doorway puppet threat AI - Captain Cobalt (76) simplified puppets + flashlight)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46992545079`
+- Successful workflow run: `46994984792`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46992545079/artifacts/15666645068`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46994984792/artifacts/15664974258`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,520,733` bytes (unsigned).
+- Local IPA size: `3,525,757` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 48/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -64,7 +64,7 @@ At handoff:
   down, aimed) stuns/flashes puppets; unblocked kill timer reaching zero -> jumpscare.
   No 3D rig, no audio, no secret puppet variants.
 
-Build: pending (this batch).
+Build result: run `46994984792` on commit `0ff8de2ac7` **succeeded**; IPA `3,525,757` bytes unsigned.
 
 ### Latest code batch (Hallway/cam threat - The Reagent)
 
