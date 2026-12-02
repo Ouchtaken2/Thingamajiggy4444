@@ -32,6 +32,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-02 | `7b0213e343` | `46789406118` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
 | 2026-12-02 | `7b0213e343` | `46789524896` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
 | 2026-12-02 | `7b0213e343` | `46789663643` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
+| 2026-12-02 | `f789b6c0c1` | `46791755010` | failure | **Custom/Endless night scaling** — GML nightSpeedup/nightLength/entry/progression; first dispatch, likely macOS runner capacity | — | — |
 
 ## Not dispatched
 
