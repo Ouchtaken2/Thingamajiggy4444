@@ -99,7 +99,7 @@ milestone continues with the remaining animatronic behaviors and audio.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Freddy / Golden Fazsweep board | Done | GML semantics ported |
-| Cupcake Clicker | Active | Visual slice exists; finish rules |
+| Cupcake Clicker | Done | GML rules ported: score, meter, token grant, rising cupcake, high scores |
 | Music Maniac | Active | Visual slice exists; finish rules |
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
 | Remaining minigame gameplay | Pending | Registry is already ported |

@@ -79,7 +79,7 @@ Implemented layers:
 | Save/load, settings, input bindings | Ported from `SaveData.gml` / `ControlsScript.gml` |
 | Minigame registry | Ported from `MinigameData.gml` |
 | Freddy / Golden Fazsweep board logic | Ported from GML semantics |
-| Cupcake Clicker, Music Maniac | Visual slices |
+| Cupcake Clicker, Music Maniac | Minigame logics ported from GML semantics |
 | Office loop (doors, monitor, power, temperature, clock) | `FBOfficeScene` |
 | Camera feeds/radar/navigation | 8 feeds from `sCameraViews` |
 | Persistent diagnostic log + in-game viewer | Added — ⚙ → Error Log |

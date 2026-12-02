@@ -26,6 +26,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-01 | `4e4af8a055` | `46741404619` | success | Funtime/Ballora/Helpy AI — Funtime Freddy, Funtime Foxy, Ballora, Helpy timing | [15538371583](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583) | 2,994,479 |
 | 2026-12-01 | `edf49912f1` | `46781824495` | success | Nightmare AI — Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne | [15556238401](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46781824495/artifacts/15556238401) | 3,290,661 |
 | 2026-12-01 | `36f6673a8f` | `46787527481` | success | FNAF-2 office AI — Toy Chica + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC | [15558794748](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46787527481/artifacts/15558794748) | 3,464,655 |
+| 2026-12-02 | `xxxxx` | `xxxxx` | pending | **Cupcake Clicker minigame** — GML rules ported (score, meter, token grant, rising cupcake) | — | — |
 
 ## Not dispatched
 
