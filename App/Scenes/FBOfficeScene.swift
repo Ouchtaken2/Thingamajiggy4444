@@ -32,6 +32,8 @@ final class FBOfficeScene: FBScene {
     private let extraWindow = FBExtraWindowManager()
     /// Hallway/door pressure: Big Top, Ralph.
     private let hallway = FBHallwayManager()
+    /// Screen overlays: White Tiger, Doofas, Endoplush.
+    private let overlays = FBOverlayThreatManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -180,6 +182,7 @@ final class FBOfficeScene: FBScene {
     extraWindow.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     hallway.configure(night: state.night, difficulty: state.difficulty)
     hallway.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
+    overlays.configure(night: state.night, difficulty: state.difficulty)
     }
 
     // MARK: FBScene
@@ -362,6 +365,7 @@ final class FBOfficeScene: FBScene {
             )
             extraWindow.update(dt: dt, hour: hour)
             hallway.update(dt: dt, hour: hour, camUp: state.camUp, cam: state.cam)
+            overlays.update(dt: dt, hour: hour, pointer: lastPointer)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1504,6 +1508,8 @@ final class FBOfficeScene: FBScene {
                  size: 9, color: .orange, surface: surface, context: context)
         }
 
+        drawOverlayThreats(surface: surface, context: context)
+
         if messageTime > 0 {
             text(message, at: CGPoint(x: 178, y: 334), size: 12,
                  color: UIColor(red: 1, green: 0.85, blue: 0.3, alpha: 1),
@@ -1514,6 +1520,44 @@ final class FBOfficeScene: FBScene {
             text("6 AM - SURVIVED", at: CGPoint(x: 206, y: 178), size: 22,
                  color: UIColor(red: 0.4, green: 0.9, blue: 0.5, alpha: 1),
                  surface: surface, context: context)
+        }
+    }
+
+    private func drawOverlayThreats(surface: CGRect, context: CGContext) {
+        if overlays.whiteTigerVisible {
+            let wt = overlays.whiteTiger
+            let a = wt.headOffset
+            let headY = 20 + (1 - a) * (-90)
+            let headRect = CGRect(x: 20, y: headY, width: 60, height: 60)
+            FBRenderer.fill(UIColor(white: 0.9, alpha: 0.85),
+                            rect: viewRect(headRect, surface: surface), context: context)
+            text("WT", at: CGPoint(x: 38, y: headY + 22), size: 12, color: .black, surface: surface, context: context)
+            if wt.limbOffset > 0.1 {
+                let l = wt.limbOffset
+                FBRenderer.fill(UIColor(white: 0.85, alpha: 0.7),
+                                rect: viewRect(CGRect(x: -40 + 80*l, y: 300, width: 60, height: 30), surface: surface), context: context)
+                FBRenderer.fill(UIColor(white: 0.85, alpha: 0.7),
+                                rect: viewRect(CGRect(x: 620 - 80*l, y: 300, width: 60, height: 30), surface: surface), context: context)
+            }
+        }
+        if overlays.doofasVisible {
+            let d = overlays.doofas
+            let dr = CGRect(x: d.x - 16, y: d.y - 16, width: 32, height: 32)
+            FBRenderer.fill(UIColor(red: 1.0, green: 0.8, blue: 0.2, alpha: 0.9),
+                            rect: viewRect(dr, surface: surface), context: context)
+            text("D", at: CGPoint(x: d.x - 4, y: d.y - 8), size: 12, color: .black, surface: surface, context: context)
+            for p in d.pickups {
+                let pr = CGRect(x: p.x - 8, y: p.y - 8, width: 16, height: 16)
+                let color = p.isCoin ? UIColor.yellow : UIColor(red: 0.4, green: 0.9, blue: 1.0, alpha: 0.95)
+                FBRenderer.fill(color, rect: viewRect(pr, surface: surface), context: context)
+            }
+        }
+        if overlays.endoplushVisible {
+            let e = overlays.endoplush
+            let er = CGRect(x: e.x - 14, y: e.y - 14, width: 28, height: 28)
+            FBRenderer.fill(UIColor(red: 0.8, green: 0.2, blue: 0.2, alpha: 0.9),
+                            rect: viewRect(er, surface: surface), context: context)
+            text("E", at: CGPoint(x: e.x - 4, y: e.y - 8), size: 12, color: .white, surface: surface, context: context)
         }
     }
 }
