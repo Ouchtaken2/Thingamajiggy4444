@@ -153,6 +153,25 @@ $sets = @(
   @{ Prefix = "sNightmarionneTorso_";      Dest = "Sprites\Animatronics\sNightmarionneTorso";      Expected = 1 },
   @{ Prefix = "sNightmarionneArm_";        Dest = "Sprites\Animatronics\sNightmarionneArm";        Expected = 4 },
   @{ Prefix = "sJumpscare_Nightmarionne_"; Dest = "Sprites\Animatronics\sJumpscare_Nightmarionne"; Expected = 3 },
+  # FNAF-2 office group: Toy Chica + cupcake, Withered Freddy, Withered Bonnie,
+  # Shadow Freddy and RWQFSFASXC.
+  @{ Prefix = "sCupcake_";                 Dest = "Sprites\Animatronics\sCupcake";                 Expected = 3 },
+  @{ Prefix = "sWitheredFreddy_Head_";     Dest = "Sprites\Animatronics\sWitheredFreddy_Head";     Expected = 1 },
+  @{ Prefix = "sWitheredFreddy_Jaw_";      Dest = "Sprites\Animatronics\sWitheredFreddy_Jaw";      Expected = 1 },
+  @{ Prefix = "sWitheredFreddy_Torso_";    Dest = "Sprites\Animatronics\sWitheredFreddy_Torso";    Expected = 1 },
+  @{ Prefix = "sWitheredFreddy_ArmFront_"; Dest = "Sprites\Animatronics\sWitheredFreddy_ArmFront"; Expected = 1 },
+  @{ Prefix = "sWitheredFreddy_ArmBack_";  Dest = "Sprites\Animatronics\sWitheredFreddy_ArmBack";  Expected = 1 },
+  @{ Prefix = "sWitheredBonnieHead_";      Dest = "Sprites\Animatronics\sWitheredBonnieHead";      Expected = 1 },
+  @{ Prefix = "sWitheredBonnieTorso_";     Dest = "Sprites\Animatronics\sWitheredBonnieTorso";     Expected = 1 },
+  @{ Prefix = "sWitheredBonnieLegs_";      Dest = "Sprites\Animatronics\sWitheredBonnieLegs";      Expected = 1 },
+  @{ Prefix = "sWitheredBonnieArm_";       Dest = "Sprites\Animatronics\sWitheredBonnieArm";       Expected = 1 },
+  @{ Prefix = "sWitheredBonnieWires_";     Dest = "Sprites\Animatronics\sWitheredBonnieWires";     Expected = 1 },
+  @{ Prefix = "sShadowFreddy_";            Dest = "Sprites\Animatronics\sShadowFreddy";            Expected = 1 },
+  @{ Prefix = "sRWQOffice_";               Dest = "Sprites\Animatronics\sRWQOffice";               Expected = 2 },
+  @{ Prefix = "sJumpscare_ToyChica_";      Dest = "Sprites\Animatronics\sJumpscare_ToyChica";      Expected = 3 },
+  @{ Prefix = "sJumpscare_WitheredFreddy_";Dest = "Sprites\Animatronics\sJumpscare_WitheredFreddy";Expected = 3 },
+  @{ Prefix = "sJumpscare_WitheredBonnie_";Dest = "Sprites\Animatronics\sJumpscare_WitheredBonnie";Expected = 3 },
+  @{ Prefix = "sJumpscare_RWQFSFASXC_";    Dest = "Sprites\Animatronics\sJumpscare_RWQFSFASXC";    Expected = 3 },
     @{ Prefix = "sMusicManHead_";           Dest = "Sprites\Animatronics\sMusicManHead";           Expected = 1 }
 )
 
@@ -332,6 +351,23 @@ $aliases = @{
     "nightmarionneBody" = "sNightmarionneTorso"
     "nightmarionneArm"  = "sNightmarionneArm"
     "jumpNightmarionne" = "sJumpscare_Nightmarionne"
+    "officeCupcake"     = "sCupcake"
+    "witheredFreddyHead"     = "sWitheredFreddy_Head"
+    "witheredFreddyJaw"      = "sWitheredFreddy_Jaw"
+    "witheredFreddyTorso"    = "sWitheredFreddy_Torso"
+    "witheredFreddyArmFront" = "sWitheredFreddy_ArmFront"
+    "witheredFreddyArmBack"  = "sWitheredFreddy_ArmBack"
+    "witheredBonnieHead"     = "sWitheredBonnieHead"
+    "witheredBonnieTorso"    = "sWitheredBonnieTorso"
+    "witheredBonnieLegs"     = "sWitheredBonnieLegs"
+    "witheredBonnieArm"      = "sWitheredBonnieArm"
+    "witheredBonnieWires"    = "sWitheredBonnieWires"
+    "shadowFreddy"      = "sShadowFreddy"
+    "rwqOffice"         = "sRWQOffice"
+    "jumpToyChica"      = "sJumpscare_ToyChica"
+    "jumpWitheredFreddy" = "sJumpscare_WitheredFreddy"
+    "jumpWitheredBonnie" = "sJumpscare_WitheredBonnie"
+    "jumpRWQ"           = "sJumpscare_RWQFSFASXC"
 }
 $resolved = @{}
 foreach ($alias in $aliases.Keys) {

@@ -33,6 +33,24 @@ enum FBRenderer {
         context.restoreGState()
     }
 
+    /// Draw with alpha and an optional horizontal mirror. The Withered Freddy
+    /// parts use the GML `image_xscale = Direction` trick.
+    static func draw(_ image: UIImage, in rect: CGRect, alpha: CGFloat,
+                     flippedHorizontally: Bool, context: CGContext) {
+        guard flippedHorizontally else {
+            draw(image, in: rect, alpha: alpha, context: context)
+            return
+        }
+        context.saveGState()
+        context.setAlpha(max(0, min(1, alpha)))
+        context.interpolationQuality = .none
+        context.translateBy(x: rect.midX, y: 0)
+        context.scaleBy(x: -1, y: 1)
+        context.translateBy(x: -rect.midX, y: 0)
+        image.draw(in: rect.integral)
+        context.restoreGState()
+    }
+
     /// Converts a touch in view coordinates back into the scene's logical
     /// surface so hit testing stays correct at any screen size.
     static func logicalPoint(_ point: CGPoint, logical: CGSize, in bounds: CGRect) -> CGPoint {

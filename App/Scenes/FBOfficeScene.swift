@@ -19,6 +19,9 @@ final class FBOfficeScene: FBScene {
     private let windowThreats = FBWindowThreatManager()
     private let circus = FBCircusAIManager()
     private let nightmares = FBNightmareAIManager()
+    /// FNAF-2 office group: Toy Chica, Withered Freddy, Withered Bonnie,
+    /// Shadow Freddy and RWQFSFASXC.
+    private let withered = FBWitheredAIManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -149,6 +152,10 @@ final class FBOfficeScene: FBScene {
     nightmares.configure(night: state.night, difficulty: state.difficulty)
     nightmares.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     nightmares.onPlushtrapScare = { [weak self] in self?.say("Plushtrap scared") }
+    withered.configure(night: state.night, difficulty: state.difficulty)
+    withered.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    // oWitheredBonnie calls disable_camera(1/30) every Attack frame.
+    withered.onCameraBlocked = { [weak self] in self?.forceMonitorDown() }
     }
 
     // MARK: FBScene
@@ -286,6 +293,19 @@ final class FBOfficeScene: FBScene {
                 doors: state.doors,
                 turnedAround: state.turnedAround
             )
+            withered.update(
+                dt: dt,
+                hour: hour,
+                camUp: state.camUp,
+                flashlight: flashlight,
+                flashX: state.flashlightAimX,
+                maskDown: maskDown,
+                doors: state.doors,
+                turnedAround: state.turnedAround,
+                nightmarionneSide: nightmares.level(for: FBNightmareAIManager.nightmarionneID) > 0
+                    ? nightmares.nightmarionne.side : nil,
+                mrHippoInOffice: vents.actors[32]?.mode == "Office"
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -319,6 +339,7 @@ final class FBOfficeScene: FBScene {
             let fanIndex = (tick / 6) % 3
             image("officeFan", index: fanIndex, at: zones[.fan]!, surface: surface, context: context)
             drawWindowView(surface: surface, context: context)
+            drawWitheredBackLayer(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -331,6 +352,7 @@ final class FBOfficeScene: FBScene {
             }
 
             drawVentEyes(surface: surface, context: context)
+            drawWitheredFrontLayer(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
@@ -349,8 +371,11 @@ final class FBOfficeScene: FBScene {
 
         if maskDown {
             FBRenderer.fill(UIColor.black.withAlphaComponent(0.72), rect: surface, context: context)
-        } else if state.power <= 0 {
-            FBRenderer.fill(UIColor.black.withAlphaComponent(0.42 * (1 - brightness)),
+        } else if state.power <= 0 || withered.shadowLightOverride != nil {
+            // oShadowFreddy drives global.Brightness while its power-out
+            // illusion runs; otherwise the power-out ramp below owns it.
+            let effective = withered.shadowLightOverride ?? brightness
+            FBRenderer.fill(UIColor.black.withAlphaComponent(0.42 * (1 - effective)),
                             rect: surface, context: context)
         }
 
@@ -422,6 +447,11 @@ final class FBOfficeScene: FBScene {
             }
             if windowThreats.clickMrHugs(at: p, in: viewport) {
                 say("Mr Hugs hit")
+                return
+            }
+            // oCupcake_Step_0: click the cupcake while the office is visible.
+            if !state.camUp, withered.clickCupcake(at: p) {
+                say("Cupcake kicked")
                 return
             }
             if state.camUp && circus.clickBallora(gmlCam: state.cam + 1) {
@@ -687,6 +717,59 @@ final class FBOfficeScene: FBScene {
         if windowThreats.mrHugsHitRect != .zero {
             FBRenderer.fill(UIColor(red: 0.8, green: 0.2, blue: 0.9, alpha: 0.35),
                             rect: viewRect(rect, surface: surface), context: context)
+        }
+    }
+
+    /// oWitheredFreddy draws on the "Behind_Wall" layer and oShadowFreddy
+    /// paints its silhouette in front of the wall. Both go under the doors.
+    private func drawWitheredBackLayer(surface: CGRect, context: CGContext) {
+        draw(parts: withered.freddyParts, surface: surface, context: context)
+
+        if withered.shadowVisible {
+            FBRenderer.draw(
+                FBAssets.shared.frame(set: "shadowFreddy", index: 0),
+                in: viewRect(withered.shadowRect, surface: surface),
+                alpha: withered.shadowAlpha,
+                context: context
+            )
+        }
+    }
+
+    /// oCupcake, oWitheredBonnie and oRWQFSFASXC all draw in front of the wall.
+    private func drawWitheredFrontLayer(surface: CGRect, context: CGContext) {
+        if withered.cupcakeVisible {
+            FBRenderer.draw(
+                FBAssets.shared.frame(set: "officeCupcake",
+                                      index: withered.cupcakeSpriteIndex),
+                in: viewRect(withered.cupcakeRect, surface: surface),
+                alpha: withered.cupcakeAlpha,
+                context: context
+            )
+        }
+
+        draw(parts: withered.bonnieParts, surface: surface, context: context)
+
+        if withered.rwqVisible {
+            FBRenderer.draw(
+                FBAssets.shared.frame(set: "rwqOffice", index: withered.rwqSpriteIndex),
+                in: viewRect(withered.rwqRect, surface: surface),
+                alpha: withered.rwqAlpha,
+                context: context
+            )
+        }
+    }
+
+    private func draw(parts: [FBWitheredAIManager.Part], surface: CGRect,
+                      context: CGContext) {
+        let assets = FBAssets.shared
+        for part in parts {
+            FBRenderer.draw(
+                assets.frame(set: part.set, index: 0),
+                in: viewRect(part.rect, surface: surface),
+                alpha: part.alpha,
+                flippedHorizontally: part.flipped,
+                context: context
+            )
         }
     }
 
@@ -1023,7 +1106,11 @@ final class FBOfficeScene: FBScene {
     private func jumpscareSet(_ id: Int) -> String {
         switch id {
         case 5: return "jumpEndo"
+        case 8: return "jumpToyChica"
         case 9: return "jumpMangle"
+        case 10: return "jumpWitheredFreddy"
+        case 11: return "jumpWitheredBonnie"
+        case 18: return "jumpRWQ"
         case 13: return "jumpWitheredFoxy"
         case 16: return "jumpMarionette"
         case 19: return "jumpPhantoms"
