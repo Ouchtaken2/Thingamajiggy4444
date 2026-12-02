@@ -49,10 +49,24 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,483,144` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 31/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 36/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Popup threats - Dreadbear, LolzHax)
+
+`FBPopupThreatManager` ports two schedule-driven popup/window threats (2.2.3 GML
+`oDreadbear_*`, `oLolzHax_*`), simplified for native:
+
+- **Dreadbear (38)**: window-occupant state machine; when active, shows desired candy
+  (left/right) and two candy bowls. Correct bowl clears the encounter; wrong bowl or
+  patience timeout triggers jumpscare. Full IK arm rig is not rendered (simplified overlay).
+- **LolzHax (39)**: delayed summon popup with 3 random inactive-character choices and
+  10s auto-pick fallback; selection activates the chosen ID at LolzHax AI level. AI 21
+  challenge path simplified to periodic summons.
+
+Build: pending (this batch).
 
 ### Latest code batch (Special threats - Lolbit, Nightmare Mangle, Yenndo, Bonnet)
 
@@ -169,7 +183,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~93 animatronics | Data-table only; behavior pending |
+| Other ~88 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -177,6 +191,7 @@ Implemented layers:
 | Nightmare AI (21, 22, 23, 24) | Done — `FBNightmareAIManager` in `edf49912f1` |
 | FNAF-2 office AI (8, 10, 11, 17, 18) | Done — `FBWitheredAIManager` in `36f6673a8f` |
 | Schedule objective AI (6, 26, 37) | Done — `FBScheduleObjectiveManager` Toy Freddy, Circus Baby/Bidybabs, Malhare |
+| Popup threats (38, 39) | Done — `FBPopupThreatManager` Dreadbear, LolzHax (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -216,6 +231,7 @@ App/Engine/
   FBWitheredAIManager.swift         Toy Chica + cupcake, Withered Freddy/Bonnie, Shadow Freddy, RWQ
   FBScheduleObjectiveManager.swift  Toy Freddy, Circus Baby/Bidybabs, Malhare, Chipper, Rodney
   FBSpecialThreatManager.swift      Lolbit, Nightmare Mangle, Yenndo, Bonnet
+  FBPopupThreatManager.swift        Dreadbear, LolzHax
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -656,9 +672,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Lolbit (25), Nightmare Mangle (49), Yenndo (54), Bonnet (55) added; keep working
-   through the remaining ~93 IDs, prioritising IDs that appear in `FBNightSchedule`
-   (e.g. 38, 39, 40, 41, 50).
+   Dreadbear (38, simplified window candy mechanic) and LolzHax (39, simplified summon menu)
+   added; remaining schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible
+   remaining IDs, prioritising schedule-linked or self-contained office/camera mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

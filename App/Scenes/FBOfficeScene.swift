@@ -26,6 +26,8 @@ final class FBOfficeScene: FBScene {
     private let objective = FBScheduleObjectiveManager()
     /// Special threats: Lolbit, Nightmare Mangle, Yenndo, Bonnet.
     private let special = FBSpecialThreatManager()
+    /// Popup/window threats: Dreadbear, LolzHax.
+    private let popup = FBPopupThreatManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -168,6 +170,8 @@ final class FBOfficeScene: FBScene {
     special.onDisableAudioLure = { [weak self] _, slot in
         if slot == 1 { self?.state.audioLureAlt = (0, -1) } else { self?.state.audioLure = (0, -1) }
     }
+    popup.configure(night: state.night, difficulty: state.difficulty)
+    popup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -343,6 +347,11 @@ final class FBOfficeScene: FBScene {
                 camUp: state.camUp,
                 turnedAround: state.turnedAround
             )
+            popup.update(
+                dt: dt,
+                hour: hour,
+                windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBPopupThreatManager.dreadbearID
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -392,6 +401,7 @@ final class FBOfficeScene: FBScene {
             drawWitheredFrontLayer(surface: surface, context: context)
             drawRodneyLayer(surface: surface, context: context)
             drawSpecialThreatLayer(surface: surface, context: context)
+            drawPopupThreatLayer(surface: surface, context: context)
             drawCameraPuzzleOfficeLayer(surface: surface, context: context)
             drawRemainingOfficeLayer(surface: surface, context: context)
             drawWindowThreatLayer(surface: surface, context: context)
@@ -477,6 +487,22 @@ final class FBOfficeScene: FBScene {
             }
             guard phase == .began else { return }
             lastPointer = p
+            if popup.lolzhaxVisible, popup.clickLolzHax(at: p, in: popup.lolzhaxPanelRect) {
+                say("LolzHax summoned")
+                return
+            }
+            if popup.dreadbearActive, !state.camUp {
+                let leftBowl = CGRect(x: 170, y: 250, width: 70, height: 40)
+                let rightBowl = CGRect(x: 400, y: 250, width: 70, height: 40)
+                if leftBowl.contains(p) {
+                    if popup.clickCandy(side: 0) { say("Dreadbear fed") }
+                    return
+                }
+                if rightBowl.contains(p) {
+                    if popup.clickCandy(side: 1) { say("Dreadbear fed") }
+                    return
+                }
+            }
             if !state.camUp, special.bonnetPointerDown(at: p) {
                 return
             }
@@ -794,6 +820,30 @@ final class FBOfficeScene: FBScene {
         if special.bonnetVisible {
             let r = special.bonnetRect
             image("bonnet", index: 0, at: r, surface: surface, context: context)
+        }
+    }
+
+    private func drawPopupThreatLayer(surface: CGRect, context: CGContext) {
+        if popup.dreadbearActive, !state.camUp {
+            let center = CGRect(x: 260, y: 90, width: 120, height: 140)
+            FBRenderer.fill(UIColor(red: 0.35, green: 0.2, blue: 0.1, alpha: 0.85),
+                            rect: viewRect(center, surface: surface), context: context)
+            text("DREADBEAR", at: CGPoint(x: 286, y: 148), size: 10,
+                 color: UIColor(red: 1.0, green: 0.85, blue: 0.4, alpha: 1),
+                 surface: surface, context: context)
+            if popup.dreadbearBubbleVisible {
+                let want = popup.dreadbearDesiredCandy == 0 ? "LEFT CANDY" : "RIGHT CANDY"
+                text(want, at: CGPoint(x: 282, y: 164), size: 9,
+                     color: .white, surface: surface, context: context)
+            }
+            let leftBowl = CGRect(x: 170, y: 250, width: 70, height: 40)
+            let rightBowl = CGRect(x: 400, y: 250, width: 70, height: 40)
+            FBRenderer.fill(UIColor(red: 0.8, green: 0.2, blue: 0.2, alpha: 0.7),
+                            rect: viewRect(leftBowl, surface: surface), context: context)
+            FBRenderer.fill(UIColor(red: 0.2, green: 0.5, blue: 0.9, alpha: 0.7),
+                            rect: viewRect(rightBowl, surface: surface), context: context)
+            text("CANDY L", at: CGPoint(x: 182, y: 262), size: 8, color: .white, surface: surface, context: context)
+            text("CANDY R", at: CGPoint(x: 412, y: 262), size: 8, color: .white, surface: surface, context: context)
         }
     }
 
@@ -1287,6 +1337,9 @@ final class FBOfficeScene: FBScene {
         case 33: return "jumpLefty"
         case 34: return "jumpMoltenFreddy"
         case 36: return "jumpTwistedWolf"
+        case 38: return "jumpDreadbear"
+        case 49: return "jumpNightmareMangle"
+        case 54: return "jumpYenndo"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
         default: return ai.jumpscareSpriteSet(id)
@@ -1380,6 +1433,27 @@ final class FBOfficeScene: FBScene {
             text("TOOLS OFFLINE", at: CGPoint(x: 440, y: 7), size: 10,
                  color: UIColor(red: 1, green: 0.45, blue: 0.35, alpha: 1),
                  surface: surface, context: context)
+        }
+
+        if popup.lolzhaxVisible {
+            let panel = popup.lolzhaxPanelRect
+            FBRenderer.fill(UIColor(white: 0.08, alpha: 0.94),
+                            rect: viewRect(panel, surface: surface), context: context)
+            FBRenderer.stroke(UIColor(red: 0.4, green: 1.0, blue: 0.5, alpha: 0.9),
+                              rect: viewRect(panel, surface: surface), context: context)
+            text("LOLZHAX - SUMMON AN ANIMATRONIC", at: CGPoint(x: panel.minX + 12, y: panel.minY + 12),
+                 size: 10, color: UIColor(red: 0.5, green: 1.0, blue: 0.6, alpha: 1),
+                 surface: surface, context: context)
+            let list = popup.lolzhaxSummonList
+            for (i, id) in list.enumerated() {
+                let r = CGRect(x: panel.minX + 12 + CGFloat(i) * 52, y: panel.minY + 60, width: 44, height: 44)
+                FBRenderer.fill(UIColor(white: 0.2, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+                text("#\(id)", at: CGPoint(x: r.minX + 8, y: r.minY + 14), size: 10, color: .white,
+                     surface: surface, context: context)
+            }
+            let t = max(0, popup.lolzhaxTimer)
+            text(String(format: "AUTO %.1fs", t), at: CGPoint(x: panel.minX + 12, y: panel.maxY - 24),
+                 size: 9, color: .orange, surface: surface, context: context)
         }
 
         if messageTime > 0 {
