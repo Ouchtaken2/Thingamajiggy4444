@@ -365,7 +365,12 @@ final class FBOfficeScene: FBScene {
             )
             extraWindow.update(dt: dt, hour: hour)
             hallway.update(dt: dt, hour: hour, camUp: state.camUp, cam: state.cam)
-            overlays.update(dt: dt, hour: hour, pointer: lastPointer)
+            let wind = overlays.update(dt: dt, hour: hour, pointer: lastPointer)
+            if wind.x != 0 || wind.y != 0 {
+                lastPointer.x = min(max(0, lastPointer.x + wind.x), 640)
+                lastPointer.y = min(max(0, lastPointer.y + wind.y), 360)
+                state.flashlightAimX = (Double(lastPointer.x) - 320) * 2
+            }
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1524,6 +1529,18 @@ final class FBOfficeScene: FBScene {
     }
 
     private func drawOverlayThreats(surface: CGRect, context: CGContext) {
+        if overlays.frostbearVisible {
+            for s in overlays.frostbearSnowflakes {
+                let r = CGRect(x: s.x - 2, y: s.y - 2, width: 4, height: 4)
+                FBRenderer.fill(UIColor(white: 1.0, alpha: 0.75),
+                                rect: viewRect(r, surface: surface), context: context)
+            }
+            if overlays.frostbearWindDelta != .zero {
+                text("WIND", at: CGPoint(x: 300, y: 34), size: 10,
+                     color: UIColor(red: 0.7, green: 0.9, blue: 1.0, alpha: 0.9),
+                     surface: surface, context: context)
+            }
+        }
         if overlays.whiteTigerVisible {
             let wt = overlays.whiteTiger
             let a = wt.headOffset

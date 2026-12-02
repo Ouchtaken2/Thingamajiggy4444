@@ -2,8 +2,9 @@
 import CoreGraphics
 
 /// Ports small screen-overlay threats from 2.2.3 export:
-/// White Tiger (77), Doofas (79), Endoplush (90).
+/// Freddy Frostbear (65), White Tiger (77), Doofas (79), Endoplush (90).
 final class FBOverlayThreatManager {
+    static let frostbearID = 65
     static let whiteTigerID = 77
     static let doofasID = 79
     static let endoplushID = 90
@@ -12,6 +13,25 @@ final class FBOverlayThreatManager {
     private var nightNumber = 1
     private var difficulty = 1
     private var appliedHour = -1
+
+    // MARK: Freddy Frostbear (65) - oFreddyFrostbear_* (wind/snow overlay)
+    struct FrostbearSnowflake {
+        var x: Double
+        var y: Double
+        var dir: Double
+        var speed: Double
+        var angle: Double
+    }
+    struct Frostbear {
+        var frame: Double = 999
+        var waitTime: Double = 0
+        var direction: Double = 270
+        var pushSpeed: Double = 0
+        var snowflakeFrame: Double = 0.2
+        var snowflakes: [FrostbearSnowflake] = []
+    }
+    private(set) var frostbear = Frostbear()
+    private(set) var frostbearWindDelta: CGPoint = .zero
 
     // MARK: White Tiger (77) - oWhiteTiger_* (visual avoidance overlay)
     struct WhiteTiger {
@@ -69,16 +89,24 @@ final class FBOverlayThreatManager {
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
+        frostbear = Frostbear()
+        frostbearWindDelta = .zero
         whiteTiger = WhiteTiger()
         doofas = Doofas()
         endoplush = Endoplush()
+        let ai = state.aiLevels[Self.frostbearID]
+        if ai > 0 { frostbear.waitTime = lerp(30, 15, Double(ai) / 20.0) * Double.random(in: 0.9...1.1) }
     }
 
-    func update(dt: TimeInterval, hour: Int, pointer: CGPoint) {
+    @discardableResult
+    func update(dt: TimeInterval, hour: Int, pointer: CGPoint) -> CGPoint {
         applySchedule(upToHour: hour)
+        frostbearWindDelta = .zero
+        updateFrostbear(dt: dt)
         updateWhiteTiger(dt: dt)
         updateDoofas(dt: dt, pointer: pointer)
         updateEndoplush(dt: dt, pointer: pointer)
+        return frostbearWindDelta
     }
 
     private func applySchedule(upToHour hour: Int) {
@@ -87,6 +115,86 @@ final class FBOverlayThreatManager {
         for (id, value) in levels { state.aiLevels[id] = max(state.aiLevels[id], value) }
         appliedHour = hour
     }
+
+    // MARK: Freddy Frostbear
+    private func updateFrostbear(dt: TimeInterval) {
+        let ai = state.aiLevels[Self.frostbearID]
+        let step = dt * 60.0
+        let speed = 1.5 + 0.5 * Double(ai) / 20.0
+        let stormDuration = Double(Int(180.0 + 180.0 * Double(ai) / 20.0))
+
+        if ai <= 0 {
+            frostbear.pushSpeed *= pow(0.95, step)
+            frostbear.frame += step
+            updateFrostbearSnowflakes(step: step)
+            return
+        }
+        if frostbear.frame == 999 && frostbear.waitTime == 0 {
+            frostbear.waitTime = (30.0 - 15.0 * Double(ai) / 20.0) * Double.random(in: 0.9...1.1)
+        }
+        if frostbear.waitTime <= 0 {
+            frostbear.frame = -30
+            frostbear.waitTime = (30.0 - 15.0 * Double(ai) / 20.0) * Double.random(in: 0.9...1.1)
+            frostbear.direction = fmod(frostbear.direction + 90.0, 360.0)
+        } else if frostbear.frame >= stormDuration {
+            frostbear.waitTime -= dt
+        }
+
+        if frostbear.frame >= -30 {
+            if frostbear.frame < stormDuration && frostbear.frame > 0 {
+                frostbear.pushSpeed += (speed - frostbear.pushSpeed) / 20.0 * step
+                state.temperature -= dt
+            } else {
+                frostbear.pushSpeed *= pow(0.95, step)
+            }
+
+            let rad = frostbear.direction * .pi / 180.0
+            let dx = cos(rad) * frostbear.pushSpeed * step
+            let dy = -sin(rad) * frostbear.pushSpeed * step
+            frostbearWindDelta = CGPoint(x: dx, y: dy)
+
+            if frostbear.snowflakeFrame <= 0 {
+                let snowSpeed = speed * 640.0 / 360.0
+                var sx = 0.0, sy = 0.0
+                switch Int(frostbear.direction) % 360 {
+                case 0: sx = -16; sy = Double.random(in: 0...360)
+                case 90: sx = Double.random(in: 0...640); sy = 376
+                case 180: sx = 656; sy = Double.random(in: 0...360)
+                default: sx = Double.random(in: 0...640); sy = -16
+                }
+                frostbear.snowflakes.append(FrostbearSnowflake(
+                    x: sx, y: sy, dir: frostbear.direction,
+                    speed: snowSpeed * Double.random(in: 1...2), angle: Double.random(in: 0...360)))
+                frostbear.snowflakeFrame += 0.2
+            }
+            if frostbear.frame < stormDuration {
+                frostbear.snowflakeFrame -= speed / 60.0 * step
+            }
+        }
+
+        frostbear.frame += step
+
+        updateFrostbearSnowflakes(step: step)
+    }
+
+    private func updateFrostbearSnowflakes(step: Double) {
+        for i in frostbear.snowflakes.indices.reversed() {
+            let rad = frostbear.snowflakes[i].dir * .pi / 180.0
+            frostbear.snowflakes[i].x += cos(rad) * frostbear.snowflakes[i].speed * step
+            frostbear.snowflakes[i].y -= sin(rad) * frostbear.snowflakes[i].speed * step
+            frostbear.snowflakes[i].angle += frostbear.snowflakes[i].speed * step
+            let s = frostbear.snowflakes[i]
+            if s.x > 656 || s.x < -16 || s.y > 376 || s.y < -16 {
+                frostbear.snowflakes.remove(at: i)
+            }
+        }
+        if frostbear.snowflakes.count > 120 {
+            frostbear.snowflakes.removeFirst(frostbear.snowflakes.count - 120)
+        }
+    }
+
+    var frostbearVisible: Bool { state.aiLevels[Self.frostbearID] > 0 && (frostbear.frame >= -30 || !frostbear.snowflakes.isEmpty) }
+    var frostbearSnowflakes: [FrostbearSnowflake] { frostbear.snowflakes }
 
     // MARK: White Tiger
     private func updateWhiteTiger(dt: TimeInterval) {

@@ -49,10 +49,22 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,508,725` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 43/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 44/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Overlay threat - Freddy Frostbear)
+
+`FBOverlayThreatManager` now includes Freddy Frostbear (65, 2.2.3 GML
+`oFreddyFrostbear_*`), simplified for native:
+
+- **Freddy Frostbear (65)**: periodic wind storms push the pointer/flashlight aim in a
+  rotating direction and lower office temperature; snowflake particles are drawn as a
+  screen overlay. No jumpscare (GML has none). Cursor push is applied to `lastPointer`
+  and `flashlightAimX` instead of `display_mouse_set`.
+
+Build: pending (this batch).
 
 ### Latest code batch (Screen overlay threats - White Tiger, Doofas, Endoplush)
 
@@ -224,7 +236,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~81 animatronics | Data-table only; behavior pending |
+| Other ~80 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -235,7 +247,7 @@ Implemented layers:
 | Popup threats (38, 39) | Done — `FBPopupThreatManager` Dreadbear, LolzHax (simplified) |
 | Extra window threats (67, 68) | Done — `FBExtraWindowManager` Roxy, Monty (simplified) |
 | Hallway/door pressure (75, 88) | Done — `FBHallwayManager` Big Top, Ralph (simplified) |
-| Screen overlay threats (77, 79, 90) | Done — `FBOverlayThreatManager` White Tiger, Doofas, Endoplush (simplified) |
+| Screen overlay threats (65, 77, 79, 90) | Done — `FBOverlayThreatManager` Freddy Frostbear, White Tiger, Doofas, Endoplush (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -278,7 +290,7 @@ App/Engine/
   FBPopupThreatManager.swift        Dreadbear, LolzHax
   FBExtraWindowManager.swift        Roxy, Monty
   FBHallwayManager.swift            Big Top, Ralph
-  FBOverlayThreatManager.swift      White Tiger, Doofas, Endoplush
+  FBOverlayThreatManager.swift      Freddy Frostbear, White Tiger, Doofas, Endoplush
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -719,9 +731,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   White Tiger (77), Doofas (79), Endoplush (90) added as simplified screen-overlay threats;
-   remaining schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining
-   IDs with clear office/camera/vent/turnaround mechanics.
+   Freddy Frostbear (65) added as a simplified wind/snow cursor-push overlay; remaining
+   schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs
+   with clear office/camera/vent/turnaround mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
