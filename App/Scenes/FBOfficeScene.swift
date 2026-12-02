@@ -34,6 +34,8 @@ final class FBOfficeScene: FBScene {
     private let hallway = FBHallwayManager()
     /// Screen overlays: White Tiger, Doofas, Endoplush.
     private let overlays = FBOverlayThreatManager()
+    /// Bon (82): office corner aggro + back-office shock reset.
+    private let bon = FBBonManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -183,6 +185,8 @@ final class FBOfficeScene: FBScene {
     hallway.configure(night: state.night, difficulty: state.difficulty)
     hallway.onJumpscare = { [weak self] id, _ in self?.triggerJumpscare(id) }
     overlays.configure(night: state.night, difficulty: state.difficulty)
+    bon.configure(night: state.night, difficulty: state.difficulty)
+    bon.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -371,6 +375,7 @@ final class FBOfficeScene: FBScene {
                 lastPointer.y = min(max(0, lastPointer.y + wind.y), 360)
                 state.flashlightAimX = (Double(lastPointer.x) - 320) * 2
             }
+            bon.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -399,12 +404,21 @@ final class FBOfficeScene: FBScene {
         if state.turnedAround {
             text("THE OFFICE IS BEHIND YOU", at: CGPoint(x: 178, y: 286), size: 15,
                  color: UIColor(white: 0.55, alpha: 1), surface: surface, context: context)
+            if bon.isVisible {
+                drawShockButton(surface: surface, context: context)
+                let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
+                let color: UIColor = bon.activated
+                    ? UIColor(red: 1.0, green: 0.35, blue: 0.3, alpha: 1)
+                    : UIColor(red: 0.8, green: 0.85, blue: 1.0, alpha: 1)
+                text(status, at: CGPoint(x: 230, y: 240), size: 10, color: color, surface: surface, context: context)
+            }
         } else {
             // Animated desk fan.
             let fanIndex = (tick / 6) % 3
             image("officeFan", index: fanIndex, at: zones[.fan]!, surface: surface, context: context)
             drawWindowView(surface: surface, context: context)
             drawWitheredBackLayer(surface: surface, context: context)
+            drawBonLayer(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -624,10 +638,13 @@ final class FBOfficeScene: FBScene {
                 state.heater.toggle()
                 say(state.heater ? "Heater on" : "Heater off")
             case .shock:
-                if !state.camUp {
-                    say("Monitor required")
-                } else if extended.controlledShock(gmlCam: state.cam + 1) {
+                let turnaroundAccessible = state.turnedAround && !state.camUp && !state.panelUp
+                if turnaroundAccessible && bon.handleShock(turnaroundAccessible: turnaroundAccessible) {
                     say("Controlled shock")
+                } else if state.camUp && extended.controlledShock(gmlCam: state.cam + 1) {
+                    say("Controlled shock")
+                } else if !state.camUp && !turnaroundAccessible {
+                    say("Monitor required")
                 } else {
                     say("No shock target")
                 }
@@ -810,6 +827,23 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawBonLayer(surface: CGRect, context: CGContext) {
+        guard bon.isVisible, !state.turnedAround else { return }
+        let base = CGRect(x: 18, y: 118, width: 58, height: 120)
+        let fill = bon.activated
+            ? UIColor(red: 0.35, green: 0.12, blue: 0.12, alpha: 0.85)
+            : UIColor(white: 0.18, alpha: 0.75)
+        FBRenderer.fill(fill, rect: viewRect(base, surface: surface), context: context)
+        FBRenderer.stroke(UIColor(white: 0.7, alpha: 0.9), rect: viewRect(base, surface: surface), context: context)
+        text("BON", at: CGPoint(x: base.minX + 14, y: base.minY + 8), size: 10, color: .white, surface: surface, context: context)
+        let barBg = CGRect(x: base.minX + 8, y: base.maxY - 18, width: 42, height: 6)
+        FBRenderer.fill(UIColor(white: 0.1, alpha: 1), rect: viewRect(barBg, surface: surface), context: context)
+        let w = CGFloat(bon.aggroDisplay) * barBg.width
+        let bar = CGRect(x: barBg.minX, y: barBg.minY, width: w, height: barBg.height)
+        let barColor = bon.activated ? UIColor.red : UIColor(red: 0.4, green: 0.8, blue: 1.0, alpha: 1)
+        FBRenderer.fill(barColor, rect: viewRect(bar, surface: surface), context: context)
     }
 
     private func drawRodneyLayer(surface: CGRect, context: CGContext) {
@@ -1383,6 +1417,7 @@ final class FBOfficeScene: FBScene {
         case 58: return "jumpMrHugs"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
+        case 82: return "jumpBon"
         case 47: return "jumpJackOBonnie"
         case 7: return "jumpToyBonnie"
         case 12: return "jumpWitheredChica"

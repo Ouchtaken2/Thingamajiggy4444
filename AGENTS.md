@@ -49,10 +49,18 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,511,423` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 44/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 45/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Office corner threat - Bon)
+
+`FBBonManager` ports Bon (82, 2.2.3 GML `oBon_*`, `oBonZapper_*`), simplified for native:
+
+- **Bon (82)**: aggro builds on a randomized schedule; at full activation he waits briefly then jumpscares. The back-office controlled-shock button (turnaround view) resets aggro before activation, or delays the active jumpscare. Zap lives are limited by night speedup. Bon is drawn as a simplified left-corner office placeholder with aggro bar; full 3D puppet rig is not ported.
+
+Build: pending (this batch).
 
 ### Latest code batch (Overlay threat - Freddy Frostbear)
 
@@ -236,7 +244,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~80 animatronics | Data-table only; behavior pending |
+| Other ~79 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -248,6 +256,7 @@ Implemented layers:
 | Extra window threats (67, 68) | Done — `FBExtraWindowManager` Roxy, Monty (simplified) |
 | Hallway/door pressure (75, 88) | Done — `FBHallwayManager` Big Top, Ralph (simplified) |
 | Screen overlay threats (65, 77, 79, 90) | Done — `FBOverlayThreatManager` Freddy Frostbear, White Tiger, Doofas, Endoplush (simplified) |
+| Office corner threat (82) | Done — `FBBonManager` Bon aggro/shock reset (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -291,6 +300,7 @@ App/Engine/
   FBExtraWindowManager.swift        Roxy, Monty
   FBHallwayManager.swift            Big Top, Ralph
   FBOverlayThreatManager.swift      Freddy Frostbear, White Tiger, Doofas, Endoplush
+  FBBonManager.swift                Bon
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -731,7 +741,7 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Freddy Frostbear (65) added as a simplified wind/snow cursor-push overlay; remaining
+   Bon (82) added as a simplified office-corner aggro/shock threat; remaining
    schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs
    with clear office/camera/vent/turnaround mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
