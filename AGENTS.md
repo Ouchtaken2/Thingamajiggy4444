@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `8fbd03803d` (Overlay threat AI - Freddy Frostbear, wind/snow cursor push)
+- Last code commit built: `611155c128` (Office corner threat AI - Bon aggro and shock reset)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46978482249`
+- Successful workflow run: `46981124378`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46978482249/artifacts/15660980064`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46981124378/artifacts/15660037144`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,511,423` bytes (unsigned).
+- Local IPA size: `3,514,665` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 45/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -60,7 +60,7 @@ At handoff:
 
 - **Bon (82)**: aggro builds on a randomized schedule; at full activation he waits briefly then jumpscares. The back-office controlled-shock button (turnaround view) resets aggro before activation, or delays the active jumpscare. Zap lives are limited by night speedup. Bon is drawn as a simplified left-corner office placeholder with aggro bar; full 3D puppet rig is not ported.
 
-Build: pending (this batch).
+Build result: run `46981124378` on commit `611155c128` **succeeded**; IPA `3,514,665` bytes unsigned.
 
 ### Latest code batch (Overlay threat - Freddy Frostbear)
 
