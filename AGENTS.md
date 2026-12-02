@@ -167,11 +167,19 @@ that exclusion or the push will upload thousands of blobs.
 
 ## 5. Source-of-truth GML export
 
-Local export root:
+Local export roots (source of truth):
 
 ```text
 C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.2
+C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3
 ```
+
+`frickbears3-4ld-v2.2.3` is the current source of truth for porting: it is the
+freshly decompiled Hotfix 2.2.3 (`data.win` + `Export_Code`, exported 2026-12-01
+via UndertaleModTool CLI `ExportAllCode.csx`; 3,391 GML files landed in
+`Export_Code`). Port the 2.2.3 hotfix fixes from here. `frickbears3-4ld-v2.2.2`
+remains the pre-hotfix baseline. Sprites/sounds exporters have not yet been run
+for 2.2.3 (no `Open AI stuff` folder yet).
 
 Important files:
 
@@ -224,6 +232,10 @@ ExportAllRoomsToPNG.csx           GUI only; CLI deadlocks; answer n,n
 `Export_Code` has 3,391 GML files. `Open AI stuff/Sprites` has 6,669 PNGs.
 `Open AI stuff/SoundEffects` has 2,266 OGGs. Only curated frames go into the
 bundle.
+
+For the `frickbears3-4ld-v2.2.3` decompile, the same `Export_Code` count (3,391
+files) applies under `frickbears3-4ld-v2.2.3`; the texture/sprite/sound exporters
+have not been run against 2.2.3 yet, so `Open AI stuff` is still 2.2.2-only.
 
 ## 6. Standard workflow on Windows
 
@@ -616,3 +628,7 @@ in principle ship as a small patch batch, but any real code change still require
 one full CI IPA rebuild by project policy; fixes in unported systems (audio, Foxy.EXE,
 Endo Chase, custom-guard dialogue, mod gallery) are out of scope until those layers
 land.
+
+With the Hotfix 2.2.3 decompile now complete (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`,
+`Export_Code` with 3,391 GML files exported 2026-12-01 via UndertaleModTool CLI),
+the ported-layer hotfix fixes can be implemented directly against the 2.2.3 source.

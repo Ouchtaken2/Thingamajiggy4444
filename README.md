@@ -1,4 +1,4 @@
-# Frickbear's 3 — native iOS port (2.2.2)
+# Frickbear's 3 — native iOS port (2.2.2 + Hotfix 2.2.3 source)
 
 A **native-first** iOS port. There is no WebKit view and no bundled web build:
 scenes, input, game loop and rendering are Swift/UIKit, and art/audio come from
@@ -34,6 +34,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms |
 | Nightly `ai_set` schedule (`oCamera_Step_1`) | Ported — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection (`oCamera_Create_0`) | Ported — drain, brightness, frozen clock; boss minigames in `e40583b53f` |
+| Custom / Endless night scaling (`oCamera_Create_0`) | Ported — `FBBossRoute` nightSpeedup/nightLength, Custom/Endless title entry in `f789b6c0c1` |
 | Remaining ~102 animatronics | Data-table ready; behaviour pending |
 | Extended camera AI | Ported — Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S. in `5f94f21bc0` |
 | Doorway/office illusion AI | Ported — Molten Freddy, Twisted Wolf in `6a596604fa` |
@@ -43,6 +44,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | FNAF-2 office AI | Ported - Toy Chica + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC in `36f6673a8f` |
 | Room flow / night progression | Ported — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | 2.2.2 art + audio ingestion | Curated sprites bundled; OGG→CAF still needs ffmpeg |
+| Hotfix 2.2.3 source decompile | Added — `frickbears3-4ld-v2.2.3` `Export_Code` (3,391 GML files, decompiled 2026-12-01); hotfix fixes pending port |
 
 Port order is dependency-first: save data → global state → input → data tables →
 managers → office → AI → rooms → minigames. Missing frames fall back to

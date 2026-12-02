@@ -1,4 +1,4 @@
-# Port plan — Frickbear's 3 native iOS port (2.2.2)
+# Port plan — Frickbear's 3 native iOS port (2.2.2 + Hotfix 2.2.3 source)
 
 This is the durable, dependency-ordered queue. `AGENTS.md` is the working
 handoff and gotcha list; this file is the roadmap.
@@ -22,6 +22,11 @@ Helpy timing), a Nightmare group (`edf49912f1`: Plushtrap, Nightmare Fredbear,
 Nightmare BB, Nightmarionne), and a FNAF-2 office group (`36f6673a8f`: Toy Chica
 + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC). The
 milestone continues with the remaining animatronic behaviors and audio.
+
+The source of truth for porting is now the Hotfix 2.2.3 decompile
+(`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML
+files exported 2026-12-01 via UndertaleModTool CLI); hotfix fixes are ported from
+there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 
 ## Batch policy
 
