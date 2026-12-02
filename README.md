@@ -21,7 +21,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Save/load model (`SaveData.gml`), settings, input bindings | Ported |
 | Minigame registry (`MinigameData.gml`) | Ported — all 16 games + Foxy.EXE |
 | Freddy / Golden Fazsweep board logic | Ported from GML semantics |
-| Cupcake Clicker, Music Maniac | Minigame logics ported from GML semantics |
+| Cupcake Clicker, Music Maniac | Done — GML logic ported (Cupcake rules `7b0213e343`; Music Maniac finish rules `9ffc34057a`) |
 | Office loop (doors, monitor, power, temperature, clock) | Native slice in `FBOfficeScene` |
 | Camera feeds, radar, camera navigation | Ported — 8 feeds from `sCameraViews` |
 | Diagnostic log + in-game viewer | Added — ⚙ menu → Error Log; file in Documents |

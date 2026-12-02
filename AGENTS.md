@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `36f6673a8f` (FNAF-2 office group)
+- Last code commit built: `9ffc34057a` (Music Maniac finish rules + Cupcake hi-score fix round 2)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46787527481`
+- Successful workflow run: `46798616402`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46787527481/artifacts/15558794748`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46798616402/artifacts/15564692870`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,464,655` bytes (unsigned).
+- Local IPA size: `3,468,014` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
@@ -67,6 +67,12 @@ Hotfix 2.2.3 GML (`oCarnieMinigame_*`, `oMinigame_MusicManiac_*`,
   pays the token prize through the shared token counter; `TimeLimit` expiry latches
   `minigameFailed`.
 - HUD draws score-vs-target, timer, and fail state.
+
+Build result: first dispatch for this batch (`46797344271`) failed on real compile
+errors — `MusicManiacScene.score` was `Int` vs `targetScore` `Double`, and the Cupcake
+Clicker had a missing `setHiScoreOverall` helper (signature added; first attempt used a
+wrong argument label). Fix batch (`9ffc34057a`) re-dispatched one build
+(`46798616402`) which **succeeded**; IPA `3,468,014` bytes unsigned.
 
 ### Latest code batch (FNAF-2 office group)
 

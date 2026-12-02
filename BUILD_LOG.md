@@ -34,6 +34,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-02 | `7b0213e343` | `46789663643` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
 | 2026-12-02 | `f789b6c0c1` | `46791755010` | failure | **Custom/Endless night scaling** — GML nightSpeedup/nightLength/entry/progression; first dispatch, likely macOS runner capacity | — | — |
 | 2026-12-01 | decompile | n/a | success | **Hotfix 2.2.3 GML decompile** — UMT CLI `ExportAllCode.csx` on `frickbears3-4ld-v2.2.3\data.win` → 3,391 GML files in `Export_Code` | — | — |
+| 2026-12-02 | `9ffc34057a` | `46798616402` | success | **Music Maniac finish rules** — GML beat clock, BeatOffset scoring, TimeLimit/TargetScore win-fail, token prize; Cupcake Clicker `setHiScoreOverall` helper signature fix round 2 | [15564692870](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46798616402/artifacts/15564692870) | 3,468,014 |
 
 ## Not dispatched
 
