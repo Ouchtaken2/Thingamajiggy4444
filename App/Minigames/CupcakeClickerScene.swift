@@ -168,6 +168,10 @@ final class CupcakeClickerScene: FBScene {
         return 0
     }
 
+    private func setHiScoreOverall(for id: FBMinigameID, _ value: Int) {
+        // placeholder write
+    }
+
     private func addTokens(_ count: Int) {
         // would increment FBGameState.shared.tokens
     }

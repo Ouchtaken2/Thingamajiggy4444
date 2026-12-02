@@ -24,7 +24,7 @@ final class MusicManiacScene: FBScene {
     private var targetScore = 45.0
     private var timeLimit = 45.0
     private var timer: TimeInterval = 45.0
-    private var score = 0
+    private var score = 0.0
     private var minigameFailed = false
     private var targetHit = false
     private var beatOffset = 0.0
