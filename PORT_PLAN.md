@@ -67,7 +67,7 @@ milestone continues with the remaining animatronic behaviors and audio.
 | Night intro / 6 AM / game-over transitions | Done | Native room flow in `e43b33c97e` |
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
-| Custom/endless night scaling | Pending | After story-night routes |
+| Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
 | Remaining animatronic behaviors | Active | 22 IDs (8, 10, 11, 17, 18, 21, 22, 23, 24, 27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`/`edf49912f1`/`36f6673a8f`; Helpy (30) is timing-only; ~102 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
@@ -99,7 +99,7 @@ milestone continues with the remaining animatronic behaviors and audio.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Freddy / Golden Fazsweep board | Done | GML semantics ported |
-| Cupcake Clicker | Done | GML rules ported: score, meter, token grant, rising cupcake, high scores |
+| Cupcake Clicker | Done (build pending runner) | GML rules ported: score, meter, token grant, rising cupcake, high scores |
 | Music Maniac | Active | Visual slice exists; finish rules |
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
 | Remaining minigame gameplay | Pending | Registry is already ported |

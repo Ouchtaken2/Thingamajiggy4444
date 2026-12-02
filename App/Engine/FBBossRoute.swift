@@ -23,10 +23,14 @@ struct FBBossRoute {
     let route: Int
 
     /// `global.NightSpeedup`. Story nights force 1 unless the Fredbear route is
-    /// active; the Fredbear/challenge rollup is not wired yet, so it stays 1.
+    /// active; Endless starts at 3; Custom uses the duration-scaled value carried
+    /// in the shared runtime state (set from the Custom Night duration selector).
     let nightSpeedup: Double
     /// `DrainRate = lerp(NightSpeedup, 1, 0.25)`, overridden to 2 on route 4.
     let drainRate: Double
+    /// `global.Timer` start and `global.ProgressToMake` = `360 - (360 /
+    /// global.NightSpeedup)` from `oCamera_Create_0`.
+    var nightLength: Double { 360 - (360 / nightSpeedup) }
     /// `global.BaseBrightness` after the route override.
     let baseBrightness: Double
     /// `oCamera_Step_0` skips the clock block for BossMode 1 and 2.
@@ -77,7 +81,19 @@ struct FBBossRoute {
             }
         }
 
-        let speedup = 1.0
+        // oCamera_Create_0: global.NightSpeedup = 1 for numbered nights (unless
+        // Fredbear), 3 for Endless and Fredbear, and the duration-scaled value
+        // for Custom nights (set from the Custom Night duration selector).
+        let nightSpeedup: Double
+        switch night {
+        case .mode(let text):
+            if text == "Endless" { nightSpeedup = 3 }
+            else if text == "Custom" { nightSpeedup = FBGameState.shared.nightSpeedup }
+            else { nightSpeedup = 1 }
+        case .number: nightSpeedup = 1
+        }
+        let speedup = (mode == .fredbear) ? 3 : nightSpeedup
+
         var drain = speedup + (1.0 - speedup) * 0.25
         if mode == .fredbear { drain = 2 }
 

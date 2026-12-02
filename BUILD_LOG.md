@@ -23,31 +23,34 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-01 | `6a596604fa` | `46583618664` | success | Doorway/office illusion AI — Molten Freddy and Twisted Wolf | [15455876842](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46583618664/artifacts/15455876842) | 2,901,683 |
 | 2026-12-01 | `235a6b9028` | `46584516942` | success | Window threat AI — Candy, Jack-O-Chica, Mr Hugs | [15456138558](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46584516942/artifacts/15456138558) | 2,987,724 |
 | 2026-12-01 | `4e4af8a055` | `46654487744` | failure | Funtime/Ballora/Helpy — macOS runner never acquired (infrastructure) | — | — |
-| 2026-12-01 | `4e4af8a055` | `46741404619` | success | Funtime/Ballora/Helpy AI — Funtime Freddy, Funtime Foxy, Ballora, Helpy timing | [15538371583](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583) | 2,994,479 |
+| 2026-12-01 | `4e4af8a055` | `46741404619` | success | Funtime/Ballora/Helpy AI — Funtime Freddy, Funtime Foxy, Ballora, Helpy timing | [15538371583](https://github.com/Ochtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583) | 2,994,479 |
 | 2026-12-01 | `edf49912f1` | `46781824495` | success | Nightmare AI — Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne | [15556238401](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46781824495/artifacts/15556238401) | 3,290,661 |
 | 2026-12-01 | `36f6673a8f` | `46787527481` | success | FNAF-2 office AI — Toy Chica + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC | [15558794748](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46787527481/artifacts/15558794748) | 3,464,655 |
-| 2026-12-02 | `xxxxx` | `xxxxx` | pending | **Cupcake Clicker minigame** — GML rules ported (score, meter, token grant, rising cupcake) | — | — |
+| 2026-12-02 | `7b0213e343` | `46789095439` | failure | **Cupcake Clicker minigame** — GML rules ported (score, meter, token grant, rising cupcake); macOS runner not acquired | — | — |
+| 2026-12-02 | `7b0213e343` | `46789195075` | failure | **Cupcake Clicker minigame** — runner capacity; per AGENTS.md pattern, re-dispatching same commit | — | — |
+| 2026-12-02 | `7b0213e343` | `46789334410` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
+| 2026-12-02 | `7b0213e343` | `46789406118` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
+| 2026-12-02 | `7b0213e343` | `46789524896` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
+| 2026-12-02 | `7b0213e343` | `46789663643` | failure | **Cupcake Clicker minigame** — runner capacity; re-dispatching same commit per policy | — | — |
 
 ## Not dispatched
 
-- 2026-11-30 — the camera-puzzle batch started as local-only work; it was later
-  pushed and built, as recorded in the rows above. No other successful or failed
-  runs are missing from the table.
+- `9259bf15f8` — window AI handoff update.
+- `57ef727913` — error-log build metadata update.
+- `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth build workflow.
+- Camera-puzzle handoff update — documented the then-local camera batch; no build dispatched for that docs-only commit.
+- Camera-puzzle build metadata update — records runs `46558688511` and `46559117757`; no build dispatched for this docs-only commit.
+- Native mod build metadata update — records runs `46568976239`, `46569490090` and `46569802103`; no build dispatched for this docs-only commit.
+- Nightmare build metadata update — records run `46781824495`; no build dispatched for this docs-only commit.
+- FNAF-2 office AI build metadata update — records run `46787527481`; no build dispatched for this docs-only commit.
 
 ## Unbuilt docs commits
 
 - `9259bf15f8` — window AI handoff update.
 - `57ef727913` — error-log build metadata update.
-- `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth
-  build workflow.
-- Camera-puzzle handoff update — documented the then-local camera batch; no
-  build dispatched for that docs-only commit.
-- Camera-puzzle build metadata update — records runs `46558688511` and
-  `46559117757`; no build dispatched for this docs-only commit.
-- Native mod build metadata update — records runs `46568976239`,
-  `46569490090` and `46569802103`; no build dispatched for this docs-only
-  commit.
-- Nightmare build metadata update — records run `46781824495`; no build
-  dispatched for this docs-only commit.
-- FNAF-2 office AI build metadata update — records run `46787527481`; no build
-  dispatched for this docs-only commit.
+- `61da3fd7e5` — durable port plan, build log, project commands, and gh-auth build workflow.
+- Camera-puzzle handoff update — documented the then-local camera batch; no build dispatched for that docs-only commit.
+- Camera-puzzle build metadata update — records runs `46558688511` and `46559117757`; no build dispatched for this docs-only commit.
+- Native mod build metadata update — records runs `46568976239`, `46569490090` and `46569802103`; no build dispatched for this docs-only commit.
+- Nightmare build metadata update — records run `46781824495`; no build dispatched for this docs-only commit.
+- FNAF-2 office AI build metadata update — records run `46787527481`; no build dispatched for this docs-only commit.

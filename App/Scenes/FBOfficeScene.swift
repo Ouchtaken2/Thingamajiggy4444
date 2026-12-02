@@ -8,7 +8,7 @@ final class FBOfficeScene: FBScene {
     var viewport: CGRect = .zero
 
     private let logical = CGSize(width: 640, height: 360)
-    private let nightLength: Double = 360
+    private var nightLength: Double { boss.nightLength }
     private let state = FBGameState.shared
     private let ai = FBAIManager()
     private let vents = FBVentManager()
@@ -99,7 +99,7 @@ final class FBOfficeScene: FBScene {
         state.savedCam = 1
         state.tvCam = [1, 0]
         state.tokens = 0
-        timer = 0
+        timer = boss.nightLength
         state.temperature = 0
         brightness = boss.brightness(forPhase: state.bossPhase)
 
@@ -109,7 +109,7 @@ final class FBOfficeScene: FBScene {
         state.baseBrightness = boss.baseBrightness
         state.drainRate = boss.drainRate
         state.progress = 0
-        state.progressToMake = 360
+        state.progressToMake = boss.nightLength
         state.bossTimer = 0
         state.bossPhase = 0
         bossPanelUp = false

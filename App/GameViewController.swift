@@ -171,6 +171,8 @@ final class GameViewController: UIViewController {
         titleScene.onNewGame = { [weak self] in self?.startNewGame() }
         titleScene.onContinue = { [weak self] in self?.continueGame() }
         titleScene.onMinigames = { [weak self] in self?.presentMinigames() }
+        titleScene.onCustomNight = { [weak self] in self?.startCustomNight() }
+        titleScene.onEndlessNight = { [weak self] in self?.startEndlessNight() }
         scene = titleScene
         scene.viewport = view.bounds
         gameView.scene = scene
@@ -184,6 +186,30 @@ final class GameViewController: UIViewController {
         state.guardID = 0
         state.route = 0
         state.tokens = 0
+        state.canContinue = true
+        state.save()
+        presentNightIntro()
+    }
+
+    /// GML `oCustomNight_*`: `global.Night = "Custom"`, duration via
+    /// `global.NightSpeedup = 6 / arg0`. The default duration maps to a 6-minute
+    /// night (NightSpeedup 1); full challenge routing arrives with the custom
+    /// night challenge content batch.
+    private func startCustomNight() {
+        let state = FBGameState.shared
+        state.night = .mode("Custom")
+        state.nightSpeedup = 1
+        state.canContinue = true
+        state.save()
+        presentNightIntro()
+    }
+
+    /// GML `oEndless_NewOrContinue`: `global.Night = "Endless"`,
+    /// `global.NightSpeedup = 3`.
+    private func startEndlessNight() {
+        let state = FBGameState.shared
+        state.night = .mode("Endless")
+        state.nightSpeedup = 3
         state.canContinue = true
         state.save()
         presentNightIntro()
@@ -217,16 +243,21 @@ final class GameViewController: UIViewController {
 
     private func nightCleared() {
         let state = FBGameState.shared
-        let nightNumber: Int
+        let finalNight: Bool
         switch state.night {
-        case .number(let value): nightNumber = value
-        case .mode: nightNumber = 0
+        case .number(let value): finalNight = value >= 6
+        case .mode: finalNight = false
         }
-        let finalNight = nightNumber >= 6
+
         if finalNight {
             state.canContinue = false
-        } else if case .number(let value) = state.night {
+        }
+        switch state.night {
+        case .number(let value):
             state.night = .number(value + 1)
+        case .mode(let text):
+            // Endless repeats its rounds; Custom repeats the selected challenge.
+            state.night = .mode(text)
         }
         state.save()
 

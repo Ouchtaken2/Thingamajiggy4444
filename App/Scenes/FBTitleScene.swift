@@ -10,6 +10,8 @@ final class FBTitleScene: FBScene {
     var onNewGame: (() -> Void)?
     var onContinue: (() -> Void)?
     var onMinigames: (() -> Void)?
+    var onCustomNight: (() -> Void)?
+    var onEndlessNight: (() -> Void)?
 
     private let surface = CGSize(width: 320, height: 180)
     private let state = FBGameState.shared
@@ -19,6 +21,8 @@ final class FBTitleScene: FBScene {
         var result = ["New Game"]
         if state.canContinue { result.append("Continue") }
         result.append("Minigames")
+        result.append("Custom Night")
+        result.append("Endless Night")
         result.append("Quit")
         return result
     }
@@ -63,6 +67,10 @@ final class FBTitleScene: FBScene {
             onContinue?()
         case "Minigames":
             onMinigames?()
+        case "Custom Night":
+            onCustomNight?()
+        case "Endless Night":
+            onEndlessNight?()
         case "Quit":
             break
         default:

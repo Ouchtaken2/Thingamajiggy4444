@@ -337,6 +337,11 @@ Look for the first `error:` in the build steps.
 - `FBBossRoute.resolve` maps `Route 2 → BossMode 1` (Happiest Day),
   `3 → BossMode 2` (Salvage), `4 → BossMode 3` (Fredbear), and only on Night 6
   or Custom. Route 0/1 are normal office nights.
+- `FBBossRoute.resolve` resolves `global.NightSpeedup` from the night:
+  Endless → 3, Custom → `FBGameState.shared.nightSpeedup` (duration-scaled, set
+  from the Custom Night duration selector), numbered/Fredbear handled
+  separately. `FBBossRoute.nightLength` is `360 - (360 / nightSpeedup)`, and
+  `FBOfficeScene` seeds `timer` and `state.progressToMake` from it.
 - BossMode 1/2 freeze `global.Timer`/`global.Progress`; BossMode 3 advances the
   clock and uses `DrainRate = 2`. `state.drainRate` is the live value.
 - BossMode 1 forces `global.BaseBrightness = 0.8` (0.5 once
@@ -504,6 +509,26 @@ FNAF-2 office group notes:
   coordinates using the 832-origin projection
   (`(gmlX - 832) * 640/1024`), not the older `640/1440` scale.
 
+### Latest code batch (Custom/Endless night scaling)
+
+`FBBossRoute.resolve` now resolves `global.NightSpeedup` from the night being
+played: Endless nights use 3, Custom nights read the duration-scaled value from
+`FBGameState.shared.nightSpeedup`, and numbered nights use 1 (unless the
+Fredbear boss route forces 3). `FBBossRoute.nightLength` is
+`360 - (360 / nightSpeedup)`, and `FBOfficeScene` seeds the office timer and
+`state.progressToMake` from it, so scaled nights end at the right wall clock.
+
+`FBGameViewController` gained `startCustomNight()` (`global.Night = "Custom"`,
+`NightSpeedup = 6 / duration`, default duration → 6 min) and
+`startEndlessNight()` (`global.Night = "Endless"`, `NightSpeedup = 3`), both
+handing off to the night intro. The title scene now lists `Custom Night` and
+`Endless Night` entries that drive those handlers.
+
+Night-clear progression in `FBGameViewController.nightCleared` was re-keyed off
+`FBNight`: story nights advance `.number(n) → .number(n + 1)` and finalise past
+night 6; `Endless` and `Custom` stay in mode nights (rounds / challenge repeats).
+Boss route content and custom-night challenge AI overrides remain pending.
+
 Native mod notes:
 
 - `FBModManager.shared` scans `Assets/Mods` in the bundle and
@@ -545,7 +570,10 @@ batch is:
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
-4. **Custom/endless nights**: night scaling and route selection UI.
+4. **Custom/endless nights**: night scaling and route selection UI. **Done** for
+   night scaling + entry (`FBBossRoute` nightSpeedup/nightLength, Custom/Endless
+   title entries, night-clear progression); custom-night challenge AI overrides
+   remain pending.
 5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch
