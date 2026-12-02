@@ -49,10 +49,22 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,517,689` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 46/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 47/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Hallway/cam threat - The Reagent)
+
+`FBReagentManager` ports The Reagent (84, 2.2.3 GML `oReagent_*`, `oWetFloorBot_*`),
+simplified for native:
+
+- **The Reagent (84)**: starts in Dining Room; when active, moves toward a hallway
+  side. Camera rendering on CAM 2 (dining) or hallway CAM 4/5. Simplified WetFloorBot:
+  tap-to-toggle left/right wet floor; correct side blocks approach, otherwise open
+  matching door at kill time -> jumpscare. No 3D drag/audio fuzz.
+
+Build: pending (this batch).
 
 ### Latest code batch (Doorway threat - Glamrock Freddy)
 
@@ -256,7 +268,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~78 animatronics | Data-table only; behavior pending |
+| Other ~77 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -270,6 +282,7 @@ Implemented layers:
 | Screen overlay threats (65, 77, 79, 90) | Done — `FBOverlayThreatManager` Freddy Frostbear, White Tiger, Doofas, Endoplush (simplified) |
 | Office corner threat (82) | Done — `FBBonManager` Bon aggro/shock reset (simplified) |
 | Doorway threat (66) | Done — `FBGlamrockFreddyManager` Glamrock Freddy lean/slam (simplified) |
+| Hallway/cam threat (84) | Done — `FBReagentManager` The Reagent + simplified WetFloorBot (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -315,6 +328,7 @@ App/Engine/
   FBOverlayThreatManager.swift      Freddy Frostbear, White Tiger, Doofas, Endoplush
   FBBonManager.swift                Bon
   FBGlamrockFreddyManager.swift     Glamrock Freddy
+  FBReagentManager.swift            The Reagent + WetFloorBot
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -755,9 +769,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Glamrock Freddy (66) added as a simplified doorway lean/slam threat; remaining
-   schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs
-   with clear office/camera/vent/turnaround mechanics.
+   The Reagent (84) added as a simplified hallway/cam threat with tap-to-toggle WetFloorBot;
+   remaining schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining
+   IDs with clear office/camera/vent/turnaround mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

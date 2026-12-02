@@ -38,6 +38,8 @@ final class FBOfficeScene: FBScene {
     private let bon = FBBonManager()
     /// Glamrock Freddy (66): doorway lean/quip, door-slam triggers Gregory.
     private let glamrock = FBGlamrockFreddyManager()
+    /// The Reagent (84): hallway/cam threat with simplified wet-floor block.
+    private let reagent = FBReagentManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -74,7 +76,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -142,7 +144,8 @@ final class FBOfficeScene: FBScene {
             // Native controls for global.AudioLureX/Y and global.Heater.
             .lure: CGRect(x: 148, y: 250, width: 72, height: 34),
             .heater: CGRect(x: 420, y: 250, width: 72, height: 34),
-            .shock: CGRect(x: 250, y: 210, width: 140, height: 24)
+            .shock: CGRect(x: 250, y: 210, width: 140, height: 24),
+            .wetFloor: CGRect(x: 148, y: 218, width: 72, height: 30)
         ]
 
         state.maskDown = false
@@ -191,6 +194,8 @@ final class FBOfficeScene: FBScene {
     bon.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     glamrock.configure(night: state.night, difficulty: state.difficulty)
     glamrock.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    reagent.configure(night: state.night, difficulty: state.difficulty)
+    reagent.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -381,6 +386,7 @@ final class FBOfficeScene: FBScene {
             }
             bon.update(dt: dt, hour: hour)
             glamrock.update(dt: dt, hour: hour)
+            reagent.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -424,6 +430,7 @@ final class FBOfficeScene: FBScene {
             drawWindowView(surface: surface, context: context)
             drawWitheredBackLayer(surface: surface, context: context)
             drawBonLayer(surface: surface, context: context)
+            drawReagentLayer(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -659,6 +666,9 @@ final class FBOfficeScene: FBScene {
                 } else {
                     say("No shock target")
                 }
+            case .wetFloor:
+                reagent.toggleWetFloorSide()
+                say(reagent.wetFloorSide < 0 ? "Wet floor left" : "Wet floor right")
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -838,6 +848,24 @@ final class FBOfficeScene: FBScene {
                         rect: viewRect(rect, surface: surface), context: context)
         text("CONTROLLED SHOCK", at: CGPoint(x: rect.origin.x + 12, y: rect.origin.y + 5),
              size: 9, color: .black, surface: surface, context: context)
+    }
+
+    private func drawReagentLayer(surface: CGRect, context: CGContext) {
+        guard reagent.isVisible, !state.turnedAround else { return }
+        // Wet floor control (simplified no-drag WetFloorBot).
+        if let rect = zones[.wetFloor] {
+            FBRenderer.fill(UIColor(red: 0.9, green: 0.8, blue: 0.2, alpha: 0.85),
+                            rect: viewRect(rect, surface: surface), context: context)
+            let label = reagent.wetFloorSide < 0 ? "WET L" : "WET R"
+            text(label, at: CGPoint(x: rect.minX + 6, y: rect.minY + 10), size: 9, color: .black, surface: surface, context: context)
+        }
+        if reagent.inHallway, !state.camUp {
+            let s = reagent.hallwaySide
+            let x: CGFloat = s < 0 ? 90 : 490
+            let r = CGRect(x: x, y: 210, width: 50, height: 40)
+            FBRenderer.fill(UIColor(red: 0.6, green: 0.9, blue: 0.4, alpha: 0.6), rect: viewRect(r, surface: surface), context: context)
+            text("REAGENT", at: CGPoint(x: x + 4, y: 222), size: 8, color: .black, surface: surface, context: context)
+        }
     }
 
     private func drawBonLayer(surface: CGRect, context: CGContext) {
@@ -1134,6 +1162,14 @@ final class FBOfficeScene: FBScene {
         }
 
         drawPuzzleActors(rect: rect, surface: surface, context: context)
+
+        if reagent.isVisible && reagent.reagentCamera == state.cam + 1 {
+            let marker = rect.insetBy(dx: rect.width * 0.3, dy: rect.height * 0.3)
+            FBRenderer.fill(UIColor(red: 0.6, green: 0.9, blue: 0.4, alpha: 0.7),
+                            rect: viewRect(marker, surface: surface), context: context)
+            text("REAGENT", at: CGPoint(x: marker.minX + 4, y: marker.minY + 8), size: 9,
+                 color: .black, surface: surface, context: context)
+        }
 
         image("cameraUI", index: (tick / 20) % 4, at: rect,
               surface: surface, context: context)
@@ -1439,6 +1475,7 @@ final class FBOfficeScene: FBScene {
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
         case 66: return "jumpGlamrockFreddy"
+        case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
         case 82: return "jumpBon"
