@@ -57,3 +57,4 @@ Docs-only commits do not need a build; note them separately if useful.
 - Native mod build metadata update — records runs `46568976239`, `46569490090` and `46569802103`; no build dispatched for this docs-only commit.
 - Nightmare build metadata update — records run `46781824495`; no build dispatched for this docs-only commit.
 - FNAF-2 office AI build metadata update — records run `46787527481`; no build dispatched for this docs-only commit.
+| 2026-12-02 | `ef12dd311b` | `46801832986` | success | **Schedule objective AI** - Toy Freddy (6), Circus Baby/Bidybabs (26), Malhare (37); 6AM jumpscare hook, cam-flip disable, objective HUD; per-run hiScores in FBGameState | [15566098593](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46801832986/artifacts/15566098593) | 3,475,938 |

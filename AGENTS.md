@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `9ffc34057a` (Music Maniac finish rules + Cupcake hi-score fix round 2)
+- Last code commit built: `ef12dd311b` (Schedule objective AI - Toy Freddy, Circus Baby, Malhare)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46798616402`
+- Successful workflow run: `46801832986`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46798616402/artifacts/15564692870`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46801832986/artifacts/15566098593`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,468,014` bytes (unsigned).
+- Local IPA size: `3,475,938` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
@@ -74,7 +74,7 @@ from the 2.2.3 GML (`oToyFreddy_*`, `oBaby_*`, `oBidybab_*`, `oMalhare_*`,
   Bidybab camera click, and CAM 7/flip HUD overlays. `FBGameState.hiScores` added
   (per-run `global.HiScores` defaults).
 
-Build: pending (pushed in this batch).
+Build result: run `46801832986` on commit `ef12dd311b` **succeeded**; IPA `3,475,938` bytes unsigned.
 
 ### Latest code batch (Music Maniac finish rules)
 
