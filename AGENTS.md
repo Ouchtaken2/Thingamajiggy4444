@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `1f81d6ad5e` (Doorway threat AI - Glamrock Freddy lean/slam Gregory jumpscare)
+- Last code commit built: `fc6be9d513` (Hallway/cam threat AI - The Reagent (84) with simplified WetFloorBot)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46990096138`
+- Successful workflow run: `46992545079`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46990096138/artifacts/15662954020`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46992545079/artifacts/15666645068`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,517,689` bytes (unsigned).
+- Local IPA size: `3,520,733` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 47/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -64,7 +64,7 @@ simplified for native:
   tap-to-toggle left/right wet floor; correct side blocks approach, otherwise open
   matching door at kill time -> jumpscare. No 3D drag/audio fuzz.
 
-Build: pending (this batch).
+Build result: run `46992545079` on commit `fc6be9d513` **succeeded**; IPA `3,520,733` bytes unsigned.
 
 ### Latest code batch (Doorway threat - Glamrock Freddy)
 
