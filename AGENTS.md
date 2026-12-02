@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f5ae330ca8` (Special threats AI - Lolbit, Nightmare Mangle, Yenndo, Bonnet)
+- Last code commit built: `69d8f00347` (Popup threats AI - Dreadbear, LolzHax)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46805288277`
+- Successful workflow run: `46807745509`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46805288277/artifacts/15567883443`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46807745509/artifacts/15569667605`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,483,144` bytes (unsigned).
+- Local IPA size: `3,492,002` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 36/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -66,7 +66,7 @@ At handoff:
   10s auto-pick fallback; selection activates the chosen ID at LolzHax AI level. AI 21
   challenge path simplified to periodic summons.
 
-Build: pending (this batch).
+Build result: run `46807745509` on commit `69d8f00347` **succeeded**; IPA `3,492,002` bytes unsigned.
 
 ### Latest code batch (Special threats - Lolbit, Nightmare Mangle, Yenndo, Bonnet)
 
