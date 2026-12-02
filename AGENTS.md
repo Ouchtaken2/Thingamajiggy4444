@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `0471cc2931` (Extra window threats AI - Roxy, Monty)
+- Last code commit built: `b335fcd7e9` (Hallway/door pressure AI - Big Top, Ralph)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46808822527`
+- Successful workflow run: `46809794350`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46808822527/artifacts/15570267204`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46809794350/artifacts/15570860503`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,496,345` bytes (unsigned).
+- Local IPA size: `3,501,170` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 40/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -66,7 +66,7 @@ simplified for native:
   progress, reaching right door with door open triggers jumpscare, otherwise loops
   back. Simplified camera map/radar presentation.
 
-Build: pending (this batch).
+Build result: run `46809794350` on commit `b335fcd7e9` **succeeded**; IPA `3,501,170` bytes unsigned.
 
 ### Latest code batch (Extra window threats - Roxy, Monty)
 
