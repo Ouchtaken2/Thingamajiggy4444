@@ -39,31 +39,32 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `4e4af8a055` (Funtime/Ballora/Helpy AI group)
+- Last code commit built: `edf49912f1` (Nightmare group)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46741404619`
+- Successful workflow run: `46781824495`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46781824495/artifacts/15556238401`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `2,994,479` bytes (unsigned).
+- Local IPA size: `3,290,661` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Funtime/Ballora/Helpy)
+### Latest code batch (Nightmare group)
 
-`FBCircusAIManager` ports Funtime Freddy (27), Funtime Foxy (28), Ballora (29)
-and Helpy (30). Funtime Freddy waits, appears in a hallway and rushes an open
-door; Funtime Foxy has a scheduled showtime that requires the right door closed;
-Ballora seeds four camera slices that must all be clicked; Helpy keeps its
-pop-up cadence but has no native pop-up window yet. All use `FBNightSchedule`
-levels and the office jumpscare path. Jumpscare sprites for 27/28/29 were added
-to the curated manifest. The first dispatch failed because no macOS runner was
-acquired (infrastructure), not on code; the re-dispatch built green
-(`4e4af8a055`).
+`FBNightmareAIManager` ports Plushtrap (21), Nightmare Fredbear (22), Nightmare
+BB (23) and Nightmarionne (24). Plushtrap appears on monitor flips, crosses the
+window, commits to a door and must be flashed down the matching hallway while
+that door is open. Nightmare Fredbear builds a jaw overlay from office
+temperature and jumpscares when the jaw closes. Nightmare BB spawns on camera
+changes, takes repeated clicks and slips away when cleared. Nightmarionne
+descends in the office and raises Aggro while the player looks toward its side
+with the cameras down. All four use `FBNightSchedule` levels and the office
+jumpscare path. Jumpscare/body sprites and manifest aliases were added for the
+group. The first dispatch built green (`edf49912f1`).
 
 Implemented layers:
 
@@ -87,11 +88,12 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~111 animatronics | Data-table only; behavior pending |
+| Other ~107 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
 | Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done — `FBCircusAIManager` in `4e4af8a055` |
+| Nightmare AI (21, 22, 23, 24) | Done — `FBNightmareAIManager` in `edf49912f1` |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -127,6 +129,7 @@ App/Engine/
   FBRemainingAIManager.swift        Molten Freddy, Twisted Wolf
   FBWindowThreatManager.swift       Candy, Jack-O-Chica, Mr Hugs
   FBCircusAIManager.swift           Funtime Freddy, Funtime Foxy, Ballora, Helpy
+  FBNightmareAIManager.swift        Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -421,6 +424,33 @@ Funtime/Ballora notes:
   yet, so no UI effect is expected. Helpy never jumpscares.
 - No jump-scare key exists for Helpy; `jumpscareSet` only maps 27/28/29.
 
+Nightmare notes:
+
+- `FBNightmareAIManager` runs Plushtrap 21, Nightmare Fredbear 22, Nightmare BB 23
+  and Nightmarionne 24. It reads `FBNightSchedule` like every other manager and
+  routes kills through the office `jumpscareSet`.
+- Plushtrap's `mode` is `Wait`, `WaitForFlip`, `Window`, `Door` or `KILL`. He
+  only commits after a monitor flip; while in `Door` he is scared by a
+  flashlight aim with `400 < abs(flashX) < 620` and a sign matching
+  `-side`. A wrong-side flash or the wrong door state starts `KILL`. The draw
+  layer scales the 1440-wide GML projection by `640 / 1440`.
+- Nightmare Fredbear has a single `level`; `fredbearJawLevel` is
+  `pow(level, 1.5)` and the jaw overlay is drawn over the active camera feed.
+  Office temperature is the input, so do not add a private temperature copy.
+- Nightmare BB stores a **one-based** GML camera in `camera` and
+  `previousCamera`. `clickNightmareBB(gmlCam:)` expects `state.cam + 1`. He
+  spawns on a camera change while the monitor is up, starts with ten clicks,
+  and the office only forwards clicks inside the monitor zone; the GML hit box
+  is `mouse_in_zone(240, 32, 400, 300)`.
+- Nightmarionne picks `side` (`-1`/`1`) at reset, descends while the player
+  looks toward that side with the cameras down, and jumpscares once
+  `aggro > 1`. `headState` 0 is the visible face, 1 the hidden face; the native
+  draw layer uses index 2 when `lookedAt`.
+- `jumpscareSet` maps 21 `jumpPlushtrap`, 22 `jumpNightmareFredbear`,
+  23 `jumpNightmareBB`, 24 `jumpNightmarionne`.
+- Plushtrap and Nightmarionne draw in the office layer; Nightmare BB draws on
+  his stored camera feed and gets a `radarNightmareBB` radar icon.
+
 Native mod notes:
 
 - `FBModManager.shared` scans `Assets/Mods` in the bundle and
@@ -456,6 +486,8 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
+   The Nightmare group (21–24) is done; keep working through the remaining
+   ~107 IDs, prioritising IDs that appear in `FBNightSchedule`.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.

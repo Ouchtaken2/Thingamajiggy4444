@@ -24,6 +24,7 @@ Docs-only commits do not need a build; note them separately if useful.
 | 2026-12-01 | `235a6b9028` | `46584516942` | success | Window threat AI — Candy, Jack-O-Chica, Mr Hugs | [15456138558](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46584516942/artifacts/15456138558) | 2,987,724 |
 | 2026-12-01 | `4e4af8a055` | `46654487744` | failure | Funtime/Ballora/Helpy — macOS runner never acquired (infrastructure) | — | — |
 | 2026-12-01 | `4e4af8a055` | `46741404619` | success | Funtime/Ballora/Helpy AI — Funtime Freddy, Funtime Foxy, Ballora, Helpy timing | [15538371583](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46741404619/artifacts/15538371583) | 2,994,479 |
+| 2026-12-01 | `edf49912f1` | `46781824495` | success | Nightmare AI — Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne | [15556238401](https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46781824495/artifacts/15556238401) | 3,290,661 |
 
 ## Not dispatched
 
@@ -44,3 +45,5 @@ Docs-only commits do not need a build; note them separately if useful.
 - Native mod build metadata update — records runs `46568976239`,
   `46569490090` and `46569802103`; no build dispatched for this docs-only
   commit.
+- Nightmare build metadata update — records run `46781824495`; no build
+  dispatched for this docs-only commit.

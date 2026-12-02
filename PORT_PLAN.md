@@ -18,8 +18,9 @@ over and progression). A first extended camera-AI group is now built
 a doorway/office-illusion group (`6a596604fa`: Molten Freddy, Twisted Wolf), and a
 window-threat group (`235a6b9028`: Candy, Jack-O-Chica, Mr Hugs), and a
 Funtime/Ballora group (`4e4af8a055`: Funtime Freddy, Funtime Foxy, Ballora, plus
-Helpy timing). The milestone continues with the remaining animatronic behaviors
-and audio.
+Helpy timing), and a Nightmare group (`edf49912f1`: Plushtrap, Nightmare
+Fredbear, Nightmare BB, Nightmarionne). The milestone continues with the remaining
+animatronic behaviors and audio.
 
 ## Batch policy
 
@@ -66,7 +67,7 @@ and audio.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Pending | After story-night routes |
-| Remaining animatronic behaviors | Active | 13 IDs (27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`; Helpy (30) is timing-only; ~111 entries remain |
+| Remaining animatronic behaviors | Active | 17 IDs (21, 22, 23, 24, 27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`/`edf49912f1`; Helpy (30) is timing-only; ~107 entries remain |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 
@@ -77,7 +78,8 @@ and audio.
 | Marionette | Done | Music box timer, warning blink, CAM 6 reset button |
 | Music Man | Done | Visual head/cue state machine; audio still pending |
 | Phantom group | Done | Multi-camera aggro, forced monitor-down, jumpscare |
-| Shared scheduler for non-vent, non-window actors | Done | `FBNightSchedule` reused by all five managers |
+| Nightmare group | Done | Plushtrap, Nightmare Fredbear, Nightmare BB, Nightmarionne; built in `edf49912f1` |
+| Shared scheduler for non-vent, non-window actors | Done | `FBNightSchedule` reused by all AI managers |
 
 ## Phase 3 — Rooms and flow
 
@@ -135,7 +137,8 @@ and audio.
 ## Next batch
 
 1. Port the next remaining animatronic group from the data table using
-   `FBNightSchedule` and `character_active`.
+   `FBNightSchedule` and `character_active`. The Nightmare group (21–24) is
+   done; continue with the remaining IDs that have story-night schedules.
 2. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.
 3. Refine boss minigame fidelity against the GML routes (assets, scoring,
