@@ -168,7 +168,7 @@ final class CupcakeClickerScene: FBScene {
         return 0
     }
 
-    private func setHiScoreOverall(for id: FBMinigameID, _ value: Int) {
+    private func setHiScoreOverall(_ id: FBMinigameID, _ value: Int) {
         // placeholder write
     }
 
