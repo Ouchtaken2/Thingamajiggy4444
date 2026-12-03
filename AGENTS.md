@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7daa3d2b40` (Fredbear boss attack 126/127 simplified - boss route 4)
+- Last code commit built: `3333525b8c` (Felix 119 debt hook + Phone Guy 128 mute indicator - simplified)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47205410427`
+- Successful workflow run: `47213843872`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47205410427/artifacts/15775765480`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47213843872/artifacts/15778857269`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,601,594` bytes (unsigned).
+- Local IPA size: `3,602,883` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -1014,6 +1014,7 @@ green build: run `47198498235`, commit `9bc49805cf`, artifact `15771761598`, IPA
 `3,598,013` bytes unsigned. A retry dispatched afterwards failed on macOS runner infra
 ("job was not acquired by Runner of type hosted") before compiling; the green run above is
 the authoritative build for this batch.
+
 
 
 
