@@ -68,6 +68,11 @@ final class FBOfficeScene: FBScene {
     private let rainbow = FBChicasMagicRainbowManager()
     /// Ennard (53).
     private let ennard = FBEnnardManager()
+    /// Four-group batch.
+    private let trashGang = FBTrashGangManager()
+    private let grimmFoxy = FBGrimmFoxyManager()
+    private let ignitedFreddy = FBIgnitedFreddyManager()
+    private let funtimeChica = FBFuntimeChicaManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -262,6 +267,12 @@ final class FBOfficeScene: FBScene {
     rainbow.configure(night: state.night, difficulty: state.difficulty)
     ennard.configure(night: state.night, difficulty: state.difficulty)
     ennard.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    trashGang.configure(night: state.night, difficulty: state.difficulty)
+    grimmFoxy.configure(night: state.night, difficulty: state.difficulty)
+    grimmFoxy.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    ignitedFreddy.configure(night: state.night, difficulty: state.difficulty)
+    ignitedFreddy.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    funtimeChica.configure(night: state.night, difficulty: state.difficulty)
     }
 
     // MARK: FBScene
@@ -478,6 +489,13 @@ final class FBOfficeScene: FBScene {
             deedee.update(dt: dt, hour: hour)
             rainbow.update(dt: dt, hour: hour)
             ennard.update(dt: dt, hour: hour)
+            trashGang.update(dt: dt, hour: hour)
+            grimmFoxy.update(dt: dt, hour: hour, flashlight: flashlight)
+            ignitedFreddy.update(
+                dt: dt, hour: hour, flashlight: flashlight,
+                windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBIgnitedFreddyManager.id
+            )
+            funtimeChica.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1738,6 +1756,10 @@ final class FBOfficeScene: FBScene {
         case 59: return "jumpHappyFrog"
         case 51: return "jumpDeedee"
         case 53: return "jumpEnnard"
+        case 57: return "jumpTrashGang"
+        case 64: return "jumpGrimmFoxy"
+        case 85: return "jumpIgnitedFreddy"
+        case 118: return "jumpFuntimeChica"
         case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
