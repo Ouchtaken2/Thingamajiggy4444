@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `0d653a180e` (Camera ball threat AI - Spring-Bonnie (86) simplified balls + turnaround throw)
+- Last code commit built: `899945a2e8` (Office crank threat AI - Jackie (74) simplified crank)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47002201231`
+- Successful workflow run: `47003580071`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47002201231/artifacts/15670481475`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47003580071/artifacts/15669688997`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,542,022` bytes (unsigned).
+- Local IPA size: `3,544,581` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 52/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -62,7 +62,7 @@ At handoff:
   clockwise crank lowers Jackie/reduces progress; enough progress defeats her. No 3D
   sprites, no audio, no circular mouse drag/window reset; tap CRANK.
 
-Build: pending (this batch).
+Build result: run `47003580071` on commit `899945a2e8` **succeeded**; IPA `3,544,581` bytes unsigned.
 
 ### Latest code batch (Camera ball threat - Spring-Bonnie)
 
