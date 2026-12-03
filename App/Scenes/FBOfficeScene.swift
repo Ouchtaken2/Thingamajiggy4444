@@ -2076,7 +2076,7 @@ final class FBOfficeScene: FBScene {
         }
         if nightmareVariants.nightmareChicaActive() {
             let turn = nightmareVariants.nightmareChicaHeadTurned()
-            FBRenderer.fill(UIColor(turn ? UIColor.red : UIColor(white: 0.85, alpha: 1)).withAlphaComponent(turn ? 0.9 : 0.15), rect: viewRect(CGRect(x: 120, y: 150, width: 400, height: 90), surface: surface), context: context)
+            FBRenderer.fill((turn ? UIColor.red : UIColor(white: 0.85, alpha: 1)).withAlphaComponent(turn ? 0.9 : 0.15), rect: viewRect(CGRect(x: 120, y: 150, width: 400, height: 90), surface: surface), context: context)
             text("NIGHTMARE CHICA WINDOW", at: CGPoint(x: 180, y: 152), size: 11, color: .white, surface: surface, context: context)
         }
         if nightmareVariants.nightmareFoxyActive() {
