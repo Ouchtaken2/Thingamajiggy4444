@@ -23,6 +23,12 @@ Nightmare BB, Nightmarionne), and a FNAF-2 office group (`36f6673a8f`: Toy Chica
 + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC). The
 milestone continues with the remaining animatronic behaviors and audio.
 
+Remaining feasible office-animatronic behaviors are now ported (72 behavior IDs;
+Helpy timing-only). Remaining data-table entries have been audited as
+boss/shopkeeper/story/data-only and are not part of normal office AI. The
+milestone continues with audio conversion/wiring and remaining minigame/boss
+fidelity.
+
 The source of truth for porting is now the Hotfix 2.2.3 decompile
 (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML
 files exported 2026-12-01 via UndertaleModTool CLI); hotfix fixes are ported from
@@ -73,7 +79,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 72 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118, 119, 126, 127, 128) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~52 entries remain behavior-unported. Latest batch adds Felix (119) simplified 6AM token-debt hook and Phone Guy (128) simplified mute-call office indicator via `FBOfficeCharacterManager`; no audio/subtitle system. Prior batch: Fredbear boss attack (126/127). |
+| Remaining animatronic behaviors | Done | 72 IDs have behavior (Helpy 30 timing-only; many simplified). Audit complete: remaining entries are not normal office-AI animatronics - 120/126/127 boss/minigame-route handled separately; 129/130/131-143/159-168/171-179/201 shopkeeper/story/human/data-only; 154-158/169/170/200 story/ShaderTest/data-only with no dedicated office Step AI. Future work on these is case-by-case under boss/audio/story/shop systems, not this office-AI item. |
 
 ## Phase 2 â€” Camera-puzzle and remaining AI
 
@@ -143,11 +149,15 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 
 ## Next batch
 
-1. Port the next remaining animatronic group from the data table using
-   `FBNightSchedule` and `character_active`. Continue with feasible remaining IDs with
-   clear office/camera/vent/turnaround mechanics. Latest batch added Felix (119) 6AM
-   token-debt hook and Phone Guy (128) simplified mute-call indicator via
-   `FBOfficeCharacterManager`; continue with remaining ~52 behavior-unported table entries
-   (boss scenes, shopkeepers, story characters).
+1. **Audio conversion/wiring (Phase 5)**: install/confirm `ffmpeg`, rerun
+   `Scripts/ingest-umt.ps1` without `-SkipAudio`, convert curated OGGs to iOS-playable
+   CAF/M4A, register `sounds` in `Assets/manifest.json`, and wire core audio events.
+   Blocked locally if `ffmpeg` unavailable - record blocker clearly if so.
+2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
+   Cupcake/Music Maniac/Fredsweeper/boss scenes, using 2.2.3 GML semantics.
+3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
+   animatronic behaviors where GML evidence is clear.
+4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
+5. **Device validation gates**: only at milestone gates or when touching input/rendering/audio/launch/save migration.
 
 

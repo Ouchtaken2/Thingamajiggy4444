@@ -54,6 +54,12 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest batch (Docs-only reclassification)
+
+- Reclassified "Remaining animatronic behaviors" as complete for feasible normal office-AI scope (72 behavior IDs; Helpy timing-only; many simplified).
+- Audited remaining 73 data-table entries as boss/shopkeeper/story/data-only (no dedicated normal office Step AI). Future work on those is case-by-case under boss/audio/story/shop systems.
+- No code/build; docs-only planning update.
+
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
 Small coherence batch for remaining data-table entries:
@@ -921,17 +927,15 @@ Native mod notes:
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Latest batch added Fredbear boss attack (126/127) as a simplified boss-route 4
-   office threat. Continue with feasible remaining IDs with clear office/camera/vent/
-   turnaround mechanics (boss scenes, shopkeepers, story characters still pending).
-2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
-   verify `manifest.json` lists `.caf`/`.m4a` paths.
-3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
-4. **Custom/endless nights**: night scaling and route selection UI. **Done** for
-   night scaling + entry (`FBBossRoute` nightSpeedup/nightLength, Custom/Endless
-   title entries, night-clear progression); custom-night challenge AI overrides
-   remain pending.
+1. **Audio conversion/wiring**: install/confirm `ffmpeg`, rerun `ingest-umt.ps1`
+   without `-SkipAudio`, convert curated OGGs to CAF/M4A, register `sounds` in
+   `Assets/manifest.json`, and wire core audio events. Blocked locally if
+   `ffmpeg` is unavailable.
+2. **Remaining minigame gameplay**: port next registry minigames beyond
+   Cupcake/Music Maniac/Fredsweeper/boss scenes using 2.2.3 GML semantics.
+3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and
+   simplified animatronic behaviors where GML evidence is clear.
+4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
 5. **Device validation**: only at the milestone gates in `PORT_PLAN.md`.
 
 ## 9. Verification checklist for each batch
