@@ -1,4 +1,4 @@
-# Ingests an UndertaleModTool export into the native app's Assets/ tree.
+﻿# Ingests an UndertaleModTool export into the native app's Assets/ tree.
 #
 # The full ~1 GB dump stays on the PC. Only the frames/sounds/GML referenced
 # here are copied into the bundle. This script is intentionally idempotent.
@@ -154,6 +154,9 @@ $sets = @(
   @{ Prefix = "sNightmarionneArm_";        Dest = "Sprites\Animatronics\sNightmarionneArm";        Expected = 4 },
   @{ Prefix = "sJumpscare_Nightmarionne_"; Dest = "Sprites\Animatronics\sJumpscare_Nightmarionne"; Expected = 3 },
   # FNAF-2 office group: Toy Chica + cupcake, Withered Freddy, Withered Bonnie,
+  # Fredbear boss attack (126/127) - simplified office boss threat.
+  @{ Prefix = "sJumpscare_Fredbear_";    Dest = "Sprites\Animatronics\sJumpscare_Fredbear";    Expected = 3 },
+  @{ Prefix = "sJumpscare_PhonyBoss_";  Dest = "Sprites\Animatronics\sJumpscare_PhonyBoss";  Expected = 3 },
   # Shadow Freddy and RWQFSFASXC.
   @{ Prefix = "sCupcake_";                 Dest = "Sprites\Animatronics\sCupcake";                 Expected = 3 },
   @{ Prefix = "sWitheredFreddy_Head_";     Dest = "Sprites\Animatronics\sWitheredFreddy_Head";     Expected = 1 },
@@ -343,6 +346,8 @@ $aliases = @{
     "jumpPlushtrap"     = "sJumpscare_Plushtrap"
     "fredbearJaw"       = "sFredbearJaw"
     "jumpNightmareFredbear" = "sJumpscare_NightmareFredbear"
+    "jumpFredbear"      = "sJumpscare_Fredbear"
+    "jumpPhonyBoss"     = "sJumpscare_PhonyBoss"
     "camNightmareBB"    = "sCameras_NightmareBB"
     "camNightmareBBEye" = "sCameras_NightmareBBEye"
     "radarNightmareBB"  = "sCamRadarIcon_NightmareBB"

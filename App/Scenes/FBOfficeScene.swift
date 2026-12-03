@@ -78,6 +78,8 @@ final class FBOfficeScene: FBScene {
     /// Nightmare finale + FNAF-4 style office variants: Nightmare, Freddle,
     /// Nightmare Bonnie, Chica, Nightmare Foxy.
     private let nightmareVariants = FBNightmareVariantManager()
+    /// Simplified Fredbear boss attack sequence (boss route 4 / BossMode 3).
+    private let bossFredbear = FBBossFredbearManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -282,6 +284,8 @@ final class FBOfficeScene: FBScene {
     minigameThreats.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     nightmareVariants.configure(night: state.night, difficulty: state.difficulty, fredbearRoute: boss.mode == .fredbear)
     nightmareVariants.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    bossFredbear.configure(night: state.night, difficulty: state.difficulty, bossMode: boss.mode)
+    bossFredbear.onJumpscare = { [weak self] id, side in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -509,6 +513,9 @@ final class FBOfficeScene: FBScene {
             nightmareVariants.update(dt: dt, hour: hour, timer: timer, maskDown: maskDown, flashlight: flashlight, flashX: state.flashlightAimX)
         }
 
+        // Boss route 4 (BossMode 3) drives the simplified Fredbear boss attack.
+        bossFredbear.update(dt: dt, boss: boss, timer: timer, maskDown: maskDown, flashlight: flashlight, flashX: state.flashlightAimX, doors: state.doors)
+
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
             ai.pendingPowerDrain = 0
@@ -617,6 +624,11 @@ final class FBOfficeScene: FBScene {
 
         if state.camUp && !boss.isBossNight {
             drawShockButton(surface: surface, context: context)
+        }
+        if bossFredbear.bossAttackActive {
+            text("FREDDY BOSS ATTACK", at: CGPoint(x: 8, y: 8), size: 12,
+                 color: UIColor(red: 1, green: 0.5, blue: 0.2, alpha: 1),
+                 surface: surface, context: context)
         }
         drawHUD(surface: surface, context: context)
         if bossCompleted {
@@ -1818,6 +1830,8 @@ final class FBOfficeScene: FBScene {
         case 123: return "jumpBonnie"
         case 124: return "jumpChica"
         case 125: return "jumpFoxy"
+        case 126: return "jumpFredbear"
+        case 127: return "jumpPhonyBoss"
         default: return ai.jumpscareSpriteSet(id)
         }
     }

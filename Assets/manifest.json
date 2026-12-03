@@ -491,6 +491,16 @@
                                                    "folder":  "Sprites/Animatronics/sWitheredBonnieWires",
                                                    "count":  1
                                                },
+                       "jumpFredbear":  {
+                                            "prefix":  "sJumpscare_Fredbear_",
+                                            "folder":  "Sprites/Animatronics/sJumpscare_Fredbear",
+                                            "count":  3
+                                        },
+                       "jumpPhonyBoss":  {
+                                              "prefix":  "sJumpscare_PhonyBoss_",
+                                              "folder":  "Sprites/Animatronics/sJumpscare_PhonyBoss",
+                                              "count":  3
+                                          },
                        "jumpNightmareFredbear":  {
                                                      "prefix":  "sJumpscare_NightmareFredbear_",
                                                      "folder":  "Sprites/Animatronics/sJumpscare_NightmareFredbear",
