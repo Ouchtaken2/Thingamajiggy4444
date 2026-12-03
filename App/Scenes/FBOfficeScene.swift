@@ -48,6 +48,8 @@ final class FBOfficeScene: FBScene {
     private let glamrockChica = FBGlamrockChicaManager()
     /// Spring-Bonnie (86): camera balls + turnaround throw.
     private let springBonnie = FBSpringBonnieManager()
+    /// Jackie (74): office crank + simplified clockwise crank.
+    private let jackie = FBJackieManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -84,7 +86,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow, jackieCrank
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -159,7 +161,8 @@ final class FBOfficeScene: FBScene {
             .glamrockTopping: CGRect(x: 250, y: 240, width: 140, height: 24),
             .glamrockSubmit: CGRect(x: 250, y: 300, width: 140, height: 24),
             .springBonnieBall: CGRect(x: 480, y: 240, width: 100, height: 60),
-            .springBonnieThrow: CGRect(x: 250, y: 300, width: 140, height: 24)
+            .springBonnieThrow: CGRect(x: 250, y: 300, width: 140, height: 24),
+            .jackieCrank: CGRect(x: 250, y: 240, width: 140, height: 60)
         ]
 
         state.maskDown = false
@@ -218,6 +221,8 @@ final class FBOfficeScene: FBScene {
     glamrockChica.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     springBonnie.configure(night: state.night, difficulty: state.difficulty)
     springBonnie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    jackie.configure(night: state.night, difficulty: state.difficulty)
+    jackie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -420,6 +425,7 @@ final class FBOfficeScene: FBScene {
                 windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBGlamrockChicaManager.id
             )
             springBonnie.update(dt: dt, hour: hour, camUp: state.camUp, currentCam: state.cam + 1)
+            jackie.update(dt: dt, hour: hour, camUp: state.camUp, turnedAround: state.turnedAround)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -473,6 +479,7 @@ final class FBOfficeScene: FBScene {
             drawBonLayer(surface: surface, context: context)
             drawReagentLayer(surface: surface, context: context)
             drawCaptainCobaltLayer(surface: surface, context: context)
+            drawJackieLayer(surface: surface, context: context)
 
             // Doors. A closed door is drawn brighter to read as "shut".
             for (side, zone) in [(0, Zone.leftDoor), (1, Zone.rightDoor)] {
@@ -739,6 +746,12 @@ final class FBOfficeScene: FBScene {
                     springBonnie.throwBall(turnaroundAccessible: state.turnedAround && !state.camUp && !state.panelUp)
                     say(springBonnie.ballz >= 0 ? "Ball thrown" : "No balls")
                 }
+            case .jackieCrank:
+                if jackie.isActive {
+                    jackie.applyCrank(1.0)
+                    jackie.releaseCrank()
+                    say("Cranked")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -953,6 +966,17 @@ final class FBOfficeScene: FBScene {
         if let r = zones[.springBonnieThrow] {
             FBRenderer.fill(UIColor(red: 0.3, green: 0.5, blue: 0.7, alpha: 1), rect: viewRect(r, surface: surface), context: context)
             text("THROW \(springBonnie.ballz)", at: CGPoint(x: r.minX + 30, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context)
+        }
+    }
+
+    private func drawJackieLayer(surface: CGRect, context: CGContext) {
+        guard jackie.isActive, !state.turnedAround else { return }
+        let body = CGRect(x: 288, y: 150, width: 64, height: 100)
+        FBRenderer.fill(UIColor(red: 0.8, green: 0.5, blue: 0.7, alpha: 0.75), rect: viewRect(body, surface: surface), context: context)
+        text("JACKIE", at: CGPoint(x: body.minX + 8, y: body.minY + 8), size: 9, color: .white, surface: surface, context: context)
+        if let r = zones[.jackieCrank] {
+            FBRenderer.fill(UIColor(red: 0.5, green: 0.5, blue: 0.55, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("CRANK", at: CGPoint(x: r.minX + 50, y: r.minY + 24), size: 10, color: .white, surface: surface, context: context)
         }
     }
 
@@ -1603,6 +1627,7 @@ final class FBOfficeScene: FBScene {
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
         case 69: return "jumpGlamrockChica"
+        case 74: return "jumpJackie"
         case 86: return "jumpSpringBonnie"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
