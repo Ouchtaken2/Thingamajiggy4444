@@ -44,6 +44,8 @@ final class FBOfficeScene: FBScene {
     private let captainCobalt = FBCaptainCobaltManager()
     /// Scraptrap (63): back-office task panel before kill timer.
     private let scraptrap = FBScraptrapManager()
+    /// Glamrock Chica (69): window occupant + simplified pizza assembly.
+    private let glamrockChica = FBGlamrockChicaManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -80,7 +82,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -151,7 +153,9 @@ final class FBOfficeScene: FBScene {
             .shock: CGRect(x: 250, y: 210, width: 140, height: 24),
             .wetFloor: CGRect(x: 148, y: 218, width: 72, height: 30),
             .scraptrapPanel: CGRect(x: 236, y: 236, width: 96, height: 30),
-            .scraptrapTask: CGRect(x: 248, y: 300, width: 144, height: 24)
+            .scraptrapTask: CGRect(x: 248, y: 300, width: 144, height: 24),
+            .glamrockTopping: CGRect(x: 250, y: 240, width: 140, height: 24),
+            .glamrockSubmit: CGRect(x: 250, y: 300, width: 140, height: 24)
         ]
 
         state.maskDown = false
@@ -206,6 +210,8 @@ final class FBOfficeScene: FBScene {
     captainCobalt.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     scraptrap.configure(night: state.night, difficulty: state.difficulty)
     scraptrap.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    glamrockChica.configure(night: state.night, difficulty: state.difficulty)
+    glamrockChica.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -403,6 +409,10 @@ final class FBOfficeScene: FBScene {
                 camUp: state.camUp, doors: state.doors
             )
             scraptrap.update(dt: dt, hour: hour, timer: timer)
+            glamrockChica.update(
+                dt: dt, hour: hour, camUp: state.camUp,
+                windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBGlamrockChicaManager.id
+            )
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -437,6 +447,7 @@ final class FBOfficeScene: FBScene {
                 text("PANEL", at: CGPoint(x: rect.minX + 24, y: rect.minY + 10), size: 10, color: .white, surface: surface, context: context)
             }
             drawScraptrapPanel(surface: surface, context: context)
+            drawGlamrockChicaPanel(surface: surface, context: context)
             if bon.isVisible {
                 drawShockButton(surface: surface, context: context)
                 let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
@@ -700,6 +711,16 @@ final class FBOfficeScene: FBScene {
                     scraptrap.startNextTask()
                     say("Task started")
                 }
+            case .glamrockTopping:
+                if glamrockChica.hungry && glamrockChica.active {
+                    glamrockChica.addNextTopping()
+                    say("Topping added")
+                }
+            case .glamrockSubmit:
+                if glamrockChica.hungry && glamrockChica.active {
+                    glamrockChica.submitPizza()
+                    say(glamrockChica.satisfied ? "Chica satisfied" : "Chica unhappy")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -894,6 +915,19 @@ final class FBOfficeScene: FBScene {
             let title = String(first.title.prefix(18))
             text(title, at: CGPoint(x: rect.minX + 4, y: rect.minY + 7), size: 9, color: .white, surface: surface, context: context)
         }
+    }
+
+    private func drawGlamrockChicaPanel(surface: CGRect, context: CGContext) {
+        guard glamrockChica.isActive, glamrockChica.hungry, state.turnedAround, !state.camUp else { return }
+        let panel = CGRect(x: 220, y: 250, width: 200, height: 100)
+        FBRenderer.fill(UIColor(white: 0.1, alpha: 0.94), rect: viewRect(panel, surface: surface), context: context)
+        FBRenderer.stroke(UIColor(red: 1.0, green: 0.5, blue: 0.3, alpha: 1), rect: viewRect(panel, surface: surface), context: context)
+        let req = glamrockChica.requestedToppings.map(String.init).joined(separator: ",")
+        let sel = glamrockChica.selectedToppings.map(String.init).joined(separator: ",")
+        text("CHICA \(req)", at: CGPoint(x: panel.minX + 8, y: panel.minY + 8), size: 10, color: .white, surface: surface, context: context)
+        text("SEL \(sel)", at: CGPoint(x: panel.minX + 8, y: panel.minY + 22), size: 10, color: .yellow, surface: surface, context: context)
+        if let r = zones[.glamrockTopping] { FBRenderer.fill(UIColor(red: 0.4, green: 0.5, blue: 0.3, alpha: 1), rect: viewRect(r, surface: surface), context: context); text("ADD", at: CGPoint(x: r.minX + 55, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context) }
+        if let r = zones[.glamrockSubmit] { FBRenderer.fill(UIColor(red: 0.5, green: 0.3, blue: 0.2, alpha: 1), rect: viewRect(r, surface: surface), context: context); text("FEED", at: CGPoint(x: r.minX + 55, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context) }
     }
 
     private func drawCaptainCobaltLayer(surface: CGRect, context: CGContext) {
@@ -1537,6 +1571,7 @@ final class FBOfficeScene: FBScene {
         case 58: return "jumpMrHugs"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
+        case 69: return "jumpGlamrockChica"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
