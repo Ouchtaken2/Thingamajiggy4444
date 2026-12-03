@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `77384090af` (Turnaround task threat AI - Scraptrap (63) simplified task panel)
+- Last code commit built: `8f26e5e2b5` (Window pizza threat AI - Glamrock Chica (69) simplified pizza assembly)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `46999233306`
+- Successful workflow run: `47000338409`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/46999233306/artifacts/15667768456`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47000338409/artifacts/15670226226`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,531,277` bytes (unsigned).
+- Local IPA size: `3,537,263` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 50/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -63,7 +63,7 @@ simplified for native:
   assemble matching pizza (simplified tap topping + submit; no drag); correct -> satisfied
   leave, wrong -> jumpscare; kill timer -> jumpscare. No 3D pizza/audio.
 
-Build: pending (this batch).
+Build result: run `47000338409` on commit `8f26e5e2b5` **succeeded**; IPA `3,537,263` bytes unsigned.
 
 ### Latest code batch (Turnaround task threat - Scraptrap)
 
