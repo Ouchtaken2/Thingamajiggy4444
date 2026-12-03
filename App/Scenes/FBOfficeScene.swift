@@ -64,6 +64,8 @@ final class FBOfficeScene: FBScene {
     private let orville = FBOrvilleManager()
     /// Deedee (51) fishing token steal.
     private let deedee = FBDeedeeManager()
+    /// Chica's Magic Rainbow (52).
+    private let rainbow = FBChicasMagicRainbowManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -255,6 +257,7 @@ final class FBOfficeScene: FBScene {
     orville.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     deedee.configure(night: state.night, difficulty: state.difficulty)
     deedee.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    rainbow.configure(night: state.night, difficulty: state.difficulty)
     }
 
     // MARK: FBScene
@@ -469,6 +472,7 @@ final class FBOfficeScene: FBScene {
             happyFrog.update(dt: dt, hour: hour)
             orville.update(dt: dt, hour: hour, timer: timer)
             deedee.update(dt: dt, hour: hour)
+            rainbow.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
