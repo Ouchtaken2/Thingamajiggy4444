@@ -60,6 +60,8 @@ final class FBOfficeScene: FBScene {
     private let scheduleOnly = FBScheduleOnlyGroupManager()
     /// Happy Frog (59) full simplified math tablet.
     private let happyFrog = FBHappyFrogManager()
+    /// Orville (62) remembered-card pick.
+    private let orville = FBOrvilleManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -96,7 +98,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow, jackieCrank, blankPaper, blankSubmit, archieMachine, archieGuess
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow, jackieCrank, blankPaper, blankSubmit, archieMachine, archieGuess, orvilleCard
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -176,7 +178,8 @@ final class FBOfficeScene: FBScene {
             .blankPaper: CGRect(x: 250, y: 240, width: 140, height: 24),
             .blankSubmit: CGRect(x: 250, y: 300, width: 140, height: 24),
             .archieMachine: CGRect(x: 250, y: 240, width: 140, height: 24),
-            .archieGuess: CGRect(x: 250, y: 300, width: 140, height: 24)
+            .archieGuess: CGRect(x: 250, y: 300, width: 140, height: 24),
+            .orvilleCard: CGRect(x: 200, y: 220, width: 240, height: 100)
         ]
 
         state.maskDown = false
@@ -246,6 +249,8 @@ final class FBOfficeScene: FBScene {
     scheduleOnly.configure(night: state.night, difficulty: state.difficulty)
     happyFrog.configure(night: state.night, difficulty: state.difficulty)
     happyFrog.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    orville.configure(night: state.night, difficulty: state.difficulty)
+    orville.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -320,7 +325,8 @@ final class FBOfficeScene: FBScene {
                 || objective.chipperJumpscareAt6AM()
                 || blank.jumpscareAt6AM()
                 || archie.jumpscareAt6AM()
-                || fiveGroup.jumpscareAt6AM()) {
+                || fiveGroup.jumpscareAt6AM()
+                || orville.jumpscareAt6AM()) {
                 return
             }
             nightEnded = true
@@ -457,6 +463,7 @@ final class FBOfficeScene: FBScene {
             fiveGroup.update(dt: dt, hour: hour, timer: timer)
             scheduleOnly.update(dt: dt, hour: hour)
             happyFrog.update(dt: dt, hour: hour)
+            orville.update(dt: dt, hour: hour, timer: timer)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1710,6 +1717,7 @@ final class FBOfficeScene: FBScene {
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
         case 59: return "jumpHappyFrog"
+        case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
         case 69: return "jumpGlamrockChica"
