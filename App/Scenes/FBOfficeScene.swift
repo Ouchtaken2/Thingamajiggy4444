@@ -56,6 +56,8 @@ final class FBOfficeScene: FBScene {
     private let archie = FBArchieManager()
     /// Five-group batch: Sun&Moon 70, VIP 72, Mimic 73, SleepyMoon 78, Vlad&Clara 83.
     private let fiveGroup = FBFiveGroupManager()
+    /// Schedule-only batch: Deedee 51, Rainbow 52, Ennard 53, Happy Frog 59, Orville 62.
+    private let scheduleOnly = FBScheduleOnlyGroupManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -239,6 +241,7 @@ final class FBOfficeScene: FBScene {
     archie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     fiveGroup.configure(night: state.night, difficulty: state.difficulty)
     fiveGroup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    scheduleOnly.configure(night: state.night, difficulty: state.difficulty)
     }
 
     // MARK: FBScene
@@ -448,6 +451,7 @@ final class FBOfficeScene: FBScene {
             blank.update(dt: dt, hour: hour)
             archie.update(dt: dt, hour: hour)
             fiveGroup.update(dt: dt, hour: hour, timer: timer)
+            scheduleOnly.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {

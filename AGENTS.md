@@ -49,10 +49,18 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,561,023` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 59/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 64/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Schedule-only batch of 5 - Deedee + Rainbow + Ennard + HappyFrog + Orville)
+
+`FBScheduleOnlyGroupManager` adds **5** schedule-driven animatronics, simplified
+(2.2.3 source `oDeedee_*`, `oChicasMagicRainbow_*`, `oEnnard_*`, `oHappyFrog_*`,
+`oOrville_*`): **Deedee 51**, **Chica's Magic Rainbow 52**, **Ennard 53**,
+**Happy Frog 59**, **Orville 62**. Reads `FBNightSchedule`; no audio/3D rig; no full
+mechanics yet. Build: pending (this batch).
 
 ### Latest code batch (Batch of 5 - Sun&Moon + VIP + Mimic + SleepyMoon + Vlad&Clara)
 
@@ -348,7 +356,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~65 animatronics | Data-table only; behavior pending |
+| Other ~60 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -424,6 +432,7 @@ App/Engine/
   FBBlankManager.swift              Blank
   FBArchieManager.swift             Archie
   FBFiveGroupManager.swift          Sun&Moon, VIP, Mimic, SleepyMoon, Vlad&Clara
+  FBScheduleOnlyGroupManager.swift  Deedee, Rainbow, Ennard, HappyFrog, Orville
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
