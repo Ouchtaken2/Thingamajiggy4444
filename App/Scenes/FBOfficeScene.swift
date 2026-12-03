@@ -50,6 +50,10 @@ final class FBOfficeScene: FBScene {
     private let springBonnie = FBSpringBonnieManager()
     /// Jackie (74): office crank + simplified clockwise crank.
     private let jackie = FBJackieManager()
+    /// Blank (80): turnaround drawing pages.
+    private let blank = FBBlankManager()
+    /// Archie (81): Freddy-or-Not deduction console.
+    private let archie = FBArchieManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -86,7 +90,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow, jackieCrank
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow, jackieCrank, blankPaper, blankSubmit, archieMachine, archieGuess
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -162,7 +166,11 @@ final class FBOfficeScene: FBScene {
             .glamrockSubmit: CGRect(x: 250, y: 300, width: 140, height: 24),
             .springBonnieBall: CGRect(x: 480, y: 240, width: 100, height: 60),
             .springBonnieThrow: CGRect(x: 250, y: 300, width: 140, height: 24),
-            .jackieCrank: CGRect(x: 250, y: 240, width: 140, height: 60)
+            .jackieCrank: CGRect(x: 250, y: 240, width: 140, height: 60),
+            .blankPaper: CGRect(x: 250, y: 240, width: 140, height: 24),
+            .blankSubmit: CGRect(x: 250, y: 300, width: 140, height: 24),
+            .archieMachine: CGRect(x: 250, y: 240, width: 140, height: 24),
+            .archieGuess: CGRect(x: 250, y: 300, width: 140, height: 24)
         ]
 
         state.maskDown = false
@@ -223,6 +231,10 @@ final class FBOfficeScene: FBScene {
     springBonnie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     jackie.configure(night: state.night, difficulty: state.difficulty)
     jackie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    blank.configure(night: state.night, difficulty: state.difficulty)
+    blank.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    archie.configure(night: state.night, difficulty: state.difficulty)
+    archie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -294,7 +306,9 @@ final class FBOfficeScene: FBScene {
             // GML jumpscare_at_6AM: Toy Freddy / Circus Baby / Chipper win-prevent checks.
             if !boss.isBossNight && (objective.toyFreddyJumpscareAt6AM()
                 || objective.circusBabyJumpscareAt6AM()
-                || objective.chipperJumpscareAt6AM()) {
+                || objective.chipperJumpscareAt6AM()
+                || blank.jumpscareAt6AM()
+                || archie.jumpscareAt6AM()) {
                 return
             }
             nightEnded = true
@@ -426,6 +440,8 @@ final class FBOfficeScene: FBScene {
             )
             springBonnie.update(dt: dt, hour: hour, camUp: state.camUp, currentCam: state.cam + 1)
             jackie.update(dt: dt, hour: hour, camUp: state.camUp, turnedAround: state.turnedAround)
+            blank.update(dt: dt, hour: hour)
+            archie.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -462,6 +478,7 @@ final class FBOfficeScene: FBScene {
             drawScraptrapPanel(surface: surface, context: context)
             drawGlamrockChicaPanel(surface: surface, context: context)
             drawSpringBonniePanel(surface: surface, context: context)
+            drawBlankArchiePanels(surface: surface, context: context)
             if bon.isVisible {
                 drawShockButton(surface: surface, context: context)
                 let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
@@ -752,6 +769,27 @@ final class FBOfficeScene: FBScene {
                     jackie.releaseCrank()
                     say("Cranked")
                 }
+            case .blankPaper:
+                if blank.isActive {
+                    blank.openPaper(turnaroundAccessible: state.turnedAround && !state.camUp && !state.panelUp)
+                    say("Paper up")
+                }
+            case .blankSubmit:
+                if blank.paperUp {
+                    blank.submitPage(score: 50)
+                    say(blank.rated ? "Blank rated" : "Page submitted")
+                }
+            case .archieMachine:
+                if archie.isActive {
+                    archie.openMachine(turnaroundAccessible: state.turnedAround && !state.camUp && !state.panelUp)
+                    say("Archie up")
+                }
+            case .archieGuess:
+                if archie.tabletUp, !archie.sorterArray.isEmpty {
+                    let id = archie.sorterArray[archie.guesses.count % archie.sorterArray.count]
+                    archie.makeGuess(id)
+                    say(archie.wonGame ? "Correct" : "Guess recorded")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -977,6 +1015,26 @@ final class FBOfficeScene: FBScene {
         if let r = zones[.jackieCrank] {
             FBRenderer.fill(UIColor(red: 0.5, green: 0.5, blue: 0.55, alpha: 1), rect: viewRect(r, surface: surface), context: context)
             text("CRANK", at: CGPoint(x: r.minX + 50, y: r.minY + 24), size: 10, color: .white, surface: surface, context: context)
+        }
+    }
+
+    private func drawBlankArchiePanels(surface: CGRect, context: CGContext) {
+        guard state.turnedAround, !state.camUp else { return }
+        if blank.isActive, !blank.rated, let r = zones[.blankPaper] {
+            FBRenderer.fill(UIColor(white: 0.85, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("PAPER", at: CGPoint(x: r.minX + 50, y: r.minY + 7), size: 9, color: .black, surface: surface, context: context)
+        }
+        if blank.paperUp, let r = zones[.blankSubmit] {
+            FBRenderer.fill(UIColor(red: 0.7, green: 0.8, blue: 1.0, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("SUBMIT \(blank.pagesCompleted + 1)/\(blank.totalPages)", at: CGPoint(x: r.minX + 4, y: r.minY + 7), size: 9, color: .black, surface: surface, context: context)
+        }
+        if archie.isActive, !archie.wonGame, let r = zones[.archieMachine] {
+            FBRenderer.fill(UIColor(red: 0.3, green: 0.5, blue: 0.8, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("ARCHIE", at: CGPoint(x: r.minX + 50, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context)
+        }
+        if archie.tabletUp, let r = zones[.archieGuess] {
+            FBRenderer.fill(UIColor(red: 0.4, green: 0.4, blue: 0.5, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("GUESS \(archie.guessesAllowed)", at: CGPoint(x: r.minX + 40, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context)
         }
     }
 
@@ -1628,6 +1686,8 @@ final class FBOfficeScene: FBScene {
         case 66: return "jumpGlamrockFreddy"
         case 69: return "jumpGlamrockChica"
         case 74: return "jumpJackie"
+        case 80: return "jumpBlank"
+        case 81: return "jumpArchie"
         case 86: return "jumpSpringBonnie"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
