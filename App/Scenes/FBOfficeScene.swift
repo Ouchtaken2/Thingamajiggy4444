@@ -1,4 +1,4 @@
-import UIKit
+﻿import UIKit
 
 /// Native slice of the office/night loop. The state transitions and power math
 /// follow oCamera_Create_0 and oCamera_Step_0 from the 2.2.2 dump; the GameMaker
@@ -80,6 +80,8 @@ final class FBOfficeScene: FBScene {
     private let nightmareVariants = FBNightmareVariantManager()
     /// Simplified Fredbear boss attack sequence (boss route 4 / BossMode 3).
     private let bossFredbear = FBBossFredbearManager()
+    /// Simplified remaining office characters: Felix (119) debt 6AM hook, Phone Guy (128) mute indicator.
+    private let officeCharacters = FBOfficeCharacterManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -286,6 +288,8 @@ final class FBOfficeScene: FBScene {
     nightmareVariants.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     bossFredbear.configure(night: state.night, difficulty: state.difficulty, bossMode: boss.mode)
     bossFredbear.onJumpscare = { [weak self] id, side in self?.triggerJumpscare(id) }
+    officeCharacters.configure(night: state.night, difficulty: state.difficulty)
+    officeCharacters.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -361,7 +365,8 @@ final class FBOfficeScene: FBScene {
                 || blank.jumpscareAt6AM()
                 || archie.jumpscareAt6AM()
                 || fiveGroup.jumpscareAt6AM()
-                || orville.jumpscareAt6AM()) {
+                || orville.jumpscareAt6AM()
+                || officeCharacters.felixJumpscareAt6AM()) {
                 return
             }
             nightEnded = true
@@ -515,6 +520,7 @@ final class FBOfficeScene: FBScene {
 
         // Boss route 4 (BossMode 3) drives the simplified Fredbear boss attack.
         bossFredbear.update(dt: dt, boss: boss, timer: timer, maskDown: maskDown, flashlight: flashlight, flashX: state.flashlightAimX, doors: state.doors)
+        officeCharacters.update(dt: dt, hour: hour, bossMode: boss.mode)
 
         if ai.pendingPowerDrain > 0 {
             state.drainPower(ai.pendingPowerDrain)
@@ -742,6 +748,9 @@ final class FBOfficeScene: FBScene {
                 special.clickNightmareMangleLure(slot: 0)
                 say("NM lure set")
                 return
+            }
+            if officeCharacters.phoneActive, CGRect(x: 430, y: 4, width: 80, height: 22).contains(p) {
+                officeCharacters.muteCall(); say("Call muted"); return
             }
             if minigameThreats.handleTap(at: p) { return }
             if nightmareVariants.handleTap(at: p) { return }
@@ -1487,7 +1496,7 @@ final class FBOfficeScene: FBScene {
         text("CAM \(state.cam + 1) \(feed.title)",
              at: CGPoint(x: rect.origin.x + 6, y: rect.origin.y + 4), size: 11,
              color: .green, surface: surface, context: context)
-        text("‹   ›", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
+        text("â€¹   â€º", at: CGPoint(x: rect.maxX - 28, y: rect.origin.y + 4), size: 12,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
 
         var radarIcons: [(set: String, index: Int)] = []
@@ -1787,6 +1796,7 @@ final class FBOfficeScene: FBScene {
         case 64: return "jumpGrimmFoxy"
         case 85: return "jumpIgnitedFreddy"
         case 118: return "jumpFuntimeChica"
+        case 119: return "jumpFelix"
         case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
@@ -1913,6 +1923,13 @@ final class FBOfficeScene: FBScene {
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
         text("N\(state.night.sortValue)", at: CGPoint(x: 400, y: 7), size: 11,
              color: UIColor(white: 0.8, alpha: 1), surface: surface, context: context)
+        if officeCharacters.phoneActive {
+            let r = CGRect(x: 430, y: 4, width: 80, height: 22)
+            FBRenderer.fill(UIColor(red: 0.35, green: 0.15, blue: 0.15, alpha: 0.9),
+                            rect: viewRect(r, surface: surface), context: context)
+            text("MUTE CALL", at: CGPoint(x: 438, y: 8), size: 9,
+                 color: .white, surface: surface, context: context)
+        }
         if boss.isBossNight {
             let label = "\(boss.phaseTitle(max(1, state.bossPhase)))  \(clockString(state.bossTimer))"
             text(label, at: CGPoint(x: 400, y: 19), size: 9,
@@ -2099,3 +2116,6 @@ final class FBOfficeScene: FBScene {
         text("NIGHTMARE FINALE TEMP \(Int(state.temperature))", at: CGPoint(x: 120, y: 140), size: 11, color: .white, surface: surface, context: context)
     }
 }
+
+
+

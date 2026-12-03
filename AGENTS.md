@@ -49,10 +49,21 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,601,594` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~79%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 70/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~80%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Felix + Phone Guy - simplified office characters)
+
+`FBOfficeCharacterManager` ports two remaining data-table characters, simplified:
+
+- **Felix (119, `oShaderTest` data / Endless debt challenge, 2.2.3 `AnimatronicData`/upgrade hooks)**: 6AM token-debt jumpscare hook. If Felix AI level is active and `state.tokens < 0` at 6AM, triggers jumpscare (`jumpFelix`/`sJumpscare_FelixTheShark`, placeholder until curated sprites are ingested). Full Endless/upgrade debt system is not ported.
+- **Phone Guy (128, 2.2.3 `oPhoneGuy_*`)**: simplified nightly call indicator/mute state. Audio/subtitles are not wired; office HUD shows a `MUTE CALL` button while the call window is active (boss modes suppress). No jumpscare.
+
+Wired into `FBOfficeScene`: configure/update, 6AM hook, HUD mute button/tap, jumpscareSet case 119. Manifest/ingest alias added for `jumpFelix`.
+
+Build result: pending dispatch.
 
 ### Latest code batch (Fredbear boss attack - simplified)
 
@@ -461,6 +472,7 @@ App/Engine/
   FBMicMinigameThreatManager.swift Coffee, Animdude, Security, DJ Music Man, Foxy.EXE
   FBNightmareVariantManager.swift Nightmare finale, Nightmare Freddy/Bonnie/Chica/Foxy
   FBBossFredbearManager.swift     Fredbear boss attack (126/127, boss route 4, simplified)
+  FBOfficeCharacterManager.swift  Felix (119) 6AM debt hook + Phone Guy (128) mute indicator (simplified)
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -1002,6 +1014,7 @@ green build: run `47198498235`, commit `9bc49805cf`, artifact `15771761598`, IPA
 `3,598,013` bytes unsigned. A retry dispatched afterwards failed on macOS runner infra
 ("job was not acquired by Runner of type hosted") before compiling; the green run above is
 the authoritative build for this batch.
+
 
 
 

@@ -501,6 +501,11 @@
                                               "folder":  "Sprites/Animatronics/sJumpscare_PhonyBoss",
                                               "count":  3
                                           },
+                       "jumpFelix":  {
+                                            "prefix":  "sJumpscare_FelixTheShark_",
+                                            "folder":  "Sprites/Animatronics/sJumpscare_FelixTheShark",
+                                            "count":  3
+                                        },
                        "jumpNightmareFredbear":  {
                                                      "prefix":  "sJumpscare_NightmareFredbear_",
                                                      "folder":  "Sprites/Animatronics/sJumpscare_NightmareFredbear",

@@ -73,7 +73,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 70 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118, 126, 127) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~54 entries remain behavior-unported. Latest batch adds Fredbear boss attack (126 Psycho Foe Fredbear, 127 Phony Boss) via `FBBossFredbearManager` as a simplified boss-route 4 office threat (doorway claw / back-window attack cycle), wired into `FBOfficeScene`; no 3D rig/audio. Prior batch: Coffee (40), Animdude (41), Security (50), DJ Music Man (87), Foxy.EXE (89), Nightmare finale (121-125). |
+| Remaining animatronic behaviors | Active | 72 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118, 119, 126, 127, 128) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~52 entries remain behavior-unported. Latest batch adds Felix (119) simplified 6AM token-debt hook and Phone Guy (128) simplified mute-call office indicator via `FBOfficeCharacterManager`; no audio/subtitle system. Prior batch: Fredbear boss attack (126/127). |
 
 ## Phase 2 â€” Camera-puzzle and remaining AI
 
@@ -145,7 +145,8 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 
 1. Port the next remaining animatronic group from the data table using
    `FBNightSchedule` and `character_active`. Continue with feasible remaining IDs with
-   clear office/camera/vent/turnaround mechanics. Latest batch added Fredbear boss attack
-   (126 Psycho Foe Fredbear, 127 Phony Boss) via `FBBossFredbearManager` as a simplified
-   boss-route 4 office threat; continue with remaining ~54 behavior-unported table entries
+   clear office/camera/vent/turnaround mechanics. Latest batch added Felix (119) 6AM
+   token-debt hook and Phone Guy (128) simplified mute-call indicator via
+   `FBOfficeCharacterManager`; continue with remaining ~52 behavior-unported table entries
    (boss scenes, shopkeepers, story characters).
+
