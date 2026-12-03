@@ -813,6 +813,11 @@ final class FBOfficeScene: FBScene {
                     archie.makeGuess(id)
                     say(archie.wonGame ? "Correct" : "Guess recorded")
                 }
+            case .orvilleCard:
+                if orville.pickACard, !orville.cards.isEmpty {
+                    orville.pickCard(at: 0)
+                    say(orville.cardDisappear ? "Orville correct" : "Orville wrong")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
