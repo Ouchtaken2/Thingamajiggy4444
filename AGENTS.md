@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7196fb5207` (Batch of 5 AI - Sun&Moon 70 + VIP 72 + Mimic 73 + SleepyMoon 78 + Vlad&Clara 83)
+- Last code commit built: `5a7ca6e713` (Schedule-only batch of 5 - Deedee 51 + Rainbow 52 + Ennard 53 + HappyFrog 59 + Orville 62)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47007305066`
+- Successful workflow run: `47009251524`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47007305066/artifacts/15672357307`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47009251524/artifacts/15672788784`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,561,023` bytes (unsigned).
+- Local IPA size: `3,561,529` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 64/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -60,7 +60,7 @@ At handoff:
 (2.2.3 source `oDeedee_*`, `oChicasMagicRainbow_*`, `oEnnard_*`, `oHappyFrog_*`,
 `oOrville_*`): **Deedee 51**, **Chica's Magic Rainbow 52**, **Ennard 53**,
 **Happy Frog 59**, **Orville 62**. Reads `FBNightSchedule`; no audio/3D rig; no full
-mechanics yet. Build: pending (this batch).
+mechanics yet. Build result: run `47009251524` on `5a7ca6e713` **succeeded**; IPA `3,561,529`.
 
 ### Latest code batch (Batch of 5 - Sun&Moon + VIP + Mimic + SleepyMoon + Vlad&Clara)
 
