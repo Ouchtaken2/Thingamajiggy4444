@@ -1,9 +1,8 @@
 ﻿import Foundation
 
-/// Schedule-only group: Deedee 51, Chica's Magic Rainbow 52, Ennard 53.
-/// Happy Frog 59 -> `FBHappyFrogManager`; Orville 62 -> `FBOrvilleManager`.
+/// Schedule-only group: Chica's Magic Rainbow 52, Ennard 53.
+/// Deedee 51 -> `FBDeedeeManager`; Happy Frog 59 -> `FBHappyFrogManager`; Orville 62 -> `FBOrvilleManager`.
 final class FBScheduleOnlyGroupManager {
-    static let deedeeID = 51
     static let rainbowID = 52
     static let ennardID = 53
 
@@ -27,9 +26,7 @@ final class FBScheduleOnlyGroupManager {
 
     func isActive(_ id: Int) -> Bool { state.aiLevels[id] > 0 }
 
-    var activeIDs: [Int] {
-        [Self.deedeeID, Self.rainbowID, Self.ennardID].filter { isActive($0) }
-    }
+    var activeIDs: [Int] { [Self.rainbowID, Self.ennardID].filter { isActive($0) } }
 
     private func applySchedule(upToHour hour: Int) {
         guard hour != appliedHour else { return }

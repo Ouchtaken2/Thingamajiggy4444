@@ -62,6 +62,8 @@ final class FBOfficeScene: FBScene {
     private let happyFrog = FBHappyFrogManager()
     /// Orville (62) remembered-card pick.
     private let orville = FBOrvilleManager()
+    /// Deedee (51) fishing token steal.
+    private let deedee = FBDeedeeManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -251,6 +253,8 @@ final class FBOfficeScene: FBScene {
     happyFrog.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     orville.configure(night: state.night, difficulty: state.difficulty)
     orville.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    deedee.configure(night: state.night, difficulty: state.difficulty)
+    deedee.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -464,6 +468,7 @@ final class FBOfficeScene: FBScene {
             scheduleOnly.update(dt: dt, hour: hour)
             happyFrog.update(dt: dt, hour: hour)
             orville.update(dt: dt, hour: hour, timer: timer)
+            deedee.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1722,6 +1727,7 @@ final class FBOfficeScene: FBScene {
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
         case 59: return "jumpHappyFrog"
+        case 51: return "jumpDeedee"
         case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
