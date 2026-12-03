@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `5a7ca6e713` (Schedule-only batch of 5 - Deedee 51 + Rainbow 52 + Ennard 53 + HappyFrog 59 + Orville 62)
+- Last code commit built: `757273756a` (Restore docs UTF-8; Happy Frog (59) simplified math tablet)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47009251524`
+- Successful workflow run: `47011703154`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47009251524/artifacts/15672788784`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47011703154/artifacts/15675900941`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,561,529` bytes (unsigned).
+- Local IPA size: `3,562,938` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 64/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -58,7 +58,7 @@ At handoff:
 
 `FBHappyFrogManager` ports Happy Frog (59, 2.2.3 `oHappyFrog_*`, `oHappyFrogTablet_*`),
 simplified math tablet; solve before kill timer; wrong submit reduces time; no 3D/audio.
-**In progress? No.** Code pushed/committed separately; not yet in a successful CI build on this restored docs state. Happy Frog removed from schedule-only list.
+**In progress? No.** Built successfully `47011703154`; Happy Frog removed from schedule-only list.
 
 ### Latest code batch (Schedule-only batch of 5 - Deedee + Rainbow + Ennard + HappyFrog + Orville)
 
