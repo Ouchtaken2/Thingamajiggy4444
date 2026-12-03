@@ -54,6 +54,15 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest code batch (Data-table jumpscare wiring + audit)
+
+Small coherence batch for remaining data-table entries:
+
+- Added jumpscareSet/manifest/ingest aliases for **Salvage (120, `sJumpscare_Salvage`)** and **Endo Chaser (154, `sJumpscare_EndoChaser`)** so data-table IDs resolve through `FBOfficeScene` without placeholder fallthrough to core jumpscares.
+- Audited remaining ~52 behavior-unported entries: most are boss/shopkeeper/story/data-only (no normal office AI). PORT_PLAN next-batch text updated to reflect case-by-case feasibility/reclassification.
+
+Build result: pending dispatch.
+
 ### Latest code batch (Felix + Phone Guy - simplified office characters)
 
 `FBOfficeCharacterManager` ports two remaining data-table characters, simplified:
@@ -1014,6 +1023,7 @@ green build: run `47198498235`, commit `9bc49805cf`, artifact `15771761598`, IPA
 `3,598,013` bytes unsigned. A retry dispatched afterwards failed on macOS runner infra
 ("job was not acquired by Runner of type hosted") before compiling; the green run above is
 the authoritative build for this batch.
+
 
 
 

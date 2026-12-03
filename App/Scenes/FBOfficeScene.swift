@@ -1797,6 +1797,7 @@ final class FBOfficeScene: FBScene {
         case 85: return "jumpIgnitedFreddy"
         case 118: return "jumpFuntimeChica"
         case 119: return "jumpFelix"
+        case 120: return "jumpSalvage"
         case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
@@ -1842,6 +1843,7 @@ final class FBOfficeScene: FBScene {
         case 125: return "jumpFoxy"
         case 126: return "jumpFredbear"
         case 127: return "jumpPhonyBoss"
+        case 154: return "jumpEndoChaser"
         default: return ai.jumpscareSpriteSet(id)
         }
     }
@@ -2116,6 +2118,7 @@ final class FBOfficeScene: FBScene {
         text("NIGHTMARE FINALE TEMP \(Int(state.temperature))", at: CGPoint(x: 120, y: 140), size: 11, color: .white, surface: surface, context: context)
     }
 }
+
 
 
 

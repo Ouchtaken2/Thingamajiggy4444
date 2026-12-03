@@ -150,3 +150,4 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
    `FBOfficeCharacterManager`; continue with remaining ~52 behavior-unported table entries
    (boss scenes, shopkeepers, story characters).
 
+

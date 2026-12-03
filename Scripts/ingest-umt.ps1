@@ -158,6 +158,8 @@ $sets = @(
   @{ Prefix = "sJumpscare_Fredbear_";    Dest = "Sprites\Animatronics\sJumpscare_Fredbear";    Expected = 3 },
   @{ Prefix = "sJumpscare_PhonyBoss_";  Dest = "Sprites\Animatronics\sJumpscare_PhonyBoss";  Expected = 3 },
   @{ Prefix = "sJumpscare_FelixTheShark_"; Dest = "Sprites\Animatronics\sJumpscare_FelixTheShark"; Expected = 3 },
+  @{ Prefix = "sJumpscare_Salvage_";       Dest = "Sprites\Animatronics\sJumpscare_Salvage";       Expected = 3 },
+  @{ Prefix = "sJumpscare_EndoChaser_";    Dest = "Sprites\Animatronics\sJumpscare_EndoChaser";    Expected = 3 },
   # Shadow Freddy and RWQFSFASXC.
   @{ Prefix = "sCupcake_";                 Dest = "Sprites\Animatronics\sCupcake";                 Expected = 3 },
   @{ Prefix = "sWitheredFreddy_Head_";     Dest = "Sprites\Animatronics\sWitheredFreddy_Head";     Expected = 1 },
@@ -350,6 +352,8 @@ $aliases = @{
     "jumpFredbear"      = "sJumpscare_Fredbear"
     "jumpPhonyBoss"     = "sJumpscare_PhonyBoss"
     "jumpFelix"         = "sJumpscare_FelixTheShark"
+    "jumpSalvage"       = "sJumpscare_Salvage"
+    "jumpEndoChaser"    = "sJumpscare_EndoChaser"
     "camNightmareBB"    = "sCameras_NightmareBB"
     "camNightmareBBEye" = "sCameras_NightmareBBEye"
     "radarNightmareBB"  = "sCamRadarIcon_NightmareBB"
@@ -387,4 +391,5 @@ $manifest.spriteSets = $resolved
 $manifestPath = Join-Path $assetsRoot "manifest.json"
 $manifest | ConvertTo-Json -Depth 6 | Set-Content -Path $manifestPath -Encoding UTF8
 Write-Host "Wrote $manifestPath"
+
 

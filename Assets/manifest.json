@@ -506,6 +506,16 @@
                                             "folder":  "Sprites/Animatronics/sJumpscare_FelixTheShark",
                                             "count":  3
                                         },
+                       "jumpSalvage":  {
+                                            "prefix":  "sJumpscare_Salvage_",
+                                            "folder":  "Sprites/Animatronics/sJumpscare_Salvage",
+                                            "count":  3
+                                        },
+                       "jumpEndoChaser":  {
+                                              "prefix":  "sJumpscare_EndoChaser_",
+                                              "folder":  "Sprites/Animatronics/sJumpscare_EndoChaser",
+                                              "count":  3
+                                          },
                        "jumpNightmareFredbear":  {
                                                      "prefix":  "sJumpscare_NightmareFredbear_",
                                                      "folder":  "Sprites/Animatronics/sJumpscare_NightmareFredbear",
