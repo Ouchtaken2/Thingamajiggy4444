@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7f3fc06ea0` (Turnaround threats AI - Blank (80) + Archie (81) combined batch)
+- Last code commit built: `7196fb5207` (Batch of 5 AI - Sun&Moon 70 + VIP 72 + Mimic 73 + SleepyMoon 78 + Vlad&Clara 83)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47005992121`
+- Successful workflow run: `47007305066`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47005992121/artifacts/15671893890`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47007305066/artifacts/15672357307`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,556,328` bytes (unsigned).
+- Local IPA size: `3,561,023` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 59/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -65,7 +65,7 @@ At handoff:
 - **Sleepy Moon (78)**: `moon_gain`, moon meter, disabled minigames; simplified no minigame integration.
 - **Vlad & Clara (83)**: simplified active state; no native TV interruption.
 
-Build: pending (this batch).
+Build result: run `47007305066` on commit `7196fb5207` **succeeded**; IPA `3,561,023` bytes unsigned.
 
 ### Latest code batch (Turnaround threats - Blank + Archie)
 
