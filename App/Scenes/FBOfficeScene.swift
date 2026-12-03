@@ -66,6 +66,8 @@ final class FBOfficeScene: FBScene {
     private let deedee = FBDeedeeManager()
     /// Chica's Magic Rainbow (52).
     private let rainbow = FBChicasMagicRainbowManager()
+    /// Ennard (53).
+    private let ennard = FBEnnardManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -258,6 +260,8 @@ final class FBOfficeScene: FBScene {
     deedee.configure(night: state.night, difficulty: state.difficulty)
     deedee.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     rainbow.configure(night: state.night, difficulty: state.difficulty)
+    ennard.configure(night: state.night, difficulty: state.difficulty)
+    ennard.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -473,6 +477,7 @@ final class FBOfficeScene: FBScene {
             orville.update(dt: dt, hour: hour, timer: timer)
             deedee.update(dt: dt, hour: hour)
             rainbow.update(dt: dt, hour: hour)
+            ennard.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1732,6 +1737,7 @@ final class FBOfficeScene: FBScene {
         case 58: return "jumpMrHugs"
         case 59: return "jumpHappyFrog"
         case 51: return "jumpDeedee"
+        case 53: return "jumpEnnard"
         case 62: return "jumpOrville"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
