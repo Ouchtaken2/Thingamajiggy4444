@@ -39,26 +39,30 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f318d4927d` (Salvage/EndoChaser jumpscare aliases + data-table audit)
+- Last code commit built: `e93330d31f` (Hare Pairs + Scott's Slots minigame scenes)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47216803327`
+- Successful workflow run: `47221618891`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47216803327/artifacts/15780581828`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47221618891/artifacts/15781658443`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,602,911` bytes (unsigned).
+- Local IPA size: `3,616,518` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~80%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~80%** (44/55 tracked PORT_PLAN items Done; 1 Active, 8 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest batch (Docs-only reclassification)
+### Latest code batch (Hare Pairs + Scott's Slots minigames)
 
-- Reclassified "Remaining animatronic behaviors" as complete for feasible normal office-AI scope (72 behavior IDs; Helpy timing-only; many simplified).
-- Audited remaining 73 data-table entries as boss/shopkeeper/story/data-only (no dedicated normal office Step AI). Future work on those is case-by-case under boss/audio/story/shop systems.
-- No code/build; docs-only planning update.
+- Added `App/Minigames/HarePairsScene.swift` (2.2.3 `oMinigame_HarePairs_*`): 48-card/6-type deck, adjacent pair matching, no-match/game-over resolution, timer-based scoring (lower is better), Endless token award variant, hi-score updates.
+- Added `App/Minigames/ScottsSlotsScene.swift` (2.2.3 `oMinigame_ScottsSlots_*`): 3 reels, 5 bet lines, wild icon 5, bet/max/spin flow, token queue payout, run/overall hi-score updates.
+- Wired minigame menu: `FBIntroScene` entries + `GameViewController.presentScene` cases for Hare Pairs/Scott's Slots.
+- Small support: `FBRenderer.text` align param; `FBGameState` helpers for run/overall hi-scores and tokens-per-minigame.
+- Visuals use existing/placeholder sprite sets where curated minigame art is not in manifest; audio not wired.
+
+Build result: run `47221618891` on commit `e93330d31f` **succeeded**; IPA `3,616,518` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 

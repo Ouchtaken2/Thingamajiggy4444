@@ -110,10 +110,10 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Freddy / Golden Fazsweep board | Done | GML semantics ported |
-| Cupcake Clicker | Done (build pending runner) | GML rules ported: score, meter, token grant, rising cupcake, high scores |
+| Cupcake Clicker | Done | GML rules ported: score, meter, token grant, rising cupcake, high scores |
 | Music Maniac | Done | Carnie rhythm rules finished: beat clock, BeatOffset scoring, TimeLimit/TargetScore win-fail; token prize via shared counter |
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
-| Remaining minigame gameplay | Pending | Registry is already ported |
+| Remaining minigame gameplay | Active | Hare Pairs and Scott's Slots added (`e93330d31f`); remaining registry minigames still pending |
 
 ## Phase 5 â€” Audio
 
@@ -154,7 +154,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
    CAF/M4A, register `sounds` in `Assets/manifest.json`, and wire core audio events.
    Blocked locally if `ffmpeg` unavailable - record blocker clearly if so.
 2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/boss scenes, using 2.2.3 GML semantics.
+   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/boss scenes, using 2.2.3 GML semantics.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
    animatronic behaviors where GML evidence is clear.
 4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
