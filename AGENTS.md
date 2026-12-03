@@ -49,10 +49,20 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,537,263` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 50/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 51/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Camera ball threat - Spring-Bonnie)
+
+`FBSpringBonnieManager` ports Spring-Bonnie (86, 2.2.3 GML `oSpringBonnie_*`,
+`oSpringBonnie_Ball_*`), simplified for native:
+
+- **Spring-Bonnie (86)**: camera collectible balls; collect to build `Ballz`, turn around
+  and throw to lower aggro before kill timer. No 3D body/arm rig, no audio.
+
+Build: pending (this batch).
 
 ### Latest code batch (Window pizza threat - Glamrock Chica)
 
@@ -302,7 +312,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~74 animatronics | Data-table only; behavior pending |
+| Other ~73 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -320,6 +330,7 @@ Implemented layers:
 | Doorway puppet threat (76) | Done — `FBCaptainCobaltManager` Captain Cobalt + flashlight stun (simplified) |
 | Turnaround task threat (63) | Done — `FBScraptrapManager` Scraptrap task panel (simplified) |
 | Window pizza threat (69) | Done — `FBGlamrockChicaManager` Glamrock Chica pizza (simplified) |
+| Camera ball threat (86) | Done — `FBSpringBonnieManager` Spring-Bonnie balls (simplified) |
 | Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
@@ -369,6 +380,7 @@ App/Engine/
   FBCaptainCobaltManager.swift      Captain Cobalt
   FBScraptrapManager.swift          Scraptrap
   FBGlamrockChicaManager.swift      Glamrock Chica
+  FBSpringBonnieManager.swift       Spring-Bonnie
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -809,7 +821,7 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Glamrock Chica (69) added as a simplified window + turnaround pizza threat; remaining
+   Spring-Bonnie (86) added as a simplified camera ball + turnaround throw threat; remaining
    schedule IDs 40/41/50 are minigame/popup-heavy. Continue with feasible remaining IDs
    with clear office/camera/vent/turnaround mechanics.
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,

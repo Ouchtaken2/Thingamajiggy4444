@@ -46,6 +46,8 @@ final class FBOfficeScene: FBScene {
     private let scraptrap = FBScraptrapManager()
     /// Glamrock Chica (69): window occupant + simplified pizza assembly.
     private let glamrockChica = FBGlamrockChicaManager()
+    /// Spring-Bonnie (86): camera balls + turnaround throw.
+    private let springBonnie = FBSpringBonnieManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -82,7 +84,7 @@ final class FBOfficeScene: FBScene {
     var onNightEnd: ((Bool) -> Void)?
 
     private enum Zone: String {
-        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit
+        case leftDoor, rightDoor, monitor, fan, turnAround, mask, flashlight, lure, heater, shock, wetFloor, scraptrapPanel, scraptrapTask, glamrockTopping, glamrockSubmit, springBonnieBall, springBonnieThrow
     }
 
     private var zones: [Zone: CGRect] = [:]
@@ -155,7 +157,9 @@ final class FBOfficeScene: FBScene {
             .scraptrapPanel: CGRect(x: 236, y: 236, width: 96, height: 30),
             .scraptrapTask: CGRect(x: 248, y: 300, width: 144, height: 24),
             .glamrockTopping: CGRect(x: 250, y: 240, width: 140, height: 24),
-            .glamrockSubmit: CGRect(x: 250, y: 300, width: 140, height: 24)
+            .glamrockSubmit: CGRect(x: 250, y: 300, width: 140, height: 24),
+            .springBonnieBall: CGRect(x: 480, y: 240, width: 100, height: 60),
+            .springBonnieThrow: CGRect(x: 250, y: 300, width: 140, height: 24)
         ]
 
         state.maskDown = false
@@ -212,6 +216,8 @@ final class FBOfficeScene: FBScene {
     scraptrap.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     glamrockChica.configure(night: state.night, difficulty: state.difficulty)
     glamrockChica.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    springBonnie.configure(night: state.night, difficulty: state.difficulty)
+    springBonnie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -413,6 +419,7 @@ final class FBOfficeScene: FBScene {
                 dt: dt, hour: hour, camUp: state.camUp,
                 windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBGlamrockChicaManager.id
             )
+            springBonnie.update(dt: dt, hour: hour, camUp: state.camUp, currentCam: state.cam + 1)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -448,6 +455,7 @@ final class FBOfficeScene: FBScene {
             }
             drawScraptrapPanel(surface: surface, context: context)
             drawGlamrockChicaPanel(surface: surface, context: context)
+            drawSpringBonniePanel(surface: surface, context: context)
             if bon.isVisible {
                 drawShockButton(surface: surface, context: context)
                 let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
@@ -721,6 +729,16 @@ final class FBOfficeScene: FBScene {
                     glamrockChica.submitPizza()
                     say(glamrockChica.satisfied ? "Chica satisfied" : "Chica unhappy")
                 }
+            case .springBonnieBall:
+                if state.camUp, springBonnie.isActive {
+                    springBonnie.collectNextBall(currentCam: state.cam + 1)
+                    say("Ball collected")
+                }
+            case .springBonnieThrow:
+                if springBonnie.isActive {
+                    springBonnie.throwBall(turnaroundAccessible: state.turnedAround && !state.camUp && !state.panelUp)
+                    say(springBonnie.ballz >= 0 ? "Ball thrown" : "No balls")
+                }
             }
         case .primary:
             if boss.isBossNight && bossPanelUp {
@@ -928,6 +946,14 @@ final class FBOfficeScene: FBScene {
         text("SEL \(sel)", at: CGPoint(x: panel.minX + 8, y: panel.minY + 22), size: 10, color: .yellow, surface: surface, context: context)
         if let r = zones[.glamrockTopping] { FBRenderer.fill(UIColor(red: 0.4, green: 0.5, blue: 0.3, alpha: 1), rect: viewRect(r, surface: surface), context: context); text("ADD", at: CGPoint(x: r.minX + 55, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context) }
         if let r = zones[.glamrockSubmit] { FBRenderer.fill(UIColor(red: 0.5, green: 0.3, blue: 0.2, alpha: 1), rect: viewRect(r, surface: surface), context: context); text("FEED", at: CGPoint(x: r.minX + 55, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context) }
+    }
+
+    private func drawSpringBonniePanel(surface: CGRect, context: CGContext) {
+        guard springBonnie.isActive, state.turnedAround, !state.camUp else { return }
+        if let r = zones[.springBonnieThrow] {
+            FBRenderer.fill(UIColor(red: 0.3, green: 0.5, blue: 0.7, alpha: 1), rect: viewRect(r, surface: surface), context: context)
+            text("THROW \(springBonnie.ballz)", at: CGPoint(x: r.minX + 30, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context)
+        }
     }
 
     private func drawCaptainCobaltLayer(surface: CGRect, context: CGContext) {
@@ -1266,6 +1292,11 @@ final class FBOfficeScene: FBScene {
                  color: .black, surface: surface, context: context)
         }
 
+        if springBonnie.isActive && !springBonnie.ballsOnCamera(state.cam + 1).isEmpty, let br = zones[.springBonnieBall] {
+            FBRenderer.fill(UIColor(red: 0.4, green: 0.7, blue: 1.0, alpha: 0.8), rect: viewRect(br, surface: surface), context: context)
+            text("BALL", at: CGPoint(x: br.minX + 35, y: br.minY + 24), size: 9, color: .black, surface: surface, context: context)
+        }
+
         image("cameraUI", index: (tick / 20) % 4, at: rect,
               surface: surface, context: context)
 
@@ -1572,6 +1603,7 @@ final class FBOfficeScene: FBScene {
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
         case 69: return "jumpGlamrockChica"
+        case 86: return "jumpSpringBonnie"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
         case 71: return "jumpMXES"
