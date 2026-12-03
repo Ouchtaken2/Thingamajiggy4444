@@ -1,4 +1,4 @@
-﻿# Agent handoff â€” Frickbear's 3 native iOS port
+# Agent handoff — Frickbear's 3 native iOS port
 
 Read this before changing the project. This file exists so another AI/agent can
 continue the port without needing the original conversation.
@@ -53,6 +53,12 @@ At handoff:
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Happy Frog math tablet - simplified)
+
+`FBHappyFrogManager` ports Happy Frog (59, 2.2.3 `oHappyFrog_*`, `oHappyFrogTablet_*`),
+simplified math tablet; solve before kill timer; wrong submit reduces time; no 3D/audio.
+**In progress? No.** Code pushed/committed separately; not yet in a successful CI build on this restored docs state. Happy Frog removed from schedule-only list.
 
 ### Latest code batch (Schedule-only batch of 5 - Deedee + Rainbow + Ennard + HappyFrog + Orville)
 
@@ -312,7 +318,7 @@ Hotfix 2.2.3 GML (`oCarnieMinigame_*`, `oMinigame_MusicManiac_*`,
 - HUD draws score-vs-target, timer, and fail state.
 
 Build result: first dispatch for this batch (`46797344271`) failed on real compile
-errors â€” `MusicManiacScene.score` was `Int` vs `targetScore` `Double`, and the Cupcake
+errors — `MusicManiacScene.score` was `Int` vs `targetScore` `Double`, and the Cupcake
 Clicker had a missing `setHiScoreOverall` helper (signature added; first attempt used a
 wrong argument label). Fix batch (`9ffc34057a`) re-dispatched one build
 (`46798616402`) which **succeeded**; IPA `3,468,014` bytes unsigned.
@@ -346,39 +352,39 @@ Implemented layers:
 | Cupcake Clicker, Music Maniac | Minigame logics ported from GML semantics |
 | Office loop (doors, monitor, power, temperature, clock) | `FBOfficeScene` |
 | Camera feeds/radar/navigation | 8 feeds from `sCameraViews` |
-| Persistent diagnostic log + in-game viewer | Added â€” âš™ â†’ Error Log |
+| Persistent diagnostic log + in-game viewer | Added — ⚙ → Error Log |
 | Animatronic data table | 145 entries from `AnimatronicData.gml` |
 | Core animatronic AI | Freddy, Bonnie, Chica, Foxy, Golden Freddy |
 | Vent animatronic AI | Toy Bonnie, Withered Chica, BB, JJ, Mr. Hippo, Lefty, Pigpatch, Nedd Bear |
 | Window/flashlight wave | Endoskeleton, Withered Foxy, Jack-O-Bonnie |
-| Nightly `ai_set` schedule | `FBNightSchedule` â€” nights 1â€“6, shared by all AI managers |
-| Night 6 / boss route selection | `FBBossRoute` â€” routes 2/3/4, drain/brightness/frozen clock |
-| Camera-puzzle AI | Ported â€” Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
-| Native mod support | Added â€” `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
-| Boss minigames (Happiest Day, Salvage, Fredbear) | Done â€” native scenes + office launch in `e40583b53f` |
+| Nightly `ai_set` schedule | `FBNightSchedule` — nights 1–6, shared by all AI managers |
+| Night 6 / boss route selection | `FBBossRoute` — routes 2/3/4, drain/brightness/frozen clock |
+| Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
+| Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
+| Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
 | Other ~60 animatronics | Data-table only; behavior pending |
-| Extended camera AI (35, 43, 45, 56, 71) | Done â€” `FBExtendedAIManager` in `5f94f21bc0` |
-| Doorway/office illusion AI (34, 36) | Done â€” `FBRemainingAIManager` in `6a596604fa` |
-| Window threat AI (44, 48, 58) | Done â€” `FBWindowThreatManager` in `235a6b9028` |
-| Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done â€” `FBCircusAIManager` in `4e4af8a055` |
-| Nightmare AI (21, 22, 23, 24) | Done â€” `FBNightmareAIManager` in `edf49912f1` |
-| FNAF-2 office AI (8, 10, 11, 17, 18) | Done â€” `FBWitheredAIManager` in `36f6673a8f` |
-| Schedule objective AI (6, 26, 37) | Done â€” `FBScheduleObjectiveManager` Toy Freddy, Circus Baby/Bidybabs, Malhare |
-| Popup threats (38, 39) | Done â€” `FBPopupThreatManager` Dreadbear, LolzHax (simplified) |
-| Extra window threats (67, 68) | Done â€” `FBExtraWindowManager` Roxy, Monty (simplified) |
-| Hallway/door pressure (75, 88) | Done â€” `FBHallwayManager` Big Top, Ralph (simplified) |
-| Screen overlay threats (65, 77, 79, 90) | Done â€” `FBOverlayThreatManager` Freddy Frostbear, White Tiger, Doofas, Endoplush (simplified) |
-| Office corner threat (82) | Done â€” `FBBonManager` Bon aggro/shock reset (simplified) |
-| Doorway threat (66) | Done â€” `FBGlamrockFreddyManager` Glamrock Freddy lean/slam (simplified) |
-| Hallway/cam threat (84) | Done â€” `FBReagentManager` The Reagent + simplified WetFloorBot (simplified) |
-| Doorway puppet threat (76) | Done â€” `FBCaptainCobaltManager` Captain Cobalt + flashlight stun (simplified) |
-| Turnaround task threat (63) | Done â€” `FBScraptrapManager` Scraptrap task panel (simplified) |
-| Window pizza threat (69) | Done â€” `FBGlamrockChicaManager` Glamrock Chica pizza (simplified) |
-| Camera ball threat (86) | Done â€” `FBSpringBonnieManager` Spring-Bonnie balls (simplified) |
-| Office crank threat (74) | Done â€” `FBJackieManager` Jackie crank (simplified) |
-| Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
-| Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
-| Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
+| Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
+| Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
+| Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
+| Funtime/Ballora AI (27, 28, 29) + Helpy (30) timing | Done — `FBCircusAIManager` in `4e4af8a055` |
+| Nightmare AI (21, 22, 23, 24) | Done — `FBNightmareAIManager` in `edf49912f1` |
+| FNAF-2 office AI (8, 10, 11, 17, 18) | Done — `FBWitheredAIManager` in `36f6673a8f` |
+| Schedule objective AI (6, 26, 37) | Done — `FBScheduleObjectiveManager` Toy Freddy, Circus Baby/Bidybabs, Malhare |
+| Popup threats (38, 39) | Done — `FBPopupThreatManager` Dreadbear, LolzHax (simplified) |
+| Extra window threats (67, 68) | Done — `FBExtraWindowManager` Roxy, Monty (simplified) |
+| Hallway/door pressure (75, 88) | Done — `FBHallwayManager` Big Top, Ralph (simplified) |
+| Screen overlay threats (65, 77, 79, 90) | Done — `FBOverlayThreatManager` Freddy Frostbear, White Tiger, Doofas, Endoplush (simplified) |
+| Office corner threat (82) | Done — `FBBonManager` Bon aggro/shock reset (simplified) |
+| Doorway threat (66) | Done — `FBGlamrockFreddyManager` Glamrock Freddy lean/slam (simplified) |
+| Hallway/cam threat (84) | Done — `FBReagentManager` The Reagent + simplified WetFloorBot (simplified) |
+| Doorway puppet threat (76) | Done — `FBCaptainCobaltManager` Captain Cobalt + flashlight stun (simplified) |
+| Turnaround task threat (63) | Done — `FBScraptrapManager` Scraptrap task panel (simplified) |
+| Window pizza threat (69) | Done — `FBGlamrockChicaManager` Glamrock Chica pizza (simplified) |
+| Camera ball threat (86) | Done — `FBSpringBonnieManager` Spring-Bonnie balls (simplified) |
+| Office crank threat (74) | Done — `FBJackieManager` Jackie crank (simplified) |
+| Turnaround drawing threat (80) | Done — `FBBlankManager` Blank pages (simplified) |
+| Deduction threat (81) | Done — `FBArchieManager` Archie Freddy-or-Not (simplified) |
+| Room flow / night clear | Done — title, night intro, office night end, clear/game over in `e43b33c97e` |
 | Audio | OGG exported; iOS conversion needs `ffmpeg` |
 
 ## 4. Repository layout
@@ -403,7 +409,7 @@ App/Engine/
   FBGameState.swift                 Live global.* runtime state
   FBMinigameData.swift              Minigame registry
   FBAnimatronicData.swift           145 animatronic entries (generated)
-  FBNightSchedule.swift             Shared nightly ai_set table (nights 1â€“6)
+  FBNightSchedule.swift             Shared nightly ai_set table (nights 1–6)
   FBBossRoute.swift                 Night 6 / Custom route selection + rules
   FBAIManager.swift                 Core 5 animatronic state machines
   FBVentManager.swift               Shared 8-character oVentParent state machine
@@ -432,7 +438,8 @@ App/Engine/
   FBBlankManager.swift              Blank
   FBArchieManager.swift             Archie
   FBFiveGroupManager.swift          Sun&Moon, VIP, Mimic, SleepyMoon, Vlad&Clara
-  FBScheduleOnlyGroupManager.swift  Deedee, Rainbow, Ennard, HappyFrog, Orville
+  FBScheduleOnlyGroupManager.swift  Deedee, Rainbow, Ennard, Orville
+  FBHappyFrogManager.swift          Happy Frog
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -622,13 +629,13 @@ Look for the first `error:` in the build steps.
   A placeholder in the app means the manifest key or file path is wrong.
 - `FBLog.error()` flushes synchronously to
   `Documents/frickbears3-native.log`; `info`/`warn` use the same file. Reach
-  the viewer with âš™ â†’ Error Log, or a two-finger double-tap if the overlay is
+  the viewer with ⚙ → Error Log, or a two-finger double-tap if the overlay is
   hidden. `UIFileSharingEnabled` also exposes the file through the Files app.
   Use `FBLog.caught(error, context:)` for caught errors. Missing sprite frames
   now emit one `WARN` per logical key when the placeholder is first used.
 - `FBLog.installCrashHandlers()` is called at app launch. It records uncaught
   NSExceptions before chaining to any previous handler.
-- `FBAIManager` simulates only animatronic IDs `0â€“4`. All 145 entries exist in
+- `FBAIManager` simulates only animatronic IDs `0–4`. All 145 entries exist in
   `FBAnimatronicData.swift`, but the rest need behavior objects.
 - `FBNightSchedule.table` is the shared `ai_set` source from
   `oCamera_Step_1`, keyed `[night][wholeHour][animatronicID]`. All three AI
@@ -637,17 +644,17 @@ Look for the first `error:` in the build steps.
   Custom/Endless. The native port treats every ID as salvaged, which is why the
   managers still merge the generic `ScheduleType == 0` ramp.
 - `get_time()` is `floor(global.Timer + TimeOffset) / 60`, so the GML triggers
-  land on exact seconds (30 s, 50 s, 60 s, â€¦). The native managers apply the
+  land on exact seconds (30 s, 50 s, 60 s, …). The native managers apply the
   whole hour bucket when `Int(timer / 60)` changes; sub-hour triggers are
   folded into their hour.
 - `oCamera_Step_1` exits immediately when `BossMode != 0`, so normal animatronic
   AI never activates during a boss route. `FBOfficeScene` skips the three AI
   managers when `boss.isBossNight`.
-- `FBBossRoute.resolve` maps `Route 2 â†’ BossMode 1` (Happiest Day),
-  `3 â†’ BossMode 2` (Salvage), `4 â†’ BossMode 3` (Fredbear), and only on Night 6
+- `FBBossRoute.resolve` maps `Route 2 → BossMode 1` (Happiest Day),
+  `3 → BossMode 2` (Salvage), `4 → BossMode 3` (Fredbear), and only on Night 6
   or Custom. Route 0/1 are normal office nights.
 - `FBBossRoute.resolve` resolves `global.NightSpeedup` from the night:
-  Endless â†’ 3, Custom â†’ `FBGameState.shared.nightSpeedup` (duration-scaled, set
+  Endless → 3, Custom → `FBGameState.shared.nightSpeedup` (duration-scaled, set
   from the Custom Night duration selector), numbered/Fredbear handled
   separately. `FBBossRoute.nightLength` is `360 - (360 / nightSpeedup)`, and
   `FBOfficeScene` seeds `timer` and `state.progressToMake` from it.
@@ -658,7 +665,7 @@ Look for the first `error:` in the build steps.
   handheld monitor. The boss minigame scenes themselves are not ported yet.
 - `FBGameState.route` is persisted as `_Route`; boss route selection reads it at
   office init. There is no route-picker UI yet.
-- `sCameraViews_0â€¦7` map to the native zero-based camera array.
+- `sCameraViews_0…7` map to the native zero-based camera array.
 - Foxy uses camera index `2` (Pirate Cove) and the **left** door (`doors[0]`).
 - Bonnie approaches from the left; Chica from the right; Freddy picks a side
   randomly.
@@ -782,7 +789,7 @@ FNAF-2 office group notes:
   direction, reset `Frame = -580`, set `Delay = 60` and award a token. Only
   another doorway occupant produces the 30-frame autoblock and skips the token.
   Do not simplify this to `closed || occupant`.
-- Freddy walks `frame -580 â†’ 460` at `lerp(0.5, 1.5, ai/20)` per 1/60 s and kills
+- Freddy walks `frame -580 → 460` at `lerp(0.5, 1.5, ai/20)` per 1/60 s and kills
   after `lerp(180, 90, ai/20)` frames at an open, unoccupied door. Draw X is
   `1344 + Direction * Frame / 2`; `FBRenderer` mirrors the limb sprites for the
   left walk.
@@ -814,7 +821,7 @@ FNAF-2 office group notes:
   `((1 + AI/10) / 3) * (1 + max(0, temperature/20)) / 1200`; at `>= 1` it
   jumpscares.
 - `FBRenderer.draw(_:in:alpha:flippedHorizontally:context:)` mirrors Withered
-  Freddy's limbs. `FBWitheredAIManager.Part` rects are native 640Ã—360 logical
+  Freddy's limbs. `FBWitheredAIManager.Part` rects are native 640×360 logical
   coordinates using the 832-origin projection
   (`(gmlX - 832) * 640/1024`), not the older `640/1440` scale.
 
@@ -828,13 +835,13 @@ Fredbear boss route forces 3). `FBBossRoute.nightLength` is
 `state.progressToMake` from it, so scaled nights end at the right wall clock.
 
 `FBGameViewController` gained `startCustomNight()` (`global.Night = "Custom"`,
-`NightSpeedup = 6 / duration`, default duration â†’ 6 min) and
+`NightSpeedup = 6 / duration`, default duration → 6 min) and
 `startEndlessNight()` (`global.Night = "Endless"`, `NightSpeedup = 3`), both
 handing off to the night intro. The title scene now lists `Custom Night` and
 `Endless Night` entries that drive those handlers.
 
 Night-clear progression in `FBGameViewController.nightCleared` was re-keyed off
-`FBNight`: story nights advance `.number(n) â†’ .number(n + 1)` and finalise past
+`FBNight`: story nights advance `.number(n) → .number(n + 1)` and finalise past
 night 6; `Endless` and `Custom` stay in mode nights (rounds / challenge repeats).
 Boss route content and custom-night challenge AI overrides remain pending.
 
@@ -929,5 +936,3 @@ land.
 With the Hotfix 2.2.3 decompile now complete (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`,
 `Export_Code` with 3,391 GML files exported 2026-12-01 via UndertaleModTool CLI),
 the ported-layer hotfix fixes can be implemented directly against the 2.2.3 source.
-
-
