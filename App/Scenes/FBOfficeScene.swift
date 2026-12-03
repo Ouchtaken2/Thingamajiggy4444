@@ -58,6 +58,8 @@ final class FBOfficeScene: FBScene {
     private let fiveGroup = FBFiveGroupManager()
     /// Schedule-only batch: Deedee 51, Rainbow 52, Ennard 53, Happy Frog 59, Orville 62.
     private let scheduleOnly = FBScheduleOnlyGroupManager()
+    /// Happy Frog (59) full simplified math tablet.
+    private let happyFrog = FBHappyFrogManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -242,6 +244,8 @@ final class FBOfficeScene: FBScene {
     fiveGroup.configure(night: state.night, difficulty: state.difficulty)
     fiveGroup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     scheduleOnly.configure(night: state.night, difficulty: state.difficulty)
+    happyFrog.configure(night: state.night, difficulty: state.difficulty)
+    happyFrog.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -452,6 +456,7 @@ final class FBOfficeScene: FBScene {
             archie.update(dt: dt, hour: hour)
             fiveGroup.update(dt: dt, hour: hour, timer: timer)
             scheduleOnly.update(dt: dt, hour: hour)
+            happyFrog.update(dt: dt, hour: hour)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -1704,6 +1709,7 @@ final class FBOfficeScene: FBScene {
         case 44: return "jumpCandy"
         case 48: return "jumpJackOChica"
         case 58: return "jumpMrHugs"
+        case 59: return "jumpHappyFrog"
         case 63: return "jumpScraptrap"
         case 66: return "jumpGlamrockFreddy"
         case 69: return "jumpGlamrockChica"
