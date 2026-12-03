@@ -1,4 +1,4 @@
-# Port plan — Frickbear's 3 native iOS port (2.2.2 + Hotfix 2.2.3 source)
+﻿# Port plan â€” Frickbear's 3 native iOS port (2.2.2 + Hotfix 2.2.3 source)
 
 This is the durable, dependency-ordered queue. `AGENTS.md` is the working
 handoff and gotcha list; this file is the roadmap.
@@ -45,7 +45,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 - [ ] A release-candidate IPA has been sideloaded and checked for touch layout,
       performance, audio, save/load, and night transitions.
 
-## Phase 0 — Foundation
+## Phase 0 â€” Foundation
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Animatronic data table | Done | 145 entries |
 | Minigame registry | Done | 16 games + Foxy.EXE registry entries |
 
-## Phase 1 — Office and night loop
+## Phase 1 â€” Office and night loop
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -73,9 +73,9 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 22 IDs (8, 10, 11, 17, 18, 21, 22, 23, 24, 27, 28, 29, 34, 35, 36, 43, 44, 45, 48, 56, 58, 71) ported in `5f94f21bc0`/`6a596604fa`/`235a6b9028`/`4e4af8a055`/`edf49912f1`/`36f6673a8f`; Helpy (30) is timing-only; ~102 entries remain |
+| Remaining animatronic behaviors | Active | 70 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118, 126, 127) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~54 entries remain behavior-unported. Latest batch adds Fredbear boss attack (126 Psycho Foe Fredbear, 127 Phony Boss) via `FBBossFredbearManager` as a simplified boss-route 4 office threat (doorway claw / back-window attack cycle), wired into `FBOfficeScene`; no 3D rig/audio. Prior batch: Coffee (40), Animdude (41), Security (50), DJ Music Man (87), Foxy.EXE (89), Nightmare finale (121-125). |
 
-## Phase 2 — Camera-puzzle and remaining AI
+## Phase 2 â€” Camera-puzzle and remaining AI
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | FNAF-2 office group | Done | Toy Chica + cupcake, Withered Freddy, Withered Bonnie, Shadow Freddy, RWQFSFASXC; built in `36f6673a8f` |
 | Shared scheduler for non-vent, non-window actors | Done | `FBNightSchedule` reused by all AI managers |
 
-## Phase 3 — Rooms and flow
+## Phase 3 â€” Rooms and flow
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Boss/custom-night room flow | Done | Boss route uses office night end in `e43b33c97e` |
 | Room backgrounds | Blocked | Requires UMT GUI `ExportAllRoomsToPNG.csx` |
 
-## Phase 4 — Minigames
+## Phase 4 â€” Minigames
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -109,16 +109,16 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
 | Remaining minigame gameplay | Pending | Registry is already ported |
 
-## Phase 5 — Audio
+## Phase 5 â€” Audio
 
 | Item | Status | Notes |
 | --- | --- | --- |
 | OGG source export | Done | Curated files are present |
-| OGG → CAF/M4A conversion | Blocked | Needs `ffmpeg` installed |
+| OGG â†’ CAF/M4A conversion | Blocked | Needs `ffmpeg` installed |
 | Manifest sound registration | Pending | `sounds` map stays empty until conversion |
 | Audio event wiring | Pending | Depends on converted assets |
 
-## Phase 6 — Native mod support
+## Phase 6 â€” Native mod support
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -126,12 +126,12 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | `config.sfb3` / `fb3-native.json` parsing | Done | Comments, `folder`, `thumbnail`, `requiredFiles`, `replace` |
 | Enable/disable and priority persistence | Done | `Documents/fb3-mods.json` |
 | Sprite/room/sound asset overrides | Done | Hooked into `FBAssets`; cache invalidation included |
-| In-game Mods screen | Done | ⚙ menu → Mods; metadata, warnings, reorder |
+| In-game Mods screen | Done | âš™ menu â†’ Mods; metadata, warnings, reorder |
 | Archive/folder import helper | Done | `Scripts/ingest-mods.ps1`; verified with Bear5 sample |
 | GameMaker patch formats (`data.win`, xdelta, `Audiogroup*.dat`) | Rejected by design | Detected and reported, never executed |
 | Full audio mod playback | Pending | Needs converted CAF/M4A and audio event wiring |
 
-## Phase 7 — Device validation and release
+## Phase 7 â€” Device validation and release
 
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -144,12 +144,8 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 ## Next batch
 
 1. Port the next remaining animatronic group from the data table using
-   `FBNightSchedule` and `character_active`. The Nightmare group (21–24) is
-   done; continue with the remaining IDs that have story-night schedules.
-2. Convert audio and register sounds in the manifest, then wire converted mod
-   `sound:` overrides into the audio events.
-3. Refine boss minigame fidelity against the GML routes (assets, scoring,
-   phase transitions).
-4. Custom/endless night scaling and route selection UI.
-5. Sideload the milestone IPA and work through the device checklist, including
-   the ⚙ → Mods screen and enable/disable flow.
+   `FBNightSchedule` and `character_active`. Continue with feasible remaining IDs with
+   clear office/camera/vent/turnaround mechanics. Latest batch added Fredbear boss attack
+   (126 Psycho Foe Fredbear, 127 Phony Boss) via `FBBossFredbearManager` as a simplified
+   boss-route 4 office threat; continue with remaining ~54 behavior-unported table entries
+   (boss scenes, shopkeepers, story characters).

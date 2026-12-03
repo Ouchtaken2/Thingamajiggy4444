@@ -35,7 +35,7 @@ a curated slice of a GameMaker (UndertaleModTool) export.
 | Nightly `ai_set` schedule (`oCamera_Step_1`) | Ported — nights 1–6, shared by all AI managers |
 | Night 6 / boss route selection (`oCamera_Create_0`) | Ported — drain, brightness, frozen clock; boss minigames in `e40583b53f` |
 | Custom / Endless night scaling (`oCamera_Create_0`) | Ported — `FBBossRoute` nightSpeedup/nightLength, Custom/Endless title entry in `f789b6c0c1` |
-| Remaining ~102 animatronics | Data-table ready; behaviour pending |
+| Custom-night minigame threats + Nightmare finale/variants | Ported — Coffee 40, Animdude 41, Security 50, DJ Music Man 87, Foxy.EXE 89 (`FBMicMinigameThreatManager`); Nightmare 121, Freddy 122, Bonnie 123, Chica 124, Foxy 125 (`FBNightmareVariantManager`) - simplified |
 | Extended camera AI | Ported — Scrap Baby, Sparky, Popgoes, Electrobab, M.X.E.S. in `5f94f21bc0` |
 | Doorway/office illusion AI | Ported — Molten Freddy, Twisted Wolf in `6a596604fa` |
 | Window threat AI | Ported - Candy, Jack-O-Chica, Mr Hugs in `235a6b9028` |
