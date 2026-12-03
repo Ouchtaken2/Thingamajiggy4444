@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `899945a2e8` (Office crank threat AI - Jackie (74) simplified crank)
+- Last code commit built: `7f3fc06ea0` (Turnaround threats AI - Blank (80) + Archie (81) combined batch)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47003580071`
+- Successful workflow run: `47005992121`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47003580071/artifacts/15669688997`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47005992121/artifacts/15671893890`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,544,581` bytes (unsigned).
+- Local IPA size: `3,556,328` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 54/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -65,7 +65,7 @@ Combined two-group batch:
   simplified Freddy-or-Not console; hidden answer, limited guesses; unsolved at 6AM ->
   jumpscare. `jumpscare_at_6AM` wired. No full gender/color/mechanics grid UI.
 
-Build: pending (this batch).
+Build result: run `47005992121` on commit `7f3fc06ea0` **succeeded**; IPA `3,556,328` bytes unsigned.
 
 ### Latest code batch (Office crank threat - Jackie)
 
