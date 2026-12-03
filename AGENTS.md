@@ -49,10 +49,23 @@ At handoff:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `3,556,328` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 54/145 animatronic IDs have behavior, Helpy timing-only).
+- Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 59/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Batch of 5 - Sun&Moon + VIP + Mimic + SleepyMoon + Vlad&Clara)
+
+`FBFiveGroupManager` adds a combined **5-animatronic** batch (2.2.3 GML source
+`oSunMoon_*`, `oVIP_*`, `oMimic_*`, `oSleepyMoon_*`, `oVladClara_*`), simplified:
+
+- **Sun & Moon (70)**: simplified sun/moon alternation; no native blinds system.
+- **Very Informative Pig (72)**: hourly token quota; `RealQuota`, `jumpscare_at_6AM`.
+- **The Mimic (73)**: suit/camera shuffle + kill timer + lives; simplified no Data Diver UI.
+- **Sleepy Moon (78)**: `moon_gain`, moon meter, disabled minigames; simplified no minigame integration.
+- **Vlad & Clara (83)**: simplified active state; no native TV interruption.
+
+Build: pending (this batch).
 
 ### Latest code batch (Turnaround threats - Blank + Archie)
 
@@ -335,7 +348,7 @@ Implemented layers:
 | Camera-puzzle AI | Ported — Mangle, Springtrap, Marionette, Music Man, Phantoms via `FBCameraManager` |
 | Native mod support | Added — `FBModManager`, Mods UI, `config.sfb3` subset; built in `151587de6b` |
 | Boss minigames (Happiest Day, Salvage, Fredbear) | Done — native scenes + office launch in `e40583b53f` |
-| Other ~70 animatronics | Data-table only; behavior pending |
+| Other ~65 animatronics | Data-table only; behavior pending |
 | Extended camera AI (35, 43, 45, 56, 71) | Done — `FBExtendedAIManager` in `5f94f21bc0` |
 | Doorway/office illusion AI (34, 36) | Done — `FBRemainingAIManager` in `6a596604fa` |
 | Window threat AI (44, 48, 58) | Done — `FBWindowThreatManager` in `235a6b9028` |
@@ -410,6 +423,7 @@ App/Engine/
   FBJackieManager.swift             Jackie
   FBBlankManager.swift              Blank
   FBArchieManager.swift             Archie
+  FBFiveGroupManager.swift          Sun&Moon, VIP, Mimic, SleepyMoon, Vlad&Clara
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu

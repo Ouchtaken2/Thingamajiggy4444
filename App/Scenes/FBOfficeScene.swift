@@ -54,6 +54,8 @@ final class FBOfficeScene: FBScene {
     private let blank = FBBlankManager()
     /// Archie (81): Freddy-or-Not deduction console.
     private let archie = FBArchieManager()
+    /// Five-group batch: Sun&Moon 70, VIP 72, Mimic 73, SleepyMoon 78, Vlad&Clara 83.
+    private let fiveGroup = FBFiveGroupManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -235,6 +237,8 @@ final class FBOfficeScene: FBScene {
     blank.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     archie.configure(night: state.night, difficulty: state.difficulty)
     archie.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    fiveGroup.configure(night: state.night, difficulty: state.difficulty)
+    fiveGroup.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -308,7 +312,8 @@ final class FBOfficeScene: FBScene {
                 || objective.circusBabyJumpscareAt6AM()
                 || objective.chipperJumpscareAt6AM()
                 || blank.jumpscareAt6AM()
-                || archie.jumpscareAt6AM()) {
+                || archie.jumpscareAt6AM()
+                || fiveGroup.jumpscareAt6AM()) {
                 return
             }
             nightEnded = true
@@ -442,6 +447,7 @@ final class FBOfficeScene: FBScene {
             jackie.update(dt: dt, hour: hour, camUp: state.camUp, turnedAround: state.turnedAround)
             blank.update(dt: dt, hour: hour)
             archie.update(dt: dt, hour: hour)
+            fiveGroup.update(dt: dt, hour: hour, timer: timer)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -479,6 +485,7 @@ final class FBOfficeScene: FBScene {
             drawGlamrockChicaPanel(surface: surface, context: context)
             drawSpringBonniePanel(surface: surface, context: context)
             drawBlankArchiePanels(surface: surface, context: context)
+            drawFiveGroup(surface: surface, context: context)
             if bon.isVisible {
                 drawShockButton(surface: surface, context: context)
                 let status = String(format: "BON AGGRO %.0f%%  ZAPS %d", bon.aggroDisplay * 100, bon.lives)
@@ -1036,6 +1043,17 @@ final class FBOfficeScene: FBScene {
             FBRenderer.fill(UIColor(red: 0.4, green: 0.4, blue: 0.5, alpha: 1), rect: viewRect(r, surface: surface), context: context)
             text("GUESS \(archie.guessesAllowed)", at: CGPoint(x: r.minX + 40, y: r.minY + 7), size: 9, color: .white, surface: surface, context: context)
         }
+    }
+
+    private func drawFiveGroup(surface: CGRect, context: CGContext) {
+        guard state.turnedAround, !state.camUp else { return }
+        var y: CGFloat = 240
+        func line(_ s: String, _ color: UIColor) { text(s, at: CGPoint(x: 250, y: y), size: 9, color: color, surface: surface, context: context); y += 14 }
+        if fiveGroup.isActive(FBFiveGroupManager.vipID) { line("VIP \(state.tokens)/\(fiveGroup.realQuota)", .yellow) }
+        if fiveGroup.isActive(FBFiveGroupManager.mimicID) { line("MIMIC \(fiveGroup.mimicLives)", UIColor(red: 0.8, green: 0.4, blue: 0.9, alpha: 1)) }
+        if fiveGroup.isActive(FBFiveGroupManager.sleepyMoonID) { line("MOON", .white) }
+        if fiveGroup.isActive(FBFiveGroupManager.sunMoonID) { line(fiveGroup.sunOrMoon ? "SUN" : "MOON", .white) }
+        if fiveGroup.isActive(FBFiveGroupManager.vladClaraID) { line("TV", .white) }
     }
 
     private func drawCaptainCobaltLayer(surface: CGRect, context: CGContext) {
@@ -1691,7 +1709,12 @@ final class FBOfficeScene: FBScene {
         case 86: return "jumpSpringBonnie"
         case 84: return "jumpReagent"
         case 45: return "jumpPopgoes"
+        case 70: return "jumpSunMoon"
         case 71: return "jumpMXES"
+        case 72: return "jumpVIP"
+        case 73: return "jumpMimic"
+        case 78: return "jumpSleepyMoon"
+        case 83: return "jumpVladClara"
         case 82: return "jumpBon"
         case 47: return "jumpJackOBonnie"
         case 7: return "jumpToyBonnie"
