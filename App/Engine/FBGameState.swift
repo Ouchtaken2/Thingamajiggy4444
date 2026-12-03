@@ -89,6 +89,27 @@ final class FBGameState {
         return scores
     }
 
+    func setRunHiScore(id: Int, value: Int) {
+        guard id >= 0 && id < hiScores.count else { return }
+        hiScores[id] = value
+    }
+
+    func setOverallHiScore(id: Int, value: Int) {
+        guard id >= 0 else { return }
+        if records.hiScoresOverall.count <= id {
+            records.hiScoresOverall.append(contentsOf: repeatElement(0, count: id - records.hiScoresOverall.count + 1))
+        }
+        records.hiScoresOverall[id] = value
+    }
+
+    func addTokensPerMinigame(id: Int, amount: Int) {
+        guard id >= 0 else { return }
+        if records.tokensPerMinigame.count <= id {
+            records.tokensPerMinigame.append(contentsOf: repeatElement(0, count: id - records.tokensPerMinigame.count + 1))
+        }
+        records.tokensPerMinigame[id] += amount
+    }
+
     private init() {}
 
     // MARK: Lifecycle

@@ -78,14 +78,20 @@ enum FBRenderer {
         at point: CGPoint,
         size: CGFloat,
         color: UIColor,
+        align: NSTextAlignment = .left,
         context: CGContext
     ) {
-        NSString(string: value).draw(
-            at: point,
-            withAttributes: [
-                .font: UIFont.monospacedSystemFont(ofSize: size, weight: .bold),
-                .foregroundColor: color
-            ]
-        )
+        let attrs: [NSAttributedString.Key: Any] = [
+            .font: UIFont.monospacedSystemFont(ofSize: size, weight: .bold),
+            .foregroundColor: color
+        ]
+        let str = NSString(string: value)
+        var drawPoint = point
+        if align != .left {
+            let w = str.size(withAttributes: attrs).width
+            if align == .right { drawPoint.x -= w }
+            else if align == .center { drawPoint.x -= w / 2 }
+        }
+        str.draw(at: drawPoint, withAttributes: attrs)
     }
 }
