@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `757273756a` (Restore docs UTF-8; Happy Frog (59) simplified math tablet)
+- Last code commit built: `1ae064ca02` (Orville (62) remembered-card pick; Orville separate from schedule-only)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47011703154`
+- Successful workflow run: `47019996216`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47011703154/artifacts/15675900941`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47019996216/artifacts/15679315119`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,562,938` bytes (unsigned).
+- Local IPA size: `3,565,105` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 64/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -62,7 +62,7 @@ simplified math tablet; solve before kill timer; wrong submit reduces time; no 3
 
 ### Latest code batch (Schedule-only batch of 5 - Deedee + Rainbow + Ennard + HappyFrog + Orville)
 
-`FBScheduleOnlyGroupManager` adds **5** schedule-driven animatronics, simplified
+`FBScheduleOnlyGroupManager` adds schedule-driven simplified animatronics
 (2.2.3 source `oDeedee_*`, `oChicasMagicRainbow_*`, `oEnnard_*`, `oHappyFrog_*`,
 `oOrville_*`): **Deedee 51**, **Chica's Magic Rainbow 52**, **Ennard 53**,
 **Happy Frog 59**, **Orville 62**. Reads `FBNightSchedule`; no audio/3D rig; no full
@@ -438,7 +438,8 @@ App/Engine/
   FBBlankManager.swift              Blank
   FBArchieManager.swift             Archie
   FBFiveGroupManager.swift          Sun&Moon, VIP, Mimic, SleepyMoon, Vlad&Clara
-  FBScheduleOnlyGroupManager.swift  Deedee, Rainbow, Ennard, Orville
+  FBScheduleOnlyGroupManager.swift  Deedee, Rainbow, Ennard
+  FBOrvilleManager.swift            Orville
   FBHappyFrogManager.swift          Happy Frog
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
