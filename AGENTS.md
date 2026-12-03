@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `ad5d79f312` (Four-group AI - TrashGang 57 + GrimmFoxy 64 + IgnitedFreddy 85 + FuntimeChica 118)
+- Last code commit built: `9bc49805cf` (Custom-night content AI + Nightmare finale - FBOfficeScene compile fixes)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47023995037`
+- Successful workflow run: `47198498235`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47023995037/artifacts/15679034797`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47198498235/artifacts/15771761598`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,574,269` bytes (unsigned).
+- Local IPA size: `3,598,013` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 68/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -973,3 +973,15 @@ draw layers (`drawMinigameThreats`, `drawNightmareVariants`), and `jumpscareSet`
 for IDs 41/50/87/89/121/122/123/124/125. All of these are simplified: no 3D rig, no
 audio, no full minigame fidelity; the next batches should refine them before device
 testing.
+
+Build fix round for this batch: the first dispatch (`47188878027`) failed on real
+compile errors in `FBOfficeScene` - `UIColor(white.withAlphaComponent(...))` (undefined
+`white`), unlabelled `CGRect(x:y:640,360)` calls, a stray `CGFloat(...)` argument in the
+Security enemy bar, and a missing `nightmareFreddyActive()` manager method (real API:
+`nightmareFreddyFlashActive()`). Fix commit `840c2a0b90` resolved those; the retry
+dispatched before that fix landed (`47190542505`) re-failed on the same errors; fix round 2
+(`9bc49805cf`) removed the remaining invalid `UIColor(turn ? ...)` initializer. Final
+green build: run `47198498235`, commit `9bc49805cf`, artifact `15771761598`, IPA
+`3,598,013` bytes unsigned. A retry dispatched afterwards failed on macOS runner infra
+("job was not acquired by Runner of type hosted") before compiling; the green run above is
+the authoritative build for this batch.
