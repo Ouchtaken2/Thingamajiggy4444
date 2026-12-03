@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `9bc49805cf` (Custom-night content AI + Nightmare finale - FBOfficeScene compile fixes)
+- Last code commit built: `7daa3d2b40` (Fredbear boss attack 126/127 simplified - boss route 4)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47198498235`
+- Successful workflow run: `47205410427`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47198498235/artifacts/15771761598`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47205410427/artifacts/15775765480`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,598,013` bytes (unsigned).
+- Local IPA size: `3,601,594` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~79%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 70/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -901,9 +901,9 @@ Native mod notes:
 batch is:
 
 1. **Remaining AI**: port the next data-table group using `FBNightSchedule`.
-   Blank (80) + Archie (81) added as simplified turnaround drawing + Freddy-or-Not
-   threats; remaining schedule IDs 40/41/50 are minigame/popup-heavy. Continue with
-   feasible remaining IDs with clear office/camera/vent/turnaround mechanics.
+   Latest batch added Fredbear boss attack (126/127) as a simplified boss-route 4
+   office threat. Continue with feasible remaining IDs with clear office/camera/vent/
+   turnaround mechanics (boss scenes, shopkeepers, story characters still pending).
 2. **Audio**: install `ffmpeg`, rerun `ingest-umt.ps1` without `-SkipAudio`,
    verify `manifest.json` lists `.caf`/`.m4a` paths.
 3. **Boss fidelity**: refine Happiest Day, Salvage and Nightmare against GML.
@@ -1002,4 +1002,6 @@ green build: run `47198498235`, commit `9bc49805cf`, artifact `15771761598`, IPA
 `3,598,013` bytes unsigned. A retry dispatched afterwards failed on macOS runner infra
 ("job was not acquired by Runner of type hosted") before compiling; the green run above is
 the authoritative build for this batch.
+
+
 
