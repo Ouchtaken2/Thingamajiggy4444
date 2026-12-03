@@ -2006,7 +2006,7 @@ final class FBOfficeScene: FBScene {
             let c = minigameThreats.coffee
             FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 120, y: 40, width: 400, height: 280), surface: surface), context: context)
             FBRenderer.stroke(UIColor(white: 0.5, alpha: 0.8), rect: viewRect(CGRect(x: 120, y: 40, width: 400, height: 280), surface: surface), context: context)
-            FBRenderer.fill(UIColor(white.withAlphaComponent(0.9)), rect: viewRect(CGRect(x: c.ballX - 4, y: c.ballY - 4, width: 8, height: 8), surface: surface), context: context)
+            FBRenderer.fill(UIColor.white.withAlphaComponent(0.9), rect: viewRect(CGRect(x: c.ballX - 4, y: c.ballY - 4, width: 8, height: 8), surface: surface), context: context)
             FBRenderer.fill(UIColor(red: 0.9, green: 0.5, blue: 0.9, alpha: 0.95), rect: viewRect(CGRect(x: 148, y: c.bunnyY - 8, width: 64, height: 16), surface: surface), context: context)
             text("COFFEE PONG \(c.rallies)/\(c.minRallies)", at: CGPoint(x: 132, y: 36), size: 11, color: .white, surface: surface, context: context)
         }
@@ -2027,7 +2027,7 @@ final class FBOfficeScene: FBScene {
             FBRenderer.stroke(UIColor(red: 0.6, green: 0.7, blue: 0.9, alpha: 0.9), rect: viewRect(CGRect(x: 250, y: 264, width: 140, height: 80), surface: surface), context: context)
             let playerBar = CGRect(x: 258, y: 296, width: 124, height: 8)
             FBRenderer.fill(UIColor(red: 0.9, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(playerBar, surface: surface), context: context)
-            let enemyBar = CGRect(x: 258, y: 280, width: 124, CGFloat(max(0, min(1, s.enemyHP))), height: 8)
+            let enemyBar = CGRect(x: 258, y: 280, width: 124 * CGFloat(max(0, min(1, s.enemyHP))), height: 8)
             FBRenderer.fill(UIColor(red: 0.9, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(enemyBar, surface: surface), context: context)
             let fightRect = CGRect(x: 282, y: 322, width: 40, height: 14)
             FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 0.95), rect: viewRect(fightRect, surface: surface), context: context)
@@ -2051,7 +2051,7 @@ final class FBOfficeScene: FBScene {
         // Foxy.EXE (89) - glitch screen anomalies.
         if minigameThreats.foxyEXE.active, !minigameThreats.foxyEXE.cleared {
             let fx = minigameThreats.foxyEXE
-            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 0, y: 0, 640, 360), surface: surface), context: context)
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 0, y: 0, width: 640, height: 360), surface: surface), context: context)
             for faker in fx.anomalies {
                 FBRenderer.fill(UIColor(red: 0.95, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(faker.rect, surface: surface), context: context)
                 text("FAKE", at: CGPoint(x: faker.rect.minX + 26, y: faker.rect.minY + 14), size: 10, color: .black, surface: surface, context: context)
@@ -2064,7 +2064,7 @@ final class FBOfficeScene: FBScene {
 
     private func drawNightmareVariants(surface: CGRect, context: CGContext) {
         guard boss.isBossNight else { return }
-        if nightmareVariants.nightmareFreddyActive() {
+        if nightmareVariants.nightmareFreddyFlashActive() {
             text("NIGHTMARE FREDDIE LATCH", at: CGPoint(x: 250, y: 150), size: 11, color: UIColor(red: 0.95, green: 0.35, blue: 0.25, alpha: 1), surface: surface, context: context)
         }
         if nightmareVariants.nightmareBonnieActive() {
@@ -2076,7 +2076,7 @@ final class FBOfficeScene: FBScene {
         }
         if nightmareVariants.nightmareChicaActive() {
             let turn = nightmareVariants.nightmareChicaHeadTurned()
-            FBRenderer.fill(UIColor(turn ? UIColor.red : UIColor.white).withAlphaComponent(turn ? 0.9 : 0.15), rect: viewRect(CGRect(x: 120, y: 150, width: 400, height: 90), surface: surface), context: context)
+            FBRenderer.fill(UIColor(turn ? UIColor.red : UIColor(white: 0.85, alpha: 1)).withAlphaComponent(turn ? 0.9 : 0.15), rect: viewRect(CGRect(x: 120, y: 150, width: 400, height: 90), surface: surface), context: context)
             text("NIGHTMARE CHICA WINDOW", at: CGPoint(x: 180, y: 152), size: 11, color: .white, surface: surface, context: context)
         }
         if nightmareVariants.nightmareFoxyActive() {
