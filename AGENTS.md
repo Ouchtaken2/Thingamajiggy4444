@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `8f26e5e2b5` (Window pizza threat AI - Glamrock Chica (69) simplified pizza assembly)
+- Last code commit built: `0d653a180e` (Camera ball threat AI - Spring-Bonnie (86) simplified balls + turnaround throw)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47000338409`
+- Successful workflow run: `47002201231`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47000338409/artifacts/15670226226`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47002201231/artifacts/15670481475`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,537,263` bytes (unsigned).
+- Local IPA size: `3,542,022` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 51/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
@@ -62,7 +62,7 @@ At handoff:
 - **Spring-Bonnie (86)**: camera collectible balls; collect to build `Ballz`, turn around
   and throw to lower aggro before kill timer. No 3D body/arm rig, no audio.
 
-Build: pending (this batch).
+Build result: run `47002201231` on commit `0d653a180e` **succeeded**; IPA `3,542,022` bytes unsigned.
 
 ### Latest code batch (Window pizza threat - Glamrock Chica)
 
