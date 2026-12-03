@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b30ca3765b` (Chica's Magic Rainbow (52))
+- Last code commit built: `3e421136d7` (Ennard (53) simplified vent wire)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47021910241`
+- Successful workflow run: `47022675709`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47021910241/artifacts/15679857868`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47022675709/artifacts/15679477993`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,569,385` bytes (unsigned).
+- Local IPA size: `3,571,401` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~78%** (43/55 tracked PORT_PLAN items Done; 1 Active, 9 Pending, 2 Blocked; 64/145 animatronic IDs have behavior, Helpy timing-only).
 - Durable roadmap: `PORT_PLAN.md`
