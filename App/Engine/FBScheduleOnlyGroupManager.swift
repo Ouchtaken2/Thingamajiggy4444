@@ -1,12 +1,11 @@
 ﻿import Foundation
 
-/// Schedule-only group: Deedee 51, Chica's Magic Rainbow 52, Ennard 53, Orville 62.
-/// Happy Frog 59 has a separate simplified math-tablet manager (`FBHappyFrogManager`).
+/// Schedule-only group: Deedee 51, Chica's Magic Rainbow 52, Ennard 53.
+/// Happy Frog 59 -> `FBHappyFrogManager`; Orville 62 -> `FBOrvilleManager`.
 final class FBScheduleOnlyGroupManager {
     static let deedeeID = 51
     static let rainbowID = 52
     static let ennardID = 53
-    static let orvilleID = 62
 
     private let state = FBGameState.shared
     private var nightNumber = 1
@@ -29,7 +28,7 @@ final class FBScheduleOnlyGroupManager {
     func isActive(_ id: Int) -> Bool { state.aiLevels[id] > 0 }
 
     var activeIDs: [Int] {
-        [Self.deedeeID, Self.rainbowID, Self.ennardID, Self.orvilleID].filter { isActive($0) }
+        [Self.deedeeID, Self.rainbowID, Self.ennardID].filter { isActive($0) }
     }
 
     private func applySchedule(upToHour hour: Int) {
