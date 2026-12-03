@@ -1,0 +1,502 @@
+import Foundation
+
+/// Custom-night office minigame threats from the 2.2.3 export:
+/// - Coffee (40, oCoffee_*): pong math tablet. The pointer moves the paddle and
+///   a missed ball drains office power.
+/// - Animdude (41, oAnimdude_*): simplified platformer window. Tap to jump over
+///   scrolling obstacles; lost lives end in a jumpscare.
+/// - Security (50, oSecurity_*): simplified RPG mini-window. FIGHT/HEAL commands
+///   against the attacker before its attack timer lands.
+/// - DJ Music Man (87, oDJMusicMan_*): simplified rhythm door sequence. Tap the
+///   door buttons on the beat; incomplete tracks raise the failure counter.
+/// - Foxy.EXE (89, oFoxyEXE_*): glitch-screen anomalies; click the fakes before
+///   the aggro counter reaches the kill threshold.
+final class FBMicMinigameThreatManager {
+    static let coffeeID = 40
+    static let animdudeID = 41
+    static let securityID = 50
+    static let djMusicManID = 87
+    static let foxyEXEID = 89
+
+    var onJumpscare: ((Int) -> Void)?
+    var onPowerDrained: (() -> Void)?
+
+    private let state = FBGameState.shared
+    private var nightNumber = 1
+    private var difficulty = 1
+    private var appliedHour = -1
+
+    // MARK: Coffee (40)
+
+    final class CoffeeState {
+        var active = false
+        var cleared = false
+        var activationTime = 0.0
+        var frame = 0.0
+        var ballX = 96.0
+        var ballY = 180.0
+        var ballXSpeed = 240.0
+        var ballYSpeed = 240.0
+        var bunnyY = 180.0
+        var bunnySpeed = 0.0
+        var rallies = 0
+        var minRallies = 2
+        var passed = false
+    }
+    private(set) var coffee = CoffeeState()
+
+    // MARK: Animdude (41)
+
+    final class AnimdudeObstacle {
+        var x = 0.0
+        var width = 40.0
+        var height = 30.0
+    }
+    final class AnimdudeState {
+        var active = false
+        var cleared = false
+        var activationTime = 0.0
+        var playerY = 0.0
+        var fallSpeed = 0.0
+        var onGround = true
+        var obstacles: [AnimdudeObstacle] = []
+        var spawnTimer = 1.0
+        var elapsed = 0.0
+        var lives = 3
+        var invuln = 0.0
+    }
+    private(set) var animdude = AnimdudeState()
+
+    // MARK: Security (50)
+
+    final class SecurityState {
+        var active = false
+        var battle = false
+        var cleared = false
+        var playerHP = 1.0
+        var enemyHP = 1.0
+        var heals = 1
+        var actionCooldown = 0.0
+        var enemyAttackTimer = 0.0
+        var encounterTimer = 0.0
+        var deathTimer = 0.0
+    }
+    private(set) var security = SecurityState()
+
+    // MARK: DJ Music Man (87)
+
+    final class DJMusicManState {
+        var active = false
+        var cleared = false
+        var activationTime = 0.0
+        var tracksToComplete = 1
+        var tracksCompleted = 0
+        var trackTime = 0.0
+        var notes: [Double] = []
+        var pendingIndex = 0
+        var pendingHit = false
+        var goodHits = 0
+        var missCount = 0
+    }
+    private(set) var djMusicMan = DJMusicManState()
+
+    // MARK: Foxy.EXE (89)
+
+    final class FoxyFakerState {
+        var id = 0
+        var rect = CGRect(x: 0, y: 0, width: 80, height: 40)
+    }
+    final class FoxyEXEState {
+        var active = false
+        var cleared = false
+        var aggro = 0.0
+        var spawnTimer = 0.0
+        var scareTimer = 0.0
+        var anomalies: [FoxyFakerState] = []
+        var lastAnomalyID = -1
+    }
+    private(set) var foxyEXE = FoxyEXEState()
+
+    // MARK: Lifecycle
+
+    func configure(night: FBNight, difficulty: Int) {
+        switch night {
+        case .number(let value): nightNumber = max(1, value)
+        case .mode: nightNumber = 5
+        }
+        self.difficulty = max(1, difficulty)
+        appliedHour = -1
+    }
+
+    func update(dt: TimeInterval, hour: Int, timer: Double, pointer: CGPoint) {
+        applySchedule(upToHour: hour)
+        updateCoffee(dt: dt, timer: timer, pointer: pointer)
+        updateAnimdude(dt: dt, timer: timer)
+        updateSecurity(dt: dt)
+        updateDJMusicMan(dt: dt, timer: timer)
+        updateFoxyEXE(dt: dt)
+    }
+
+    private func applySchedule(upToHour hour: Int) {
+        guard hour != appliedHour else { return }
+        let levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour, difficulty: difficulty)
+        for (id, value) in levels { state.aiLevels[id] = max(state.aiLevels[id], value) }
+        appliedHour = hour
+    }
+
+    // MARK: Coffee
+
+    private func updateCoffee(dt: TimeInterval, timer: Double, pointer: CGPoint) {
+        let ai = state.aiLevels[Self.coffeeID]
+        if ai <= 0 { coffee.active = false; coffee.cleared = false; return }
+        if !coffee.active {
+            if timer >= coffee.activationTime { startCoffee(ai: ai) }
+            return
+        }
+        guard !coffee.cleared else { return }
+
+        let ns = max(1.0, state.nightSpeedup)
+        coffee.minRallies = Int(ceil((2.0 + 6.0 * Double(ai) / 20.0) / ns))
+        if coffee.frame == 0 {
+            coffee.ballXSpeed = (2.0 + (5.0 * Double(ai) / 20.0)) * 60.0
+            coffee.ballYSpeed = coffee.ballXSpeed
+            coffee.bunnySpeed = 0
+        }
+        coffee.frame += dt
+        let dx = coffee.ballXSpeed * dt
+        let dy = coffee.ballYSpeed * dt
+        let edgeL: Double = abs(pointer.y - coffee.ballY) > 52 ? -32 : 72
+        if coffee.ballX + dx <= edgeL && !coffee.passed {
+            coffee.ballX = edgeL
+            coffee.ballXSpeed = -coffee.ballXSpeed
+            coffee.passed = true
+        } else if coffee.ballX + dx >= 568 && !coffee.cleared {
+            coffee.ballX = 568
+            coffee.ballXSpeed = -coffee.ballXSpeed
+            coffee.rallies += 1
+        } else {
+            coffee.ballX += dx
+        }
+        if coffee.ballY + dy <= 16 {
+            coffee.ballY = 16
+            coffee.ballYSpeed = -coffee.ballYSpeed
+        } else if coffee.ballY + dy >= 344 {
+            coffee.ballY = 344
+            coffee.ballYSpeed = -coffee.ballYSpeed
+        } else {
+            coffee.ballY += dy
+        }
+        if coffee.ballXSpeed > 0 && !coffee.cleared {
+            coffee.bunnySpeed += (coffee.ballY - coffee.bunnyY) * 0.5 * 0.1
+        } else {
+            coffee.bunnySpeed *= 0.8
+        }
+        coffee.bunnyY += coffee.bunnySpeed * dt
+
+        if abs(coffee.ballX - 320) > 352 {
+            coffee.cleared = true
+            if coffee.ballX < 320 {
+                state.drainPower(100)
+                onPowerDrained?()
+            }
+        }
+    }
+
+    private func startCoffee(ai: Int) {
+        coffee.active = true
+        coffee.cleared = false
+        coffee.activationTime = Double.random(in: 5...270)
+        coffee.frame = 0
+        coffee.ballX = 96
+        coffee.ballY = 180
+        coffee.ballXSpeed = (2.0 + (5.0 * Double(ai) / 20.0)) * 60.0
+        coffee.ballYSpeed = coffee.ballXSpeed
+        coffee.bunnyY = 180
+        coffee.bunnySpeed = 0
+        coffee.rallies = 0
+        coffee.minRallies = 2
+        coffee.passed = false
+    }
+
+    // MARK: Animdude
+
+    private func updateAnimdude(dt: TimeInterval, timer: Double) {
+        let ai = state.aiLevels[Self.animdudeID]
+        if ai <= 0 { animdude.active = false; animdude.cleared = false; animdude.obstacles = []; return }
+        if !animdude.active {
+            if timer >= animdude.activationTime { animdude.active = true; animdude.cleared = false; animdude.elapsed = 0; animdude.lives = Int(round(1.0 / max(0.05, 1.0 - Double(ai) / 20))) }
+            return
+        }
+        guard !animdude.cleared else { return }
+        animdude.elapsed += dt
+        animdude.invuln = max(0, animdude.invuln - dt)
+
+        animdude.playerY += animdude.fallSpeed * dt
+        animdude.fallSpeed -= 1200 * dt
+        if animdude.playerY <= 0 { animdude.playerY = 0; animdude.fallSpeed = 0; animdude.onGround = true }
+
+        animdude.spawnTimer -= dt
+        if animdude.spawnTimer <= 0 {
+            let obstacle = AnimdudeObstacle()
+            obstacle.x = 640
+            obstacle.width = 40
+            obstacle.height = 24 + Double(Int.random(in: 0...40))
+            animdude.obstacles.append(obstacle)
+            animdude.spawnTimer = 1.0 - 0.2 * (Double(ai) / 20.0) + Double.random(in: 0...0.4)
+        }
+        let moveSpeed = 150 + 60 * (Double(ai) / 20)
+        var survivors: [AnimdudeObstacle] = []
+        for obstacle in animdude.obstacles {
+            obstacle.x -= moveSpeed * dt
+            if obstacle.x + obstacle.width < 55 || obstacle.x > 105 { survivors.append(obstacle); continue }
+            let top = 300 - obstacle.height
+            if animdude.invuln > 0 { survivors.append(obstacle); continue }
+            if top < animdude.playerY + 40 && obstacle.x + obstacle.width > 60 && obstacle.x < 100 {
+                animdude.lives -= 1
+                animdude.invuln = 1
+                animdude.playerY = 80
+                animdude.fallSpeed = -300
+                animdude.onGround = false
+                continue
+            }
+            survivors.append(obstacle)
+        }
+        animdude.obstacles = survivors
+        if animdude.lives <= 0 {
+            animdude.active = false
+            animdude.cleared = true
+            onJumpscare?(Self.animdudeID)
+            return
+        }
+        if animdude.elapsed >= 25 { animdude.cleared = true; animdude.active = false }
+    }
+
+    /// Tap on the platformer window to jump the runner. Consumed only while the
+    /// minigame owns the pointer.
+    @discardableResult
+    func animdudeTap(at point: CGPoint) -> Bool {
+        guard animdude.active, !animdude.cleared else { return false }
+        if point.x > 0 && point.x < 640, point.y > 40, point.y < 250 {
+            if animdude.onGround { animdude.onGround = false; animdude.fallSpeed = -260; return true }
+        }
+        return false
+    }
+
+    // MARK: Security
+
+    private func updateSecurity(dt: TimeInterval) {
+        let ai = state.aiLevels[Self.securityID]
+        if ai <= 0 { security.active = false; security.cleared = false; security.battle = false; security.enemyHP = 1; security.heals = 1; security.actionCooldown = 0; security.enemyAttackTimer = 0; security.encounterTimer = 0; security.deathTimer = 0; return }
+        security.active = true
+        if security.deathTimer > 0 {
+            security.deathTimer -= dt
+            if security.deathTimer <= 0 {
+                security.battle = false
+                security.enemyHP = 1
+                security.heals = 1
+                security.encounterTimer = 60 * (24 - 16 * (Double(ai) / 20))
+                onJumpscare?(Self.securityID)
+            }
+            return
+        }
+        if !security.battle {
+            security.encounterTimer -= dt
+            if security.encounterTimer <= 0 {
+                security.battle = true
+                security.enemyHP = 1
+                security.heals = 1
+                security.actionCooldown = 0
+                security.enemyAttackTimer = (240 - 120 * (Double(ai) / 20)) / 60
+            }
+            return
+        }
+        if security.actionCooldown > 0 { security.actionCooldown -= dt }
+        if security.actionCooldown <= 0 && security.enemyHP > 0 {
+            security.enemyAttackTimer -= dt
+            if security.enemyAttackTimer <= 0 {
+                security.enemyAttackTimer = (240 - 120 * (Double(ai) / 20)) / 60
+                security.playerHP -= 0.25
+            }
+        }
+        if security.playerHP <= 0 {
+            security.battle = false
+            security.enemyHP = 1
+            security.heals = 1
+            security.deathTimer = 2
+            return
+        }
+    }
+
+    /// FIGHT command. Consumed only while a battle is live and the cooldown is
+    /// clear; winning the enemy grants one token.
+    @discardableResult
+    func securityFight(at point: CGPoint) -> Bool {
+        let ai = state.aiLevels[Self.securityID]
+        guard security.battle, security.actionCooldown <= 0, security.enemyHP > 0 else { return false }
+        security.actionCooldown = 1.0
+        security.enemyHP -= 0.5
+        if security.enemyHP <= 0 {
+            security.battle = false
+            security.heals = 1
+            security.enemyHP = 1
+            state.tokens += 1
+            security.encounterTimer = 60 * (24 - 16 * (Double(ai) / 20))
+        }
+        return true
+    }
+
+    /// HEAL command. Consumed only while a battle is live and a heal is left.
+    @discardableResult
+    func securityHeal(at point: CGPoint) -> Bool {
+        let ai = state.aiLevels[Self.securityID]
+        guard security.battle, security.actionCooldown <= 0, security.heals > 0 else { return false }
+        security.heals -= 1
+        security.actionCooldown = (30 + 15 * (Double(ai) / 20)) / 60
+        security.playerHP = 1
+        security.enemyAttackTimer += 0.5
+        return true
+    }
+
+    // MARK: DJ Music Man
+
+    private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
+        let ai = state.aiLevels[Self.djMusicManID]
+        if ai <= 0 { djMusicMan.active = false; djMusicMan.cleared = false; return }
+        if !djMusicMan.active {
+            if timer >= djMusicMan.activationTime {
+                djMusicMan.active = true
+                djMusicMan.cleared = false
+                djMusicMan.tracksToComplete = Int((6.0 / ((max(1.0, state.nightSpeedup) + 3.0) / 2.0)).rounded())
+                djMusicMan.tracksCompleted = 0
+                djMusicMan.trackTime = 0
+                djMusicMan.notes = [0.75, 1.5, 2.25, 3.0, 3.75, 4.5]
+                djMusicMan.pendingIndex = 0
+                djMusicMan.pendingHit = false
+                djMusicMan.goodHits = 0
+                djMusicMan.missCount = 0
+            }
+            return
+        }
+        guard !djMusicMan.cleared else { return }
+        djMusicMan.trackTime += dt
+        if djMusicMan.pendingIndex < djMusicMan.notes.count, djMusicMan.pendingHit {
+            djMusicMan.pendingHit = false
+            djMusicMan.pendingIndex += 1
+            djMusicMan.goodHits += 1
+        }
+        if djMusicMan.pendingIndex < djMusicMan.notes.count, djMusicMan.trackTime >= djMusicMan.notes[djMusicMan.pendingIndex] {
+            if !djMusicMan.pendingHit { djMusicMan.goodHits = max(0, djMusicMan.goodHits - 1) }
+        }
+        if djMusicMan.pendingIndex >= djMusicMan.notes.count {
+            let score = max(0, 100 - 25 * Double(djMusicMan.notes.count - djMusicMan.goodHits))
+            if score >= 50 {
+                state.tokens += 1
+                djMusicMan.tracksCompleted += 1
+                if djMusicMan.tracksCompleted >= djMusicMan.tracksToComplete {
+                    djMusicMan.cleared = true
+                    djMusicMan.active = false
+                    return
+                }
+                djMusicMan.trackTime = 0
+                djMusicMan.pendingIndex = 0
+                djMusicMan.pendingHit = false
+                djMusicMan.goodHits = 0
+            } else {
+                djMusicMan.missCount += 1
+                if djMusicMan.missCount > djMusicMan.tracksToComplete / 2 {
+                    djMusicMan.cleared = true
+                    djMusicMan.active = false
+                    onJumpscare?(Self.djMusicManID)
+                }
+            }
+        }
+    }
+
+    /// Tap a door button while a rhythm note is pending. Simplified: any tap on
+    /// a live pending note counts as a good hit.
+    @discardableResult
+    func djMusicManTap(at point: CGPoint) -> Bool {
+        guard djMusicMan.active, !djMusicMan.cleared else { return false }
+        guard djMusicMan.pendingIndex < djMusicMan.notes.count else { return false }
+        djMusicMan.pendingHit = true
+        return true
+    }
+
+    // MARK: Foxy.EXE
+
+    private func updateFoxyEXE(dt: TimeInterval) {
+        let ai = state.aiLevels[Self.foxyEXEID]
+        if ai <= 0 { foxyEXE.active = false; foxyEXE.cleared = false; foxyEXE.anomalies = []; return }
+        if foxyEXE.cleared { return }
+        if !foxyEXE.active { foxyEXE.spawnTimer = 0; return }
+        foxyEXE.spawnTimer += dt
+        let timeToSpawn = 35 - 23 * (Double(ai) / 20)
+        while foxyEXE.spawnTimer >= timeToSpawn, foxyEXE.anomalies.count < 4 {
+            foxyEXE.spawnTimer -= timeToSpawn
+            spawnFoxyAnomaly()
+        }
+        if foxyEXE.anomalies.count >= 3 {
+            foxyEXE.aggro += dt / 6.0
+            if foxyEXE.aggro >= 1 {
+                foxyEXE.cleared = true
+                foxyEXE.active = false
+                onJumpscare?(Self.foxyEXEID)
+            }
+        } else {
+            foxyEXE.aggro = max(0, foxyEXE.aggro - dt)
+        }
+        if foxyEXE.scareTimer > 0 { foxyEXE.scareTimer -= dt }
+    }
+
+    private func spawnFoxyAnomaly() {
+        let candidates = [0, 1, 2, 3]
+        var chosen = candidates.randomElement() ?? 0
+        if chosen == foxyEXE.lastAnomalyID { chosen = (chosen + 1) % 4 }
+        foxyEXE.lastAnomalyID = chosen
+        let faker = FoxyFakerState()
+        faker.id = chosen
+        faker.rect = foxyAnomalyRect(for: chosen)
+        foxyEXE.anomalies.append(faker)
+    }
+
+    private func foxyAnomalyRect(for id: Int) -> CGRect {
+        switch id {
+        case 0: return CGRect(x: 250, y: 60, width: 80, height: 40)
+        case 1: return CGRect(x: 40, y: 60, width: 80, height: 40)
+        case 2: return CGRect(x: 300, y: 250, width: 80, height: 40)
+        default: return CGRect(x: 420, y: 250, width: 80, height: 40)
+        }
+    }
+
+    /// Click a live fake anomaly to destroy it and drop aggro.
+    @discardableResult
+    func foxyEXEHandleTap(at point: CGPoint) -> Bool {
+        guard foxyEXE.active, !foxyEXE.cleared else { return false }
+        let hit = foxyEXE.anomalies.first { $0.rect.contains(point) }
+        guard let hit else { return false }
+        foxyEXE.anomalies.removeAll { $0 === hit }
+        foxyEXE.aggro = 0
+        return true
+    }
+
+    /// Office pointer routing for the custom-night minigame overlays. Only the
+    /// live minigame consumes the pointer; everything else falls through.
+    func handleTap(at point: CGPoint) -> Bool {
+        if security.battle, security.actionCooldown <= 0 {
+            let fightRect = CGRect(x: 282, y: 322, width: 40, height: 14)
+            let healRect = CGRect(x: 322, y: 322, width: 40, height: 14)
+            if fightRect.contains(point) { if securityFight(at: point) { return true } }
+            if healRect.contains(point) { if securityHeal(at: point) { return true } }
+        }
+        if djMusicMan.active, !djMusicMan.cleared, djMusicMan.pendingIndex < djMusicMan.notes.count {
+            if djMusicManTap(at: point) { return true }
+        }
+        if foxyEXE.active, !foxyEXE.cleared {
+            if foxyEXEHandleTap(at: point) { return true }
+        }
+        if animdude.active, !animdude.cleared {
+            if animdudeTap(at: point) { return true }
+        }
+        return false
+    }
+}

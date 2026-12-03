@@ -73,6 +73,11 @@ final class FBOfficeScene: FBScene {
     private let grimmFoxy = FBGrimmFoxyManager()
     private let ignitedFreddy = FBIgnitedFreddyManager()
     private let funtimeChica = FBFuntimeChicaManager()
+    /// Custom-night minigame threats: Coffee, Animdude, Security, DJ Music Man, Foxy.EXE.
+    private let minigameThreats = FBMicMinigameThreatManager()
+    /// Nightmare finale + FNAF-4 style office variants: Nightmare, Freddle,
+    /// Nightmare Bonnie, Chica, Nightmare Foxy.
+    private let nightmareVariants = FBNightmareVariantManager()
 
     /// Route selection from oCamera_Create_0 (Night 6 / Custom only).
     private var boss = FBBossRoute.resolve(night: .number(1), route: 0)
@@ -273,6 +278,10 @@ final class FBOfficeScene: FBScene {
     ignitedFreddy.configure(night: state.night, difficulty: state.difficulty)
     ignitedFreddy.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     funtimeChica.configure(night: state.night, difficulty: state.difficulty)
+    minigameThreats.configure(night: state.night, difficulty: state.difficulty)
+    minigameThreats.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
+    nightmareVariants.configure(night: state.night, difficulty: state.difficulty, fredbearRoute: boss.mode == .fredbear)
+    nightmareVariants.onJumpscare = { [weak self] id in self?.triggerJumpscare(id) }
     }
 
     // MARK: FBScene
@@ -496,6 +505,8 @@ final class FBOfficeScene: FBScene {
                 windowAvailable: state.windowOccupant < 0 || state.windowOccupant == FBIgnitedFreddyManager.id
             )
             funtimeChica.update(dt: dt, hour: hour)
+            minigameThreats.update(dt: dt, hour: hour, timer: timer, pointer: lastPointer)
+            nightmareVariants.update(dt: dt, hour: hour, timer: timer, maskDown: maskDown, flashlight: flashlight, flashX: state.flashlightAimX)
         }
 
         if ai.pendingPowerDrain > 0 {
@@ -573,6 +584,8 @@ final class FBOfficeScene: FBScene {
             drawWindowThreatLayer(surface: surface, context: context)
             drawCircusLayer(surface: surface, context: context)
             drawNightmareLayer(surface: surface, context: context)
+            drawMinigameThreats(surface: surface, context: context)
+            drawNightmareVariants(surface: surface, context: context)
 
             // Monitor / camera tablet.
             let monitorRect = zones[.monitor]!
@@ -718,6 +731,8 @@ final class FBOfficeScene: FBScene {
                 say("NM lure set")
                 return
             }
+            if minigameThreats.handleTap(at: p) { return }
+            if nightmareVariants.handleTap(at: p) { return }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
@@ -1794,6 +1809,15 @@ final class FBOfficeScene: FBScene {
         case 88: return "jumpRalph"
         case 60: return "jumpPigpatch"
         case 61: return "jumpNeddBear"
+        case 41: return "jumpChica"
+        case 50: return "jumpFreddy"
+        case 87: return "jumpFuntimeFreddy"
+        case 89: return "jumpFoxy"
+        case 121: return "jumpNightmareFredbear"
+        case 122: return "jumpWitheredFreddy"
+        case 123: return "jumpBonnie"
+        case 124: return "jumpChica"
+        case 125: return "jumpFoxy"
         default: return ai.jumpscareSpriteSet(id)
         }
     }
@@ -1971,5 +1995,93 @@ final class FBOfficeScene: FBScene {
                             rect: viewRect(er, surface: surface), context: context)
             text("E", at: CGPoint(x: e.x - 4, y: e.y - 8), size: 12, color: .white, surface: surface, context: context)
         }
+    }
+
+    // MARK: Custom-night minigame threat layers
+
+    private func drawMinigameThreats(surface: CGRect, context: CGContext) {
+        guard !boss.isBossNight else { return }
+        // Coffee (40) - pong math tablet.
+        if minigameThreats.coffee.active, !minigameThreats.coffee.cleared {
+            let c = minigameThreats.coffee
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 120, y: 40, width: 400, height: 280), surface: surface), context: context)
+            FBRenderer.stroke(UIColor(white: 0.5, alpha: 0.8), rect: viewRect(CGRect(x: 120, y: 40, width: 400, height: 280), surface: surface), context: context)
+            FBRenderer.fill(UIColor(white.withAlphaComponent(0.9)), rect: viewRect(CGRect(x: c.ballX - 4, y: c.ballY - 4, width: 8, height: 8), surface: surface), context: context)
+            FBRenderer.fill(UIColor(red: 0.9, green: 0.5, blue: 0.9, alpha: 0.95), rect: viewRect(CGRect(x: 148, y: c.bunnyY - 8, width: 64, height: 16), surface: surface), context: context)
+            text("COFFEE PONG \(c.rallies)/\(c.minRallies)", at: CGPoint(x: 132, y: 36), size: 11, color: .white, surface: surface, context: context)
+        }
+        // Animdude (41) - platformer window.
+        if minigameThreats.animdude.active, !minigameThreats.animdude.cleared {
+            let a = minigameThreats.animdude
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 20, y: 150, width: 600, height: 210), surface: surface), context: context)
+            for obstacle in a.obstacles {
+                FBRenderer.fill(UIColor(red: 0.8, green: 0.3, blue: 0.2, alpha: 0.9), rect: viewRect(CGRect(x: obstacle.x, y: 300 - obstacle.height, width: obstacle.width, height: obstacle.height), surface: surface), context: context)
+            }
+            FBRenderer.fill(UIColor(red: 0.7, green: 0.7, blue: 0.8, alpha: 0.95), rect: viewRect(CGRect(x: 60, y: 300 - a.playerY, width: 40, height: 40), surface: surface), context: context)
+            text("ANIMDUDE LIVES \(a.lives)", at: CGPoint(x: 36, y: 160), size: 11, color: .white, surface: surface, context: context)
+        }
+        // Security (50) - RPG mini battle window.
+        if minigameThreats.security.active, minigameThreats.security.battle {
+            let s = minigameThreats.security
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 250, y: 264, width: 140, height: 80), surface: surface), context: context)
+            FBRenderer.stroke(UIColor(red: 0.6, green: 0.7, blue: 0.9, alpha: 0.9), rect: viewRect(CGRect(x: 250, y: 264, width: 140, height: 80), surface: surface), context: context)
+            let playerBar = CGRect(x: 258, y: 296, width: 124, height: 8)
+            FBRenderer.fill(UIColor(red: 0.9, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(playerBar, surface: surface), context: context)
+            let enemyBar = CGRect(x: 258, y: 280, width: 124, CGFloat(max(0, min(1, s.enemyHP))), height: 8)
+            FBRenderer.fill(UIColor(red: 0.9, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(enemyBar, surface: surface), context: context)
+            let fightRect = CGRect(x: 282, y: 322, width: 40, height: 14)
+            FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 0.95), rect: viewRect(fightRect, surface: surface), context: context)
+            text("FIGHT", at: CGPoint(x: fightRect.minX + 6, y: fightRect.minY + 3), size: 9, color: .black, surface: surface, context: context)
+            let healRect = CGRect(x: 322, y: 322, width: 40, height: 14)
+            FBRenderer.fill(UIColor(red: 0.95, green: 0.75, blue: 0.2, alpha: 0.95), rect: viewRect(healRect, surface: surface), context: context)
+            text("HEAL", at: CGPoint(x: healRect.minX + 10, y: healRect.minY + 3), size: 9, color: .black, surface: surface, context: context)
+            text("SECURITY BATTLE", at: CGPoint(x: 262, y: 266), size: 10, color: .white, surface: surface, context: context)
+        }
+        // DJ Music Man (87) - rhythm door sequence.
+        if minigameThreats.djMusicMan.active, !minigameThreats.djMusicMan.cleared {
+            let dj = minigameThreats.djMusicMan
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 60, y: 120, width: 520, height: 160), surface: surface), context: context)
+            FBRenderer.stroke(UIColor(red: 0.6, green: 0.7, blue: 0.9, alpha: 0.9), rect: viewRect(CGRect(x: 60, y: 120, width: 520, height: 160), surface: surface), context: context)
+            let leftRect = CGRect(x: 40, y: 150, width: 70, height: 60)
+            let rightRect = CGRect(x: 530, y: 150, width: 70, height: 60)
+            FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 0.9), rect: viewRect(leftRect, surface: surface), context: context)
+            FBRenderer.fill(UIColor(red: 0.95, green: 0.45, blue: 0.2, alpha: 0.9), rect: viewRect(rightRect, surface: surface), context: context)
+            text("DJ MUSIC MAN - TAP THE DOOR BUTTONS", at: CGPoint(x: 110, y: 122), size: 10, color: .white, surface: surface, context: context)
+        }
+        // Foxy.EXE (89) - glitch screen anomalies.
+        if minigameThreats.foxyEXE.active, !minigameThreats.foxyEXE.cleared {
+            let fx = minigameThreats.foxyEXE
+            FBRenderer.fill(UIColor(white: 0.06, alpha: 0.85), rect: viewRect(CGRect(x: 0, y: 0, 640, 360), surface: surface), context: context)
+            for faker in fx.anomalies {
+                FBRenderer.fill(UIColor(red: 0.95, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(faker.rect, surface: surface), context: context)
+                text("FAKE", at: CGPoint(x: faker.rect.minX + 26, y: faker.rect.minY + 14), size: 10, color: .black, surface: surface, context: context)
+            }
+            let aggroBar = CGRect(x: 10, y: 340, width: 120, height: 10)
+            FBRenderer.fill(UIColor(red: 0.9, green: 0.3, blue: 0.2, alpha: 0.95), rect: viewRect(CGRect(x: 10, y: 340, width: CGFloat(max(0, min(120, fx.aggro * 120))), height: 10), surface: surface), context: context)
+            text("FOXEY.EXE AGGRO \(Int(fx.aggro * 10))", at: CGPoint(x: 130, y: 342), size: 10, color: .white, surface: surface, context: context)
+        }
+    }
+
+    private func drawNightmareVariants(surface: CGRect, context: CGContext) {
+        guard boss.isBossNight else { return }
+        if nightmareVariants.nightmareFreddyActive() {
+            text("NIGHTMARE FREDDIE LATCH", at: CGPoint(x: 250, y: 150), size: 11, color: UIColor(red: 0.95, green: 0.35, blue: 0.25, alpha: 1), surface: surface, context: context)
+        }
+        if nightmareVariants.nightmareBonnieActive() {
+            let side = nightmareVariants.nightmareBonnieSide()
+            if let doorRect = (side < 0 ? zones[.leftDoor] : zones[.rightDoor]) {
+                FBRenderer.fill(UIColor(red: 0.95, green: 0.35, blue: 0.25, alpha: 0.55), rect: viewRect(doorRect, surface: surface), context: context)
+            }
+            text("NIGHTMARE BONNIE ->", at: CGPoint(x: 250, y: 250), size: 11, color: UIColor(red: 0.95, green: 0.35, blue: 0.25, alpha: 1), surface: surface, context: context)
+        }
+        if nightmareVariants.nightmareChicaActive() {
+            let turn = nightmareVariants.nightmareChicaHeadTurned()
+            FBRenderer.fill(UIColor(turn ? UIColor.red : UIColor.white).withAlphaComponent(turn ? 0.9 : 0.15), rect: viewRect(CGRect(x: 120, y: 150, width: 400, height: 90), surface: surface), context: context)
+            text("NIGHTMARE CHICA WINDOW", at: CGPoint(x: 180, y: 152), size: 11, color: .white, surface: surface, context: context)
+        }
+        if nightmareVariants.nightmareFoxyActive() {
+            text("NIGHTMARE FOXY COUNTDOWN", at: CGPoint(x: 230, y: 160), size: 11, color: .white, surface: surface, context: context)
+        }
+        text("NIGHTMARE FINALE TEMP \(Int(state.temperature))", at: CGPoint(x: 120, y: 140), size: 11, color: .white, surface: surface, context: context)
     }
 }

@@ -442,6 +442,8 @@ App/Engine/
   FBDeedeeManager.swift             Deedee
   FBOrvilleManager.swift            Orville
   FBHappyFrogManager.swift          Happy Frog
+  FBMicMinigameThreatManager.swift Coffee, Animdude, Security, DJ Music Man, Foxy.EXE
+  FBNightmareVariantManager.swift Nightmare finale, Nightmare Freddy/Bonnie/Chica/Foxy
   FBModManager.swift                Native mod scan, state and asset overrides
 App/Scenes/
   FBIntroScene.swift                Menu
@@ -938,3 +940,36 @@ land.
 With the Hotfix 2.2.3 decompile now complete (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`,
 `Export_Code` with 3,391 GML files exported 2026-12-01 via UndertaleModTool CLI),
 the ported-layer hotfix fixes can be implemented directly against the 2.2.3 source.
+
+### Latest code batch (Custom-night content AI - minigames + Nightmare)
+
+`FBMicMinigameThreatManager` ports five custom-night office minigame threats from
+the 2.2.3 export:
+
+- **Coffee (40, `oCoffee_*`)**: pong math tablet. Pointer moves the paddle; a missed
+  ball drains office power (`state.drainPower(100)` -> -999 sentinel).
+- **Animdude (41, `oAnimdude_*`)**: simplified platformer window; tap to jump over
+  scrolling obstacles; lost lives end in a jumpscare.
+- **Security (50, `oSecurity_*`)**: simplified RPG mini battle (FIGHT/HEAL commands,
+  enemy attack timer, death -> jumpscare).
+- **DJ Music Man (87, `oDJMusicMan_*`)**: simplified rhythm door sequence; score ->
+  token prize; failure counter -> jumpscare.
+- **Foxy.EXE (89, `oFoxyEXE_*`)**: glitch-screen fake anomalies; aggro rises at 3
+  live fakes, kill at aggro >= 1.
+
+`FBNightmareVariantManager` ports the Nightmare finale and FNAF-4 office variants
+from the 2.2.3 export (boss route / roster only):
+
+- **Nightmare (121)**: temperature-overflow finale; temperature >= 40 -> jumpscare.
+- **Nightmare Freddy (122)**: Freddle latch timer; flashlight aim window kills it.
+- **Nightmare Bonnie (123)**: hallway descent; flashlight aimed at the commit side
+  before the kill timer repels or jumpscares.
+- **Nightmare Chica (124)**: window head-turn mask cue; accumulate while turned and
+  mask down, jump after the timeout.
+- **Nightmare Foxy (125)**: countdown -> mask or jumpscare.
+
+`FBOfficeScene` wires both managers: tap routing (`handleTap`) for minigame overlays,
+draw layers (`drawMinigameThreats`, `drawNightmareVariants`), and `jumpscareSet` cases
+for IDs 41/50/87/89/121/122/123/124/125. All of these are simplified: no 3D rig, no
+audio, no full minigame fidelity; the next batches should refine them before device
+testing.

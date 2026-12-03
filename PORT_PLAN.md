@@ -73,7 +73,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Shared hourly `ai_set` scheduler | Done | `FBNightSchedule`, `oCamera_Step_1` |
 | Night 6 and boss routes | Done | `FBBossRoute` selection, drain, frozen clock built in `40229843fc`; minigame content built in `e40583b53f` |
 | Custom/endless night scaling | Done | `FBBossRoute` nightSpeedup + nightLength, Custom/Endless title entry, night-clear progression; challenge content pending |
-| Remaining animatronic behaviors | Active | 68 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~56 entries remain behavior-unported |
+| Remaining animatronic behaviors | Active | 68 IDs (5, 6, 8, 10, 11, 13, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 34, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 90, 118) ported across manager batches; Helpy (30) is timing-only; simplified incomplete where noted; ~56 entries remain behavior-unported. Latest batch adds Coffee (40), Animdude (41), Security (50), DJ Music Man (87) and Foxy.EXE (89) via `FBMicMinigameThreatManager`, plus the Nightmare finale (121), Nightmare Freddy (122), Nightmare Bonnie (123), Nightmare Chica (124) and Nightmare Foxy (125) via `FBNightmareVariantManager`; all simplified, no 3D rig/audio |
 
 ## Phase 2 — Camera-puzzle and remaining AI
 
@@ -146,7 +146,11 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 1. Port the next remaining animatronic group from the data table using
    `FBNightSchedule` and `character_active`. Blank (80) + Archie (81) added as simplified
    turnaround drawing + Freddy-or-Not threats; continue with feasible remaining IDs with
-   clear office/camera/vent/turnaround mechanics.
+   clear office/camera/vent/turnaround mechanics. Latest batch added the custom-night
+   minigame group (Coffee 40, Animdude 41, Security 50, DJ Music Man 87, Foxy.EXE 89) and the
+   Nightmare finale/variants (Nightmare 121, Freddy 122, Bonnie 123, Chica 124, Foxy 125);
+   continue with the remaining ~59 behavior-unported table entries (boss scenes, shopkeepers,
+   story characters).
 2. Convert audio and register sounds in the manifest, then wire converted mod
    `sound:` overrides into the audio events.
 3. Refine boss minigame fidelity against the GML routes (assets, scoring,
