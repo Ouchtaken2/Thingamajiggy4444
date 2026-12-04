@@ -121,7 +121,8 @@ final class GameViewController: UIViewController {
         case 9: scene = PuppetPatrolScene()
         case 10: scene = PiratePlunderScene()
         case 11: scene = MangleTangleManiaScene()
-        case 12: presentOffice()
+        case 12: scene = TipsyTapperScene()
+        case 13: presentOffice()
         default:
             presentTitle()
             return

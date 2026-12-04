@@ -548,6 +548,7 @@
                                          }
                    },
     "sounds":  {
+                   "sfxBitDash":  "Sounds/sfxBitDash.caf",
                    "sfxError":  "Sounds/sfxError.caf",
                    "sfxBitCrunch":  "Sounds/sfxBitCrunch.caf",
                    "sfxBump":  "Sounds/sfxBump.caf",
@@ -558,11 +559,12 @@
                    "sfxDoor":  "Sounds/sfxDoor.caf",
                    "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
                    "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
-                   "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
+                   "sfxBitThud":  "Sounds/sfxBitThud.caf",
                    "sfxFan":  "Sounds/sfxFan.caf",
                    "sfxMaskOn":  "Sounds/sfxMaskOn.caf",
                    "sfxBitBoost":  "Sounds/sfxBitBoost.caf",
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
+                   "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
                    "sfxTally":  "Sounds/sfxTally.caf",
                    "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf"
                }
