@@ -39,29 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f3fa0593c5` (Puppet Patrol minigame + sfxBitFail; compile fix)
+- Last code commit built: `ddf7905ee4` (Pirate Plunder minigame + sfxTally)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47247829584`
+- Successful workflow run: `47249170289`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47247829584/artifacts/15792803786`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47249170289/artifacts/15797265560`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,474,314` bytes (unsigned).
+- Local IPA size: `18,485,874` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Puppet Patrol minigame)
+### Latest code batch (Pirate Plunder minigame)
 
-- Added `App/Minigames/PuppetPatrolScene.swift` (2.2.3 `oMinigame_PuppetPatrol_*` + `oPP_Kids_*`): kid spawn/bag/shuffle, flashlight drain/recharge (secondary toggles; GML hold-right simplified), radar sweep, click-to-identify requested/crying kids, streak/score/token awards, speech bubble, pause/timer/hi-score updates (minigame id 3).
-- Wired menu: `FBIntroScene` Puppet Patrol entry + `GameViewController` case; added `sfxBitFail` to ingest/manifest (16 sounds total).
-- First build `47242544606` (`51c3fe137e`) failed: `FBAction.secondary` has no associated value; fixed to toggle in `f3fa0593c5`.
-- Simplifications: sPP sprites not in curated manifest (placeholder shapes/colors); GML masked-surface flashlight/radar approximated with overlay holes; trophy/moon hooks not ported.
+- Added `App/Minigames/PiratePlunderScene.swift` (2.2.3 `oMinigame_PiratePlunder_*`): 5-stop Foxy movement with buffered left/right input, tentacle kill timing, chest plunder timer, ship deposit/token/hi-score updates, cam offset, pause/death/reset (minigame id 5).
+- Wired menu: `FBIntroScene` Pirate Plunder entry + `GameViewController` case; added `sfxTally` to ingest/manifest (17 sounds total).
+- Simplifications: sPiP sprites not in curated manifest (placeholder shapes/colors); GML right-hold plunder mapped to repeated right taps/actions; trophy/moon hooks not ported.
 
-Build result: run `47247829584` on commit `f3fa0593c5` **succeeded**; IPA `18,474,314` bytes unsigned.
+Build result: run `47249170289` on commit `ddf7905ee4` **succeeded**; IPA `18,485,874` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -430,7 +429,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 16 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
+| Audio | 17 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
 
 ## 4. Repository layout
 
