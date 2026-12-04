@@ -108,6 +108,7 @@ final class FBPopupThreatManager {
         case .active:
             dreadbear.patience -= dt
             if dreadbear.patience <= 0 {
+                FBAudio.shared.playSFX("sfxWindowScare")
                 onJumpscare?(Self.dreadbearID)
                 dreadbear.mode = .wait
                 if state.windowOccupant == Self.dreadbearID { state.windowOccupant = -1 }
@@ -140,6 +141,7 @@ final class FBPopupThreatManager {
         } else {
             if state.windowOccupant == Self.dreadbearID { state.windowOccupant = -1 }
             dreadbear.mode = .wait
+            FBAudio.shared.playSFX("sfxWindowScare")
             onJumpscare?(Self.dreadbearID)
             return true
         }

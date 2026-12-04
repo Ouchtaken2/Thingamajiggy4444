@@ -166,6 +166,7 @@ final class FBWindowThreatManager {
 
         if candy.mode != 2 && !maskDown {
             candy.jumped = true
+            FBAudio.shared.playSFX("sfxWindowScare")
             onJumpscare?(Self.candyID)
         }
     }

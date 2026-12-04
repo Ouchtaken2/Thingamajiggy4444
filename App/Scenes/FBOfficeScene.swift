@@ -102,6 +102,7 @@ final class FBOfficeScene: FBScene {
     private var messageTime: Double = 0
     private var maskDown = false
     private var flashlight = false
+    private var fanLoopActive = false
     private var jumpscareID: Int?
     private var jumpscareTimer: Double = 0
     /// Set when a jumpscare fires. The GML hands the room over to oJumpscare
@@ -343,6 +344,11 @@ final class FBOfficeScene: FBScene {
             state.temperature += (0.6 / 60.0)
         }
         state.temperature = max(-40, min(40, state.temperature))
+        if (!state.fan || boss.fanDisabled) && fanLoopActive {
+            FBAudio.shared.stopSFX("sfxFan")
+            fanLoopActive = false
+        }
+        if boss.fanDisabled { state.fan = false }
 
         state.playtime += dt
         state.runTime += dt
@@ -760,10 +766,13 @@ final class FBOfficeScene: FBScene {
                 if hallway.pushBigTop(side: 0) {
                     say("Pushed Big Top")
                 } else if boss.doorsDisabled {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Doors jammed")
                 } else if glamrock.functionallyHit && glamrock.doorSide == -1 {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Door blocked")
                 } else {
                     state.toggleDoor(0)
@@ -775,10 +784,13 @@ final class FBOfficeScene: FBScene {
                 if hallway.pushBigTop(side: 1) {
                     say("Pushed Big Top")
                 } else if boss.doorsDisabled {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Doors offline")
                 } else if state.doorsDisabled > 0 {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Doors jammed")
                 } else if glamrock.functionallyHit && glamrock.doorSide == 1 {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Door blocked")
                 } else {
                     state.toggleDoor(1)
@@ -790,9 +802,18 @@ final class FBOfficeScene: FBScene {
                 setCamUp(!monitorUp)
             case .fan:
                 if boss.fanDisabled {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Fan offline")
                 } else {
+                    FBAudio.shared.playSFX("sfxBump")
                     state.fan.toggle()
+                    if state.fan {
+                        FBAudio.shared.playLoopedSFX("sfxFan")
+                        fanLoopActive = true
+                    } else {
+                        FBAudio.shared.stopSFX("sfxFan")
+                        fanLoopActive = false
+                    }
                     say(state.fan ? "Fan on" : "Fan off")
                 }
             case .turnAround:
@@ -805,6 +826,7 @@ final class FBOfficeScene: FBScene {
                 say(maskDown ? "Mask on" : "Mask off")
             case .flashlight:
                 if state.flashlightDisabled > 0 {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Flashlight jammed")
                 } else {
                     flashlight.toggle()

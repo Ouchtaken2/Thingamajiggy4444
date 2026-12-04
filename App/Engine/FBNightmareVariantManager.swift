@@ -146,6 +146,7 @@ final class FBNightmareVariantManager {
             nightmareFoxy.countdown = lerp(35, 15, Double(ai) / 20)
             if maskDown { return }
             nightmareFoxy.active = false
+            FBAudio.shared.playSFX("sfxWindowScare")
             onJumpscare?(Self.nightmareFoxyID)
         }
     }

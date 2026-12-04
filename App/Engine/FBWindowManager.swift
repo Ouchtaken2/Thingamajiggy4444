@@ -135,6 +135,7 @@ final class FBWindowManager {
             actor.spriteFrame = 3
             if actor.frame > 30 {
                 clearWindow(5)
+                FBAudio.shared.playSFX("sfxWindowScare")
                 onJumpscare?(5, 0)
             }
         default:
@@ -228,7 +229,10 @@ final class FBWindowManager {
             if actor.armY >= 256 {
                 actor.mode = "Reset"
                 clearWindow(13)
-                if willKill { onJumpscare?(13, 0) }
+                if willKill {
+                    FBAudio.shared.playSFX("sfxWindowScare")
+                    onJumpscare?(13, 0)
+                }
             }
         }
 
@@ -292,6 +296,7 @@ final class FBWindowManager {
             }
             if actor.frame > killTime {
                 clearDoorway(47, side: actor.side)
+                FBAudio.shared.playSFX("sfxWindowScare")
                 onJumpscare?(47, actor.side)
             }
         }
