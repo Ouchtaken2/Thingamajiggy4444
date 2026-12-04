@@ -39,20 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `77913fed52` (Endo Chase minigame + sfxChildrenCheering)
+- Last code commit built: `b44e57aefe` (Audio event wiring - office fan/error + window scare cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47263446428`
+- Successful workflow run: `47267425446`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47263446428/artifacts/15808161404`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47267425446/artifacts/15809885614`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `19,199,326` bytes (unsigned).
+- Local IPA size: `19,200,140` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Audio event wiring)
+
+- `FBOfficeScene`: wired fan toggle to `sfxBump` + looped `sfxFan` (stop on fan off/boss fan disabled) and added `sfxError` for denied door/fan/flashlight actions, based on `oCamera_Step_0` audio cues.
+- Added `sfxWindowScare` on clear scare/jumpscare triggers: `FBWindowManager` (Endoskeleton/Withered Foxy/Jack-O-Bonnie), `FBWindowThreatManager` (Candy), `FBPopupThreatManager` (Dreadbear), `FBNightmareVariantManager` (Nightmare Foxy). No new manifest sounds added.
+- Simplifications: not all animatronic jumpscares have unique scream wiring; only clear existing-manifest scare/error/fan cues were added.
+
+Build result: run `47267425446` on commit `b44e57aefe` **succeeded**; artifact `15809885614`, IPA `19,200,140` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -456,7 +464,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 20 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
+| Audio | 24 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; office fan/error + selected window scare cues wired; broader event coverage pending |
 
 ## 4. Repository layout
 

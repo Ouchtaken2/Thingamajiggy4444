@@ -122,7 +122,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | OGG source export | Done | Curated files are present |
 | OGG -> CAF/M4A conversion | Done | ffmpeg installed; curated 14 sounds converted via `ingest-umt.ps1` (`cdb4e7ce04`) |
 | Manifest sound registration | Done | 14 curated sounds registered in `Assets/manifest.json` |
-| Audio event wiring | Active | `FBAudio` added; Music Maniac + minigame sfx + office monitor/door/mask/flashlight wired; broader event coverage pending |
+| Audio event wiring | Active | `FBAudio` added; minigame/office monitor/door/mask/flashlight/fan/error wired; selected window scare cues wired (Endo/Withered Foxy/Jack-O-Bonnie/Candy/Dreadbear/Nightmare Foxy). Broader event coverage and additional curated sound conversion/registration pending (`b44e57aefe`/`47267425446`). |
 
 ## Phase 6 â€” Native mod support
 
@@ -149,13 +149,9 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 
 ## Next batch
 
-1. **Audio conversion/wiring (Phase 5)**: install/confirm `ffmpeg`, rerun
-   `Scripts/ingest-umt.ps1` without `-SkipAudio`, convert curated OGGs to iOS-playable
-   CAF/M4A, register `sounds` in `Assets/manifest.json`, and wire core audio events.
-   Blocked locally if `ffmpeg` unavailable - record blocker clearly if so.
-2. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss events using converted manifest sounds; convert/register additional curated sounds as needed.
-3. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/boss scenes, using 2.2.3 GML semantics.
+1. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss events using converted/registered manifest sounds; convert/register additional curated sounds from 2.2.2 export as needed (ffmpeg available). Prioritize clear GML-evidenced cues (jumpscare screams, camera errors, animatronic-specific cues) without guessing missing assets.
+2. **Minigame/boss fidelity (Phase 4 follow-up)**: improve fidelity where GML evidence is clear (Endo Chase sprites/enemy AI, Trash Stacker touch/DAS, DoofPix sprite art, boss/minigame polish); Foxy.EXE 666 remains special office-threat case.
+3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified animatronic behaviors where GML evidence is clear.
 4. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
    animatronic behaviors where GML evidence is clear.
 5. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
