@@ -124,7 +124,8 @@ final class GameViewController: UIViewController {
         case 12: scene = TipsyTapperScene()
         case 13: scene = MidnightMotoristScene()
         case 14: scene = DoofPixScene()
-        case 15: presentOffice()
+        case 15: scene = TrashStackerScene()
+        case 16: presentOffice()
         default:
             presentTitle()
             return

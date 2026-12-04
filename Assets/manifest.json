@@ -291,6 +291,11 @@
                                               "folder":  "Sprites/Animatronics/sJumpscare_Marionette",
                                               "count":  3
                                           },
+                       "trashBlocks":  {
+                                           "prefix":  "sTrashStacker_Blocks_",
+                                           "folder":  "Sprites/TrashStacker/sTrashStacker_Blocks",
+                                           "count":  8
+                                       },
                        "jumpJackOChica":  {
                                               "prefix":  "sJumpscare_JackOChica_",
                                               "folder":  "Sprites/Animatronics/sJumpscare_JackOChica",
@@ -556,12 +561,13 @@
                    "sfxBitPunish":  "Sounds/sfxBitPunish.caf",
                    "mus_Carnie":  "Sounds/mus_Carnie.m4a",
                    "sfxBitFail":  "Sounds/sfxBitFail.caf",
+                   "sfxFan":  "Sounds/sfxFan.caf",
                    "sfxDoor":  "Sounds/sfxDoor.caf",
                    "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
                    "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
                    "sfxTick":  "Sounds/sfxTick.caf",
                    "sfxBitThud":  "Sounds/sfxBitThud.caf",
-                   "sfxFan":  "Sounds/sfxFan.caf",
+                   "sfxBitCollect":  "Sounds/sfxBitCollect.caf",
                    "sfxMaskOn":  "Sounds/sfxMaskOn.caf",
                    "sfxBitBoost":  "Sounds/sfxBitBoost.caf",
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",

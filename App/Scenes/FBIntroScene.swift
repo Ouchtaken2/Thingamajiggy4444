@@ -21,7 +21,8 @@ final class FBIntroScene: FBScene {
         "Mangle Tangle Mania",
         "Tipsy Tapper",
         "Midnight Motorist",
-        "DoofPix"
+        "DoofPix",
+        "Trash Stacker"
     ]
     var onSelect: ((Int) -> Void)?
 

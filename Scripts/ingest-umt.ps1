@@ -66,6 +66,7 @@ $sets = @(
     @{ Prefix = "sCC_Cupcake_";       Dest = "Sprites\CupcakeClicker\sCC_Cupcake";     Expected = 4 },
     @{ Prefix = "sMManiac_MusicMan_"; Dest = "Sprites\MusicManiac\sMManiac_MusicMan";  Expected = 6 },
     @{ Prefix = "sMManiac_Note_";     Dest = "Sprites\MusicManiac\sMManiac_Note";      Expected = 4 },
+    @{ Prefix = "sTrashStacker_Blocks_"; Dest = "Sprites\TrashStacker\sTrashStacker_Blocks"; Expected = 8 },
     # Office / night-loop layer. These are the frames FBOfficeScene draws:
     # static walls, the animated fan, door, monitor and camera buttons.
     @{ Prefix = "sOfficeDark_";       Dest = "Sprites\Office\sOfficeDark";             Expected = 1 },
@@ -211,7 +212,7 @@ if (-not $SkipAudio) {
     # Curated sound set: keep small and explicit. iOS cannot decode OGG natively,
     # so we convert to CAF (sfx) / M4A (music) when ffmpeg is available.
     $sfxNames = @(
-        "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace", "sfxBitBoost", "sfxBitFail", "sfxTally", "sfxBitThud", "sfxBitDash", "sfxBitMotor", "sfxBitPunish", "sfxTick",
+        "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace", "sfxBitBoost", "sfxBitFail", "sfxTally", "sfxBitThud", "sfxBitDash", "sfxBitMotor", "sfxBitPunish", "sfxTick", "sfxBitCollect",
         "sfxMonitor", "sfxBump", "sfxError",
         "sfxMaskOn", "sfxMaskOff",
         "sfxFlashlightOn", "sfxFlashlightOff",
@@ -284,6 +285,7 @@ $aliases = @{
     "cupcake"    = "sCC_Cupcake"
     "musicMan"   = "sMManiac_MusicMan"
     "note"       = "sMManiac_Note"
+    "trashBlocks" = "sTrashStacker_Blocks"
     "officeDark" = "sOfficeDark"
     "officeFan"  = "sOfficeFan"
     "officeUI"   = "sOfficeUI"
