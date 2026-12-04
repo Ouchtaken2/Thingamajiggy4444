@@ -933,7 +933,7 @@ batch is:
    events using converted manifest sounds; convert/register additional curated sounds
    from export as needed.
 2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/boss scenes using 2.2.3 GML semantics.
+   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/Air Adventure/Puppet Patrol/Pirate Plunder/Mangle Tangle Mania/Tipsy Tapper/Midnight Motorist/DoofPix/boss scenes using 2.2.3 GML semantics. Candidates: Trash Stacker (id 14), Endo Chase (id 15), or other registry entries; confirm 2.2.3 GML + curated assets before selecting.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and
    simplified animatronic behaviors where GML evidence is clear.
 4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
