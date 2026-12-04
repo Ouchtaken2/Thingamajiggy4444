@@ -120,9 +120,9 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Item | Status | Notes |
 | --- | --- | --- |
 | OGG source export | Done | Curated files are present |
-| OGG â†’ CAF/M4A conversion | Blocked | Needs `ffmpeg` installed |
-| Manifest sound registration | Done | Curated 4 sounds registered in `Assets/manifest.json` |
-| Audio event wiring | Active | `FBAudio` added; Music Maniac + selected minigame sfx wired; broader office/minigame wiring pending |
+| OGG -> CAF/M4A conversion | Done | ffmpeg installed; curated 14 sounds converted via `ingest-umt.ps1` (`cdb4e7ce04`) |
+| Manifest sound registration | Done | 14 curated sounds registered in `Assets/manifest.json` |
+| Audio event wiring | Active | `FBAudio` added; Music Maniac + minigame sfx + office monitor/door/mask/flashlight wired; broader event coverage pending |
 
 ## Phase 6 â€” Native mod support
 

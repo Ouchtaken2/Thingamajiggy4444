@@ -39,29 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b55b57d25f` (curated audio conversion + FBAudio wiring)
+- Last code commit built: `cdb4e7ce04` (expanded curated audio + office sfx wiring)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47237584704`
+- Successful workflow run: `47239083450`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47237584704/artifacts/15788569567`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47239083450/artifacts/15791131029`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `16,500,777` bytes (unsigned).
+- Local IPA size: `18,299,579` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~80%** (46/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 1 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
+- Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Curated audio conversion + initial wiring)
+### Latest code batch (Expanded curated audio + office sfx wiring)
 
-- Installed/confirmed `ffmpeg` and ran `Scripts/ingest-umt.ps1` without `-SkipAudio` against 2.2.2 export; converted curated sounds to `Assets/Sounds/*.caf|*.m4a` and registered them in `Assets/manifest.json` (`mus_Carnie`, `sfxBitCrunch`, `sfxBitExplosion`, `sfxBitPlace`).
-- Added `App/Engine/FBAudio.swift` (AVFoundation, manifest-driven sfx/music playback via `FBAssets.soundURL`).
-- Initial wiring: Music Maniac plays/stops `mus_Carnie`; wired `sfxBitCrunch/Place/Explosion` into Hare Pairs, Scott's Slots, and Chomping With Chica where GML equivalents exist/closest.
-- Still pending: broader audio event wiring across office/minigames, more curated sound conversion, volume/mix polish.
+- Expanded `Scripts/ingest-umt.ps1` curated audio set and reran without `-SkipAudio`: converted/registered 10 additional office sfx (`sfxMonitor`, `sfxBump`, `sfxError`, `sfxMaskOn/Off`, `sfxFlashlightOn/Off`, `sfxDoor`, `sfxFan`, `sfxWindowScare`), manifest now 14 sounds.
+- Wired office event sfx in `FBOfficeScene` per 2.2.3 GML intent: monitor up/down (`sfxMonitor`), door toggles (`sfxDoor`), mask on/off, flashlight on/off.
+- `FBAudio`/manifest pipeline unchanged; broader office/minigame/boss event coverage and more curated conversions still pending.
 
-Build result: run `47237584704` on commit `b55b57d25f` **succeeded**; IPA `16,500,777` bytes unsigned.
+Build result: run `47239083450` on commit `cdb4e7ce04` **succeeded**; IPA `18,299,579` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -430,7 +429,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | Curated 4 sounds converted/registered; `FBAudio` + initial wiring done; broader wiring pending |
+| Audio | 14 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
 
 ## 4. Repository layout
 
