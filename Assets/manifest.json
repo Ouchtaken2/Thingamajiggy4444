@@ -566,6 +566,7 @@
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
                    "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
                    "sfxTally":  "Sounds/sfxTally.caf",
-                   "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf"
+                   "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf",
+                   "sfxBitMotor":  "Sounds/sfxBitMotor.caf"
                }
 }
