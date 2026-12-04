@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `92477cf0ad` (Tipsy Tapper minigame + sfxBitThud/sfxBitDash)
+- Last code commit built: `e104db2af2` (Midnight Motorist minigame + sfxBitMotor)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47252144646`
+- Successful workflow run: `47254180596`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47252144646/artifacts/15802573472`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47254180596/artifacts/15802933415`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,669,093` bytes (unsigned).
+- Local IPA size: `18,774,412` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Tipsy Tapper minigame)
+### Latest code batch (Midnight Motorist minigame)
 
-- Added `App/Minigames/TipsyTapperScene.swift` (2.2.3 `oMinigame_TipsyTapper_*`, `oTT_Customer_*`, `oTT_Mug_*`): 4-alley serving, pointer Y/up-down alley selection, hold-pour/fill/release throw, customer spawn/advance/drink/return mugs, mug-customer collision, score/token/hi-score, pause/death/reset (minigame id 11).
-- Wired menu: `FBIntroScene` Tipsy Tapper entry + `GameViewController` case (office moved to case 13); added `sfxBitThud`/`sfxBitDash` to ingest/manifest (19 sounds total).
-- Simplifications: guard/TT sprites not in curated manifest (placeholder shapes/colors); button-hold pour auto-releases on full (no key-up); moon/trophy/carnie hooks not ported.
+- Added `App/Minigames/MidnightMotoristScene.swift` (2.2.3 `oMinigame_MidnightMotorist_*`, `oMM_Car_*`): pointer-follow steering, brake/accelerate hold, lap scoring/combos, crash slowdown/reset, top/bottom lane car spawns, pause (minigame id 12).
+- Wired menu: `FBIntroScene` Midnight Motorist entry + `GameViewController` case (office moved to case 14); added `sfxBitMotor` to ingest/manifest (20 sounds total); added minimal `FBAudio` looped-SFX/rate support.
+- Simplifications: sMM sprites not in curated manifest (placeholder shapes/colors); button brake/accel latches clear each frame without pointer hold; moon/trophy hooks not ported.
 
-Build result: run `47252144646` on commit `92477cf0ad` **succeeded**; IPA `18,669,093` bytes unsigned.
+Build result: run `47254180596` on commit `e104db2af2` **succeeded**; IPA `18,774,412` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -429,7 +429,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 19 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
+| Audio | 20 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
 
 ## 4. Repository layout
 
