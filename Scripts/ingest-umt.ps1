@@ -208,7 +208,16 @@ if (-not $SkipAudio) {
     $sfxDest = Join-Path $assetsRoot "Sounds"
     New-Item -ItemType Directory -Force -Path $sfxDest | Out-Null
 
-    foreach ($name in @("sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace")) {
+    # Curated sound set: keep small and explicit. iOS cannot decode OGG natively,
+    # so we convert to CAF (sfx) / M4A (music) when ffmpeg is available.
+    $sfxNames = @(
+        "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace",
+        "sfxMonitor", "sfxBump", "sfxError",
+        "sfxMaskOn", "sfxMaskOff",
+        "sfxFlashlightOn", "sfxFlashlightOff",
+        "sfxDoor", "sfxFan", "sfxWindowScare"
+    )
+    foreach ($name in $sfxNames) {
         $ogg = Join-Path $srcSounds "$name.ogg"
         if (-not (Test-Path -LiteralPath $ogg)) { continue }
         Copy-Item -LiteralPath $ogg -Destination $sfxDest -Force
@@ -217,24 +226,23 @@ if (-not $SkipAudio) {
             & $ffmpeg.Source -y -loglevel error -i $ogg -c:a pcm_s16le -ar 44100 $caf
             if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for $name" }
         }
-        # Only advertise a runtime file that actually exists. iOS cannot decode
-        # OGG natively, so without ffmpeg the sound is omitted rather than
-        # pointing at a missing CAF.
         if (Test-Path -LiteralPath $caf) {
             $manifestSounds += [pscustomobject]@{ id = $name; path = "Sounds/$name.caf" }
         }
     }
 
-    $music = Join-Path $srcSounds "mus_Carnie.ogg"
-    if (Test-Path -LiteralPath $music) {
-        Copy-Item -LiteralPath $music -Destination $sfxDest -Force
-        $m4a = Join-Path $sfxDest "mus_Carnie.m4a"
+    $musicNames = @("mus_Carnie")
+    foreach ($name in $musicNames) {
+        $ogg = Join-Path $srcSounds "$name.ogg"
+        if (-not (Test-Path -LiteralPath $ogg)) { continue }
+        Copy-Item -LiteralPath $ogg -Destination $sfxDest -Force
+        $m4a = Join-Path $sfxDest "$name.m4a"
         if ($ffmpeg) {
-            & $ffmpeg.Source -y -loglevel error -i $music -c:a aac -b:a 128k -ar 44100 $m4a
-            if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for mus_Carnie" }
+            & $ffmpeg.Source -y -loglevel error -i $ogg -c:a aac -b:a 128k -ar 44100 $m4a
+            if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for $name" }
         }
         if (Test-Path -LiteralPath $m4a) {
-            $manifestSounds += [pscustomobject]@{ id = "mus_Carnie"; path = "Sounds/mus_Carnie.m4a" }
+            $manifestSounds += [pscustomobject]@{ id = $name; path = "Sounds/$name.m4a" }
         }
     }
 }

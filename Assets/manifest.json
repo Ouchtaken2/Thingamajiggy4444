@@ -548,9 +548,19 @@
                                          }
                    },
     "sounds":  {
-                   "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
-                   "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
+                   "sfxError":  "Sounds/sfxError.caf",
                    "sfxBitCrunch":  "Sounds/sfxBitCrunch.caf",
-                   "mus_Carnie":  "Sounds/mus_Carnie.m4a"
+                   "sfxBump":  "Sounds/sfxBump.caf",
+                   "sfxMaskOff":  "Sounds/sfxMaskOff.caf",
+                   "sfxMonitor":  "Sounds/sfxMonitor.caf",
+                   "mus_Carnie":  "Sounds/mus_Carnie.m4a",
+                   "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
+                   "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
+                   "sfxFan":  "Sounds/sfxFan.caf",
+                   "sfxMaskOn":  "Sounds/sfxMaskOn.caf",
+                   "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
+                   "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
+                   "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf",
+                   "sfxDoor":  "Sounds/sfxDoor.caf"
                }
 }

@@ -767,6 +767,7 @@ final class FBOfficeScene: FBScene {
                     say("Door blocked")
                 } else {
                     state.toggleDoor(0)
+                    FBAudio.shared.playSFX("sfxDoor")
                     if state.doors[0] { glamrock.onDoorClosed(side: 0) }
                     say(state.doors[0] ? "Left door closed" : "Left door open")
                 }
@@ -781,6 +782,7 @@ final class FBOfficeScene: FBScene {
                     say("Door blocked")
                 } else {
                     state.toggleDoor(1)
+                    FBAudio.shared.playSFX("sfxDoor")
                     if state.doors[1] { glamrock.onDoorClosed(side: 1) }
                     say(state.doors[1] ? "Right door closed" : "Right door open")
                 }
@@ -799,12 +801,14 @@ final class FBOfficeScene: FBScene {
             case .mask:
                 maskDown.toggle()
                 state.maskDown = maskDown
+                FBAudio.shared.playSFX(maskDown ? "sfxMaskOn" : "sfxMaskOff")
                 say(maskDown ? "Mask on" : "Mask off")
             case .flashlight:
                 if state.flashlightDisabled > 0 {
                     say("Flashlight jammed")
                 } else {
                     flashlight.toggle()
+                    FBAudio.shared.playSFX(flashlight ? "sfxFlashlightOn" : "sfxFlashlightOff")
                     say(flashlight ? "Flashlight on" : "Flashlight off")
                 }
             case .lure:
@@ -943,6 +947,7 @@ final class FBOfficeScene: FBScene {
         }
         guard state.camUp != up else { return }
         state.camUp = up
+        FBAudio.shared.playSFX("sfxMonitor")
         if up { objective.onCameraFlipUp() }
         ai.monitorDidChange(up: up, maskDown: maskDown)
         say(up ? "Monitor up" : "Monitor down")
