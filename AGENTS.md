@@ -39,20 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `3a01c4fd44` (Trash Stacker minigame + sfxBitCollect/trashBlocks; fix for compile errors from `cb532cfdf0`)
+- Last code commit built: `77913fed52` (Endo Chase minigame + sfxChildrenCheering)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47259939314`
+- Successful workflow run: `47263446428`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47259939314/artifacts/15805164125`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47263446428/artifacts/15808161404`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,907,398` bytes (unsigned).
+- Local IPA size: `19,199,326` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
+- Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Endo Chase minigame)
+
+- Added `App/Minigames/EndoChaseScene.swift` (2.2.3 `oMinigame_EndoChase_*`, `oEndoChase_Player/Enemy/Pellet/BonusCupcake/Hitbox`, minigame id 15): 19x21 maze extracted from `sEndoChase_MazeHitbox` frames, player movement, pellets/power pellets, 4 enemies with scatter/chase targeting, vulnerable/eaten/ghost-house cooldown, bonus cupcake, freeze frames, score/tokens/hi-score, win/reset/pause.
+- Wired menu: `FBIntroScene` Endo Chase entry + `GameViewController` case 16 (office moved to case 17); added `sfxChildrenCheering` to ingest/manifest (24 sounds total).
+- Simplifications: shape-based rendering (no 235 EndoChase sprites ingested), simplified enemy pathing/collision vs GML, no moon/trophy/carnie hooks, no minigame-window mouse gating.
+
+Build result: run `47263446428` on commit `77913fed52` **succeeded**; artifact `15808161404`, IPA `19,199,326` bytes unsigned.
 
 ### Latest code batch (Trash Stacker minigame)
 
@@ -951,8 +959,7 @@ batch is:
 1. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss
    events using converted manifest sounds; convert/register additional curated sounds
    from export as needed.
-2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/Air Adventure/Puppet Patrol/Pirate Plunder/Mangle Tangle Mania/Tipsy Tapper/Midnight Motorist/DoofPix/Trash Stacker/boss scenes using 2.2.3 GML semantics. Candidate: Endo Chase (id 15, many `oEndoChase_*` objects - large batch) or other registry entries; confirm 2.2.3 GML + curated assets before selecting.
+2. **Minigame/boss fidelity (Phase 4 follow-up)**: normal registry minigames 0-15 are now native; Foxy.EXE (666) remains special office-threat case. Next: improve fidelity where GML evidence is clear (Endo Chase sprites/enemy AI, Trash Stacker touch/DAS, DoofPix sprite art, etc.) or move to audio/boss polish.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and
    simplified animatronic behaviors where GML evidence is clear.
 4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
