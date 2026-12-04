@@ -216,7 +216,8 @@ if (-not $SkipAudio) {
         "sfxMonitor", "sfxBump", "sfxError",
         "sfxMaskOn", "sfxMaskOff",
         "sfxFlashlightOn", "sfxFlashlightOff",
-        "sfxDoor", "sfxFan", "sfxWindowScare"
+        "sfxDoor", "sfxFan", "sfxWindowScare",
+        "sfxJumpscareNormal", "sfxJumpscareHigh", "sfxJumpscareLow", "sfxJumpscareLowest", "sfxJumpscareRetro", "sfxJumpscareDemonic", "sfxJumpscareSalvage", "sfxJumpscarePhony", "sfxJumpscareOrville", "sfxJumpscareEXE", "sfxJumpscarePhantom", "sfxFredbearGrowl2"
     )
     foreach ($name in $sfxNames) {
         $ogg = Join-Path $srcSounds "$name.ogg"

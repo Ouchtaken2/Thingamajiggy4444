@@ -1011,6 +1011,9 @@ final class FBOfficeScene: FBScene {
         jumpscareID = id
         jumpscareTimer = 1.2
         gameOverEndTimer = 1.5
+        if let sfx = FBAudio.jumpscareSoundID(for: id) {
+            FBAudio.shared.playSFX(sfx)
+        }
     }
 
     /// Route boss content hand-off. The minigame itself runs in its own scene,

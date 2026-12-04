@@ -75,4 +75,26 @@ final class FBAudio {
         musicPlayer = nil
         currentMusic = nil
     }
+
+    /// 2.2.3 gml_GlobalScript_ExtrasDescriptions.gml get_animatronic_scream mapping.
+    /// Returns a manifest sound ID, or nil if no curated jumpscare sound is registered.
+    static func jumpscareSoundID(for animatronicID: Int, variant: Int = 0) -> String? {
+        let sound: String
+        switch animatronicID {
+        case 126: sound = "sfxFredbearGrowl2"
+        case 6, 7, 8, 9, 14, 21, 118, 74, 59, 69, 66: sound = "sfxJumpscareHigh"
+        case 10, 13, 38, 4, 119, 64, 68, 60, 20, 63, 76, 82: sound = "sfxJumpscareLow"
+        case 22, 121, 24, 36, 75, 87: sound = "sfxJumpscareLowest"
+        case 41, 50, 154, 5, 58, 71: sound = "sfxJumpscareRetro"
+        case 33, 122, 123, 124, 125, 47, 48: sound = "sfxJumpscareDemonic"
+        case 120, 34, 53, 54, 49, 18, 84: sound = "sfxJumpscareSalvage"
+        case 127: sound = "sfxJumpscarePhony"
+        case 62: sound = "sfxJumpscareOrville"
+        case 89: sound = "sfxJumpscareEXE"
+        case 73: sound = variant == 0 ? "sfxJumpscareOrville" : "sfxJumpscareSalvage"
+        case 27: sound = variant == 0 ? "sfxJumpscareNormal" : "sfxJumpscareHigh"
+        default: sound = "sfxJumpscareNormal"
+        }
+        return FBAssets.shared.soundURL(sound) != nil ? sound : nil
+    }
 }
