@@ -211,7 +211,7 @@ if (-not $SkipAudio) {
     # Curated sound set: keep small and explicit. iOS cannot decode OGG natively,
     # so we convert to CAF (sfx) / M4A (music) when ffmpeg is available.
     $sfxNames = @(
-        "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace", "sfxBitBoost",
+        "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace", "sfxBitBoost", "sfxBitFail",
         "sfxMonitor", "sfxBump", "sfxError",
         "sfxMaskOn", "sfxMaskOff",
         "sfxFlashlightOn", "sfxFlashlightOff",

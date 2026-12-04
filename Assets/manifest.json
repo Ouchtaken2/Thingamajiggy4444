@@ -554,6 +554,8 @@
                    "sfxMaskOff":  "Sounds/sfxMaskOff.caf",
                    "sfxMonitor":  "Sounds/sfxMonitor.caf",
                    "mus_Carnie":  "Sounds/mus_Carnie.m4a",
+                   "sfxBitFail":  "Sounds/sfxBitFail.caf",
+                   "sfxDoor":  "Sounds/sfxDoor.caf",
                    "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
                    "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
                    "sfxFan":  "Sounds/sfxFan.caf",
@@ -561,7 +563,6 @@
                    "sfxBitBoost":  "Sounds/sfxBitBoost.caf",
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
                    "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
-                   "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf",
-                   "sfxDoor":  "Sounds/sfxDoor.caf"
+                   "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf"
                }
 }
