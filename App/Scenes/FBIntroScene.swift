@@ -16,7 +16,8 @@ final class FBIntroScene: FBScene {
         "Chomping With Chica",
         "Circus Sorter",
         "Air Adventure",
-        "Puppet Patrol"
+        "Puppet Patrol",
+        "Pirate Plunder"
     ]
     var onSelect: ((Int) -> Void)?
 
