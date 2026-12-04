@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `ddf7905ee4` (Pirate Plunder minigame + sfxTally)
+- Last code commit built: `486bd9369c` (Mangle Tangle Mania minigame)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47249170289`
+- Successful workflow run: `47250547739`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47249170289/artifacts/15797265560`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47250547739/artifacts/15801680081`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,485,874` bytes (unsigned).
+- Local IPA size: `18,491,016` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Pirate Plunder minigame)
+### Latest code batch (Mangle Tangle Mania minigame)
 
-- Added `App/Minigames/PiratePlunderScene.swift` (2.2.3 `oMinigame_PiratePlunder_*`): 5-stop Foxy movement with buffered left/right input, tentacle kill timing, chest plunder timer, ship deposit/token/hi-score updates, cam offset, pause/death/reset (minigame id 5).
-- Wired menu: `FBIntroScene` Pirate Plunder entry + `GameViewController` case; added `sfxTally` to ingest/manifest (17 sounds total).
-- Simplifications: sPiP sprites not in curated manifest (placeholder shapes/colors); GML right-hold plunder mapped to repeated right taps/actions; trophy/moon hooks not ported.
+- Added `App/Minigames/MangleTangleManiaScene.swift` (2.2.3 `oMinigame_MangleTangleMania_Create/Draw/Other_10/CleanUp.gml`): 20x16 snake-like Mangle movement, directional input queue, gear/apple growth (+2 length), score/token/hi-score updates, multiplier every 20 length, wall/self kill + 180-frame reset, pause (minigame id 8).
+- Wired menu: `FBIntroScene` Mangle Tangle Mania entry + `GameViewController` case (office moved to case 12).
+- Simplifications: sMMM sprites not in curated manifest (placeholder shapes/colors); Other_10 mouse-outside pause approximated by explicit pause/unpause; moon/trophy hooks not ported.
 
-Build result: run `47249170289` on commit `ddf7905ee4` **succeeded**; IPA `18,485,874` bytes unsigned.
+Build result: run `47250547739` on commit `486bd9369c` **succeeded**; IPA `18,491,016` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
