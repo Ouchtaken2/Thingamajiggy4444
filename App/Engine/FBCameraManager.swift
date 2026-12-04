@@ -255,6 +255,7 @@ final class FBCameraManager {
 
         if p.aggro >= 1 {
             p.jumpscareIndex = max(0, min(5, occupied - 1))
+            FBAudio.shared.playSFX("sfxMonitor")
             onMonitorForceDown?()
             onJumpscare?(Self.phantomsID)
         }

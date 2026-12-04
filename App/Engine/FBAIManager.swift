@@ -144,6 +144,7 @@ final class FBAIManager {
             golden.mode = "Active"
             golden.timer = 2
             golden.alpha = 1
+            FBAudio.shared.playSFX("sfxGoldenFreddyGiggle")
         } else {
             golden.mode = "WaitForCam"
         }
