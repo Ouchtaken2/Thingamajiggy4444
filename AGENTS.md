@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `486bd9369c` (Mangle Tangle Mania minigame)
+- Last code commit built: `92477cf0ad` (Tipsy Tapper minigame + sfxBitThud/sfxBitDash)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47250547739`
+- Successful workflow run: `47252144646`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47250547739/artifacts/15801680081`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47252144646/artifacts/15802573472`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,491,016` bytes (unsigned).
+- Local IPA size: `18,669,093` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Mangle Tangle Mania minigame)
+### Latest code batch (Tipsy Tapper minigame)
 
-- Added `App/Minigames/MangleTangleManiaScene.swift` (2.2.3 `oMinigame_MangleTangleMania_Create/Draw/Other_10/CleanUp.gml`): 20x16 snake-like Mangle movement, directional input queue, gear/apple growth (+2 length), score/token/hi-score updates, multiplier every 20 length, wall/self kill + 180-frame reset, pause (minigame id 8).
-- Wired menu: `FBIntroScene` Mangle Tangle Mania entry + `GameViewController` case (office moved to case 12).
-- Simplifications: sMMM sprites not in curated manifest (placeholder shapes/colors); Other_10 mouse-outside pause approximated by explicit pause/unpause; moon/trophy hooks not ported.
+- Added `App/Minigames/TipsyTapperScene.swift` (2.2.3 `oMinigame_TipsyTapper_*`, `oTT_Customer_*`, `oTT_Mug_*`): 4-alley serving, pointer Y/up-down alley selection, hold-pour/fill/release throw, customer spawn/advance/drink/return mugs, mug-customer collision, score/token/hi-score, pause/death/reset (minigame id 11).
+- Wired menu: `FBIntroScene` Tipsy Tapper entry + `GameViewController` case (office moved to case 13); added `sfxBitThud`/`sfxBitDash` to ingest/manifest (19 sounds total).
+- Simplifications: guard/TT sprites not in curated manifest (placeholder shapes/colors); button-hold pour auto-releases on full (no key-up); moon/trophy/carnie hooks not ported.
 
-Build result: run `47250547739` on commit `486bd9369c` **succeeded**; IPA `18,491,016` bytes unsigned.
+Build result: run `47252144646` on commit `92477cf0ad` **succeeded**; IPA `18,669,093` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -429,7 +429,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 17 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
+| Audio | 19 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
 
 ## 4. Repository layout
 

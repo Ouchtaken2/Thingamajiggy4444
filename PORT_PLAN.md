@@ -113,7 +113,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | Cupcake Clicker | Done | GML rules ported: score, meter, token grant, rising cupcake, high scores |
 | Music Maniac | Done | Carnie rhythm rules finished: beat clock, BeatOffset scoring, TimeLimit/TargetScore win-fail; token prize via shared counter |
 | Boss minigames (Happiest Day, Salvage, Nightmare) | Done | Native scenes + office launch/phase plumbing in `e40583b53f` |
-| Remaining minigame gameplay | Active | Hare Pairs, Scott's Slots, Chomping With Chica, Circus Sorter, Air Adventure, Puppet Patrol, Pirate Plunder, Mangle Tangle Mania added (`e93330d31f`, `a4a40c24d3`, `d0559c9052`, `f3fa0593c5`, `ddf7905ee4`, `486bd9369c`); remaining registry minigames still pending |
+| Remaining minigame gameplay | Active | Hare Pairs, Scott's Slots, Chomping With Chica, Circus Sorter, Air Adventure, Puppet Patrol, Pirate Plunder, Mangle Tangle Mania, Tipsy Tapper added (`e93330d31f`, `a4a40c24d3`, `d0559c9052`, `f3fa0593c5`, `ddf7905ee4`, `486bd9369c`, `92477cf0ad`); remaining registry minigames still pending |
 
 ## Phase 5 â€” Audio
 
