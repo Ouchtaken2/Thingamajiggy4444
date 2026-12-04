@@ -548,17 +548,18 @@
                                          }
                    },
     "sounds":  {
-                   "sfxBitDash":  "Sounds/sfxBitDash.caf",
                    "sfxError":  "Sounds/sfxError.caf",
                    "sfxBitCrunch":  "Sounds/sfxBitCrunch.caf",
-                   "sfxBump":  "Sounds/sfxBump.caf",
+                   "sfxBitDash":  "Sounds/sfxBitDash.caf",
                    "sfxMaskOff":  "Sounds/sfxMaskOff.caf",
                    "sfxMonitor":  "Sounds/sfxMonitor.caf",
+                   "sfxBitPunish":  "Sounds/sfxBitPunish.caf",
                    "mus_Carnie":  "Sounds/mus_Carnie.m4a",
                    "sfxBitFail":  "Sounds/sfxBitFail.caf",
                    "sfxDoor":  "Sounds/sfxDoor.caf",
                    "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
                    "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
+                   "sfxTick":  "Sounds/sfxTick.caf",
                    "sfxBitThud":  "Sounds/sfxBitThud.caf",
                    "sfxFan":  "Sounds/sfxFan.caf",
                    "sfxMaskOn":  "Sounds/sfxMaskOn.caf",
@@ -566,6 +567,7 @@
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
                    "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
                    "sfxTally":  "Sounds/sfxTally.caf",
+                   "sfxBump":  "Sounds/sfxBump.caf",
                    "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf",
                    "sfxBitMotor":  "Sounds/sfxBitMotor.caf"
                }
