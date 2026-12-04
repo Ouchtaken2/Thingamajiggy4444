@@ -78,6 +78,7 @@ final class ScottsSlotsScene: FBScene {
                     slotsOffsets[reel] = 0
                 }
                 spinTimer[reel] -= 1
+                if spinTimer[reel] == 0 { FBAudio.shared.playSFX("sfxBitCrunch") }
                 if spinTimer[reel] == 0 && reel == 2 {
                     evaluateSpin()
                 }
@@ -160,6 +161,7 @@ final class ScottsSlotsScene: FBScene {
         guard match01 && match12 && match02 else { return false }
         let earnings = max(faceValues[s0], faceValues[s1], faceValues[s2])
         tokenQueue += earnings
+        FBAudio.shared.playSFX("sfxBitPlace")
         return true
     }
 

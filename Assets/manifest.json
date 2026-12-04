@@ -136,11 +136,21 @@
                                         "folder":  "Sprites/MusicManiac/sMManiac_MusicMan",
                                         "count":  6
                                     },
+                       "jumpFredbear":  {
+                                            "prefix":  "sJumpscare_Fredbear_",
+                                            "folder":  "Sprites/Animatronics/sJumpscare_Fredbear",
+                                            "count":  3
+                                        },
                        "camSpringtrap":  {
                                              "prefix":  "sCameras_Springtrap_",
                                              "folder":  "Sprites/Animatronics/sCameras_Springtrap",
                                              "count":  5
                                          },
+                       "jumpSalvage":  {
+                                           "prefix":  "sJumpscare_Salvage_",
+                                           "folder":  "Sprites/Animatronics/sJumpscare_Salvage",
+                                           "count":  15
+                                       },
                        "camNightmareBBEye":  {
                                                  "prefix":  "sCameras_NightmareBBEye_",
                                                  "folder":  "Sprites/Animatronics/sCameras_NightmareBBEye",
@@ -171,6 +181,11 @@
                                              "folder":  "Sprites/Animatronics/sJumpscare_ToyBonnie",
                                              "count":  3
                                          },
+                       "jumpWitheredFoxy":  {
+                                                "prefix":  "sJumpscare_WitheredFoxy_",
+                                                "folder":  "Sprites/Animatronics/sJumpscare_WitheredFoxy",
+                                                "count":  3
+                                            },
                        "nightmarionneHead":  {
                                                  "prefix":  "sNightmarionneHead_",
                                                  "folder":  "Sprites/Animatronics/sNightmarionneHead",
@@ -361,6 +376,11 @@
                                         "folder":  "Sprites/Office/sOfficeWallBack",
                                         "count":  1
                                     },
+                       "jumpFelix":  {
+                                         "prefix":  "sJumpscare_FelixTheShark_",
+                                         "folder":  "Sprites/Animatronics/sJumpscare_FelixTheShark",
+                                         "count":  3
+                                     },
                        "jumpBallora":  {
                                            "prefix":  "sJumpscare_Ballora_",
                                            "folder":  "Sprites/Animatronics/sJumpscare_Ballora",
@@ -391,6 +411,11 @@
                                            "folder":  "Sprites/Office/sOfficeWallOutside",
                                            "count":  3
                                        },
+                       "jumpPhonyBoss":  {
+                                             "prefix":  "sJumpscare_PhonyBoss_",
+                                             "folder":  "Sprites/Animatronics/sJumpscare_PhonyBoss",
+                                             "count":  46
+                                         },
                        "jumpWitheredBonnie":  {
                                                   "prefix":  "sJumpscare_WitheredBonnie_",
                                                   "folder":  "Sprites/Animatronics/sJumpscare_WitheredBonnie",
@@ -416,11 +441,11 @@
                                                      "folder":  "Sprites/Animatronics/sWitheredFreddy_ArmBack",
                                                      "count":  1
                                                  },
-                       "jumpWitheredFoxy":  {
-                                                "prefix":  "sJumpscare_WitheredFoxy_",
-                                                "folder":  "Sprites/Animatronics/sJumpscare_WitheredFoxy",
-                                                "count":  3
-                                            },
+                       "jumpEndoChaser":  {
+                                              "prefix":  "sJumpscare_EndoChaser_",
+                                              "folder":  "Sprites/Animatronics/sJumpscare_EndoChaser",
+                                              "count":  2
+                                          },
                        "tilesSmall":  {
                                           "prefix":  "sFFS_TilesSmall_",
                                           "folder":  "Sprites/Fredsweeper/sFFS_TilesSmall",
@@ -491,31 +516,6 @@
                                                    "folder":  "Sprites/Animatronics/sWitheredBonnieWires",
                                                    "count":  1
                                                },
-                       "jumpFredbear":  {
-                                            "prefix":  "sJumpscare_Fredbear_",
-                                            "folder":  "Sprites/Animatronics/sJumpscare_Fredbear",
-                                            "count":  3
-                                        },
-                       "jumpPhonyBoss":  {
-                                              "prefix":  "sJumpscare_PhonyBoss_",
-                                              "folder":  "Sprites/Animatronics/sJumpscare_PhonyBoss",
-                                              "count":  3
-                                          },
-                       "jumpFelix":  {
-                                            "prefix":  "sJumpscare_FelixTheShark_",
-                                            "folder":  "Sprites/Animatronics/sJumpscare_FelixTheShark",
-                                            "count":  3
-                                        },
-                       "jumpSalvage":  {
-                                            "prefix":  "sJumpscare_Salvage_",
-                                            "folder":  "Sprites/Animatronics/sJumpscare_Salvage",
-                                            "count":  3
-                                        },
-                       "jumpEndoChaser":  {
-                                              "prefix":  "sJumpscare_EndoChaser_",
-                                              "folder":  "Sprites/Animatronics/sJumpscare_EndoChaser",
-                                              "count":  3
-                                          },
                        "jumpNightmareFredbear":  {
                                                      "prefix":  "sJumpscare_NightmareFredbear_",
                                                      "folder":  "Sprites/Animatronics/sJumpscare_NightmareFredbear",
@@ -548,6 +548,9 @@
                                          }
                    },
     "sounds":  {
-
+                   "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
+                   "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
+                   "sfxBitCrunch":  "Sounds/sfxBitCrunch.caf",
+                   "mus_Carnie":  "Sounds/mus_Carnie.m4a"
                }
 }

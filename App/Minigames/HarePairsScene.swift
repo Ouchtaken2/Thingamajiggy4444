@@ -137,6 +137,7 @@ final class HarePairsScene: FBScene {
             if selectedCardPosition == -1 {
                 selectedCardPosition = i
                 waitForClick = false
+                FBAudio.shared.playSFX("sfxBitCrunch")
             } else if cardValue == cardDeck[selectedCardPosition]
                         && distance(cardIndex: i, selectedCardPosition) < 2
                         && selectedCardPosition != i {
@@ -151,9 +152,11 @@ final class HarePairsScene: FBScene {
                 }
                 selectedCardPosition = -1
                 waitForClick = false
+                FBAudio.shared.playSFX("sfxBitPlace")
                 resolvePostMatch()
             } else {
                 selectedCardPosition = i
+                FBAudio.shared.playSFX("sfxBitCrunch")
             }
             return
         }
@@ -179,6 +182,7 @@ final class HarePairsScene: FBScene {
             let currentOverall = state.records.hiScoresOverall.count > 4 ? state.records.hiScoresOverall[4] : 0
             if currentOverall == 0 || overall < Double(currentOverall) { state.setOverallHiScore(id: 4, value: Int(ceil(overall))) }
         } else {
+            FBAudio.shared.playSFX("sfxBitExplosion")
             deathFrames = 0
         }
     }

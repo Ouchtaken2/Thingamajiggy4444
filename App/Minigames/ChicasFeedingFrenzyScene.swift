@@ -125,12 +125,14 @@ final class ChicasFeedingFrenzyScene: FBScene {
                     dead = true
                     projectiles.removeAll()
                     killShake = 4
+                    FBAudio.shared.playSFX("sfxBitExplosion")
                     break
                 }
                 projectiles.remove(at: i)
                 score += 1
                 combo += 1
                 eatAnim = 1
+                FBAudio.shared.playSFX("sfxBitCrunch")
                 if combo % 5 == 0 {
                     let tokensEarned = min(Int(ceil(Double(combo) / 50.0)), 10)
                     state.tokens += tokensEarned

@@ -46,12 +46,13 @@ final class MusicManiacScene: FBScene {
         timer -= dt
         if timer <= 0 {
             minigameFailed = true
+            FBAudio.shared.stopMusic()
         }
     }
 
-    func suspend() {}
+    func suspend() { FBAudio.shared.stopMusic() }
 
-    func resume() {}
+    func resume() { if !minigameFailed && !targetHit { FBAudio.shared.playMusic("mus_Carnie") } }
 
     func perform(_ action: FBAction) {
         switch action {
@@ -78,6 +79,7 @@ final class MusicManiacScene: FBScene {
         if !minigameFailed && !targetHit && score >= targetScore {
             // `oCarnieMinigame_Step_0.gml` win branch: whistle, stop music, pay prize.
             targetHit = true
+            FBAudio.shared.stopMusic()
             addTokens(winTokenPayout)
         }
     }
