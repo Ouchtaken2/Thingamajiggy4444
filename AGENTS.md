@@ -39,30 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `e93330d31f` (Hare Pairs + Scott's Slots minigame scenes)
+- Last code commit built: `a4a40c24d3` (Chomping With Chica + Circus Sorter minigame scenes)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47221618891`
+- Successful workflow run: `47233112560`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47221618891/artifacts/15781658443`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47233112560/artifacts/15786304659`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,616,518` bytes (unsigned).
+- Local IPA size: `3,628,658` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (44/55 tracked PORT_PLAN items Done; 1 Active, 8 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Hare Pairs + Scott's Slots minigames)
+### Latest code batch (Chomping With Chica + Circus Sorter minigames)
 
-- Added `App/Minigames/HarePairsScene.swift` (2.2.3 `oMinigame_HarePairs_*`): 48-card/6-type deck, adjacent pair matching, no-match/game-over resolution, timer-based scoring (lower is better), Endless token award variant, hi-score updates.
-- Added `App/Minigames/ScottsSlotsScene.swift` (2.2.3 `oMinigame_ScottsSlots_*`): 3 reels, 5 bet lines, wild icon 5, bet/max/spin flow, token queue payout, run/overall hi-score updates.
-- Wired minigame menu: `FBIntroScene` entries + `GameViewController.presentScene` cases for Hare Pairs/Scott's Slots.
-- Small support: `FBRenderer.text` align param; `FBGameState` helpers for run/overall hi-scores and tokens-per-minigame.
-- Visuals use existing/placeholder sprite sets where curated minigame art is not in manifest; audio not wired.
+- Added `App/Minigames/ChicasFeedingFrenzyScene.swift` (2.2.3 `oMinigame_ChicasFeedingFrenzy_*`): hold-to-eat pizza/bomb projectiles, arc trajectories, combo/token awards, speed ramp, pause/death/reset, hi-score updates.
+- Added `App/Minigames/CircusSorterScene.swift` (2.2.3 `oMinigame_CircusSorter_*` / `oCS_Bidybab_*`): Bidybab/Minireena drag-sorting to Baby/Ballora sides, bounce movement, grab/sort/timer jumpscares, score/token/hi-score updates.
+- Wired minigame menu: `FBIntroScene` entries + `GameViewController.presentScene` cases for Chomping With Chica/Circus Sorter.
+- Simplifications: curated CFF/CS sprite sets not yet in manifest (placeholders), audio not wired, some Circus Sorter spawn-cadence edge cases simplified.
 
-Build result: run `47221618891` on commit `e93330d31f` **succeeded**; IPA `3,616,518` bytes unsigned.
+Build result: run `47233112560` on commit `a4a40c24d3` **succeeded**; IPA `3,628,658` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
