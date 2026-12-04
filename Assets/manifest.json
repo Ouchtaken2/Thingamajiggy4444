@@ -558,6 +558,7 @@
                    "sfxBitPlace":  "Sounds/sfxBitPlace.caf",
                    "sfxFan":  "Sounds/sfxFan.caf",
                    "sfxMaskOn":  "Sounds/sfxMaskOn.caf",
+                   "sfxBitBoost":  "Sounds/sfxBitBoost.caf",
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf",
                    "sfxWindowScare":  "Sounds/sfxWindowScare.caf",
                    "sfxFlashlightOn":  "Sounds/sfxFlashlightOn.caf",
