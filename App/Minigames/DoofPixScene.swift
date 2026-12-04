@@ -170,7 +170,7 @@ static let doofPixPuzzles: [[Bool]] = [
                     let state = tileStates[idx]
                     let col: UIColor = state == 1 ? UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1) : (state == 2 ? UIColor(red: 160/255, green: 160/255, blue: 160/255, alpha: 1) : UIColor.white)
                     FBRenderer.fill(col, rect: rect, context: context)
-                    FBRenderer.stroke(.black, lineWidth: 0.5, in: rect, context: context)
+                    FBRenderer.stroke(.black, rect: rect, width: 0.5, context: context)
                     if idx == lastTile && mistakeFreeze > 0 && Int(floor(mistakeFreeze * 10)) % 2 != 0 {
                         FBRenderer.fill(UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 0.5), rect: rect, context: context)
                     }
@@ -191,7 +191,7 @@ static let doofPixPuzzles: [[Bool]] = [
         }
         if winFrames > 0 {
             if !(Int(floor(winFrames * 10)) % 2 != 0 && winFrames > 2.5) {
-                drawSolution(origin: r.origin, scale: s)
+                drawSolution(origin: r.origin, scale: s, context: context)
             }
             let name = puzzleNames[solutionImg]
             FBRenderer.fill(UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1), rect: CGRect(x: r.origin.x + 7*s, y: r.origin.y + 7*s, width: 146*s, height: 14*s), context: context)
@@ -262,7 +262,7 @@ static let doofPixPuzzles: [[Bool]] = [
         winFrames = 3
     }
 
-    private func drawSolution(origin: CGPoint, scale s: CGFloat) {
+    private func drawSolution(origin: CGPoint, scale s: CGFloat, context: CGContext) {
         let sol = Self.doofPixPuzzles[solutionImg]
         for y in 0..<10 {
             for x in 0..<10 {
