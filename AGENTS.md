@@ -39,20 +39,39 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `e104db2af2` (Midnight Motorist minigame + sfxBitMotor)
+- Last code commit built: `3a01c4fd44` (Trash Stacker minigame + sfxBitCollect/trashBlocks; fix for compile errors from `cb532cfdf0`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47254180596`
+- Successful workflow run: `47259939314`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47254180596/artifacts/15802933415`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47259939314/artifacts/15805164125`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,774,412` bytes (unsigned).
+- Local IPA size: `18,907,398` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Trash Stacker minigame)
+
+- Added `App/Minigames/TrashStackerScene.swift` (2.2.3 `oMinigame_TrashStacker_Create_0/Step_0/Draw_0/Other_10.gml`, minigame id 14): 10x40 board, 7-bag, SRS/180 kicks, hold, DAS/ARR/SDF, lock delay/resets, hard drop, T-spin/immobile spin detection, line clear scoring/attack/token/level/B2B/combo/all-clear, pause/death/reset.
+- Wired menu: `FBIntroScene` Trash Stacker entry + `GameViewController` case 15 (office moved to case 16); added `sTrashStacker_Blocks` (8 frames) to ingest/manifest and `sfxBitCollect` to ingest/manifest (23 sounds total).
+- Build fix: first build `47259196467` (`cb532cfdf0`) failed on `FBAudio.playSFX` no `volume` arg and `FBAssets.frame` missing `set:` label; fixed in `3a01c4fd44`.
+- Simplifications: no minigame-window mouse gating (always active), touch/action mapping simplified (overlay tap-only; no held DAS on overlay buttons), moon/trophy/carnie hooks not ported.
+
+Build result: run `47259939314` on commit `3a01c4fd44` **succeeded**; artifact `15805164125`, IPA `18,907,398` bytes unsigned.
+
+### Latest code batch (DoofPix minigame)
+
+- Added `App/Minigames/DoofPixScene.swift` (2.2.3 `oMinigame_DoofPix_Create_0.gml` / `Draw_0.gml`, minigame id 13): 10x10 picross; first click reveals row+column for free; left click chisels (wrong -> marked+penalty/freeze), right click marks/unmarks; solved awards `PointsLeft` tokens and hi-score; timer and visual points.
+- Extracted 50 puzzle answer grids from 2.2.2 `sDoofPix_Puzzles_*.png` flat sprite exports (10x10, some sprites smaller padded to 10x10) and embedded as static puzzle data; no curated DoofPix sprite assets required.
+- Wired menu: `FBIntroScene` DoofPix entry + `GameViewController` case 14 (office moved to case 15); added `sfxBitPunish`/`sfxTick` to ingest/manifest (22 sounds total).
+- Build fix: first build `47255868587` (`fd72b9af70`) failed on `FBRenderer.stroke` wrong signature and `drawSolution` missing `context`; fixed in `8adb31fd89`.
+- Simplifications: sDoofPix sprites not in curated manifest (placeholder shapes/colors/text), pointer interpolation approximated, right-click consume-once simplified, moon/trophy hooks not ported.
+
+Build result: run `47256888769` on commit `8adb31fd89` **succeeded**; artifact `15805280613`, IPA `18,861,848` bytes unsigned.
 
 ### Latest code batch (Midnight Motorist minigame)
 
@@ -933,7 +952,7 @@ batch is:
    events using converted manifest sounds; convert/register additional curated sounds
    from export as needed.
 2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/Air Adventure/Puppet Patrol/Pirate Plunder/Mangle Tangle Mania/Tipsy Tapper/Midnight Motorist/DoofPix/boss scenes using 2.2.3 GML semantics. Candidates: Trash Stacker (id 14), Endo Chase (id 15), or other registry entries; confirm 2.2.3 GML + curated assets before selecting.
+   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/Air Adventure/Puppet Patrol/Pirate Plunder/Mangle Tangle Mania/Tipsy Tapper/Midnight Motorist/DoofPix/Trash Stacker/boss scenes using 2.2.3 GML semantics. Candidate: Endo Chase (id 15, many `oEndoChase_*` objects - large batch) or other registry entries; confirm 2.2.3 GML + curated assets before selecting.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and
    simplified animatronic behaviors where GML evidence is clear.
 4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
