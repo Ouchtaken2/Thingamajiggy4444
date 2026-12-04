@@ -175,7 +175,7 @@ final class TrashStackerScene: FBScene {
             dasTimer = 0; dasDir = 0
         }
         if movedHorizontally || kicked {
-            FBAudio.shared.playSFX("sfxBitThud", volume: 0.3)
+            FBAudio.shared.playSFX("sfxBitThud")
         }
 
         let isTouchingGround = checkCollision(activeX, activeY + 1, activeRot)
@@ -372,7 +372,7 @@ final class TrashStackerScene: FBScene {
                     linesToLevelBase += linesToLevelScale
                     levelLinesRemaining += linesToLevelBase
                 }
-                FBAudio.shared.playSFX("sfxBitPlace", volume: 0.4)
+                FBAudio.shared.playSFX("sfxBitPlace")
                 let tokenMult = 1.0 + (Double(level - 1) / levelsToMult2)
                 tokenFraction += Double(finalAttack) * tokenMult
                 let tokensToAdd = Int(floor(tokenFraction))
@@ -668,7 +668,7 @@ final class TrashStackerScene: FBScene {
     }
 
     private func drawBlock(_ cell: Int, at rect: CGRect, context: CGContext) {
-        let img = FBAssets.shared.frame("trashBlocks", index: max(0, min(7, cell)))
+        let img = FBAssets.shared.frame(set: "trashBlocks", index: max(0, min(7, cell)))
         if let cg = img.cgImage { context.draw(cg, in: rect) }
         else { FBRenderer.fill(pieceColors[max(0, min(7, cell))], rect: rect, context: context); FBRenderer.stroke(.black, rect: rect, width: 0.5, context: context) }
     }
