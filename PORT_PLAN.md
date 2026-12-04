@@ -47,7 +47,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 ## Milestone test gates
 
 - [x] Night 6 / boss routes + camera-puzzle group + room flow are implemented.
-- [ ] Audio is converted and registered in `Assets/manifest.json`.
+- [x] Curated audio converted and registered in `Assets/manifest.json`; broader wiring pending.
 - [ ] A release-candidate IPA has been sideloaded and checked for touch layout,
       performance, audio, save/load, and night transitions.
 
@@ -121,8 +121,8 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | --- | --- | --- |
 | OGG source export | Done | Curated files are present |
 | OGG â†’ CAF/M4A conversion | Blocked | Needs `ffmpeg` installed |
-| Manifest sound registration | Pending | `sounds` map stays empty until conversion |
-| Audio event wiring | Pending | Depends on converted assets |
+| Manifest sound registration | Done | Curated 4 sounds registered in `Assets/manifest.json` |
+| Audio event wiring | Active | `FBAudio` added; Music Maniac + selected minigame sfx wired; broader office/minigame wiring pending |
 
 ## Phase 6 â€” Native mod support
 
@@ -153,11 +153,12 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
    `Scripts/ingest-umt.ps1` without `-SkipAudio`, convert curated OGGs to iOS-playable
    CAF/M4A, register `sounds` in `Assets/manifest.json`, and wire core audio events.
    Blocked locally if `ffmpeg` unavailable - record blocker clearly if so.
-2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
+2. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss events using converted manifest sounds; convert/register additional curated sounds as needed.
+3. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
    Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/boss scenes, using 2.2.3 GML semantics.
-3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
+4. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
    animatronic behaviors where GML evidence is clear.
-4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
-5. **Device validation gates**: only at milestone gates or when touching input/rendering/audio/launch/save migration.
+5. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
+6. **Device validation gates**: only at milestone gates or when touching input/rendering/audio/launch/save migration.
 
 

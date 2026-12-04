@@ -39,29 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `a4a40c24d3` (Chomping With Chica + Circus Sorter minigame scenes)
+- Last code commit built: `b55b57d25f` (curated audio conversion + FBAudio wiring)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47233112560`
+- Successful workflow run: `47237584704`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47233112560/artifacts/15786304659`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47237584704/artifacts/15788569567`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `3,628,658` bytes (unsigned).
+- Local IPA size: `16,500,777` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
-- Progress: **~80%** (44/55 tracked PORT_PLAN items Done; 1 Active, 8 Pending, 2 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
+- Progress: **~80%** (46/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 1 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Chomping With Chica + Circus Sorter minigames)
+### Latest code batch (Curated audio conversion + initial wiring)
 
-- Added `App/Minigames/ChicasFeedingFrenzyScene.swift` (2.2.3 `oMinigame_ChicasFeedingFrenzy_*`): hold-to-eat pizza/bomb projectiles, arc trajectories, combo/token awards, speed ramp, pause/death/reset, hi-score updates.
-- Added `App/Minigames/CircusSorterScene.swift` (2.2.3 `oMinigame_CircusSorter_*` / `oCS_Bidybab_*`): Bidybab/Minireena drag-sorting to Baby/Ballora sides, bounce movement, grab/sort/timer jumpscares, score/token/hi-score updates.
-- Wired minigame menu: `FBIntroScene` entries + `GameViewController.presentScene` cases for Chomping With Chica/Circus Sorter.
-- Simplifications: curated CFF/CS sprite sets not yet in manifest (placeholders), audio not wired, some Circus Sorter spawn-cadence edge cases simplified.
+- Installed/confirmed `ffmpeg` and ran `Scripts/ingest-umt.ps1` without `-SkipAudio` against 2.2.2 export; converted curated sounds to `Assets/Sounds/*.caf|*.m4a` and registered them in `Assets/manifest.json` (`mus_Carnie`, `sfxBitCrunch`, `sfxBitExplosion`, `sfxBitPlace`).
+- Added `App/Engine/FBAudio.swift` (AVFoundation, manifest-driven sfx/music playback via `FBAssets.soundURL`).
+- Initial wiring: Music Maniac plays/stops `mus_Carnie`; wired `sfxBitCrunch/Place/Explosion` into Hare Pairs, Scott's Slots, and Chomping With Chica where GML equivalents exist/closest.
+- Still pending: broader audio event wiring across office/minigames, more curated sound conversion, volume/mix polish.
 
-Build result: run `47233112560` on commit `a4a40c24d3` **succeeded**; IPA `3,628,658` bytes unsigned.
+Build result: run `47237584704` on commit `b55b57d25f` **succeeded**; IPA `16,500,777` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -430,7 +430,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | OGG exported; iOS conversion needs `ffmpeg` |
+| Audio | Curated 4 sounds converted/registered; `FBAudio` + initial wiring done; broader wiring pending |
 
 ## 4. Repository layout
 
@@ -930,12 +930,11 @@ Native mod notes:
 `PORT_PLAN.md` is the authoritative, dependency-ordered queue. The current next
 batch is:
 
-1. **Audio conversion/wiring**: install/confirm `ffmpeg`, rerun `ingest-umt.ps1`
-   without `-SkipAudio`, convert curated OGGs to CAF/M4A, register `sounds` in
-   `Assets/manifest.json`, and wire core audio events. Blocked locally if
-   `ffmpeg` is unavailable.
-2. **Remaining minigame gameplay**: port next registry minigames beyond
-   Cupcake/Music Maniac/Fredsweeper/boss scenes using 2.2.3 GML semantics.
+1. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss
+   events using converted manifest sounds; convert/register additional curated sounds
+   from export as needed.
+2. **Remaining minigame gameplay (Phase 4)**: port next registry minigames beyond
+   Cupcake/Music Maniac/Fredsweeper/Hare Pairs/Scott's Slots/Chomping With Chica/Circus Sorter/boss scenes using 2.2.3 GML semantics.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and
    simplified animatronic behaviors where GML evidence is clear.
 4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
