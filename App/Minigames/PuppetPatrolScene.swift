@@ -3,7 +3,7 @@ import UIKit
 /// Native Puppet Patrol minigame ported from 2.2.3 GML
 /// `oMinigame_PuppetPatrol_Create/Step/Draw/Destroy.gml` + `oPP_Kids_*`.
 /// Semantics: kids spawn alternating sides and walk inward; player holds
-/// right/secondary to shine flashlight (drains Power, recharges when off);
+/// secondary toggles flashlight (GML: hold right click; simplified to toggle);
 /// radar sweeps. Click the requested kid color for score/tokens/streak; crying
 /// kid (color 3) gives bonus and counts as right; wrong click resets streak.
 /// Simplified: sPP sprites not in curated manifest (placeholder shapes), no
@@ -56,8 +56,8 @@ final class PuppetPatrolScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
-        case .secondary(let down):
-            flashlightHeld = down
+        case .secondary:
+            flashlightHeld.toggle()
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             if phase == .began { handleClick(at: p) }
