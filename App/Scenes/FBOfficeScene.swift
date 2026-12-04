@@ -103,6 +103,7 @@ final class FBOfficeScene: FBScene {
     private var maskDown = false
     private var flashlight = false
     private var fanLoopActive = false
+    private var powerOutTriggered = false
     private var jumpscareID: Int?
     private var jumpscareTimer: Double = 0
     /// Set when a jumpscare fires. The GML hands the room over to oJumpscare
@@ -538,7 +539,17 @@ final class FBOfficeScene: FBScene {
         }
         if jumpscareTimer > 0 { jumpscareTimer -= dt }
 
-        if state.power <= 0 { brightness = min(brightness + 0.01, 1) }
+        if state.power <= 0 {
+            if !powerOutTriggered {
+                powerOutTriggered = true
+                FBAudio.shared.playSFX("sfxPowerDown")
+                if fanLoopActive {
+                    FBAudio.shared.stopSFX("sfxFan")
+                    fanLoopActive = false
+                }
+            }
+            brightness = min(brightness + 0.01, 1)
+        }
     }
 
     func draw(in context: CGContext, bounds: CGRect) {
