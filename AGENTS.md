@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b44e57aefe` (Audio event wiring - office fan/error + window scare cues)
+- Last code commit built: `4926347849` (Animatronic audio cues - Golden Freddy giggle + phantom monitor scare)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47267425446`
+- Successful workflow run: `47342714386`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47267425446/artifacts/15809885614`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47342714386/artifacts/15844567890`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `19,200,140` bytes (unsigned).
+- Local IPA size: `26,643,415` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Audio event wiring)
+### Latest code batch (Audio event wiring - 3 groups)
 
-- `FBOfficeScene`: wired fan toggle to `sfxBump` + looped `sfxFan` (stop on fan off/boss fan disabled) and added `sfxError` for denied door/fan/flashlight actions, based on `oCamera_Step_0` audio cues.
-- Added `sfxWindowScare` on clear scare/jumpscare triggers: `FBWindowManager` (Endoskeleton/Withered Foxy/Jack-O-Bonnie), `FBWindowThreatManager` (Candy), `FBPopupThreatManager` (Dreadbear), `FBNightmareVariantManager` (Nightmare Foxy). No new manifest sounds added.
-- Simplifications: not all animatronic jumpscares have unique scream wiring; only clear existing-manifest scare/error/fan cues were added.
+- **Batch 1 (`2350d7f53d`, run `47269918084`, green):** added core jumpscare SFX set to ingest/manifest (`sfxJumpscareNormal/High/Low/Lowest/Retro/Demonic/Salvage/Phony/Orville/EXE/Phantom`, `sfxFredbearGrowl2`; 36 sounds total). Added `FBAudio.jumpscareSoundID(for:variant:)` based on 2.2.3 `ExtrasDescriptions.gml` `get_animatronic_scream` mapping; `FBOfficeScene.triggerJumpscare` plays mapped scream when present. Simplified: no funny/skin scream variants.
+- **Batch 2 (`50d891c494`, run `47271018910`, green):** added `sfxPowerDown` (37 sounds) and wired one-shot power-out cue in `FBOfficeScene` when power first reaches 0 (2.2.3 `powerdown()` audio cue), plus fan loop stop. Simplified: does not replicate all GML powerdown side effects.
+- **Batch 3 (`4926347849`, run `47342714386`, green):** added `sfxGoldenFreddyGiggle` (38 sounds). `FBAIManager` plays Golden Freddy appear giggle (2.2.3 `oGoldenFreddy` `SOUND_Appear`/`sfxGoldenFreddyGiggle`). `FBCameraManager` plays `sfxMonitor` on phantom jumpscare trigger (2.2.3 `oPhantoms_Step_0`). Simplified: no full phantom camera/audio stack changes beyond existing jumpscare flow.
 
-Build result: run `47267425446` on commit `b44e57aefe` **succeeded**; artifact `15809885614`, IPA `19,200,140` bytes unsigned.
+Build result: latest run `47342714386` on commit `4926347849` **succeeded**; artifact `15844567890`, IPA `26,643,415` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -464,7 +464,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 24 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; office fan/error + selected window scare cues wired; broader event coverage pending |
+| Audio | 38 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 

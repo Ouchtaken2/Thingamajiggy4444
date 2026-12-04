@@ -122,7 +122,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | OGG source export | Done | Curated files are present |
 | OGG -> CAF/M4A conversion | Done | ffmpeg installed; curated 14 sounds converted via `ingest-umt.ps1` (`cdb4e7ce04`) |
 | Manifest sound registration | Done | 14 curated sounds registered in `Assets/manifest.json` |
-| Audio event wiring | Active | `FBAudio` added; minigame/office monitor/door/mask/flashlight/fan/error wired; selected window scare cues wired (Endo/Withered Foxy/Jack-O-Bonnie/Candy/Dreadbear/Nightmare Foxy). Broader event coverage and additional curated sound conversion/registration pending (`b44e57aefe`/`47267425446`). |
+| Audio event wiring | Active | `FBAudio` expanded: jumpscare scream mapping (`FBAudio.jumpscareSoundID`, 2.2.3 get_animatronic_scream) + office trigger wiring; power-down `sfxPowerDown`; Golden Freddy appear giggle; phantom scare monitor cue; prior office fan/error/window scare/minigame cues. 38 curated sounds registered. Broader event coverage still pending (`4926347849`/`47342714386`). |
 
 ## Phase 6 â€” Native mod support
 
@@ -149,7 +149,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 
 ## Next batch
 
-1. **Audio event wiring (Phase 5)**: expand `FBAudio` coverage to office/minigame/boss events using converted/registered manifest sounds; convert/register additional curated sounds from 2.2.2 export as needed (ffmpeg available). Prioritize clear GML-evidenced cues (jumpscare screams, camera errors, animatronic-specific cues) without guessing missing assets.
+1. **Audio event wiring (Phase 5)**: continue expanding `FBAudio` coverage with GML-evidenced cues using existing/convertible 2.2.2 sounds (camera/special animatronic appear cues, vent/office alerts, boss/minigame events where evidenced). Avoid guessing missing assets.
 2. **Minigame/boss fidelity (Phase 4 follow-up)**: improve fidelity where GML evidence is clear (Endo Chase sprites/enemy AI, Trash Stacker touch/DAS, DoofPix sprite art, boss/minigame polish); Foxy.EXE 666 remains special office-threat case.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified animatronic behaviors where GML evidence is clear.
 4. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
