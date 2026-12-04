@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `cdb4e7ce04` (expanded curated audio + office sfx wiring)
+- Last code commit built: `d0559c9052` (Air Adventure minigame + sfxBitBoost)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47239083450`
+- Successful workflow run: `47240657619`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47239083450/artifacts/15791131029`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47240657619/artifacts/15790454454`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `18,299,579` bytes (unsigned).
+- Local IPA size: `18,381,394` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~80%** (47/55 tracked PORT_PLAN items Done; 2 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Expanded curated audio + office sfx wiring)
+### Latest code batch (Air Adventure minigame)
 
-- Expanded `Scripts/ingest-umt.ps1` curated audio set and reran without `-SkipAudio`: converted/registered 10 additional office sfx (`sfxMonitor`, `sfxBump`, `sfxError`, `sfxMaskOn/Off`, `sfxFlashlightOn/Off`, `sfxDoor`, `sfxFan`, `sfxWindowScare`), manifest now 14 sounds.
-- Wired office event sfx in `FBOfficeScene` per 2.2.3 GML intent: monitor up/down (`sfxMonitor`), door toggles (`sfxDoor`), mask on/off, flashlight on/off.
-- `FBAudio`/manifest pipeline unchanged; broader office/minigame/boss event coverage and more curated conversions still pending.
+- Added `App/Minigames/AirAdventureScene.swift` (2.2.3 `oMinigame_AirAdventure_*`): BB flap/gravity flight through scrolling cloud gaps, wall spawn/spacing ramp, pass scoring + multiplier every 10 score, `sfxBitPlace`/`sfxBitBoost`/`sfxBitExplosion`, pause/death/reset, hi-score/token updates (minigame id 1).
+- Wired menu: `FBIntroScene` Air Adventure entry + `GameViewController` case; added `sfxBitBoost` to `Scripts/ingest-umt.ps1` and manifest (15 sounds total).
+- Simplifications: sAA sprites not in curated manifest (placeholder shapes/colors), moon/trophy hooks not ported.
 
-Build result: run `47239083450` on commit `cdb4e7ce04` **succeeded**; IPA `18,299,579` bytes unsigned.
+Build result: run `47240657619` on commit `d0559c9052` **succeeded**; IPA `18,381,394` bytes unsigned.
 
 ### Latest code batch (Data-table jumpscare wiring + audit)
 
@@ -429,7 +429,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 14 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
+| Audio | 15 curated sounds converted/registered; `FBAudio` + minigame/office sfx wiring; broader wiring pending |
 
 ## 4. Repository layout
 
