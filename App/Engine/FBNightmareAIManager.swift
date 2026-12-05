@@ -174,6 +174,8 @@ final class FBNightmareAIManager {
                 } else {
                     p.side = -1; p.door = 0
                 }
+                // 2.2.3 oPlushtrap_Step_0: simple_sound(sfxPlushtrapScrape, 500*Side, ...)
+                FBAudio.shared.playSFX("sfxPlushtrapScrape")
             }
         } else if p.mode == "Window" {
             p.move = true
@@ -185,6 +187,8 @@ final class FBNightmareAIManager {
                     p.timer = 0
                 } else {
                     p.cooldown = lerp(16, 8, ai / 20.0)
+                    // 2.2.3 oPlushtrap_Step_0: reverb_sound(SOUND_Caught=voc_Plushtrap_ACK) on scare.
+                    FBAudio.shared.playSFX("voc_Plushtrap_ACK")
                     onPlushtrapScare?()
                 }
                 p.move = true
@@ -393,6 +397,8 @@ final class FBNightmareAIManager {
             if n.timer > (60 * lerp(4, 8, ai / 20.0)) {
                 n.mode = "Return"
                 n.timer = 0
+                // 2.2.3 oNightmarionne_Step_0: audio_sound_gain(SOUND_Garble,0,500) on return.
+                FBAudio.shared.stopSFX("sfxNightmarionneGarble")
             }
             if n.aggro > 1 {
                 n.jumped = true
@@ -415,6 +421,7 @@ final class FBNightmareAIManager {
 
         if n.mode == "Idle" {
             n.height = -600
+            FBAudio.shared.stopSFX("sfxNightmarionneGarble")
             if n.timer > waitTime {
                 n.swingTimer = 0
                 n.bounceFrame = 900
@@ -424,6 +431,9 @@ final class FBNightmareAIManager {
                 n.returnDegree = 1
                 n.aggro = 0
                 n.height = -512
+                // 2.2.3 oNightmarionne_Step_0: SOUND_Appear on descend start.
+                FBAudio.shared.playSFX("sfxNightmarionneAppear")
+                FBAudio.shared.playLoopedSFX("sfxNightmarionneGarble")
             }
         }
 

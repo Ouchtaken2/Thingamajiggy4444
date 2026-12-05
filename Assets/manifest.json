@@ -555,6 +555,7 @@
     "sounds":  {
                    "sfxSteps":  "Sounds/sfxSteps.caf",
                    "sfxHeater":  "Sounds/sfxHeater.caf",
+                   "voc_Plushtrap_ACK":  "Sounds/voc_Plushtrap_ACK.caf",
                    "sfxZap":  "Sounds/sfxZap.caf",
                    "sfxFan":  "Sounds/sfxFan.caf",
                    "sfxBitMotor":  "Sounds/sfxBitMotor.caf",
@@ -609,6 +610,7 @@
                    "voc_JJ_Hello":  "Sounds/voc_JJ_Hello.caf",
                    "sfxJumpscarePhony":  "Sounds/sfxJumpscarePhony.caf",
                    "sfxDoor":  "Sounds/sfxDoor.caf",
+                   "sfxNightmarionneGarble":  "Sounds/sfxNightmarionneGarble.caf",
                    "sfxClatter":  "Sounds/sfxClatter.caf",
                    "sfxClick":  "Sounds/sfxClick.caf",
                    "sfxSpringtrapMove1":  "Sounds/sfxSpringtrapMove1.caf",
@@ -617,6 +619,7 @@
                    "sfxBitExplosion":  "Sounds/sfxBitExplosion.caf",
                    "sfxServo":  "Sounds/sfxServo.caf",
                    "sfxMetalSlam":  "Sounds/sfxMetalSlam.caf",
+                   "sfxPlushtrapScrape":  "Sounds/sfxPlushtrapScrape.caf",
                    "sfxFoxyRun":  "Sounds/sfxFoxyRun.caf",
                    "sfxJumpscareHigh":  "Sounds/sfxJumpscareHigh.caf",
                    "sfxGoldenFreddyGiggle":  "Sounds/sfxGoldenFreddyGiggle.caf",
@@ -625,6 +628,7 @@
                    "sfxVentRumble":  "Sounds/sfxVentRumble.caf",
                    "sfxFreddyLaugh2":  "Sounds/sfxFreddyLaugh2.caf",
                    "sfxPowerDown":  "Sounds/sfxPowerDown.caf",
+                   "sfxNightmarionneAppear":  "Sounds/sfxNightmarionneAppear.caf",
                    "sfxMonitor":  "Sounds/sfxMonitor.caf"
                }
 }
