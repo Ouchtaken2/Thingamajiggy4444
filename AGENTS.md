@@ -39,28 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `a27bfd4fd0` (Vent/window threat audio cues)
+- Last code commit built: `f6193b0028` (Animatronic movement/appear audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47568398349`
+- Successful workflow run: `47571290540`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47568398349/artifacts/15953237472`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47571290540/artifacts/15953807805`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `35,893,150` bytes (unsigned).
+- Local IPA size: `39,047,431` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Vent/window threat audio cues)
+### Latest code batch (Animatronic movement/appear audio cues)
 
-- `FBVentManager.swift`: wired GML-evidenced vent SFX (2.2.3 `oVentParent_Step_0` / `VentSound`). `sfxBitCrunch` on heater pushback; `sfxVentRumble` on vent movement, office entry, and mask-leave/return. Simplified: non-positional (no `simple_sound` x/y/pitch variance).
-- `FBWindowManager.swift`: wired window-threat SFX (2.2.3). Endoskeleton `sfxEndoCreak` on appear + `sfxServo` on stare/return (`oEndoskeleton_Step_0`). Withered Foxy `sfxEndoCreak` on rise, `sfxMetalSlam` on slam, `sfxShortCircuit` on defeated (`oWitheredFoxy_Draw_0`, simplified: no screech/ambience loop). Jack-O-Bonnie `sfxBlock`+`sfxFireImpact` on door-block, `sfxFireImpact`+`sfxWindowScare` on flashlight-block (`oJackOBonnie_Step_0`, simplified).
-- Added/converted/registered `sfxVentRumble`, `sfxServo`, `sfxMetalSlam`, `sfxShortCircuit`, `sfxFireImpact` (67 sounds total).
+- `FBAIManager.swift`: Foxy `sfxFoxyRun` on run start (2.2.3 `oFoxy_Step_0`, simplified non-positional).
+- `FBWindowManager.swift`: Jack-O-Bonnie `sfxJackOBonnieRun` starts on approach and stops on block/flash/jumpscare (2.2.3 `oJackOBonnie_Step_0`, simplified no emitter/bus gain).
+- `FBWitheredAIManager.swift`: Toy Chica cupcake appear `sfxCartoonPop` + click `sfxMarioKick` (2.2.3 `oToyChica_Step_0`/`oCupcake_Step_0`); Withered Bonnie stare `sfxStareStatic` (`oWitheredBonnie_Step_0`); Withered Freddy step `sfxMetalFootstep` + blocked `sfxBlock`/`sfxWitheredFreddyBlocked` (`oWitheredFreddy_Step_0`).
+- Added/converted/registered `sfxJackOBonnieRun`, `sfxCartoonPop`, `sfxMarioKick`, `sfxMetalFootstep`, `sfxWitheredFreddyBlocked`, `sfxStareStatic` (73 sounds total).
 
-Build result: run `47568398349` on commit `a27bfd4fd0` **succeeded**; artifact `15953237472`, IPA `35,893,150` bytes unsigned.
+Build result: run `47571290540` on commit `f6193b0028` **succeeded**; artifact `15953807805`, IPA `39,047,431` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -464,7 +465,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 67 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl cues, vent/window-threat cues, minigame sfx; broader event coverage pending |
+| Audio | 73 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
