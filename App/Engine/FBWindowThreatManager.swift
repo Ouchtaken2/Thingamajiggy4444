@@ -178,6 +178,7 @@ final class FBWindowThreatManager {
         guard ai > 0 else {
             jack.reset = true
             jack.waitTime = 999
+            FBAudio.shared.stopSFX("sfxBurning")
             return
         }
         if jack.jumped { return }
@@ -191,23 +192,37 @@ final class FBWindowThreatManager {
             jack.headTurned = false
             jack.headTurning = false
             jack.killTimer = 0
+            FBAudio.shared.stopSFX("sfxBurning")
         }
 
         if jack.waitTime > 0 {
             jack.waitTime -= dt
+            FBAudio.shared.stopSFX("sfxBurning")
             return
         }
 
+        let prevFrame = jack.frame
         jack.frame += dt * 60.0
+        // 2.2.3 oJackOChica_Step_0: burning loop while active.
+        FBAudio.shared.playLoopedSFX("sfxBurning")
         let turnA = round(300.0 - ai * 2.0)
         let turnB = round(420.0 + ai * 2.0)
-        if jack.frame == turnA || jack.frame == turnB {
+        if (prevFrame < turnA && jack.frame >= turnA) || (prevFrame < turnB && jack.frame >= turnB) {
             if jack.headTurned {
                 jack.curSpeedHeadB = 6
             } else {
                 jack.curSpeedHeadB = -6
             }
             jack.headTurning = true
+            // 2.2.3 oJackOChica_Step_0: SOUND_HeadTurn=sfxFireImpact
+            FBAudio.shared.playSFX("sfxFireImpact")
+        }
+        // 2.2.3 oJackOChica_Step_0: footstep at (Frame % 60) == 45.
+        let prevStep = Int(floor(prevFrame)) % 60
+        let curStep = Int(floor(jack.frame)) % 60
+        if prevStep < 45 && curStep >= 45 {
+            FBAudio.shared.playSFX("sfxPlantFootstep")
+            FBAudio.shared.playSFX("sfxMetalFootstep")
         }
         if jack.headTurning {
             if jack.curSpeedHeadB > 0 && !jack.headTurned {
@@ -234,6 +249,7 @@ final class FBWindowThreatManager {
 
         if jack.killTimer > 2 || (state.temperature >= 39 && raiseTemp) {
             jack.jumped = true
+            FBAudio.shared.stopSFX("sfxBurning")
             onJumpscare?(Self.jackOChicaID)
         }
         if jack.frame > 680 {

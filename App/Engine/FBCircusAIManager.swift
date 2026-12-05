@@ -130,6 +130,9 @@ final class FBCircusAIManager {
                 funtimeFreddy.mode = "Hallway"
                 funtimeFreddy.side = Bool.random() ? -1 : 1
                 funtimeFreddy.actualSide = Bool.random() ? -1 : 1
+                // 2.2.3 oFuntimeFreddy_Step_0: reverb_sound(choose_from_array(SOUND_Appear), ...)
+                let appear = ["voc_FuntimeFreddy_Laugh1", "voc_FuntimeFreddy_CountTheWays", "voc_FuntimeFreddy_OverHere"]
+                FBAudio.shared.playSFX(appear.randomElement() ?? appear[0])
             }
         case "Hallway":
             let wait = lerp(20, 8, ai / 20.0) / 60.0
@@ -141,12 +144,24 @@ final class FBCircusAIManager {
                 if index < state.doorOccupant.count {
                     state.doorOccupant[index] = Self.funtimeFreddyID
                 }
+                // 2.2.3 oFuntimeFreddy_Step_0: choose attack/side voice.
+                var attack = ["voc_FuntimeFreddy_BlowOutTheCandles", "voc_FuntimeFreddy_CheckThisOut", "voc_FuntimeFreddy_SeeSomethingCool"]
+                if funtimeFreddy.side != funtimeFreddy.actualSide {
+                    attack += ["voc_FuntimeFreddy_TakeItAway", "voc_FuntimeFreddy_ASurprise"]
+                } else {
+                    attack += ["voc_FuntimeFreddy_BigHug", "voc_FuntimeFreddy_HereICome"]
+                }
+                FBAudio.shared.playSFX(attack.randomElement() ?? attack[0])
             }
         case "Attacking":
             funtimeFreddy.voiceTimer -= dt
             if funtimeFreddy.voiceTimer <= 0 {
                 let actualIndex = funtimeFreddy.actualSide < 0 ? 0 : 1
                 if actualIndex < doors.count && doors[actualIndex] {
+                    // 2.2.3 oFuntimeFreddy_Step_0: block + blocked voice.
+                    FBAudio.shared.playSFX("sfxBlock")
+                    let blocked = ["voc_FuntimeFreddy_Doh1", "voc_FuntimeFreddy_Doh2", "voc_FuntimeFreddy_ComeOn1", "voc_FuntimeFreddy_ComeOn2", "voc_FuntimeFreddy_Mumbling"]
+                    FBAudio.shared.playSFX(blocked.randomElement() ?? blocked[0])
                     blockTokens()
                     if actualIndex < state.doorOccupant.count {
                         state.doorOccupant[actualIndex] = -1

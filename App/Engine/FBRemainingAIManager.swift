@@ -67,6 +67,7 @@ final class FBRemainingAIManager {
         molten.reset = true
         molten.clatterGain = 0
         molten.doorClosedTime = 0
+        FBAudio.shared.stopSFX("sfxMoltenFreddyClatter")
 
         twisted.inOffice = false
         twisted.waitToAttack = false
@@ -104,6 +105,7 @@ final class FBRemainingAIManager {
     private func updateMolten(dt: TimeInterval, doors: [Bool]) {
         let ai = Double(level(for: Self.moltenFreddyID))
         guard ai > 0 else {
+            if molten.attacking { FBAudio.shared.stopSFX("sfxMoltenFreddyClatter") }
             molten.attacking = false
             molten.reset = true
             return
@@ -133,6 +135,8 @@ final class FBRemainingAIManager {
                     if state.doorOccupant.indices.contains(index) {
                         state.doorOccupant[index] = Self.moltenFreddyID
                     }
+                    // 2.2.3 oMoltenFreddy_Step_0: audio_play_sound_on(CoolEmitter, SOUND_Approach=sfxMoltenFreddyClatter)
+                    FBAudio.shared.playLoopedSFX("sfxMoltenFreddyClatter")
                 }
             }
         } else {
@@ -144,6 +148,9 @@ final class FBRemainingAIManager {
             if sideIndex < doors.count && doors[sideIndex] {
                 molten.doorClosedTime += dt
                 if molten.doorClosedTime >= 0.5 || molten.frame > molten.killTime {
+                    // 2.2.3 oMoltenFreddy_Step_0: simple_sound(sfxBlock,...) + block_tokens()
+                    FBAudio.shared.stopSFX("sfxMoltenFreddyClatter")
+                    FBAudio.shared.playSFX("sfxBlock")
                     blockTokens()
                     if sideIndex < state.doorOccupant.count {
                         state.doorOccupant[sideIndex] = -1
@@ -151,6 +158,7 @@ final class FBRemainingAIManager {
                     molten.reset = true
                 }
             } else if molten.frame > molten.killTime {
+                FBAudio.shared.stopSFX("sfxMoltenFreddyClatter")
                 onJumpscare?(Self.moltenFreddyID)
             } else {
                 molten.doorClosedTime = 0
@@ -198,6 +206,8 @@ final class FBRemainingAIManager {
             twisted.discPosition = Int.random(in: 0...5)
             twisted.frame = 0
             twisted.waitToAttack = false
+            // 2.2.3 oTwistedWolf_Step_0: audio_play_sound(SOUND_Appear=sfxWindowScare)
+            FBAudio.shared.playSFX("sfxWindowScare")
         }
 
         if twisted.inOffice {
@@ -231,6 +241,9 @@ final class FBRemainingAIManager {
         twisted.inOffice = false
         twisted.plushieY = 0
         twisted.plushieSpeed = -5
+        // 2.2.3 oTwistedWolf_Step_0: SOUND_Clicked=sfxMarioKick, SOUND_Vanish=sfxBitKnockout
+        FBAudio.shared.playSFX("sfxMarioKick")
+        FBAudio.shared.playSFX("sfxBitKnockout")
         blockTokens()
         return true
     }
