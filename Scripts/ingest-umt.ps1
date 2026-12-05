@@ -224,6 +224,10 @@ if (-not $SkipAudio) {
         "sfxJackOBonnieRun",
         "sfxCartoonPop", "sfxMarioKick", "sfxMetalFootstep", "sfxWitheredFreddyBlocked", "sfxStareStatic",
         "sfxPlushtrapScrape", "voc_Plushtrap_ACK", "sfxNightmarionneAppear", "sfxNightmarionneGarble",
+        "sfxCartoonHitSlip", "sfxPunch1", "sfxPunch2", "sfxPunch3",
+        "voc_NightmareBB_Laugh1", "voc_NightmareBB_Laugh2", "voc_NightmareBB_Laugh3",
+        "voc_NightmareBB_Hurt1", "voc_NightmareBB_Hurt2", "voc_NightmareBB_Hurt3", "voc_NightmareBB_Hurt4", "voc_NightmareBB_Hurt5",
+        "voc_NightmareBB_Leave1", "voc_NightmareBB_Leave2", "voc_NightmareBB_Leave3",
         "sfxClick", "sfxZap", "sfxHeater", "sfxSpringtrapMove1", "sfxSpringtrapMove2", "sfxMangleGarble",
         "sfxCamSwitch", "sfx6AM"
     )

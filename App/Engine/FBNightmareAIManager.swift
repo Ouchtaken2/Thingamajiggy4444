@@ -310,6 +310,10 @@ final class FBNightmareAIManager {
                 bb.active = true
                 bb.canSpawn = false
                 bb.shakiness = 0
+                // 2.2.3 oNightmareBB_Step_0: scare + random appear voice.
+                FBAudio.shared.playSFX("sfxWindowScare")
+                let appear = ["voc_NightmareBB_Laugh1","voc_NightmareBB_Laugh2","voc_NightmareBB_Laugh3"]
+                FBAudio.shared.playSFX(appear.randomElement() ?? appear[0])
             }
             bb.waitForFlip = false
             bb.previousCamera = gmlCam
@@ -317,7 +321,10 @@ final class FBNightmareAIManager {
 
         if bb.hitsLeft == 0 {
             if bb.active {
-                // slip/leave sounds omitted (no audio yet)
+                // 2.2.3 oNightmareBB_Step_0: slip + random leave voice.
+                FBAudio.shared.playSFX("sfxCartoonHitSlip")
+                let leave = ["voc_NightmareBB_Leave1","voc_NightmareBB_Leave2","voc_NightmareBB_Leave3"]
+                FBAudio.shared.playSFX(leave.randomElement() ?? leave[0])
                 bb.active = false
             }
             if bb.height > -400 {
@@ -345,8 +352,14 @@ final class FBNightmareAIManager {
         bb.shakiness += 10
         bb.hitsLeft -= 1
         bb.frame = max(bb.frame - 1.0 / 60.0, 0)
+        // 2.2.3 oNightmareBB_Step_0: smack + random hurt voice on hit.
+        let smack = ["sfxPunch1","sfxPunch2","sfxPunch3"]
+        let hurt = ["voc_NightmareBB_Hurt1","voc_NightmareBB_Hurt2","voc_NightmareBB_Hurt3","voc_NightmareBB_Hurt4","voc_NightmareBB_Hurt5"]
+        FBAudio.shared.playSFX(smack.randomElement() ?? smack[0])
+        FBAudio.shared.playSFX(hurt.randomElement() ?? hurt[0])
         if bb.hitsLeft == 0 {
             bb.heightSpeed = 10
+            // block_tokens() GML equivalent handled by game state economy elsewhere.
         }
         return true
     }
