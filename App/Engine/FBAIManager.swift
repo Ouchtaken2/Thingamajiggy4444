@@ -200,12 +200,20 @@ final class FBAIManager {
         case "ShowStage":
             if actor.frame > wait {
                 actor.side = Bool.random() ? -1 : 1
+                // 2.2.3 oFreddy_Step_0: simple_sound(sfxSteps, 0, -200, ...)
+                FBAudio.shared.playSFX("sfxSteps")
                 reset(actor, to: "DiningArea")
             }
         case "DiningArea":
-            if actor.frame > wait { reset(actor, to: "Hallway") }
+            if actor.frame > wait {
+                FBAudio.shared.playSFX("sfxSteps")
+                reset(actor, to: "Hallway")
+            }
         case "Hallway":
-            if actor.frame > wait { reset(actor, to: "Doorway") }
+            if actor.frame > wait {
+                FBAudio.shared.playSFX("sfxSteps")
+                reset(actor, to: "Doorway")
+            }
         case "Doorway":
             if actor.frame > wait || (camUp && actor.frame > 180) {
                 reset(actor, to: "Kill")
@@ -216,6 +224,7 @@ final class FBAIManager {
         case "Blocked":
             if actor.frame >= 30 {
                 if doors[Self.doorIndex(actor.side)] {
+                    FBAudio.shared.playSFX("sfxBlock")
                     reset(actor, to: "ShowStage")
                 } else {
                     actor.stage = "Doorway"
@@ -244,17 +253,31 @@ final class FBAIManager {
 
         switch actor.stage {
         case "ShowStage":
-            if actor.frame > wait { reset(actor, to: "TransitionA") }
+            if actor.frame > wait {
+                // 2.2.3 oBonnie/oChica: simple_sound(SOUND_Steps, ...)
+                FBAudio.shared.playSFX("sfxSteps")
+                reset(actor, to: "TransitionA")
+            }
         case "TransitionA":
             if actor.frame > 180 { reset(actor, to: "DiningArea") }
         case "DiningArea":
-            if actor.frame > wait { reset(actor, to: "TransitionB") }
+            if actor.frame > wait {
+                FBAudio.shared.playSFX("sfxSteps")
+                reset(actor, to: "TransitionB")
+            }
         case "TransitionB":
             if actor.frame > 180 { reset(actor, to: "Hallway") }
         case "Hallway":
-            if actor.frame > wait { reset(actor, to: "TransitionC") }
+            if actor.frame > wait {
+                FBAudio.shared.playSFX("sfxSteps")
+                reset(actor, to: "TransitionC")
+            }
         case "TransitionC":
-            if actor.frame > 180 { reset(actor, to: "Doorway") }
+            if actor.frame > 180 {
+                // 2.2.3 oBonnie/oChica: Growl on Doorway entry.
+                FBAudio.shared.playSFX("sfxGrowl")
+                reset(actor, to: "Doorway")
+            }
         case "Doorway":
             if actor.frame > wait || (camUp && actor.frame > 150) {
                 reset(actor, to: "Kill")
@@ -264,6 +287,7 @@ final class FBAIManager {
         case "Blocked":
             if actor.frame >= 30 {
                 if doors[index] {
+                    FBAudio.shared.playSFX("sfxBlock")
                     reset(actor, to: "ShowStage")
                 } else {
                     actor.stage = "Doorway"
@@ -273,6 +297,7 @@ final class FBAIManager {
         case "Kill":
             if actor.frame > 30 {
                 if doors[index] {
+                    FBAudio.shared.playSFX("sfxBlock")
                     reset(actor, to: "ShowStage")
                 } else {
                     onJumpscare?(id)
@@ -313,6 +338,8 @@ final class FBAIManager {
             actor.phase += dt
             if actor.phase >= 1.5 {
                 if doors[0] {
+                    // 2.2.3 oFoxy_Step_0: simple_sound(sfxBlock, -300, 0, false, 1)
+                    FBAudio.shared.playSFX("sfxBlock")
                     pendingPowerDrain += 1
                     actor.phase = 0
                     actor.mode = "Wait"
