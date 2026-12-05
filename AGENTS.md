@@ -39,29 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f6193b0028` (Animatronic movement/appear audio cues)
+- Last code commit built: `a7bbcdca18` (Nightmare animatronic audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47571290540`
+- Successful workflow run: `47572617061`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47571290540/artifacts/15953807805`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47572617061/artifacts/15955180191`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `39,047,431` bytes (unsigned).
+- Local IPA size: `40,159,523` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Animatronic movement/appear audio cues)
+### Latest code batch (Nightmare animatronic audio cues)
 
-- `FBAIManager.swift`: Foxy `sfxFoxyRun` on run start (2.2.3 `oFoxy_Step_0`, simplified non-positional).
-- `FBWindowManager.swift`: Jack-O-Bonnie `sfxJackOBonnieRun` starts on approach and stops on block/flash/jumpscare (2.2.3 `oJackOBonnie_Step_0`, simplified no emitter/bus gain).
-- `FBWitheredAIManager.swift`: Toy Chica cupcake appear `sfxCartoonPop` + click `sfxMarioKick` (2.2.3 `oToyChica_Step_0`/`oCupcake_Step_0`); Withered Bonnie stare `sfxStareStatic` (`oWitheredBonnie_Step_0`); Withered Freddy step `sfxMetalFootstep` + blocked `sfxBlock`/`sfxWitheredFreddyBlocked` (`oWitheredFreddy_Step_0`).
-- Added/converted/registered `sfxJackOBonnieRun`, `sfxCartoonPop`, `sfxMarioKick`, `sfxMetalFootstep`, `sfxWitheredFreddyBlocked`, `sfxStareStatic` (73 sounds total).
+- `FBNightmareAIManager.swift`: Plushtrap `sfxPlushtrapScrape` on window spawn, `voc_Plushtrap_ACK` on scare/caught (2.2.3 `oPlushtrap_Step_0`, simplified). Nightmarionne `sfxNightmarionneAppear` + looped `sfxNightmarionneGarble` on descend, garble stop on return (2.2.3 `oNightmarionne_Step_0`, simplified; no gain ramp/scare-side positional sound).
+- Added/converted/registered `sfxPlushtrapScrape`, `voc_Plushtrap_ACK`, `sfxNightmarionneAppear`, `sfxNightmarionneGarble` (77 sounds total).
 
-Build result: run `47571290540` on commit `f6193b0028` **succeeded**; artifact `15953807805`, IPA `39,047,431` bytes unsigned.
+Build result: run `47572617061` on commit `a7bbcdca18` **succeeded**; artifact `15955180191`, IPA `40,159,523` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -465,7 +463,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 73 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, minigame sfx; broader event coverage pending |
+| Audio | 77 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 

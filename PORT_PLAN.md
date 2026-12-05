@@ -122,7 +122,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 | OGG source export | Done | Curated files are present |
 | OGG -> CAF/M4A conversion | Done | ffmpeg installed; curated 14 sounds converted via `ingest-umt.ps1` (`cdb4e7ce04`) |
 | Manifest sound registration | Done | 14 curated sounds registered in `Assets/manifest.json` |
-| Audio event wiring | Active | `FBAudio` expanded: jumpscare scream mapping (`FBAudio.jumpscareSoundID`, 2.2.3 get_animatronic_scream) + office trigger wiring; power-down `sfxPowerDown`; Golden Freddy appear giggle; phantom scare monitor cue; Music Man cue/scratch/chuckle audio (2.2.3 oMusicMan, simplified); Springtrap move SFX, Mangle garble loop, Marionette reset click, heater click/loop, controlled-shock click/zap/error (2.2.3 camera/special-button cues, simplified); camera-switch SFX + 6AM night-clear SFX/stopAll (2.2.3 oCamButton_Step_0/SimpleScripts night_clear); core Freddy/Bonnie/Chica/Foxy movement-block-growl/run cues; vent heater/movement/office-entry/leave cues + Endoskeleton/Withered Foxy/Jack-O-Bonnie window-threat cues; Toy Chica/Withered Freddy/Withered Bonnie office cues (2.2.3 GML refs, simplified). 73 curated sounds registered. Broader event coverage still pending (`f6193b0028`/`47571290540`). |
+| Audio event wiring | Active | `FBAudio` expanded: jumpscare scream mapping (`FBAudio.jumpscareSoundID`, 2.2.3 get_animatronic_scream) + office trigger wiring; power-down `sfxPowerDown`; Golden Freddy appear giggle; phantom scare monitor cue; Music Man cue/scratch/chuckle audio (2.2.3 oMusicMan, simplified); Springtrap move SFX, Mangle garble loop, Marionette reset click, heater click/loop, controlled-shock click/zap/error (2.2.3 camera/special-button cues, simplified); camera-switch SFX + 6AM night-clear SFX/stopAll (2.2.3 oCamButton_Step_0/SimpleScripts night_clear); core Freddy/Bonnie/Chica/Foxy movement-block-growl/run cues; vent heater/movement/office-entry/leave cues + Endoskeleton/Withered Foxy/Jack-O-Bonnie window-threat cues; Toy Chica/Withered Freddy/Withered Bonnie office cues; Plushtrap/Nightmarionne nightmare cues (2.2.3 GML refs, simplified). 77 curated sounds registered. Broader event coverage still pending (`a7bbcdca18`/`47572617061`). |
 
 ## Phase 6 â€” Native mod support
 
@@ -152,9 +152,7 @@ there, with the 2.2.2 decompile kept as the pre-hotfix baseline.
 1. **Audio event wiring (Phase 5)**: continue expanding `FBAudio` coverage with GML-evidenced cues using existing/convertible 2.2.2 sounds (vent/doorway/office-animatronic appear-movement cues beyond core 5, night-start/phone/call cues, game-over/menu cues, boss/minigame events where evidenced). Avoid guessing missing assets.
 2. **Minigame/boss fidelity (Phase 4 follow-up)**: improve fidelity where GML evidence is clear (Endo Chase sprites/enemy AI, Trash Stacker touch/DAS, DoofPix sprite art, boss/minigame polish); Foxy.EXE 666 remains special office-threat case.
 3. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified animatronic behaviors where GML evidence is clear.
-4. **Boss/minigame fidelity**: refine Happiest Day, Salvage, Nightmare and simplified
-   animatronic behaviors where GML evidence is clear.
-5. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
-6. **Device validation gates**: only at milestone gates or when touching input/rendering/audio/launch/save migration.
+4. **Custom-night challenge/content**: wire challenge AI overrides and missing content.
+5. **Device validation gates**: only at milestone gates or when touching input/rendering/audio/launch/save migration.
 
 
