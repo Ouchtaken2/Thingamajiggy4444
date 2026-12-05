@@ -39,28 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `99c0930ab4` (Camera/office audio cues)
+- Last code commit built: `da2a53ac47` (Camera switch + 6AM night-clear audio)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47562316106`
+- Successful workflow run: `47563221309`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47562316106/artifacts/15949734656`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47563221309/artifacts/15951212522`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `33,702,819` bytes (unsigned).
+- Local IPA size: `35,031,760` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Camera/office audio cues)
+### Latest code batch (Camera switch + 6AM night-clear audio)
 
-- Added 6 GML-evidenced sounds to ingest/manifest (`sfxClick`, `sfxZap`, `sfxHeater`, `sfxSpringtrapMove1`, `sfxSpringtrapMove2`, `sfxMangleGarble`; 60 sounds total).
-- `FBCameraManager.swift`: Springtrap plays move SFX on stage transition (2.2.3 `oSpringtrap_Create_0` `play_move_sound()`: `Move2` for close stage 3, `Move1` otherwise; positional/fuzz simplified). Mangle loops `sfxMangleGarble` while watched and stops when not watched/reset/jumpscare (2.2.3 `oMangle_Step_0`).
-- `FBOfficeScene.swift`: Marionette music-box reset plays `sfxClick` (2.2.3 `oCamButtonSpecial_Step_0`); heater toggle plays `sfxClick` and loops/stops `sfxHeater` (simplified toggle vs GML hold, stops on cam down/power-out); controlled shock plays `sfxClick`+`sfxZap` on success or `sfxError` on unavailable (GML-evidenced).
+- Added 2 GML-evidenced sounds to ingest/manifest (`sfxCamSwitch`, `sfx6AM`; 62 sounds total).
+- `FBOfficeScene.swift`: camera cycle plays `sfxCamSwitch` when the selected cam actually changes (2.2.3 `oCamButton_Step_0`).
+- `FBAudio.swift`: added `stopAll()` (stops music + all SFX players).
+- `GameViewController.swift`: night-clear transition stops all audio and plays `sfx6AM` (2.2.3 `SimpleScripts.night_clear()` sequence; simplified: no 6AM fade-out).
 
-Build result: run `47562316106` on commit `99c0930ab4` **succeeded**; artifact `15949734656`, IPA `33,702,819` bytes unsigned.
+Build result: run `47563221309` on commit `da2a53ac47` **succeeded**; artifact `15951212522`, IPA `35,031,760` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -464,7 +465,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 60 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, minigame sfx; broader event coverage pending |
+| Audio | 62 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
