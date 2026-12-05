@@ -281,6 +281,8 @@ final class FBWitheredAIManager {
         if t.gmlX < 1088 { t.jumpSide = -1 }
         else if t.gmlX > 1600 { t.jumpSide = 1 }
         else { t.jumpSide = 0 }
+        // 2.2.3 oToyChica_Step_0: simple_sound(other.SOUND_Appear=sfxCartoonPop)
+        FBAudio.shared.playSFX("sfxCartoonPop")
     }
 
     /// `oWall_Create_0` -> `ToyChica_CupcakePositions` cup X values.
@@ -317,6 +319,8 @@ final class FBWitheredAIManager {
         guard toyChica.mode == "Wait", cupcakeRect.contains(point) else { return false }
         toyChica.mode = "Fadeout"
         toyChica.alpha = 2
+        // 2.2.3 oCupcake_Step_0: audio_play_sound(SOUND_Clicked=sfxMarioKick)
+        FBAudio.shared.playSFX("sfxMarioKick")
         return true
     }
 
@@ -337,7 +341,9 @@ final class FBWitheredAIManager {
                 && state.doorOccupant[side] != -1
             if closed || autoblock {
                 if !autoblock {
-                    // simple_sound(sfxBlock) + block_tokens(); audio is not wired.
+                    // 2.2.3 oWitheredFreddy_Step_0: sfxBlock + SOUND_Blocked (+ token).
+                    FBAudio.shared.playSFX("sfxBlock")
+                    FBAudio.shared.playSFX("sfxWitheredFreddyBlocked")
                     state.tokens += 1
                 }
                 f.direction *= -1
@@ -358,7 +364,8 @@ final class FBWitheredAIManager {
             f.frame += walkSpeed * steps
             f.stepTimer -= walkSpeed * steps
             if f.stepTimer <= 0 {
-                // simple_sound(SOUND_Step); native audio pass is pending.
+                // 2.2.3 oWitheredFreddy_Step_0: simple_sound(SOUND_Step=sfxMetalFootstep)
+                FBAudio.shared.playSFX("sfxMetalFootstep")
                 f.stepTimer += 60
             }
         }
@@ -423,6 +430,8 @@ final class FBWitheredAIManager {
                 b.mode = "Attack"
                 b.timer = 4
                 b.exposure = 0
+                // 2.2.3 oWitheredBonnie_Step_0: audio_play_sound(SOUND_Stare=sfxStareStatic)
+                FBAudio.shared.playSFX("sfxStareStatic")
                 // with (oCamera) StareFrames = 240; disable_camera(1) only
                 // drops the monitor when it is already up.
             }

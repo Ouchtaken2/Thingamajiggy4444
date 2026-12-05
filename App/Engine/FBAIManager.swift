@@ -330,9 +330,12 @@ final class FBAIManager {
                     ? viewerSlow : normalSpeed)
             }
             actor.phase = max(0, actor.phase)
-            if actor.phase >= waitSeconds && Self.doorwayAvailable {
+            if actor.phase >= waitSeconds && Self.doorwayAvailable && state.doorOccupant[0] == -1 {
                 actor.mode = "Run"
                 actor.phase = 0
+                state.doorOccupant[0] = 3
+                // 2.2.3 oFoxy_Step_0: simple_sound(SOUND_Run=sfxFoxyRun, ...)
+                FBAudio.shared.playSFX("sfxFoxyRun")
             }
         } else {
             actor.phase += dt
@@ -343,7 +346,9 @@ final class FBAIManager {
                     pendingPowerDrain += 1
                     actor.phase = 0
                     actor.mode = "Wait"
+                    if state.doorOccupant[0] == 3 { state.doorOccupant[0] = -1 }
                 } else {
+                    if state.doorOccupant[0] == 3 { state.doorOccupant[0] = -1 }
                     onJumpscare?(3)
                 }
             }

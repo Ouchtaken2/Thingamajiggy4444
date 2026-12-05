@@ -260,8 +260,10 @@ final class FBWindowManager {
     private func stepJackOBonnie(_ actor: FBWindowActor) {
         let ai = level(for: 47)
         if ai == 0 {
+            if actor.attacking { FBAudio.shared.stopSFX("sfxJackOBonnieRun") }
             actor.frame = 0
             actor.attacking = false
+            actor.needsReset = true
             return
         }
 
@@ -283,6 +285,8 @@ final class FBWindowManager {
                 actor.side = chosen
                 occupyDoorway(47, side: chosen)
                 actor.clatterGain = 0
+                // 2.2.3 oJackOBonnie_Step_0: audio_play_sound_on(SOUND_Approach=sfxJackOBonnieRun)
+                FBAudio.shared.playSFX("sfxJackOBonnieRun")
             }
         } else {
             let killTime = 8 + (4.5 - 8) * (Double(ai) / 20)
@@ -304,6 +308,7 @@ final class FBWindowManager {
                 let heat: Double = 5 + (10 - 5) * (Double(ai) / 20)
                 state.temperature += heat
                 // 2.2.3 oJackOBonnie_Step_0: block + fire impact when door blocks.
+                FBAudio.shared.stopSFX("sfxJackOBonnieRun")
                 FBAudio.shared.playSFX("sfxBlock")
                 FBAudio.shared.playSFX("sfxFireImpact")
                 clearDoorway(47, side: actor.side)
@@ -311,12 +316,14 @@ final class FBWindowManager {
                 actor.needsReset = true
                 state.tokens += 1
                 // 2.2.3 oJackOBonnie_Step_0: blocked by flashlight.
+                FBAudio.shared.stopSFX("sfxJackOBonnieRun")
                 FBAudio.shared.playSFX("sfxFireImpact")
                 FBAudio.shared.playSFX("sfxWindowScare")
                 clearDoorway(47, side: actor.side)
             }
             if actor.frame > killTime {
                 clearDoorway(47, side: actor.side)
+                FBAudio.shared.stopSFX("sfxJackOBonnieRun")
                 FBAudio.shared.playSFX("sfxWindowScare")
                 onJumpscare?(47, actor.side)
             }
