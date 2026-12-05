@@ -39,28 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f684e89ce9` (Music Man cue audio)
+- Last code commit built: `99c0930ab4` (Camera/office audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47451692221`
+- Successful workflow run: `47562316106`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47451692221/artifacts/15901728740`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47562316106/artifacts/15949734656`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `32,345,262` bytes (unsigned).
+- Local IPA size: `33,702,819` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Music Man cue audio)
+### Latest code batch (Camera/office audio cues)
 
-- Added 16 Music Man cue/voice sounds to ingest/manifest (`sfxPhoneRing/Steps/Growl/EndoCreak/FoxyRun/FreddyLaugh2/Block/Knocking/DiscordPing/MoltenFreddyClatter/Clatter/RecordScratch`, `voc_MusicMan_Chuckle/ToyBonnie_OhSecurityGuy/BB_Hi/JJ_Hello`; 54 sounds total).
-- `FBCameraManager.swift`: wired Music Man (2.2.3 `oMusicMan_Step_0`) to play a random cue on trigger, then stop cue + play `sfxRecordScratch` + chuckle on cue end; head drop/raise timing follows chuckle timer.
-- Simplifications: no bitcrusher/pitch/gain audio bus; `sfxFan` omitted from Music Man cue pool to avoid conflict with office fan loop; fixed GML cue lengths used instead of runtime track-position probing.
+- Added 6 GML-evidenced sounds to ingest/manifest (`sfxClick`, `sfxZap`, `sfxHeater`, `sfxSpringtrapMove1`, `sfxSpringtrapMove2`, `sfxMangleGarble`; 60 sounds total).
+- `FBCameraManager.swift`: Springtrap plays move SFX on stage transition (2.2.3 `oSpringtrap_Create_0` `play_move_sound()`: `Move2` for close stage 3, `Move1` otherwise; positional/fuzz simplified). Mangle loops `sfxMangleGarble` while watched and stops when not watched/reset/jumpscare (2.2.3 `oMangle_Step_0`).
+- `FBOfficeScene.swift`: Marionette music-box reset plays `sfxClick` (2.2.3 `oCamButtonSpecial_Step_0`); heater toggle plays `sfxClick` and loops/stops `sfxHeater` (simplified toggle vs GML hold, stops on cam down/power-out); controlled shock plays `sfxClick`+`sfxZap` on success or `sfxError` on unavailable (GML-evidenced).
 
-Build result: run `47451692221` on commit `f684e89ce9` **succeeded**; artifact `15901728740`, IPA `32,345,262` bytes unsigned.
+Build result: run `47562316106` on commit `99c0930ab4` **succeeded**; artifact `15949734656`, IPA `33,702,819` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -464,7 +464,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 54 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, minigame sfx; broader event coverage pending |
+| Audio | 60 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
