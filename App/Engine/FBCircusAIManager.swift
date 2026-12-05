@@ -193,6 +193,10 @@ final class FBCircusAIManager {
         if state.progress >= funtimeFoxy.showtime {
             let autoBlock = !doorwayAvailable(1, doors: doors, allowOccupied: false)
             if doors.indices.contains(1) && (doors[1] || autoBlock) {
+                // 2.2.3 oFuntimeFoxy_Step_0: block + blocked sound.
+                FBAudio.shared.playSFX("sfxBlock")
+                FBAudio.shared.playSFX("sfxCartoonDing")
+                blockTokens()
                 delayShowtime(ai: ai)
             } else {
                 onJumpscare?(Self.funtimeFoxyID)
@@ -212,6 +216,10 @@ final class FBCircusAIManager {
     private func updateBallora(dt: TimeInterval) {
         let ai = Double(level(for: Self.balloraID))
         guard ai > 0 else {
+            if ballora.active {
+                FBAudio.shared.stopSFX("sfxBalloraWarning")
+                FBAudio.shared.stopSFX("sfxBalloraMusicBox")
+            }
             ballora.active = false
             return
         }
@@ -232,13 +240,22 @@ final class FBCircusAIManager {
             ballora.active = true
             ballora.defeated = false
             ballora.slicesFound = 0
+            // 2.2.3 oBallora_Step_0: SOUND_MusicBox on activation.
+            FBAudio.shared.playSFX("sfxBalloraMusicBox")
         }
 
         if ballora.active && !ballora.defeated {
-            ballora.timer += dt
             let maxTime = lerp(90, 45, ai / 20.0)
+            let before = ballora.timer
+            ballora.timer += dt
+            // 2.2.3 oBallora_Step_0: warning at (MaxTime - Timer) == 10.
+            if before < (maxTime - 10) && ballora.timer >= (maxTime - 10) {
+                FBAudio.shared.playSFX("sfxBalloraWarning")
+            }
             if ballora.timer > maxTime {
                 ballora.jumped = true
+                FBAudio.shared.stopSFX("sfxBalloraWarning")
+                FBAudio.shared.stopSFX("sfxBalloraMusicBox")
                 onJumpscare?(Self.balloraID)
             }
         }
@@ -249,9 +266,15 @@ final class FBCircusAIManager {
         guard ballora.sliceLocations.indices.contains(gmlCam), ballora.sliceLocations[gmlCam] == 1 else { return false }
         ballora.sliceLocations[gmlCam] = 0
         ballora.slicesFound += 1
+        // 2.2.3 oBallora_Step_0: minireena click sound.
+        let clicks = ["sfxMinireena1", "sfxMinireena2", "sfxMinireena3", "sfxMinireena4"]
+        FBAudio.shared.playSFX(clicks[ballora.slicesFound % clicks.count])
         blockTokens()
         if !ballora.sliceLocations.contains(1) {
             ballora.defeated = true
+            ballora.active = false
+            FBAudio.shared.stopSFX("sfxBalloraWarning")
+            FBAudio.shared.stopSFX("sfxBalloraMusicBox")
         }
         return true
     }

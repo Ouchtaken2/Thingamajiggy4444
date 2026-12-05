@@ -225,6 +225,7 @@ if (-not $SkipAudio) {
         "sfxCartoonPop", "sfxMarioKick", "sfxMetalFootstep", "sfxWitheredFreddyBlocked", "sfxStareStatic",
         "sfxPlushtrapScrape", "voc_Plushtrap_ACK", "sfxNightmarionneAppear", "sfxNightmarionneGarble",
         "sfxBitKnockout", "sfxPlantFootstep", "sfxBurning",
+        "sfxMinireena1", "sfxMinireena2", "sfxMinireena3", "sfxMinireena4", "sfxBalloraMusicBox", "sfxBalloraWarning", "sfxCartoonDing",
         "voc_FuntimeFreddy_Laugh1", "voc_FuntimeFreddy_CountTheWays", "voc_FuntimeFreddy_OverHere",
         "voc_FuntimeFreddy_BlowOutTheCandles", "voc_FuntimeFreddy_CheckThisOut", "voc_FuntimeFreddy_SeeSomethingCool",
         "voc_FuntimeFreddy_BigHug", "voc_FuntimeFreddy_HereICome", "voc_FuntimeFreddy_TakeItAway", "voc_FuntimeFreddy_ASurprise",
