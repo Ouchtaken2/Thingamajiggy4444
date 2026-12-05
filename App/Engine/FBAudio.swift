@@ -76,6 +76,14 @@ final class FBAudio {
         currentMusic = nil
     }
 
+    func stopAll() {
+        stopMusic()
+        for player in sfxPlayers.values {
+            player.stop()
+        }
+        sfxPlayers.removeAll()
+    }
+
     /// 2.2.3 gml_GlobalScript_ExtrasDescriptions.gml get_animatronic_scream mapping.
     /// Returns a manifest sound ID, or nil if no curated jumpscare sound is registered.
     static func jumpscareSoundID(for animatronicID: Int, variant: Int = 0) -> String? {

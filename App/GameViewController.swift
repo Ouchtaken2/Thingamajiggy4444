@@ -274,6 +274,10 @@ final class GameViewController: UIViewController {
         }
         state.save()
 
+        // 2.2.3 SimpleScripts night_clear(): audio_stop_all(); play sfx6AM; go to NightClear.
+        FBAudio.shared.stopAll()
+        FBAudio.shared.playSFX("sfx6AM")
+
         let clearScene = FBNightClearScene(finalNight: finalNight)
         clearScene.onNext = { [weak self] in self?.presentNightIntro() }
         clearScene.onMenu = { [weak self] in self?.presentTitle() }

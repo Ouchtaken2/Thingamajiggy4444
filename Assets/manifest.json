@@ -602,6 +602,7 @@
                    "sfxDiscordPing":  "Sounds/sfxDiscordPing.caf",
                    "sfxFoxyRun":  "Sounds/sfxFoxyRun.caf",
                    "voc_BB_Hi":  "Sounds/voc_BB_Hi.caf",
+                   "sfxCamSwitch":  "Sounds/sfxCamSwitch.caf",
                    "sfxJumpscareHigh":  "Sounds/sfxJumpscareHigh.caf",
                    "sfxJumpscareSalvage":  "Sounds/sfxJumpscareSalvage.caf",
                    "sfxPhoneRing":  "Sounds/sfxPhoneRing.caf",
@@ -611,6 +612,7 @@
                    "sfxJumpscareNormal":  "Sounds/sfxJumpscareNormal.caf",
                    "sfxBump":  "Sounds/sfxBump.caf",
                    "sfxMonitor":  "Sounds/sfxMonitor.caf",
+                   "sfx6AM":  "Sounds/sfx6AM.caf",
                    "sfxBitCrunch":  "Sounds/sfxBitCrunch.caf",
                    "sfxFlashlightOff":  "Sounds/sfxFlashlightOff.caf"
                }

@@ -1019,11 +1019,15 @@ final class FBOfficeScene: FBScene {
 
     private func cycleCamera(_ delta: Int) {
         let count = FBCamera.allCases.count
+        let old = state.cam
         state.cam = (state.cam + delta + count) % count
         // oCamButton_Step_0 stores the newly selected cam in SavedCam, which
         // oCamera_Step_0 restores when the monitor goes down. Mangle therefore
         // only skips the camera the player was watching when it picks a spot.
         state.savedCam = state.cam + 1
+        if state.cam != old {
+            FBAudio.shared.playSFX("sfxCamSwitch")
+        }
         let feed = FBCamera(rawValue: state.cam) ?? .showStage
         say("CAM \(state.cam + 1) \(feed.title)")
     }
