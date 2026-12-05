@@ -77,6 +77,32 @@ final class FBCameraManager {
 
     /// `oMusicMan`: cue timer plus the spring-loaded head animation.
     final class MusicMan {
+        struct Cue {
+            let sound: String
+            let length: Double
+        }
+        static let cues: [Cue] = [
+            .init(sound: "sfxPhoneRing", length: 2),
+            .init(sound: "sfxSteps", length: 2),
+            .init(sound: "sfxGrowl", length: 2.5),
+            .init(sound: "sfxEndoCreak", length: 1),
+            .init(sound: "sfxFoxyRun", length: 1.2),
+            .init(sound: "sfxFreddyLaugh2", length: 2),
+            .init(sound: "sfxGoldenFreddyGiggle", length: 2),
+            // sfxFan omitted (conflicts with office fan loop)
+            .init(sound: "sfxBlock", length: 0.5),
+            .init(sound: "sfxKnocking", length: 1.25),
+            .init(sound: "sfxDiscordPing", length: 0.5),
+            .init(sound: "voc_ToyBonnie_OhSecurityGuy", length: 1.5),
+            .init(sound: "voc_BB_Hi", length: 0.5),
+            .init(sound: "voc_JJ_Hello", length: 1),
+            .init(sound: "sfxMoltenFreddyClatter", length: 2),
+            .init(sound: "sfxClatter", length: 2),
+            .init(sound: "sfxWindowScare", length: 1),
+        ]
+        static let laughSound = "voc_MusicMan_Chuckle"
+        static let laughLength = 1.0
+
         var frame: Double = 0
         var headOffset: Double = -128
         var headSpeed: Double = 0
@@ -85,6 +111,8 @@ final class FBCameraManager {
         var cueElapsed: Double = 0
         var cueLength: Double = 2
         var chuckle: Double = 0
+        var currentCueID: String?
+        var chucklePlaying = false
     }
 
     /// `oSpringtrap`: stage 0...4, with `killing` replacing the GML "Kill"
@@ -127,10 +155,6 @@ final class FBCameraManager {
     private var appliedHour = -1
     private var levels: [Int: Int] = [:]
 
-    private static let cueDurations: [Double] = [
-        2, 2, 2.5, 1, 1.2, 2, 2, 3, 0.5, 1.25,
-        0.5, 1.5, 0.5, 1, 2, 2, 1
-    ]
 
     // MARK: Lifecycle
 
@@ -297,23 +321,31 @@ final class FBCameraManager {
         guard ai != 21 else { return }
 
         if !mm.playing && mm.frame >= (30 - ai) {
-            // The GML starts a new sound whenever Frame passes the threshold,
-            // which replaces PlayingSound before the old cue can finish. The
-            // native slice gates on `playing` so the head drop stays visible;
-            // audio is not wired yet, so this only affects the cue cadence.
-            mm.cueLength = Self.cueDurations.randomElement() ?? 2
+            // 2.2.3 oMusicMan_Step_0: pick random cue sound, play it, reset frame.
+            let cue = MusicMan.cues.randomElement() ?? .init(sound: "sfxGrowl", length: 2)
+            mm.currentCueID = cue.sound
+            mm.cueLength = cue.length
             mm.cueElapsed = 0
             mm.playing = true
             mm.frame = Double.random(in: -1...1)
+            FBAudio.shared.playSFX(cue.sound)
         }
 
         if mm.playing {
             mm.cueElapsed += 1.0 / 60.0
             if mm.cueElapsed > mm.cueLength {
+                if let cueID = mm.currentCueID {
+                    FBAudio.shared.stopSFX(cueID)
+                }
                 mm.playing = false
+                mm.currentCueID = nil
+                // GML: play sfxRecordScratch, then a chuckle; head drops until chuckle ends.
+                FBAudio.shared.playSFX("sfxRecordScratch")
+                FBAudio.shared.playSFX(MusicMan.laughSound)
                 mm.headDown = true
                 mm.headSpeed = 10
-                mm.chuckle = 1.0
+                mm.chuckle = MusicMan.laughLength
+                mm.chucklePlaying = true
             }
         }
 
@@ -322,6 +354,7 @@ final class FBCameraManager {
             if mm.chuckle <= 0 {
                 mm.headDown = false
                 mm.headSpeed = 15
+                mm.chucklePlaying = false
             }
         }
 
