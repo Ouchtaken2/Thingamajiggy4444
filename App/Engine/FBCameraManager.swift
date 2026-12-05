@@ -171,6 +171,7 @@ final class FBCameraManager {
         musicBox = nil
         musicMan = nil
         springtrap = nil
+        FBAudio.shared.stopSFX("sfxMangleGarble")
     }
 
     func level(for id: Int) -> Int { levels[id] ?? 0 }
@@ -221,6 +222,7 @@ final class FBCameraManager {
         let ai = Double(level(for: Self.mangleID))
         guard ai > 0 else {
             m.currentCam = 0
+            FBAudio.shared.stopSFX("sfxMangleGarble")
             return
         }
         if camUp {
@@ -233,15 +235,20 @@ final class FBCameraManager {
             m.waitForFlip = false
         }
 
-        if camUp && gmlCam == m.currentCam {
+        let watched = camUp && gmlCam == m.currentCam
+        if watched {
+            // 2.2.3 oMangle_Step_0: loop garble while watched.
+            FBAudio.shared.playLoopedSFX("sfxMangleGarble")
             m.exposure += 1
         } else {
+            FBAudio.shared.stopSFX("sfxMangleGarble")
             // lerp(300, 600, AI / 20)
             let drainRate = 300 + (300 * (ai / 20))
             m.exposure = max(m.exposure - (1 / drainRate), 0)
         }
 
         if m.exposure > 180 + ((60 - 180) * (ai / 20)) {
+            FBAudio.shared.stopSFX("sfxMangleGarble")
             onJumpscare?(Self.mangleID)
         }
     }
@@ -441,6 +448,10 @@ final class FBCameraManager {
         case 2: s.currentCam = 2
         default: s.currentCam = 4
         }
+        // 2.2.3 oSpringtrap_Create_0 play_move_sound(): Move1 for stages 0/1/2/4, Move2 close for stage 3.
+        // Positional audio/fuzz_up omitted (simplified).
+        let sound = (s.stage == 3) ? "sfxSpringtrapMove2" : "sfxSpringtrapMove1"
+        FBAudio.shared.playSFX(sound)
         s.randomValue = Double.random(in: 0.75...1.25)
     }
 

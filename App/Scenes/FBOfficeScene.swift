@@ -206,6 +206,7 @@ final class FBOfficeScene: FBScene {
 
         state.maskDown = false
         state.heater = false
+        FBAudio.shared.stopSFX("sfxHeater")
         // oCamera_Create_0 resets global.AILevels on every numbered night.
         state.aiLevels = [Int](repeating: 0, count: 201)
         ai.configure(night: state.night, difficulty: state.difficulty)
@@ -547,6 +548,10 @@ final class FBOfficeScene: FBScene {
                     FBAudio.shared.stopSFX("sfxFan")
                     fanLoopActive = false
                 }
+                if state.heater {
+                    state.heater = false
+                    FBAudio.shared.stopSFX("sfxHeater")
+                }
             }
             brightness = min(brightness + 0.01, 1)
         }
@@ -724,6 +729,7 @@ final class FBOfficeScene: FBScene {
             if state.camUp, state.cam == FBCameraManager.marionetteCamera,
                camera.musicBox != nil, musicResetRect.contains(p) {
                 camera.resetMusicBox()
+                FBAudio.shared.playSFX("sfxClick")
                 say("Music box rewound")
                 return
             }
@@ -847,17 +853,32 @@ final class FBOfficeScene: FBScene {
             case .lure:
                 moveAudioLure()
             case .heater:
+                // 2.2.3 oCamButtonSpecial_Step_0: click plays sfxClick + loops sfxHeater while held.
+                // Native simplification: toggle (no hold), but loop/sound match.
                 state.heater.toggle()
+                FBAudio.shared.playSFX("sfxClick")
+                if state.heater {
+                    FBAudio.shared.playLoopedSFX("sfxHeater")
+                } else {
+                    FBAudio.shared.stopSFX("sfxHeater")
+                }
                 say(state.heater ? "Heater on" : "Heater off")
             case .shock:
+                // 2.2.3 oCamButtonSpecial_Step_0: available shock plays sfxClick+sfxZap, else sfxError.
                 let turnaroundAccessible = state.turnedAround && !state.camUp && !state.panelUp
                 if turnaroundAccessible && bon.handleShock(turnaroundAccessible: turnaroundAccessible) {
+                    FBAudio.shared.playSFX("sfxClick")
+                    FBAudio.shared.playSFX("sfxZap")
                     say("Controlled shock")
                 } else if state.camUp && extended.controlledShock(gmlCam: state.cam + 1) {
+                    FBAudio.shared.playSFX("sfxClick")
+                    FBAudio.shared.playSFX("sfxZap")
                     say("Controlled shock")
                 } else if !state.camUp && !turnaroundAccessible {
+                    FBAudio.shared.playSFX("sfxError")
                     say("Monitor required")
                 } else {
+                    FBAudio.shared.playSFX("sfxError")
                     say("No shock target")
                 }
             case .wetFloor:
@@ -982,6 +1003,11 @@ final class FBOfficeScene: FBScene {
         state.camUp = up
         FBAudio.shared.playSFX("sfxMonitor")
         if up { objective.onCameraFlipUp() }
+        if !up, state.heater {
+            // 2.2.3 oCamButtonSpecial_Step_0: heater stops when monitor not held/up.
+            state.heater = false
+            FBAudio.shared.stopSFX("sfxHeater")
+        }
         ai.monitorDidChange(up: up, maskDown: maskDown)
         say(up ? "Monitor up" : "Monitor down")
     }
@@ -1008,6 +1034,10 @@ final class FBOfficeScene: FBScene {
             bossPanelUp = false
         } else {
             state.camUp = false
+        }
+        if state.heater {
+            state.heater = false
+            FBAudio.shared.stopSFX("sfxHeater")
         }
         if !boss.isBossNight { ai.monitorDidChange(up: false, maskDown: maskDown) }
         say("MONITOR LOST")
