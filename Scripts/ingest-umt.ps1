@@ -1,4 +1,4 @@
-﻿# Ingests an UndertaleModTool export into the native app's Assets/ tree.
+# Ingests an UndertaleModTool export into the native app's Assets/ tree.
 #
 # The full ~1 GB dump stays on the PC. Only the frames/sounds/GML referenced
 # here are copied into the bundle. This script is intentionally idempotent.
@@ -216,7 +216,8 @@ if (-not $SkipAudio) {
         "sfxMonitor", "sfxBump", "sfxError",
         "sfxMaskOn", "sfxMaskOff",
         "sfxFlashlightOn", "sfxFlashlightOff",
-        "sfxDoor", "sfxFan", "sfxWindowScare",
+        "sfxDoor", "sfxFan", "sfxWindowScare", "sfxVentRumble",
+        "sfxServo", "sfxMetalSlam", "sfxShortCircuit", "sfxFireImpact",
         "sfxJumpscareNormal", "sfxJumpscareHigh", "sfxJumpscareLow", "sfxJumpscareLowest", "sfxJumpscareRetro", "sfxJumpscareDemonic", "sfxJumpscareSalvage", "sfxJumpscarePhony", "sfxJumpscareOrville", "sfxJumpscareEXE", "sfxJumpscarePhantom", "sfxFredbearGrowl2",
         "sfxPowerDown", "sfxGoldenFreddyGiggle",
         "sfxPhoneRing", "sfxSteps", "sfxGrowl", "sfxEndoCreak", "sfxFoxyRun", "sfxFreddyLaugh2", "sfxBlock", "sfxKnocking", "sfxDiscordPing", "sfxMoltenFreddyClatter", "sfxClatter", "sfxRecordScratch", "voc_MusicMan_Chuckle", "voc_ToyBonnie_OhSecurityGuy", "voc_BB_Hi", "voc_JJ_Hello",

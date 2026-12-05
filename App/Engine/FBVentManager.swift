@@ -175,6 +175,8 @@ final class FBVentManager {
             if actor.heaterHP <= 0 && actor.ventY > -1 {
                 actor.heaterHP = 1
                 actor.ventY -= 1
+                // 2.2.3 oVentParent_Step_0: heater pushback crunch.
+                FBAudio.shared.playSFX("sfxBitCrunch")
             }
         } else {
             actor.heaterHP = 1
@@ -220,6 +222,8 @@ final class FBVentManager {
             actor.mode = "Office"
             actor.faceSide = actor.ventX
         }
+        // 2.2.3 oVentParent_Step_0: VentSound(0.1) on vent movement (including move into office).
+        FBAudio.shared.playSFX("sfxVentRumble")
         actor.frame = 0
         actor.randomValue = Double.random(in: 0.85...1)
         actor.eyeDegree += (0 - actor.eyeDegree) / 15
@@ -227,7 +231,11 @@ final class FBVentManager {
 
     private func stepOffice(_ actor: FBVentActor, config: FBVentConfig,
                             ai: Int, waitTime: Double) {
-        if actor.frame == 1 { actor.maskTime = 100 }
+        if actor.frame == 1 {
+            actor.maskTime = 100
+            // 2.2.3 oVentParent_Step_0: VentSound(1) on office entry.
+            FBAudio.shared.playSFX("sfxVentRumble")
+        }
 
         if actor.frame > 360 + (waitTime / 5) {
             switch actor.id {
@@ -264,6 +272,8 @@ final class FBVentManager {
             actor.ventX = Int.random(in: -2...2)
             actor.ventY = -1
             decideTarget(actor)
+            // 2.2.3 oVentParent_Step_0: VentSound(1) on vent leave.
+            FBAudio.shared.playSFX("sfxVentRumble")
             // block_tokens() from SimpleScripts.gml.
             state.tokens += 1
         }

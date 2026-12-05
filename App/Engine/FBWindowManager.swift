@@ -94,6 +94,8 @@ final class FBWindowManager {
                 if windowAvailable() {
                     actor.frame = 0
                     actor.mode = "Readying"
+                    // 2.2.3 oEndoskeleton_Step_0: simple_sound(SOUND_Appear=sfxEndoCreak)
+                    FBAudio.shared.playSFX("sfxEndoCreak")
                     state.windowOccupant = 5
                 } else {
                     actor.frame -= 1
@@ -102,6 +104,10 @@ final class FBWindowManager {
             actor.spriteFrame = 0
         case "Readying":
             if actor.frame > Double(120 - ai * 3) {
+                if actor.spriteFrame == 0 {
+                    // 2.2.3 oEndoskeleton_Step_0: simple_sound(SOUND_Stare, ...)
+                    FBAudio.shared.playSFX("sfxServo")
+                }
                 actor.spriteFrame = min(actor.spriteFrame + 0.26666666666666666, 3)
             }
             if actor.spriteFrame >= 3 {
@@ -113,6 +119,7 @@ final class FBWindowManager {
             if actor.frame > Double(120 + ai * 3) {
                 actor.frame = 0
                 actor.mode = "Returning"
+                FBAudio.shared.playSFX("sfxServo")
             }
             if state.flashlight {
                 actor.leeway += state.flashlightPower
@@ -173,6 +180,8 @@ final class FBWindowManager {
                 state.windowOccupant = 13
                 actor.mode = "Rise"
                 actor.tolerance = 1
+                // 2.2.3 oWitheredFoxy_Draw_0: SOUND_Creak on appear.
+                FBAudio.shared.playSFX("sfxEndoCreak")
             } else {
                 actor.timer += 1.0 / 60.0
             }
@@ -181,7 +190,11 @@ final class FBWindowManager {
         if actor.mode == "Rise" {
             actor.armX -= actor.armX / 8
             actor.armY -= actor.armY / 8
-            if Double(Int(round(actor.armY / 4))) == 0 { actor.mode = "Fall" }
+            if Double(Int(round(actor.armY / 4))) == 0 {
+                actor.mode = "Fall"
+                // 2.2.3 oWitheredFoxy_Draw_0: SOUND_Slam.
+                FBAudio.shared.playSFX("sfxMetalSlam")
+            }
         }
         if actor.mode == "Fall" {
             actor.armX -= actor.armX / 8
@@ -205,6 +218,8 @@ final class FBWindowManager {
             if !willKill {
                 // block_tokens() from SimpleScripts.gml.
                 state.tokens += 1
+                // 2.2.3 oWitheredFoxy_Draw_0: SOUND_Defeated.
+                FBAudio.shared.playSFX("sfxShortCircuit")
             }
         }
 
@@ -288,10 +303,16 @@ final class FBWindowManager {
                 actor.needsReset = true
                 let heat: Double = 5 + (10 - 5) * (Double(ai) / 20)
                 state.temperature += heat
+                // 2.2.3 oJackOBonnie_Step_0: block + fire impact when door blocks.
+                FBAudio.shared.playSFX("sfxBlock")
+                FBAudio.shared.playSFX("sfxFireImpact")
                 clearDoorway(47, side: actor.side)
             } else if caughtByFlashlight {
                 actor.needsReset = true
                 state.tokens += 1
+                // 2.2.3 oJackOBonnie_Step_0: blocked by flashlight.
+                FBAudio.shared.playSFX("sfxFireImpact")
+                FBAudio.shared.playSFX("sfxWindowScare")
                 clearDoorway(47, side: actor.side)
             }
             if actor.frame > killTime {
