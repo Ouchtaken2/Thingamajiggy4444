@@ -269,6 +269,7 @@ final class FBCircusAIManager {
         // 2.2.3 oBallora_Step_0: minireena click sound.
         let clicks = ["sfxMinireena1", "sfxMinireena2", "sfxMinireena3", "sfxMinireena4"]
         FBAudio.shared.playSFX(clicks[ballora.slicesFound % clicks.count])
+        FBAudio.shared.playSFX("sfxCamSwitch")
         blockTokens()
         if !ballora.sliceLocations.contains(1) {
             ballora.defeated = true

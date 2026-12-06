@@ -250,6 +250,8 @@ final class FBWitheredAIManager {
             t.blinkFrames -= steps
             if (Int.random(in: 0...29) == 0 && t.blinkFrames <= 0) || t.blinkFrames < -30 {
                 t.blinkFrames = 5
+                // 2.2.3 oCupcake_Step_0: blink cue (positional/reverb simplified).
+                FBAudio.shared.playSFX("sfxCupcakeBlink")
             }
             t.deathTimer -= (camUp ? 2.0 : 1.0) * dt
             // Mask regen only applies to cupcakes left of the office centre.
