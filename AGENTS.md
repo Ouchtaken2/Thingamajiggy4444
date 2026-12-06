@@ -39,20 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `0529d32adb` (Fredbear boss attack audio cues)
+- Last code commit built: `7f9cff749b` (FiveGroupManager audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47708322140`
+- Successful workflow run: `47709222565`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47708322140/artifacts/16011982774`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47709222565/artifacts/16012342377`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `130,588,300` bytes (unsigned).
+- Local IPA size: `132,083,412` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (FiveGroupManager audio cues)
+
+- `FBFiveGroupManager.swift`: Mimic move on suit shuffle + garble loop while active/stop on jumpscare (2.2.3 `oMimic_Step_0`); SleepyMoon fail+glitch+laugh on minigame disable (2.2.3 `oSleepyMoon_Draw_0`, simplified timing); Vlad&Clara TV switch+static on activation (2.2.3 `oVladClara_Step_0`, simplified; voicelines omitted). SunMoon/VIP left unwired (no concrete hook in simplified native behavior).
+- Added/converted/registered `sfxMimicMove`, `sfxMimicGarble`, `sfxMinigameStartup`, `sfxMoonLaugh`, `sfxTV_SwitchOn`, `sfxTV_Static` (238 sounds total).
+
+Build result: run `47709222565` on commit `7f9cff749b` **succeeded**; artifact `16012342377`, IPA `132,083,412` bytes unsigned.
 
 ### Latest code batch (Fredbear boss attack audio cues)
 
