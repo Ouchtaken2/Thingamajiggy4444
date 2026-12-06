@@ -136,10 +136,28 @@ final class FBNightmareVariantManager {
 
     private func updateNightmareChica(dt: TimeInterval, maskDown: Bool) {
         let ai = state.aiLevels[Self.nightmareChicaID]
-        guard ai > 0 else { nightmareChica.active = false; return }
+        guard ai > 0 else {
+            if nightmareChica.active {
+                nightmareChica.active = false
+                nightmareChica.headTurned = false
+                nightmareChica.timer = 0
+            }
+            return
+        }
+        let wasActive = nightmareChica.active
         nightmareChica.active = true
-        if nightmareChica.timer == 0 { nightmareChica.headTurned = true }
+        if nightmareChica.timer == 0 {
+            nightmareChica.headTurned = true
+            // 2.2.3 oNightmareChica_Step_0: servo/creak on head turn (simplified).
+            FBAudio.shared.playSFX("sfxServo")
+            if !wasActive { FBAudio.shared.playSFX("sfxEndoCreak") }
+        }
+        let prev = nightmareChica.timer
         nightmareChica.timer += dt
+        // 2.2.3 oNightmareChica_Step_0: periodic footstep (Frame % 60 == 45), simplified to ~1s.
+        if Int(prev) != Int(nightmareChica.timer) {
+            FBAudio.shared.playSFX("sfxMetalFootstep")
+        }
         if nightmareChica.headTurned && !maskDown {
             nightmareChica.timer += dt
             if nightmareChica.timer > 1 { nightmareChica.active = false; onJumpscare?(Self.nightmareChicaID) }
