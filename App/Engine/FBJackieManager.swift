@@ -53,9 +53,10 @@ final class FBJackieManager {
                 killTimer = 12.0 - 6.0 * Double(ai) / 20.0
                 active = true
                 frame = 0.25
-                // 2.2.3 oJackie_Step_0: drop/slam on appear (voiceline omitted).
+                // 2.2.3 oJackie_Step_0: drop/slam/popup on appear (voiceline omitted).
                 FBAudio.shared.playSFX("sfxSalvage_WireDrop")
                 FBAudio.shared.playSFX("sfxMetalSlam")
+                FBAudio.shared.playSFX("sfxJackie_Popup")
             }
             return
         }

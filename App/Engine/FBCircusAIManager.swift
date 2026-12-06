@@ -299,6 +299,8 @@ final class FBCircusAIManager {
         if helpy.timer > timeToPopup {
             helpy.timer = 0
             // Native has no popup window system yet; keep the timing parity.
+            // 2.2.3 oHelpy_Step_0: SOUND_Popup = sfxWindowNotif.
+            FBAudio.shared.playSFX("sfxWindowNotif")
         }
     }
 
