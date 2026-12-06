@@ -38,7 +38,10 @@ final class FBDeedeeManager {
     func update(dt: TimeInterval, hour: Int) {
         applySchedule(upToHour: hour)
         let ai = state.aiLevels[Self.id]
-        guard ai > 0 else { return }
+        guard ai > 0 else {
+            if active { FBAudio.shared.stopSFX("sfxDeedee_Reel"); active = false }
+            return
+        }
 
         let timeToWait = (58.0 - 30.0 * Double(ai) / 20.0) * randomizer
         let targetReelSpeed = 1.0 + 1.5 * Double(ai) / 20.0
@@ -51,7 +54,11 @@ final class FBDeedeeManager {
         if active {
             if attackFrame < 0 {
                 fishingLineY += fishingLineSpeed * step
-                if fishingLineY > 350 && !splashed { splashed = true }
+                if fishingLineY > 350 && !splashed {
+                    splashed = true
+                    // 2.2.3 oDeedee_*: splash.
+                    FBAudio.shared.playSFX("sfxDeedee_Splash")
+                }
                 fishingLineSpeed += ((350 - fishingLineY) * 0.1 - fishingLineSpeed) * 0.2 * step
             } else {
                 fishingLineY -= reelSpeed * step
@@ -71,10 +78,17 @@ final class FBDeedeeManager {
     func hit() {
         guard active else { return }
         hp -= 1
+        // 2.2.3 oDeedee_*: hit punch.
+        let hits = ["sfxPunch1", "sfxPunch2", "sfxPunch3"]
+        FBAudio.shared.playSFX(hits.randomElement() ?? hits[0])
         if hp <= 0 {
             waitTime = 0
             active = false
             state.tokens = max(0, state.tokens)
+            // 2.2.3 oDeedee_*: defeat cues.
+            FBAudio.shared.playSFX("sfxMarioKick")
+            FBAudio.shared.playSFX("sfxCartoonHitSlip")
+            FBAudio.shared.stopSFX("sfxDeedee_Reel")
         }
     }
 
@@ -85,12 +99,20 @@ final class FBDeedeeManager {
         active = true
         attackFrame = -120.0 + 30.0 * Double(ai) / 20.0 // lerp(-120,-90,ai/20)
         hp = 3
+        // 2.2.3 oDeedee_Create_0/Step: reel loop while active (simplified, no bitcrush).
+        FBAudio.shared.playLoopedSFX("sfxDeedee_Reel")
     }
 
     private func stealToken() {
-        if state.tokens - 1 < 0 { onJumpscare?(Self.id); return }
+        if state.tokens - 1 < 0 {
+            FBAudio.shared.stopSFX("sfxDeedee_Reel")
+            onJumpscare?(Self.id)
+            return
+        }
         state.tokens -= 1
         tokensDrained += 1
+        // 2.2.3 oDeedee_*: token drain cue.
+        FBAudio.shared.playSFX("sfxBitPunish")
     }
 
     private func initialize() {
@@ -104,6 +126,7 @@ final class FBDeedeeManager {
         tokensDrained = 0
         hp = 1
         active = false
+        FBAudio.shared.stopSFX("sfxDeedee_Reel")
     }
 
     private func applySchedule(upToHour hour: Int) {
