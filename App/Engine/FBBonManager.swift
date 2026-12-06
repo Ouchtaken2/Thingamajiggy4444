@@ -20,6 +20,7 @@ final class FBBonManager {
     private(set) var shockTimer: Double = 0
     private(set) var lives: Int = 9
     private(set) var activated: Bool = false
+    private var loopsPlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -35,6 +36,11 @@ final class FBBonManager {
         let ns = max(1.0, state.nightSpeedup)
         lives = max(1, Int((9.0 / ns).rounded()))
         activated = false
+        if loopsPlaying {
+            FBAudio.shared.stopSFX("sfxBonClatter")
+            FBAudio.shared.stopSFX("sfxBonJauntyTune")
+            loopsPlaying = false
+        }
     }
 
     func update(dt: TimeInterval, hour: Int) {
@@ -52,6 +58,9 @@ final class FBBonManager {
             if aggro >= 1 {
                 aggro = 0
                 activated = false
+                FBAudio.shared.stopSFX("sfxBonClatter")
+                FBAudio.shared.stopSFX("sfxBonJauntyTune")
+                loopsPlaying = false
                 onJumpscare?(Self.id)
                 return
             }
@@ -60,6 +69,10 @@ final class FBBonManager {
             if aggro >= 1 {
                 activated = true
                 aggroGainTimer = (Double.random(in: 0.75...1.25) * secondsToActivation) / 5.0
+                // 2.2.3 oBon_Step_0: activated clatter/music loops.
+                FBAudio.shared.playLoopedSFX("sfxBonClatter")
+                FBAudio.shared.playLoopedSFX("sfxBonJauntyTune")
+                loopsPlaying = true
             }
         } else {
             aggroGainTimer -= dt
@@ -71,19 +84,32 @@ final class FBBonManager {
     func handleShock(turnaroundAccessible: Bool) -> Bool {
         let ai = state.aiLevels[Self.id]
         guard ai > 0, turnaroundAccessible else { return false }
-        if shockTimer > 0 || lives <= 0 { return false }
+        if shockTimer > 0 || lives <= 0 {
+            // 2.2.3 oBonZapper: error when unavailable.
+            FBAudio.shared.playSFX("sfxError")
+            return false
+        }
 
         lives -= 1
+        let wasHigh = aggro > 0.8
+        let wasActive = aggro >= 1
         if aggro < 1 {
             randomizer = (2.0 - randomizer) * Double.random(in: 0.8...1.2)
             aggro = -0.1
             activated = false
+            // 2.2.3 oBon_Create_0 when_zapped: stop clatter on reset.
+            FBAudio.shared.stopSFX("sfxBonClatter")
+            loopsPlaying = false
         } else {
             aggroGainTimer += 1.0
         }
         shockTimer = 3.5
         let drain = Int(round(max(1.0, state.nightSpeedup)))
         state.power = max(-999, state.power - Double(drain))
+        // 2.2.3 oBon_Create_0: click + zap (+ impact on strong reset).
+        FBAudio.shared.playSFX("sfxClick")
+        if !wasActive && wasHigh { FBAudio.shared.playSFX("sfxMetalImpact") }
+        FBAudio.shared.playSFX("sfxZap2")
         return true
     }
 
