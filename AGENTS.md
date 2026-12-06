@@ -39,27 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `9c816c2bd7` (Animdude audio cues)
+- Last code commit built: `eb891589eb` (Bonnet audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47603171990`
+- Successful workflow run: `47604043581`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47603171990/artifacts/15968056132`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47604043581/artifacts/15968233478`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `86,663,369` bytes (unsigned).
+- Local IPA size: `87,122,862` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Animdude audio cues)
+### Latest code batch (Bonnet audio cues)
 
-- `FBMicMinigameThreatManager.swift`: Animdude `sfxBitJump` on jump, `sfxBitThud` on obstacle hit, `sfxBitPunish` on death, `sfxBitBoost` on clear (2.2.3 `oAnimdude_Player_*`, simplified; no music loop/countdown).
-- Wired existing registered bit SFX IDs (manifest 169 sounds total).
+- `FBSpecialThreatManager.swift`: Bonnet `sfxSalvage_WireDrop`+`sfxCartoonPop` on appear, `sfxPluck` on grab, `sfxSalvage_WireShoot` on throw, `sfxWoodBreak` on offscreen crash (2.2.3 `oBonnet_Step_0/1`, simplified; dynamic appear/yell voices omitted).
+- Added/converted/registered `sfxPluck`, `sfxSalvage_WireDrop`, `sfxSalvage_WireShoot`, `sfxWoodBreak` (173 sounds total).
 
-Build result: run `47603171990` on commit `9c816c2bd7` **succeeded**; artifact `15968056132`, IPA `86,663,369` bytes unsigned.
+Build result: run `47604043581` on commit `eb891589eb` **succeeded**; artifact `15968233478`, IPA `87,122,862` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -463,7 +463,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 169 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, Scrap Baby/Popgoes/Sparky/MXES cues, Frostbear wind/Electrobab cues, Coffee/Foxy.EXE/DJ Music Man/Security/Animdude cues, minigame sfx; broader event coverage pending |
+| Audio | 173 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, Scrap Baby/Popgoes/Sparky/MXES cues, Frostbear wind/Electrobab cues, Coffee/Foxy.EXE/DJ Music Man/Security/Animdude cues, Bonnet cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
