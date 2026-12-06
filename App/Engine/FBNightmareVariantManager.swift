@@ -106,15 +106,27 @@ final class FBNightmareVariantManager {
     // MARK: Nightmare Bonnie (123)
 
     private func updateNightmareBonnie(dt: TimeInterval, ai: Int, flashlight: Bool, flashX: Double) {
-        guard ai > 0 else { nightmareBonnie.active = false; return }
+        guard ai > 0 else {
+            if nightmareBonnie.active { FBAudio.shared.stopSFX("sfxNightmareBonnieRun") }
+            nightmareBonnie.active = false
+            return
+        }
+        if !nightmareBonnie.active {
+            // 2.2.3 oNightmareBonnie_Step_0: approach run sound.
+            FBAudio.shared.playLoopedSFX("sfxNightmareBonnieRun")
+        }
         nightmareBonnie.active = true
         nightmareBonnie.timer += dt
         if nightmareBonnie.timer >= lerp(7, 4, Double(ai) / 20) {
             nightmareBonnie.side = Bool.random() ? -1 : 1
             if flashlight, abs(flashX) > 400, abs(flashX) < 620, (flashX < 0) == (nightmareBonnie.side < 0) {
                 nightmareBonnie.timer = 0
+                // 2.2.3 oNightmareBonnie_Step_0: repelled.
+                FBAudio.shared.stopSFX("sfxNightmareBonnieRun")
+                FBAudio.shared.playSFX("sfxWindowScare")
                 return
             }
+            FBAudio.shared.stopSFX("sfxNightmareBonnieRun")
             nightmareBonnie.active = false
             onJumpscare?(Self.nightmareBonnieID)
         }
@@ -139,13 +151,25 @@ final class FBNightmareVariantManager {
     // MARK: Nightmare Foxy (125)
 
     private func updateNightmareFoxy(dt: TimeInterval, ai: Int, maskDown: Bool) {
-        guard ai > 0 else { nightmareFoxy.active = false; return }
+        guard ai > 0 else {
+            FBAudio.shared.stopSFX("sfxClockTickdown")
+            nightmareFoxy.active = false
+            return
+        }
         nightmareFoxy.active = true
         nightmareFoxy.countdown -= dt
+        // 2.2.3 oNightmareFoxy_Step_0: countdown warning in last 10s.
+        if nightmareFoxy.countdown <= 10 {
+            FBAudio.shared.playLoopedSFX("sfxClockTickdown")
+        }
         if nightmareFoxy.countdown <= 0 {
             nightmareFoxy.countdown = lerp(35, 15, Double(ai) / 20)
-            if maskDown { return }
+            if maskDown {
+                FBAudio.shared.stopSFX("sfxClockTickdown")
+                return
+            }
             nightmareFoxy.active = false
+            FBAudio.shared.stopSFX("sfxClockTickdown")
             FBAudio.shared.playSFX("sfxWindowScare")
             onJumpscare?(Self.nightmareFoxyID)
         }
