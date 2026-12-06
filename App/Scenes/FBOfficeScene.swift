@@ -548,6 +548,11 @@ final class FBOfficeScene: FBScene {
                 FBAudio.shared.playSFX("sfxPowerDown")
                 // 2.2.3 oCamera_Step_0: doors drop on power out.
                 FBAudio.shared.playSFX("sfxDoor")
+                if flashlight {
+                    flashlight = false
+                    state.flashlight = false
+                    FBAudio.shared.playSFX("sfxFlashlightOff")
+                }
                 if fanLoopActive {
                     FBAudio.shared.stopSFX("sfxFan")
                     fanLoopActive = false
