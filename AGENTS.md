@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `91b42e61e5` (Circus Sorter audio cues)
+- Last code commit built: `fedd2c1151` (Office power-out flashlight audio cleanup)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47713398958`
+- Successful workflow run: `47713658316`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47713398958/artifacts/16014302461`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47713658316/artifacts/16014291814`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,228,504` bytes (unsigned).
+- Local IPA size: `132,228,539` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Office power-out flashlight audio cleanup)
+
+- `FBOfficeScene.swift`: force flashlight off on power out and play `sfxFlashlightOff` (2.2.3 office power-out/flashlight cue, simplified). No new assets.
+
+Build result: run `47713658316` on commit `fedd2c1151` **succeeded**; artifact `16014291814`, IPA `132,228,539` bytes unsigned.
 
 ### Latest code batch (Circus Sorter audio cues)
 
