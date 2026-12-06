@@ -264,6 +264,8 @@ final class FBOverlayThreatManager {
                     isCoin: isCoin, image: Int.random(in: 0...3))
                 doofas.pickups.append(p)
                 doofas.popsiclesToSummon -= 1
+                // 2.2.3 oDoofas_Step_0: appear/pop sound.
+                FBAudio.shared.playSFX("sfxDoofas_Pop")
             }
             if doofas.popsiclesToSummon == 0 {
                 doofas.popsicleTimer = maxPopsicleTimer * Double.random(in: 0.8...1.2)
@@ -284,12 +286,16 @@ final class FBOverlayThreatManager {
             let dy = doofas.pickups[i].y - doofas.y
             if sqrt(dx*dx + dy*dy) < 24 {
                 if doofas.pickups[i].isCoin { state.tokens += 1 }
+                // 2.2.3 oDoofas_*: collect cue.
+                FBAudio.shared.playSFX("sfxDoofas_Collect")
                 doofas.pickups.remove(at: i)
                 continue
             }
             if doofas.pickups[i].timer <= 0 {
                 if !doofas.pickups[i].isCoin {
                     state.drainPower(5)
+                    // 2.2.3 oDoofas_*: missed/fail cue.
+                    FBAudio.shared.playSFX("sfxBitPunish")
                 }
                 doofas.pickups.remove(at: i)
             }
@@ -323,6 +329,8 @@ final class FBOverlayThreatManager {
         if contact && endoplush.drainTimer <= 0 {
             endoplush.drainTimer = Double(Int(20.0 - 10.0 * diffScaler))
             state.drainPower(max(0.01, state.nightSpeedup / 3.0))
+            // 2.2.3 oEndoplush_Step_0: drain cue (zapped voicelines omitted).
+            FBAudio.shared.playSFX("sfxBitPunish")
         } else if endoplush.drainTimer > 0 {
             endoplush.drainTimer -= step
             draining = true

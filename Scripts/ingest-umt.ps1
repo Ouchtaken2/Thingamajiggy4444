@@ -245,6 +245,7 @@ if (-not $SkipAudio) {
         "sfxPowerOn", "voc_ShadowFreddy_Laugh",
         "sfxBaby",
         "sfxHappyFrogJingle", "sfxHappyFrog_Rumble",
+        "sfxDoofas_Pop", "sfxDoofas_Collect",
         "voc_FuntimeFreddy_Laugh1", "voc_FuntimeFreddy_CountTheWays", "voc_FuntimeFreddy_OverHere",
         "voc_FuntimeFreddy_BlowOutTheCandles", "voc_FuntimeFreddy_CheckThisOut", "voc_FuntimeFreddy_SeeSomethingCool",
         "voc_FuntimeFreddy_BigHug", "voc_FuntimeFreddy_HereICome", "voc_FuntimeFreddy_TakeItAway", "voc_FuntimeFreddy_ASurprise",
