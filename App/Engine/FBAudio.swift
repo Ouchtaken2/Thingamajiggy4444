@@ -101,6 +101,8 @@ final class FBAudio {
         case 89: sound = "sfxJumpscareEXE"
         case 73: sound = variant == 0 ? "sfxJumpscareOrville" : "sfxJumpscareSalvage"
         case 27: sound = variant == 0 ? "sfxJumpscareNormal" : "sfxJumpscareHigh"
+        // 2.2.3 oPhantoms_Create_0: SOUND_Jumpscare = sfxJumpscarePhantom.
+        case 19: sound = "sfxJumpscarePhantom"
         default: sound = "sfxJumpscareNormal"
         }
         return FBAssets.shared.soundURL(sound) != nil ? sound : nil

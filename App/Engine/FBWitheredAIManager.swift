@@ -516,6 +516,10 @@ final class FBWitheredAIManager {
         if s.mode == "Waiting" {
             let timesUp = state.progress >= s.activationTime || ai == 21
             if timesUp && (camUp || ai == 21) {
+                if !s.inOffice {
+                    // 2.2.3 oShadowFreddy_Step_0: appear laugh.
+                    FBAudio.shared.playSFX("voc_ShadowFreddy_Laugh")
+                }
                 s.inOffice = true
             }
             if s.inOffice && !camUp {
@@ -524,6 +528,8 @@ final class FBWitheredAIManager {
                 s.timer = s.poweroutDuration
                 s.spriteAlpha = 1
                 s.brightness = state.baseBrightness
+                // 2.2.3 oShadowFreddy_Step_0: power out.
+                FBAudio.shared.playSFX("sfxPowerDown")
             }
             return
         }
@@ -544,6 +550,10 @@ final class FBWitheredAIManager {
 
         if s.timer <= 0 && s.timer > -0.5 {
             // sfxPowerOn window: GML rerolls global.Brightness every step.
+            if s.timer > 0 - (steps / 60.0) { // first frame entering window (approx)
+                // 2.2.3 oShadowFreddy_Step_0: power restored.
+                FBAudio.shared.playSFX("sfxPowerOn")
+            }
             s.brightness = Double.random(in: 0.5...2)
         } else if s.timer <= -0.5 {
             s.brightness = state.baseBrightness
