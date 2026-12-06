@@ -107,6 +107,9 @@ final class FBExtendedAIManager {
         scrapBaby.active = false
         scrapBaby.timer = 0
         scrapBaby.shockTimer = 0
+        scrapBaby.poweroutFrames = 0
+        scrapBaby.poweroutSoundPlayed = false
+        FBAudio.shared.stopSFX("sfxClatter")
         sparky.active = false
         sparky.waitTime = 999
         sparky.killTimer = 999
@@ -214,6 +217,7 @@ final class FBExtendedAIManager {
     private func updateScrapBaby(dt: TimeInterval, camUp: Bool, gmlCam: Int) {
         let ai = Double(level(for: Self.scrapBabyID))
         guard ai > 0 else {
+            if scrapBaby.active { FBAudio.shared.stopSFX("sfxClatter") }
             scrapBaby.active = false
             return
         }
@@ -235,17 +239,30 @@ final class FBExtendedAIManager {
                 scrapBaby.active = false
                 scrapBaby.timer = 0
                 scrapBaby.randomValue = Double.random(in: 1.0...1.2)
+                FBAudio.shared.stopSFX("sfxClatter")
             }
         }
 
         scrapBaby.warning = scrapBaby.active && (scrapBaby.timer - waitTime) > (3.0 + ai / 10.0) && scrapBaby.shockTimer == 0
+        if scrapBaby.active && scrapBaby.shockTimer <= 0 {
+            // 2.2.3 oScrapBaby_Step_0: clatter while attack is active.
+            FBAudio.shared.playLoopedSFX("sfxClatter")
+        } else if !scrapBaby.active {
+            FBAudio.shared.stopSFX("sfxClatter")
+        }
         if scrapBaby.warning {
             pendingPowerDrain += (state.drainRate * 2.0 / 3.0) * dt
         }
 
         if scrapBaby.active && state.power <= 0 {
             scrapBaby.poweroutFrames += dt * 60.0
+            if !scrapBaby.poweroutSoundPlayed {
+                // 2.2.3 oScrapBaby_Step_0: powerout run sound.
+                FBAudio.shared.playSFX("sfxScrapBabyRun")
+                scrapBaby.poweroutSoundPlayed = true
+            }
             if scrapBaby.poweroutFrames >= 330 {
+                FBAudio.shared.stopSFX("sfxClatter")
                 onJumpscare?(Self.scrapBabyID)
             }
         }
@@ -319,6 +336,8 @@ final class FBExtendedAIManager {
         if popgoes.waitFrame > waitTime && popgoes.currentCam == 1 {
             popgoes.currentCam = popgoes.targetCam
             popgoes.active = true
+            // 2.2.3 oPopgoes_Step_0: movement cue.
+            FBAudio.shared.playSFX("sfxPopgoesMove")
         }
         if popgoes.waitFrame > waitTime + killTime {
             onJumpscare?(Self.popgoesID)
