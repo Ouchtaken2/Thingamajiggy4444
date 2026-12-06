@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// Simplified remaining office characters from the 2.2.3 export:
 /// - Felix (119, `oShaderTest` data / Endless debt challenge): if active and
@@ -22,6 +22,8 @@ final class FBOfficeCharacterManager {
     private(set) var phoneActive = false
     private(set) var callMuted = false
     private var phoneTimer: Double = 0
+    private var rangThisCall = false
+    private var answeredThisCall = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -33,6 +35,8 @@ final class FBOfficeCharacterManager {
         phoneActive = false
         callMuted = false
         phoneTimer = 0
+        rangThisCall = false
+        answeredThisCall = false
     }
 
     func update(dt: TimeInterval, hour: Int, bossMode: FBBossMode) {
@@ -65,9 +69,12 @@ final class FBOfficeCharacterManager {
 
     private func updatePhoneGuy(dt: TimeInterval, bossMode: FBBossMode) {
         // oPhoneGuy_Step_0: no call during boss modes; otherwise ring briefly then
-        // play call until muted/finished. Audio is not wired, so we model the
-        // visible mute state only.
+        // play call until muted/finished. Native keeps the simplified mute state and
+        // maps the concrete 2.2.3 SFX (ring/pickup/click); call voice+music ducking are not ported.
         if bossMode != .none {
+            if phoneActive || (!callMuted && !answeredThisCall && rangThisCall) {
+                FBAudio.shared.stopSFX("sfxPhoneRing")
+            }
             phoneActive = false
             return
         }
@@ -75,8 +82,19 @@ final class FBOfficeCharacterManager {
         phoneTimer += dt
         // Activate a short call window at the start of the night.
         if phoneTimer >= 1.0 && phoneTimer < 45.0 {
+            if !phoneActive && !rangThisCall {
+                // 2.2.3 oPhoneGuy_Step_0: audio_play_sound(sfxPhoneRing,50,false)
+                FBAudio.shared.playSFX("sfxPhoneRing")
+                rangThisCall = true
+            }
             phoneActive = true
         } else if phoneTimer >= 45.0 {
+            if phoneActive && !answeredThisCall {
+                // 2.2.3 oPhoneGuy_Draw_77: end-of-call pickup.
+                FBAudio.shared.stopSFX("sfxPhoneRing")
+                FBAudio.shared.playSFX("sfxPhonePickup")
+                answeredThisCall = true
+            }
             phoneActive = false
             callMuted = true
         }
@@ -84,9 +102,16 @@ final class FBOfficeCharacterManager {
 
     func muteCall() {
         guard phoneActive else { return }
+        // 2.2.3 oPhoneGuy_Step_0: click + stop ring (+ stop call) on mute.
+        FBAudio.shared.playSFX("sfxClick")
+        FBAudio.shared.stopSFX("sfxPhoneRing")
         callMuted = true
         phoneActive = false
+        answeredThisCall = true
     }
 
     var felixActive: Bool { state.aiLevels[Self.felixID] > 0 }
 }
+
+
+
