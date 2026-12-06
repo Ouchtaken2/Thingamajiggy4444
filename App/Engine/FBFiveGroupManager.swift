@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// Combined batch of 5 simplified animatronic threats (2.2.3 GML):
 /// Sun & Moon 70, Very Informative Pig 72, The Mimic 73, Sleepy Moon 78, Vlad & Clara 83.
@@ -32,6 +32,7 @@ final class FBFiveGroupManager {
     private(set) var mimicSuits: [Int] = []
     private(set) var possessedSuit = 0
     private(set) var mimicCurrentPosition = 0
+    private var mimicStaticPlaying = false
     private(set) var mimicLives = 1
     // Sun&Moon70 simplified no-blinds
     private(set) var sunOrMoon = false
@@ -95,16 +96,26 @@ final class FBFiveGroupManager {
             mimicKillTimer = min(120, 360 - timer)
             moveMimicSuits()
         }
+        // 2.2.3 oMimic_Step_0: static loop while active.
+        if !mimicStaticPlaying {
+            FBAudio.shared.playLoopedSFX("sfxMimicGarble")
+            mimicStaticPlaying = true
+        }
         mimicMovementTimer -= dt
         if mimicMovementTimer <= 0 { mimicMovementTimer = 30; moveMimicSuits() }
         mimicKillTimer -= dt
-        if mimicKillTimer <= 0 { onJumpscare?(Self.mimicID); mimicKillTimer = 120 }
+        if mimicKillTimer <= 0 {
+            FBAudio.shared.stopSFX("sfxMimicGarble"); mimicStaticPlaying = false
+            onJumpscare?(Self.mimicID); mimicKillTimer = 120
+        }
     }
 
     func moveMimicSuits() {
         guard !mimicSuits.isEmpty else { return }
         mimicSuits.shuffle()
         mimicCurrentPosition = (mimicCurrentPosition + 1) % 4
+        // 2.2.3 oMimic_Step_0: move cue on suit shuffle.
+        FBAudio.shared.playSFX("sfxMimicMove")
     }
 
     func markMimicWrong() { mimicLives = max(0, mimicLives - 1) }
@@ -118,7 +129,13 @@ final class FBFiveGroupManager {
         let ns = max(1.0, state.nightSpeedup)
         let nightScaler = ns + (1.0 - ns) * 0.75 // lerp(nightSpeedup,1,.75)
         moonMeter[minigame] = min(100, moonMeter[minigame] + amount * (1.0/36.0) * (death ? 60.0 * (60.0 / (8.0 - 3.0*Double(ai)/20.0)) : 1.0) * nightScaler * aiScaler)
-        if moonMeter[minigame] >= 100 { disabledMinigames[minigame] = true }
+        if moonMeter[minigame] >= 100 && !disabledMinigames[minigame] {
+            disabledMinigames[minigame] = true
+            // 2.2.3 oSleepyMoon_Draw_0: fail/glitch then laugh on disable (simplified timing).
+            FBAudio.shared.playSFX("sfxBitExplosionAlt")
+            FBAudio.shared.playSFX("sfxMinigameStartup")
+            FBAudio.shared.playSFX("sfxMoonLaugh")
+        }
     }
 
     // MARK: Sun&Moon70 simplified no-blinds
@@ -133,6 +150,12 @@ final class FBFiveGroupManager {
     private func updateVladClara(dt: TimeInterval) {
         let ai = state.aiLevels[Self.vladClaraID]
         guard ai > 0 else { return }
+        if !vladClaraActive {
+            // 2.2.3 oVladClara_Step_0: TV switch/static on activation (simplified; voicelines omitted).
+            FBAudio.shared.playSFX("sfxTV_SwitchOn")
+            FBAudio.shared.playLoopedSFX("sfxTV_Static")
+            vladClaraSounded = true
+        }
         vladClaraActive = true // simplified visual; no native TV interruption
     }
 

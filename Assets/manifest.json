@@ -782,6 +782,12 @@
     "sfxPlantFootstep": "Sounds/sfxPlantFootstep.caf",
     "sfxPhonePickup": "Sounds/sfxPhonePickup.caf",
     "sfxPhonyBoss_WindowStatic": "Sounds/sfxPhonyBoss_WindowStatic.caf",
-    "sfxFredbearDoor": "Sounds/sfxFredbearDoor.caf"
+    "sfxFredbearDoor": "Sounds/sfxFredbearDoor.caf",
+    "sfxMimicMove": "Sounds/sfxMimicMove.caf",
+    "sfxMimicGarble": "Sounds/sfxMimicGarble.caf",
+    "sfxMinigameStartup": "Sounds/sfxMinigameStartup.caf",
+    "sfxMoonLaugh": "Sounds/sfxMoonLaugh.caf",
+    "sfxTV_SwitchOn": "Sounds/sfxTV_SwitchOn.caf",
+    "sfxTV_Static": "Sounds/sfxTV_Static.caf"
   }
 }
