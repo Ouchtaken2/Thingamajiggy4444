@@ -25,8 +25,10 @@ final class HappiestDayScene: FBScene, FBBossMinigameScene {
             reached = true
             level += 1
             if level > 5 {
+                FBAudio.shared.playSFX("sfxBitBoost") // 2.2.3 Happiest Day completion cue
                 finish(true)
             } else {
+                FBAudio.shared.playSFX("sfxBitCollect") // 2.2.3 Happiest Day collect cue
                 target = CGPoint(x: CGFloat(120 + (level - 1) * 90), y: CGFloat(120 + ((level % 3) * 60)))
                 reached = false
             }
@@ -112,7 +114,9 @@ final class SalvageScene: FBScene, FBBossMinigameScene {
                     enemyCam = 6
                     enemyTimer = 1.0
                     mask = false
+                    FBAudio.shared.playSFX("sfxBump") // 2.2.3 Salvage mask-block cue (simplified)
                 } else {
+                    FBAudio.shared.playSFX("sfxError")
                     finish(false)
                 }
             }
@@ -131,6 +135,7 @@ final class SalvageScene: FBScene, FBBossMinigameScene {
         case .primary:
             if selectedCam == enemyCam {
                 hp = max(0, hp - 10)
+                FBAudio.shared.playSFX("sfxMetalImpact") // 2.2.3 Salvage hit cue (simplified)
                 if hp <= 0 { finish(true) }
             }
         case .secondary: mask.toggle()
@@ -252,6 +257,7 @@ final class FredbearScene: FBScene, FBBossMinigameScene {
             lastSuccess = true
             waiting = false
             resultTimer = 0.5
+            FBAudio.shared.playSFX("sfxBitCollect") // 2.2.3 Nightmare microgame success cue
         } else {
             loseLife()
         }
