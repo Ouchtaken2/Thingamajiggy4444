@@ -49,6 +49,10 @@ final class FBHappyFrogManager {
                 initializeProblem()
                 tabletUp = true
                 killTimer = totalKillTimer
+                // 2.2.3 oHappyFrog_*: rumble + tablet open cues (simplified).
+                FBAudio.shared.playSFX("sfxHappyFrog_Rumble")
+                FBAudio.shared.playSFX("sfxMonitor")
+                FBAudio.shared.playSFX("sfxHappyFrogJingle")
             }
         }
         if tabletUp {
@@ -67,7 +71,11 @@ final class FBHappyFrogManager {
     func press(_ key: String) {
         guard tabletUp else { return }
         if key == "Enter" { submit(); return }
-        if answerString.count < 8 { answerString += key }
+        if answerString.count < 8 {
+            answerString += key
+            // 2.2.3 oHappyFrog_*: key select.
+            FBAudio.shared.playSFX("sfxClick")
+        }
     }
 
     func backspace() { if !answerString.isEmpty { answerString.removeLast() } }
@@ -80,10 +88,14 @@ final class FBHappyFrogManager {
             answerString = ""
             pose = 0
             timeToActivate = (58.0 - 36.0 * Double(state.aiLevels[Self.id]) / 20.0) * Double.random(in: 0.9...1.1)
+            // 2.2.3 oHappyFrog_*: solved cue (voiceline omitted - dynamic).
+            FBAudio.shared.playSFX("sfxSparkleImpact")
         } else {
             killTimer -= 2
             pose = min(3, pose + 1)
             answerString = ""
+            // 2.2.3 oHappyFrog_*: wrong answer.
+            FBAudio.shared.playSFX("sfxError")
         }
     }
 
