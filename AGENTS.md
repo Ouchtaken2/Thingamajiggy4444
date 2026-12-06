@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7f9cff749b` (FiveGroupManager audio cues)
+- Last code commit built: `14ea362b7b` (Menu/transition scene audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47709222565`
+- Successful workflow run: `47709871160`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47709222565/artifacts/16012342377`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47709871160/artifacts/16012189845`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,083,412` bytes (unsigned).
+- Local IPA size: `132,084,288` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Menu/transition scene audio cues)
+
+- `FBTitleScene.swift`, `FBIntroScene.swift`, `FBNightIntroScene.swift`, `FBNightClearScene.swift`, `FBGameOverScene.swift`: wired existing `sfxCamSwitch`/`sfxClick` for menu move/confirm/skip actions (2.2.3 title/menu/game-over UI cue pattern, simplified). No new assets.
+
+Build result: run `47709871160` on commit `14ea362b7b` **succeeded**; artifact `16012189845`, IPA `132,084,288` bytes unsigned.
 
 ### Latest code batch (FiveGroupManager audio cues)
 
