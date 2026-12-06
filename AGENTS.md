@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7decd7ea1e` (Cupcake Clicker and Music Maniac audio cues)
+- Last code commit built: `91b42e61e5` (Circus Sorter audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47712943054`
+- Successful workflow run: `47713398958`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47712943054/artifacts/16014153493`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47713398958/artifacts/16014302461`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,228,584` bytes (unsigned).
+- Local IPA size: `132,228,504` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Circus Sorter audio cues)
+
+- `CircusSorterScene.swift`: `sfxBitPlace` on correct sort, `sfxBitExplosion` on wrong sort/timeout (2.2.3 `oMinigame_CircusSorter_Draw_0`, simplified mapping). No new assets.
+
+Build result: run `47713398958` on commit `91b42e61e5` **succeeded**; artifact `16014302461`, IPA `132,228,504` bytes unsigned.
 
 ### Latest code batch (Cupcake Clicker and Music Maniac audio cues)
 
