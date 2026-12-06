@@ -190,6 +190,8 @@ final class FBScheduleObjectiveManager {
             if beaten {
                 toyFreddy.beatenScores[i] = true
                 toyFreddy.beatenAmount += 1
+                // 2.2.3 oToyFreddy_Step_0: children cheering on objective beat.
+                FBAudio.shared.playSFX("sfxChildrenCheering")
             }
         }
         let done = (ai <= 20 && toyFreddy.beatenAmount > 0) || (ai == 21 && toyFreddy.beatenAmount >= 8)
@@ -240,6 +242,8 @@ final class FBScheduleObjectiveManager {
         guard ai > 0 else { return false }
         if let idx = circusBaby.bidybabs.firstIndex(where: { $0.camera == gmlCam }) {
             circusBaby.bidybabs.remove(at: idx)
+            // 2.2.3 oBidybab_Step_0: baby sound on click (random pitch simplified).
+            FBAudio.shared.playSFX("sfxBaby")
             return true
         }
         return false
