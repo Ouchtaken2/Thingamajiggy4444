@@ -793,6 +793,7 @@
     "sfxClockTicking": "Sounds/sfxClockTicking.caf",
     "sfxNoseHonk": "Sounds/sfxNoseHonk.caf",
     "sfxWindowAmbience": "Sounds/sfxWindowAmbience.caf",
-    "sfxFreddleScreech_Foxy": "Sounds/sfxFreddleScreech_Foxy.caf"
+    "sfxFreddleScreech_Foxy": "Sounds/sfxFreddleScreech_Foxy.caf",
+    "sfxFreddleScreech": "Sounds/sfxFreddleScreech.caf"
   }
 }

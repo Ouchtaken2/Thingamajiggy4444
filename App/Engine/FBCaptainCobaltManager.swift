@@ -42,6 +42,7 @@ final class FBCaptainCobaltManager {
         puppetsToSummon = 0
         currentRotationSlot = 0
         puppetRotation = [0,1,2,3].shuffled()
+        FBAudio.shared.stopSFX("sfxFreddleScreech")
         let ai = state.aiLevels[Self.id]
         puppetCountdown = (36.0 - 14.0 * Double(ai) / 20.0) * Double.random(in: 0.8...1.2) * Double.random(in: 0.75...1.0)
     }
@@ -49,7 +50,7 @@ final class FBCaptainCobaltManager {
     func update(dt: TimeInterval, hour: Int, flashlight: Bool, flashX: Double, camUp: Bool, doors: [Bool]) {
         applySchedule(upToHour: hour)
         let ai = state.aiLevels[Self.id]
-        guard ai > 0 else { puppets = []; return }
+        guard ai > 0 else { puppets = []; FBAudio.shared.stopSFX("sfxFreddleScreech"); return }
 
         let step = dt * 60.0
         puppetCountdown -= dt
@@ -76,6 +77,7 @@ final class FBCaptainCobaltManager {
             }
             // 2.2.3 oCaptainCobalt_Puppet_*: popup cue (voicelines omitted).
             FBAudio.shared.playSFX("sfxCartoonPop")
+            FBAudio.shared.playLoopedSFX("sfxFreddleScreech")
         }
 
         // Update puppets
@@ -90,6 +92,7 @@ final class FBCaptainCobaltManager {
 
         // Cleanup
         puppets.removeAll { $0.killTimer <= -999 }
+        if puppets.isEmpty { FBAudio.shared.stopSFX("sfxFreddleScreech") }
     }
 
     private func updatePuppet(at i: Int, step: Double, flashlight: Bool, flashX: Double, camUp: Bool, doors: [Bool], ai: Int) {
@@ -118,6 +121,7 @@ final class FBCaptainCobaltManager {
         }
         // Kill check: unblocked kill timer expired.
         if puppets[i].killTimer <= 0 && !blockedByDoor && !puppets[i].flashed {
+            FBAudio.shared.stopSFX("sfxFreddleScreech")
             onJumpscare?(Self.id)
             puppets[i].killTimer = -999
         }
