@@ -29,6 +29,7 @@ final class FBOverlayThreatManager {
         var pushSpeed: Double = 0
         var snowflakeFrame: Double = 0.2
         var snowflakes: [FrostbearSnowflake] = []
+        var windPlaying = false
     }
     private(set) var frostbear = Frostbear()
     private(set) var frostbearWindDelta: CGPoint = .zero
@@ -91,6 +92,7 @@ final class FBOverlayThreatManager {
         appliedHour = -1
         frostbear = Frostbear()
         frostbearWindDelta = .zero
+        FBAudio.shared.stopSFX("sfxFrostbearWind")
         whiteTiger = WhiteTiger()
         doofas = Doofas()
         endoplush = Endoplush()
@@ -127,6 +129,7 @@ final class FBOverlayThreatManager {
             frostbear.pushSpeed *= pow(0.95, step)
             frostbear.frame += step
             updateFrostbearSnowflakes(step: step)
+            if frostbear.windPlaying { FBAudio.shared.stopSFX("sfxFrostbearWind"); frostbear.windPlaying = false }
             return
         }
         if frostbear.frame == 999 && frostbear.waitTime == 0 {
@@ -136,6 +139,9 @@ final class FBOverlayThreatManager {
             frostbear.frame = -30
             frostbear.waitTime = (30.0 - 15.0 * Double(ai) / 20.0) * Double.random(in: 0.9...1.1)
             frostbear.direction = fmod(frostbear.direction + 90.0, 360.0)
+            // 2.2.3 oFreddyFrostbear_Step_0: wind start (simplified, no gain ramp/pitch).
+            FBAudio.shared.playLoopedSFX("sfxFrostbearWind")
+            frostbear.windPlaying = true
         } else if frostbear.frame >= stormDuration {
             frostbear.waitTime -= dt
         }
@@ -169,6 +175,11 @@ final class FBOverlayThreatManager {
             }
             if frostbear.frame < stormDuration {
                 frostbear.snowflakeFrame -= speed / 60.0 * step
+            }
+            // 2.2.3 oFreddyFrostbear_Step_0: stop wind after storm (simplified, no fade).
+            if frostbear.frame >= stormDuration && frostbear.windPlaying {
+                FBAudio.shared.stopSFX("sfxFrostbearWind")
+                frostbear.windPlaying = false
             }
         }
 

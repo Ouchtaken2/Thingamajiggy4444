@@ -210,6 +210,8 @@ final class FBExtendedAIManager {
             electrobab.showWarning = false
             electrobab.active = false
             electrobab.timeToAttack = lerp(70, 32, Double(electrobabLevel) / 20.0) * Double.random(in: 0.9...1.1)
+            // 2.2.3 oElectrobab_Draw_0: solved/power-restored cue (simplified).
+            FBAudio.shared.playSFX("sfxSparkleImpact")
             shocked = true
         }
 
@@ -432,6 +434,8 @@ final class FBExtendedAIManager {
         electrobab.targetCam = target
         electrobab.active = true
         electrobab.timeToAttack = lerp(70, 32, ai / 20.0) * Double.random(in: 0.9...1.1)
+        // 2.2.3 oElectrobab_Create_0: powerout on appear (simplified).
+        FBAudio.shared.playSFX("sfxPowerDown")
     }
 
     // MARK: M.X.E.S.
