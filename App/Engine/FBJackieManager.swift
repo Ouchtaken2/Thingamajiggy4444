@@ -24,6 +24,7 @@ final class FBJackieManager {
     private(set) var crankAngle: Double = 0
     private(set) var frame: Double = 0
     private(set) var randomizer: Double = Double.random(in: 0.8...1.2)
+    private var crankSoundCooldown: Double = 0
 
     let defaultHeadTarget: Double = 160
     let defeatPosition: Double = -144
@@ -52,6 +53,9 @@ final class FBJackieManager {
                 killTimer = 12.0 - 6.0 * Double(ai) / 20.0
                 active = true
                 frame = 0.25
+                // 2.2.3 oJackie_Step_0: drop/slam on appear (voiceline omitted).
+                FBAudio.shared.playSFX("sfxSalvage_WireDrop")
+                FBAudio.shared.playSFX("sfxMetalSlam")
             }
             return
         }
@@ -73,6 +77,8 @@ final class FBJackieManager {
         if headTargetY <= defeatPosition && !defeated {
             defeated = true
             cranking = false
+            // 2.2.3 oJackie_Step_0: release cue (simplified).
+            FBAudio.shared.playSFX("sfxJackie_Released")
         }
         if defeated && frame > 1 {
             // simplified retract + clear
@@ -100,6 +106,11 @@ final class FBJackieManager {
             permanentProgressGain += crankitude / (2.0 + 3.0 * Double(ai) / 20.0)
         }
         cranking = true
+        crankSoundCooldown -= 1
+        if crankSoundCooldown <= 0 {
+            FBAudio.shared.playSFX("sfxJackie_Crank")
+            crankSoundCooldown = 3
+        }
     }
 
     func releaseCrank() { cranking = false }
