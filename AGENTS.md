@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `fedd2c1151` (Office power-out flashlight audio cleanup)
+- Last code commit built: `1cba497192` (Boss minigame audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47713658316`
+- Successful workflow run: `47714456694`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47713658316/artifacts/16014291814`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47714456694/artifacts/16014713135`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,228,539` bytes (unsigned).
+- Local IPA size: `132,228,659` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Boss minigame audio cues)
+
+- `FBBossMinigames.swift`: Happiest Day collect/win cues (`sfxBitCollect`/`sfxBitBoost`), Salvage hit/mask-block/fail cues (`sfxMetalImpact`/`sfxBump`/`sfxError`), Nightmare microgame success/fail cues (`sfxBitCollect`/`sfxBitFail`) (2.2.3 boss minigame SFX refs, simplified). No new assets.
+
+Build result: run `47714456694` on commit `1cba497192` **succeeded**; artifact `16014713135`, IPA `132,228,659` bytes unsigned.
 
 ### Latest code batch (Office power-out flashlight audio cleanup)
 
