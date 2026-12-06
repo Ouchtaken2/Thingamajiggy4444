@@ -39,27 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `caeb87c672` (Ballora and Funtime Foxy audio cues)
+- Last code commit built: `900ed71daa` (Mr Hugs and Candy audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47577550396`
+- Successful workflow run: `47595629286`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47577550396/artifacts/15957520010`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47595629286/artifacts/15964886817`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `66,262,539` bytes (unsigned).
+- Local IPA size: `69,181,288` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Ballora and Funtime Foxy audio cues)
+### Latest code batch (Mr Hugs and Candy audio cues)
 
-- `FBCircusAIManager.swift`: Ballora `sfxBalloraMusicBox` on activation, `sfxBalloraWarning` at 10s remaining, minireena `sfxMinireena1-4` on slice click, stop sounds on clear/jumpscare/deactivate (2.2.3 `oBallora_Step_0`, simplified). Funtime Foxy `sfxBlock` + `sfxCartoonDing` on blocked (`oFuntimeFoxy_Step_0`).
-- Added/converted/registered `sfxMinireena1-4`, `sfxBalloraMusicBox`, `sfxBalloraWarning`, `sfxCartoonDing` (117 sounds total).
+- `FBWindowThreatManager.swift`: Mr Hugs `sfxMrHugsApproach` loop on attack start, random `sfxPunch1-3` on hit, `sfxCartoonHitSlip` + stop approach on defeat (2.2.3 `oMrHugs_*`, simplified no emitter/filter bus). Candy `sfxClockTickdown` loop in final 10s + `sfxWindowScare` on pop-out (`oCandy_Step_0`, simplified).
+- Added/converted/registered `sfxMrHugsApproach`, `sfxClockTickdown` (119 sounds total).
 
-Build result: run `47577550396` on commit `caeb87c672` **succeeded**; artifact `15957520010`, IPA `66,262,539` bytes unsigned.
+Build result: run `47595629286` on commit `900ed71daa` **succeeded**; artifact `15964886817`, IPA `69,181,288` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -463,7 +463,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 117 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, minigame sfx; broader event coverage pending |
+| Audio | 119 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
