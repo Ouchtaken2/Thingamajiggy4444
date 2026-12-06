@@ -559,7 +559,7 @@ final class FBOfficeScene: FBScene {
         }
 
         // 2.2.3 oCamera_Step_0: low-power Hudson warning loop (simplified: power <= 20%).
-        let wantHudson = !state.gameOver && state.power > 0 && state.power <= 20
+        let wantHudson = !gameOver && state.power > 0 && state.power <= 20
         if wantHudson != hudsonWarningPlaying {
             hudsonWarningPlaying = wantHudson
             if wantHudson { FBAudio.shared.playLoopedSFX("sfxHudsonWarning") }
@@ -567,7 +567,7 @@ final class FBOfficeScene: FBScene {
         }
         // 2.2.3 oCamera_Step_0: periodic clock tick (every 5 in-game seconds, simplified).
         let tickMark = Int(timer)
-        if tickMark != lastClockTickMark && tickMark > 0 && tickMark % 5 == 0 {
+        if !gameOver && tickMark != lastClockTickMark && tickMark > 0 && tickMark % 5 == 0 {
             FBAudio.shared.playSFX("sfxClockTicking")
             lastClockTickMark = tickMark
         } else if tickMark != lastClockTickMark {
