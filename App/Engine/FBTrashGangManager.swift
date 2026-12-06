@@ -18,7 +18,11 @@ final class FBTrashGangManager {
     func update(dt: TimeInterval, hour: Int) {
         applySchedule(upToHour: hour); let ai = state.aiLevels[Self.id]; guard ai > 0 else { return }
         if spawnCooldown > 0 { spawnCooldown -= dt * 60; return }
-        if junkSpawned < Int(ceil(Double(ai) / 5.0)) { junkSpawned += 1; spawnCooldown = 5 }
+        if junkSpawned < Int(ceil(Double(ai) / 5.0)) {
+            junkSpawned += 1; spawnCooldown = 5
+            // 2.2.3 oTrashGang_Step_0: clatter on spawn (simplified).
+            FBAudio.shared.playSFX("sfxTrashGang_Clatter")
+        }
     }
     var isActive: Bool { state.aiLevels[Self.id] > 0 }
     private func applySchedule(upToHour hour: Int) {

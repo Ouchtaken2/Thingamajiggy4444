@@ -15,10 +15,14 @@ final class FBIgnitedFreddyManager {
     private(set) var flashHP: Double = 1
     private(set) var timer: Double = 0
     private(set) var randomizer: Double = Double.random(in: 0.8...1.2)
+    private var staticPlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night { case .number(let v): nightNumber = max(1, v); case .mode: nightNumber = 5 }
         self.difficulty = max(1, difficulty); appliedHour = -1
+        active = false; killTimer = 0; totalFlashesNeeded = 0; flashHP = 1; timer = 0
+        randomizer = Double.random(in: 0.8...1.2)
+        if staticPlaying { FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static"); staticPlaying = false }
     }
     func update(dt: TimeInterval, hour: Int, flashlight: Bool, windowAvailable: Bool) {
         applySchedule(upToHour: hour); let ai = state.aiLevels[Self.id]; guard ai > 0 else { return }
@@ -30,17 +34,29 @@ final class FBIgnitedFreddyManager {
         if timer > timeToAppear && !active && windowAvailable {
             active = true; killTimer = 0; totalFlashesNeeded = flashesNeeded; flashHP = 1
             state.windowOccupant = Self.id
+            // 2.2.3 oIgnitedFreddy_Step_0: appear + static loop (gain simplified).
+            FBAudio.shared.playSFX("sfxIgnitedFreddy_Laugh")
+            FBAudio.shared.playLoopedSFX("sfxIgnitedFreddy_Static")
+            staticPlaying = true
         }
         let flashed = active && flashlight // simplified aim
         if active {
             killTimer += step / 60.0
-            if killTimer > timeToKill { onJumpscare?(Self.id); return }
+            if killTimer > timeToKill {
+                FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static"); staticPlaying = false
+                onJumpscare?(Self.id); return
+            }
             if flashed && totalFlashesNeeded > 0 {
                 flashHP -= dt / max(0.001, timePerFlash)
                 if flashHP <= 0 {
                     flashHP = 1; totalFlashesNeeded -= 1
+                    // 2.2.3 oIgnitedFreddy_Step_0: hit cue.
+                    FBAudio.shared.playSFX("sfxIgnitedFreddy_Hit2")
                     if totalFlashesNeeded <= 0 {
                         active = false; state.windowOccupant = -1
+                        // 2.2.3 oIgnitedFreddy_Step_0: leave cue.
+                        FBAudio.shared.playSFX("sfxIgnitedFreddy_Hit1")
+                        FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static"); staticPlaying = false
                     }
                 }
             }
