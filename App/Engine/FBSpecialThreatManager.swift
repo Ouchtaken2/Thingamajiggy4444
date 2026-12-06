@@ -222,6 +222,9 @@ final class FBSpecialThreatManager {
                 bonnet.angleSpeed = 0
                 bonnet.x = -999
                 bonnet.y = -999
+                // 2.2.3 oBonnet_Step_0: appear cues (voice lines omitted - dynamic).
+                FBAudio.shared.playSFX("sfxSalvage_WireDrop")
+                FBAudio.shared.playSFX("sfxCartoonPop")
             }
         } else if !bonnet.grabbed && !bonnet.thrown {
             bonnet.x = 320 + cos((bonnet.jumpAngle - 90) * .pi / 180) * (bonnet.jumpOffset + 128)
@@ -238,6 +241,8 @@ final class FBSpecialThreatManager {
                 bonnet.active = false
                 bonnet.attackTimer = 0
                 bonnet.randomizer = Double.random(in: 0.8...1.2)
+                // 2.2.3 oBonnet_Step_0: crash on throw-offscreen.
+                FBAudio.shared.playSFX("sfxWoodBreak")
             }
         }
         bonnet.attackTimer += step
@@ -249,6 +254,8 @@ final class FBSpecialThreatManager {
         let rect = CGRect(x: bonnet.x - 40, y: bonnet.y - 40, width: 80, height: 80)
         if rect.contains(point) {
             bonnet.grabbed = true
+            // 2.2.3 oBonnet_Step_1: grab/pluck.
+            FBAudio.shared.playSFX("sfxPluck")
             return true
         }
         return false
@@ -271,6 +278,8 @@ final class FBSpecialThreatManager {
             bonnet.thrown = true
             bonnet.xSpeed = vx
             bonnet.ySpeed = vy
+            // 2.2.3 oBonnet_Step_0: throw (yell voice omitted - dynamic).
+            FBAudio.shared.playSFX("sfxSalvage_WireShoot")
         } else {
             bonnet.grabbed = false
         }
