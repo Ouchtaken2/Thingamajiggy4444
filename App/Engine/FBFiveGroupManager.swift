@@ -38,6 +38,7 @@ final class FBFiveGroupManager {
     private(set) var sunOrMoon = false
     // Vlad&Clara83 simplified no-TV
     private(set) var vladClaraActive = false
+    private var vladClaraSounded = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -47,6 +48,11 @@ final class FBFiveGroupManager {
         self.difficulty = max(1, difficulty)
         appliedHour = -1
         mimicLives = max(1, Int(round(3.0 / max(1.0, state.nightSpeedup))))
+        mimicStaticPlaying = false
+        vladClaraSounded = false
+        vladClaraActive = false
+        FBAudio.shared.stopSFX("sfxMimicGarble")
+        FBAudio.shared.stopSFX("sfxTV_Static")
     }
 
     func update(dt: TimeInterval, hour: Int, timer: Double) {
