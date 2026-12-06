@@ -45,6 +45,7 @@ final class FBHallwayManager {
         appliedHour = -1
         bigTop = BigTop()
         ralph = Ralph()
+        FBAudio.shared.stopSFX("sfxBigTopMusicBox")
     }
 
     func update(dt: TimeInterval, hour: Int, camUp: Bool, cam: Int) {
@@ -82,6 +83,8 @@ final class FBHallwayManager {
                     bigTop.yOffset = 32
                     bigTop.ySpeed = 0
                     state.doorOccupant[side < 0 ? 0 : 1] = Self.bigTopID
+                    // 2.2.3 oBigTop_Step_0: creak on appear (simplified).
+                    FBAudio.shared.playSFX("sfxEndoCreak")
                 }
             }
             return
@@ -103,6 +106,8 @@ final class FBHallwayManager {
                 bigTop.stage = "Settle"
                 bigTop.yOffset = 0
                 bigTop.frame = 0
+                // 2.2.3 oBigTop_Step_0: slam on impact (simplified).
+                FBAudio.shared.playSFX("sfxMetalSlam")
             }
         case "Settle":
             bigTop.yOffset += ((0 - bigTop.yOffset) / 5.0) * step
@@ -111,6 +116,8 @@ final class FBHallwayManager {
                 bigTop.stage = "Attacking"
                 bigTop.killFrames = 0
                 bigTop.ySpeed = 0
+                // 2.2.3 oBigTop_Step_0: music box while attacking (simplified).
+                FBAudio.shared.playLoopedSFX("sfxBigTopMusicBox")
             }
         case "Attacking":
             let killTime = 14.0 - 6.0 * Double(ai) / 20.0
@@ -122,9 +129,11 @@ final class FBHallwayManager {
                 bigTop.frame = 0
                 bigTop.randomizer = Double.random(in: 0.8...1.2)
                 state.doors[sideIdx] = true
+                FBAudio.shared.stopSFX("sfxBigTopMusicBox")
             }
             bigTop.killFrames += (bigTop.yOffset == 0 ? dt : dt)
             if bigTop.killFrames > killTime {
+                FBAudio.shared.stopSFX("sfxBigTopMusicBox")
                 onJumpscare?(Self.bigTopID, bigTop.side)
                 bigTop.active = false
                 if state.doorOccupant[sideIdx] == Self.bigTopID { state.doorOccupant[sideIdx] = -1 }
@@ -160,6 +169,9 @@ final class FBHallwayManager {
         guard ai > 0 else { ralph.progress = 0; return }
         let targStage = Int(floor(pow(ralph.progress, 1.5) * 9.0))
         if ralph.stage != targStage {
+            // 2.2.3 oRalph_Step_0: move moan (simplified random pick).
+            let moans = ["sfxRalphMoan_Far1", "sfxRalphMoan_Far2", "sfxRalphMoan_Close"]
+            FBAudio.shared.playSFX(moans.randomElement() ?? moans[0])
             if targStage >= 9 {
                 if !state.doors[1] {
                     onJumpscare?(Self.ralphID, 1)
