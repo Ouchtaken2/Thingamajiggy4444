@@ -790,6 +790,7 @@
     "sfxTV_SwitchOn": "Sounds/sfxTV_SwitchOn.caf",
     "sfxTV_Static": "Sounds/sfxTV_Static.caf",
     "sfxHudsonWarning": "Sounds/sfxHudsonWarning.caf",
-    "sfxClockTicking": "Sounds/sfxClockTicking.caf"
+    "sfxClockTicking": "Sounds/sfxClockTicking.caf",
+    "sfxNoseHonk": "Sounds/sfxNoseHonk.caf"
   }
 }

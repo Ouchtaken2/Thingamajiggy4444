@@ -806,6 +806,11 @@ final class FBOfficeScene: FBScene {
             }
             if minigameThreats.handleTap(at: p) { return }
             if nightmareVariants.handleTap(at: p) { return }
+            // 2.2.3 oWall/oNoseHonkHitbox: poster nose honk easter egg.
+            if !state.camUp && !state.turnedAround && CGRect(x: 300, y: 90, width: 40, height: 40).contains(p) {
+                FBAudio.shared.playSFX("sfxNoseHonk")
+                return
+            }
             guard let zone = zones.first(where: { $0.value.contains(p) })?.key else { return }
             switch zone {
             case .leftDoor:
