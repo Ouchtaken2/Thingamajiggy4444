@@ -63,6 +63,8 @@ final class FBScraptrapManager {
                 taskRunning = nil
                 taskProgress = 0
                 // block_tokens() simplified no-op.
+                // 2.2.3 oControlPanel_*: task done cue.
+                FBAudio.shared.playSFX("sfxControlPanel_TaskDone")
             }
         }
     }
@@ -71,11 +73,15 @@ final class FBScraptrapManager {
         guard isActive, !state.camUp else { return }
         tabletUp.toggle()
         state.panelUp = tabletUp
+        // 2.2.3 oControlPanel_*: open/close cues.
+        FBAudio.shared.playSFX(tabletUp ? "sfxControlPanel_Open" : "sfxControlPanel_Close")
     }
 
     func closePanel() {
+        guard tabletUp else { return }
         tabletUp = false
         state.panelUp = false
+        FBAudio.shared.playSFX("sfxControlPanel_Close")
     }
 
     func startTask(at index: Int) {
@@ -83,6 +89,8 @@ final class FBScraptrapManager {
         taskRunning = index
         taskProgress = 0
         timeToKill -= tasks[index].duration
+        // 2.2.3 oControlPanel_*: select cue.
+        FBAudio.shared.playSFX("sfxControlPanel_Select")
     }
 
     func startNextTask() {

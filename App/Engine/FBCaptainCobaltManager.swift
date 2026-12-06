@@ -74,6 +74,8 @@ final class FBCaptainCobaltManager {
                 puppetRotation.shuffle()
                 currentRotationSlot = 0
             }
+            // 2.2.3 oCaptainCobalt_Puppet_*: popup cue (voicelines omitted).
+            FBAudio.shared.playSFX("sfxCartoonPop")
         }
 
         // Update puppets
@@ -111,6 +113,8 @@ final class FBCaptainCobaltManager {
             puppets[i].hp -= 1
             puppets[i].flashMeter = 0
             if puppets[i].hp <= 0 { puppets[i].killTimer = -1 }
+            // 2.2.3 oCaptainCobalt_Puppet_*: scare/screech on flash (simplified).
+            FBAudio.shared.playSFX("sfxFreddleScare")
         }
         // Kill check: unblocked kill timer expired.
         if puppets[i].killTimer <= 0 && !blockedByDoor && !puppets[i].flashed {
