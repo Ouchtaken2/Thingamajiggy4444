@@ -23,6 +23,7 @@ final class FBGlamrockFreddyManager {
     private(set) var stepPosition: Double = 0
     private(set) var reverseWalk = false
     private(set) var jumpscareTimer: Double = -1
+    private var footstepCooldown: Double = 0
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -40,6 +41,7 @@ final class FBGlamrockFreddyManager {
         stepPosition = 0
         reverseWalk = false
         jumpscareTimer = -1
+        footstepCooldown = 0
     }
 
     func update(dt: TimeInterval, hour: Int) {
@@ -78,6 +80,9 @@ final class FBGlamrockFreddyManager {
                     occupyDoorway(s)
                     reverseWalk = false
                     stepPosition = 0
+                    footstepCooldown = 0
+                    // 2.2.3 oGlamrockFreddy_Step_0: approach footstep (simplified).
+                    FBAudio.shared.playSFX("sfxGlamrockFreddy_Footstep1")
                 } else {
                     timeToApproach = 1.0
                 }
@@ -85,6 +90,11 @@ final class FBGlamrockFreddyManager {
             if side != 0 {
                 let dir = reverseWalk ? -1.0 : 1.0
                 stepPosition += dt / max(0.5, walkDuration) * dir
+                footstepCooldown -= dt
+                if footstepCooldown <= 0 && stepPosition > 0.05 && stepPosition < 0.95 {
+                    footstepCooldown = 0.45
+                    FBAudio.shared.playSFX(reverseWalk ? "sfxGlamrockFreddy_Footstep2" : "sfxGlamrockFreddy_Footstep1")
+                }
                 if !leaningIn {
                     if stepPosition >= 1.0 {
                         let doorIdx = side < 0 ? 0 : 1
@@ -99,6 +109,8 @@ final class FBGlamrockFreddyManager {
                         } else {
                             leaningIn = true
                             position = 0
+                            // 2.2.3 oGlamrockFreddy_Step_0: lean servo.
+                            FBAudio.shared.playSFX("sfxServo")
                         }
                     } else if stepPosition <= 0 && reverseWalk {
                         clearDoorway(side)
@@ -142,6 +154,9 @@ final class FBGlamrockFreddyManager {
         functionallyHit = true
         leaningIn = false
         jumpscareTimer = 2.0 // 120 frames at 60fps
+        // 2.2.3 oGlamrockFreddy_Step_0: slam sounds.
+        FBAudio.shared.playSFX("sfxMetalImpact")
+        FBAudio.shared.playSFX("sfxScoop")
     }
 
     var isVisible: Bool { state.aiLevels[Self.id] > 0 && side != 0 }

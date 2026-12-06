@@ -36,6 +36,7 @@ final class FBGlamrockChicaManager {
         self.difficulty = max(1, difficulty)
         appliedHour = -1
         resetTimer()
+        FBAudio.shared.stopSFX("sfxRoxyAmbience")
     }
 
     func update(dt: TimeInterval, hour: Int, camUp: Bool, windowAvailable: Bool) {
@@ -67,9 +68,13 @@ final class FBGlamrockChicaManager {
                         while req.count > toppingCount { req.remove(at: Int.random(in: 0..<req.count)) }
                         requestedToppings = req.shuffled()
                         selectedToppings = []
+                        // 2.2.3 oGlamrockChica_Step_0: look/ambience cues (simplified).
+                        FBAudio.shared.playSFX("sfxWhipCrack")
+                        FBAudio.shared.playLoopedSFX("sfxRoxyAmbience")
                     }
                     killTimer -= dt * (camUp ? 0.5 : 1.0)
                     if killTimer <= 0 {
+                        FBAudio.shared.stopSFX("sfxRoxyAmbience")
                         onJumpscare?(Self.id)
                         return
                     }
@@ -88,6 +93,8 @@ final class FBGlamrockChicaManager {
                 requestedToppings = []
                 selectedToppings = []
                 state.windowOccupant = Self.id
+                // 2.2.3 oGlamrockChica_Step_0: creak on appear.
+                FBAudio.shared.playSFX("sfxEndoCreak")
             }
         }
     }
@@ -120,7 +127,11 @@ final class FBGlamrockChicaManager {
             hungry = false
             frame = 0
             // block_tokens() simplified no-op.
+            // 2.2.3 oGlamrockChica_Create_0: stop ambience + complete (voicelines omitted).
+            FBAudio.shared.stopSFX("sfxRoxyAmbience")
+            FBAudio.shared.playSFX("sfxRoxyComplete")
         } else {
+            FBAudio.shared.stopSFX("sfxRoxyAmbience")
             onJumpscare?(Self.id)
         }
     }
