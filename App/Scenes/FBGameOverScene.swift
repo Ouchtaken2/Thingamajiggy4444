@@ -24,9 +24,12 @@ final class FBGameOverScene: FBScene {
         switch action {
         case .up:
             selection = (selection - 1 + entries.count) % entries.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
         case .down:
             selection = (selection + 1) % entries.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
         case .primary, .extra:
+            FBAudio.shared.playSFX("sfxClick")
             activate(entries[selection])
         case .pointer(let rawPoint, let phase):
             guard phase == .began else { return }
@@ -34,6 +37,7 @@ final class FBGameOverScene: FBScene {
             let row = Int((point.y - 96) / 20)
             if row >= 0 && row < entries.count {
                 selection = row
+                FBAudio.shared.playSFX("sfxClick")
                 activate(entries[row])
             }
         default:

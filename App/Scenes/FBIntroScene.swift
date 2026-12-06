@@ -34,15 +34,22 @@ final class FBIntroScene: FBScene {
 
     func perform(_ action: FBAction) {
         switch action {
-        case .up: selection = (selection - 1 + entries.count) % entries.count
-        case .down: selection = (selection + 1) % entries.count
-        case .primary, .extra: onSelect?(selection)
+        case .up:
+            selection = (selection - 1 + entries.count) % entries.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
+        case .down:
+            selection = (selection + 1) % entries.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
+        case .primary, .extra:
+            FBAudio.shared.playSFX("sfxClick")
+            onSelect?(selection)
         case .pointer(let rawPoint, let phase):
             guard phase == .began else { return }
             let point = FBRenderer.logicalPoint(rawPoint, logical: surface, in: viewport)
             let row = Int((point.y - 56) / 20)
             if row >= 0 && row < entries.count {
                 selection = row
+                FBAudio.shared.playSFX("sfxClick")
                 onSelect?(row)
             }
         case .left, .right, .secondary, .menu, .systemPause:

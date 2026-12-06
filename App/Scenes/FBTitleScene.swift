@@ -40,9 +40,12 @@ final class FBTitleScene: FBScene {
         switch action {
         case .up:
             selection = (selection - 1 + options.count) % options.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
         case .down:
             selection = (selection + 1) % options.count
+            FBAudio.shared.playSFX("sfxCamSwitch")
         case .primary, .extra:
+            FBAudio.shared.playSFX("sfxClick")
             activate(options[selection])
         case .pointer(let rawPoint, let phase):
             guard phase == .began else { return }
@@ -50,6 +53,7 @@ final class FBTitleScene: FBScene {
             let row = Int((point.y - 56) / 20)
             if row >= 0 && row < options.count {
                 selection = row
+                FBAudio.shared.playSFX("sfxClick")
                 activate(options[row])
             }
         case .menu, .secondary, .systemPause:
