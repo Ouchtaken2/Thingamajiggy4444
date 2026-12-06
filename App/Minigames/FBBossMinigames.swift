@@ -130,19 +130,29 @@ final class SalvageScene: FBScene, FBBossMinigameScene {
     func perform(_ action: FBAction) {
         guard !finished else { return }
         switch action {
-        case .left: selectedCam = max(0, selectedCam - 1)
-        case .right: selectedCam = min(8, selectedCam + 1)
+        case .left:
+            let old = selectedCam
+            selectedCam = max(0, selectedCam - 1)
+            if selectedCam != old { FBAudio.shared.playSFX("sfxCamSwitch") }
+        case .right:
+            let old = selectedCam
+            selectedCam = min(8, selectedCam + 1)
+            if selectedCam != old { FBAudio.shared.playSFX("sfxCamSwitch") }
         case .primary:
             if selectedCam == enemyCam {
                 hp = max(0, hp - 10)
                 FBAudio.shared.playSFX("sfxMetalImpact") // 2.2.3 Salvage hit cue (simplified)
                 if hp <= 0 { finish(true) }
             }
-        case .secondary: mask.toggle()
+        case .secondary:
+            mask.toggle()
+            FBAudio.shared.playSFX(mask ? "sfxMaskOn" : "sfxMaskOff")
         case .pointer(let point, let phase):
             guard phase == .began else { return }
             let p = FBRenderer.logicalPoint(point, logical: surface, in: viewport)
-            selectedCam = min(8, max(0, Int(p.x / (surface.width / 9.0))))
+            let newCam = min(8, max(0, Int(p.x / (surface.width / 9.0))))
+            if newCam != selectedCam { FBAudio.shared.playSFX("sfxCamSwitch") }
+            selectedCam = newCam
         default:
             break
         }
@@ -179,6 +189,7 @@ final class SalvageScene: FBScene, FBBossMinigameScene {
     private func finish(_ success: Bool) {
         guard !finished else { return }
         finished = true
+        FBAudio.shared.playSFX(success ? "sfxBitBoost" : "sfxError")
         onComplete?(success
             ? FBBossResult.win(score: Int((100 - hp) + 100), elapsed: elapsed, detail: "SALVAGE CLEAR")
             : FBBossResult.fail(score: Int(100 - hp), elapsed: elapsed, detail: "SALVAGE FAILED"))
@@ -299,6 +310,7 @@ final class FredbearScene: FBScene, FBBossMinigameScene {
     private func finish(_ success: Bool) {
         guard !finished else { return }
         finished = true
+        FBAudio.shared.playSFX(success ? "sfxBitBoost" : "sfxError")
         onComplete?(success
             ? FBBossResult.win(score: cleared * 100, elapsed: elapsed, detail: "NIGHTMARE CLEAR")
             : FBBossResult.fail(score: cleared * 10, elapsed: elapsed, detail: "NIGHTMARE FAILED"))
