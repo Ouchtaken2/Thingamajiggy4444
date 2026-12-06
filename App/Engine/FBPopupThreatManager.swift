@@ -96,6 +96,8 @@ final class FBPopupThreatManager {
                     dreadbear.patience = max(3.0, 10.0 - Double(ai) / 4.0)
                     state.windowOccupant = Self.dreadbearID
                     dreadbear.bubbleVisible = true
+                    // 2.2.3 oDreadbear_Step_0: creak on rise (simplified).
+                    FBAudio.shared.playSFX("sfxEndoCreak")
                 } else {
                     dreadbear.patience = 1.0
                 }
@@ -104,6 +106,8 @@ final class FBPopupThreatManager {
             dreadbear.jawOffset += (4 - dreadbear.jawOffset) * 0.1
             if dreadbear.frame.truncatingRemainder(dividingBy: 30) < 1 {
                 dreadbear.mode = .active
+                // 2.2.3 oDreadbear_Step_0: slam on arrive (simplified).
+                FBAudio.shared.playSFX("sfxMetalSlam")
             }
         case .active:
             dreadbear.patience -= dt
@@ -137,6 +141,8 @@ final class FBPopupThreatManager {
             dreadbear.mode = .fed
             dreadbear.patience = 0.7
             dreadbear.bubbleVisible = false
+            // 2.2.3 oDreadbear_*: eat on correct candy (simplified; no fed voiceline).
+            FBAudio.shared.playSFX("sfxEat")
             return true
         } else {
             if state.windowOccupant == Self.dreadbearID { state.windowOccupant = -1 }
