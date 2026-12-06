@@ -1074,7 +1074,6 @@ final class FBOfficeScene: FBScene {
             state.heater = false
             FBAudio.shared.stopSFX("sfxHeater")
         }
-    }
         if !boss.isBossNight { ai.monitorDidChange(up: false, maskDown: maskDown) }
         say("MONITOR LOST")
     }
