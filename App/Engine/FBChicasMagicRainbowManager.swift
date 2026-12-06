@@ -44,11 +44,15 @@ final class FBChicasMagicRainbowManager {
 
     func spawnShooter(patternType: Int, ai: Int, x: Double, y: Double) {
         shooters.append(Shooter(patternType: patternType, ai: ai, x: x, y: y))
+        // 2.2.3 oChicasMagicRainbow_Shooter_Step_0: charge cue (simplified).
+        FBAudio.shared.playSFX("sfxMagicRainbow_Charge")
     }
 
     func hit() {
         timesHit += 1
         state.drainPower(powerDrain)
+        // 2.2.3 oChicasMagicRainbow_Create_0: fail/drain cue.
+        FBAudio.shared.playSFX("sfxBitPunish")
     }
 
     var isActive: Bool { state.aiLevels[Self.id] > 0 }

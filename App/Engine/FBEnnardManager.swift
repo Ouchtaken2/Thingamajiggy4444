@@ -19,6 +19,7 @@ final class FBEnnardManager {
     private(set) var wiresSpawned = 0
     private(set) var lastSpawnPoint = 1
     private(set) var randomizer: Double = Double.random(in: 0.85...1.15)
+    private var staticPlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -27,12 +28,22 @@ final class FBEnnardManager {
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
+        crawlers = []; spawnTimer = 0; wiresSpawned = 0; lastSpawnPoint = 1
+        if staticPlaying { FBAudio.shared.stopSFX("sfxSalvageGarble"); staticPlaying = false }
     }
 
     func update(dt: TimeInterval, hour: Int) {
         applySchedule(upToHour: hour)
         let ai = state.aiLevels[Self.id]
-        guard ai > 0 else { return }
+        guard ai > 0 else {
+            if staticPlaying { FBAudio.shared.stopSFX("sfxSalvageGarble"); staticPlaying = false }
+            return
+        }
+        if !staticPlaying {
+            // 2.2.3 oEnnard_Create_0: static loop (gain simplified).
+            FBAudio.shared.playLoopedSFX("sfxSalvageGarble")
+            staticPlaying = true
+        }
 
         let shift = [0.9, 0.2, 1.6][wiresSpawned % 3]
         let spawnTime = (28.0 - 16.0 * Double(ai) / 20.0) * randomizer * shift
@@ -43,6 +54,8 @@ final class FBEnnardManager {
             wiresSpawned += 1
             spawnTimer = 0
             randomizer = Double.random(in: 0.85...1.15)
+            // 2.2.3 oEnnard_Step_0: squeak cue.
+            FBAudio.shared.playSFX("sfxVentSqueak")
         }
         spawnTimer += dt
 
@@ -54,6 +67,8 @@ final class FBEnnardManager {
                 if crawlers[i].ventY > 1 && !crawlers[i].dangling {
                     crawlers[i].dangling = true
                     // simplified dangler/jumpscare hook
+                    FBAudio.shared.stopSFX("sfxSalvageGarble")
+                    staticPlaying = false
                     onJumpscare?(Self.id)
                     crawlers.remove(at: i)
                 }
