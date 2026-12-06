@@ -39,20 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `61bf7b4f40` (Office power-out audio cleanup cues)
+- Last code commit built: `7decd7ea1e` (Cupcake Clicker and Music Maniac audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47711073074`
+- Successful workflow run: `47712943054`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47711073074/artifacts/16013571539`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47712943054/artifacts/16014153493`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,228,614` bytes (unsigned).
+- Local IPA size: `132,228,584` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Cupcake Clicker and Music Maniac audio cues)
+
+- `CupcakeClickerScene.swift`: `sfxBitCrunch` on click, `sfxBitExplosion` on meter fill (2.2.3 `oMinigame_CupcakeClicker_Draw_0`).
+- `MusicManiacScene.swift`: `sfxBitCrunch` on beat hit input (2.2.3 `oMinigame_MusicManiac_Draw_0`, simplified). No new assets.
+
+Build result: run `47712943054` on commit `7decd7ea1e` **succeeded**; artifact `16014153493`, IPA `132,228,584` bytes unsigned.
 
 ### Latest code batch (Office power-out audio cleanup cues)
 
