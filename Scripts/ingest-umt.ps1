@@ -1,4 +1,4 @@
-﻿# Ingests an UndertaleModTool export into the native app's Assets/ tree.
+# Ingests an UndertaleModTool export into the native app's Assets/ tree.
 #
 # The full ~1 GB dump stays on the PC. Only the frames/sounds/GML referenced
 # here are copied into the bundle. This script is intentionally idempotent.

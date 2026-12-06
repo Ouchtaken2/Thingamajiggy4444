@@ -780,6 +780,8 @@
     "sfxBitPunish": "Sounds/sfxBitPunish.caf",
     "voc_ToyBonnie_FindYouEventually": "Sounds/voc_ToyBonnie_FindYouEventually.caf",
     "sfxPlantFootstep": "Sounds/sfxPlantFootstep.caf",
-    "sfxPhonePickup": "Sounds/sfxPhonePickup.caf"
+    "sfxPhonePickup": "Sounds/sfxPhonePickup.caf",
+    "sfxPhonyBoss_WindowStatic": "Sounds/sfxPhonyBoss_WindowStatic.caf",
+    "sfxFredbearDoor": "Sounds/sfxFredbearDoor.caf"
   }
 }

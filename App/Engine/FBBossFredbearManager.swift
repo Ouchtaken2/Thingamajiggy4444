@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// Simplified Fredbear boss attack sequence from the 2.2.3 export
 /// (`oFredbear_Step_0.gml`, `oFredbearAttack_Claw_Step_0.gml`,
@@ -41,6 +41,9 @@ final class FBBossFredbearManager {
     private var killTimer = 0.0
     private var timeToKill = 24.0
     private var flashesLeft = 4
+    private var flashSoundCooldown = 0.0
+    private var windowStaticPlaying = false
+    private var clawSoundPlaying = false
 
     func configure(night: FBNight, difficulty: Int, bossMode: FBBossMode) { _ = night; _ = bossMode
         self.difficulty = max(1, difficulty)
@@ -55,6 +58,8 @@ final class FBBossFredbearManager {
         killTimer = 0.0
         timeToKill = 24.0
         flashesLeft = 4
+        flashSoundCooldown = 0.0
+        stopAttackSounds()
     }
 
     func update(dt: TimeInterval, boss: FBBossRoute, timer: Double, maskDown: Bool, flashlight: Bool, flashX: Double, doors: [Bool]) { _ = timer; _ = maskDown
@@ -106,6 +111,13 @@ final class FBBossFredbearManager {
         attackingSide = 0
         killTimer = 0
         timeUntilKill = 0
+        stopAttackSounds()
+    }
+
+    private func stopAttackSounds() {
+        if windowStaticPlaying { FBAudio.shared.stopSFX("sfxPhonyBoss_WindowStatic"); windowStaticPlaying = false }
+        if clawSoundPlaying { FBAudio.shared.stopSFX("sfxFredbearDoor"); clawSoundPlaying = false }
+        flashSoundCooldown = 0
     }
 
     /// Returns true when an attack was started, false when no target was free.
@@ -116,6 +128,10 @@ final class FBBossFredbearManager {
             timeToKill = scaled(24, 14, Double(difficulty) / 20)
             flashesLeft = max(1, Int(round(scaled(4, 8, Double(difficulty) / 20))))
             if state.windowOccupant < 0 { state.windowOccupant = Self.bossID }
+            // 2.2.3 oFredbearAttack_BackWindow_Step_0: static loop on window attack.
+            FBAudio.shared.playLoopedSFX("sfxPhonyBoss_WindowStatic")
+            windowStaticPlaying = true
+            flashSoundCooldown = 0
             return true
         }
         let sides = [ -1, 1 ].filter { side in
@@ -128,6 +144,9 @@ final class FBBossFredbearManager {
         timeUntilKill = scaled(10, 7, Double(difficulty) / 20)
         let idx = side < 0 ? 0 : 1
         if state.doorOccupant.indices.contains(idx) { state.doorOccupant[idx] = Self.attackID }
+        // 2.2.3 oFredbearAttack_Claw_Step_0: door sound on claw spawn.
+        FBAudio.shared.playSFX("sfxFredbearDoor")
+        clawSoundPlaying = true
         return true
     }
 
@@ -137,11 +156,13 @@ final class FBBossFredbearManager {
         // Player closes the attacked doorway to push the claw back.
         if doors.indices.contains(sideIdx) && doors[sideIdx] {
             if state.doorOccupant[sideIdx] == Self.attackID { state.doorOccupant[sideIdx] = -1 }
+            stopAttackSounds()
             phase = .cooldown
             return
         }
         if timeUntilKill <= 0 {
             if state.doorOccupant[sideIdx] == Self.attackID { state.doorOccupant[sideIdx] = -1 }
+            stopAttackSounds()
             phase = .cooldown
             onJumpscare?(Self.attackID, attackingSide)
         }
@@ -149,17 +170,26 @@ final class FBBossFredbearManager {
 
     private func updateWindow(dt: TimeInterval, flashlight: Bool, flashX: Double) {
         killTimer += dt
+        if flashSoundCooldown > 0 { flashSoundCooldown = max(0, flashSoundCooldown - dt) }
         if windowActive, flashlight, abs(flashX) < 150 {
             killTimer -= dt * (3.0 / scaled(12, 8, Double(difficulty) / 20))
             flashesLeft -= 1
             if flashesLeft <= 0 {
                 // Repelled: the boss retreats from the window.
+                // 2.2.3 oFredbearAttack_BackWindow_Step_0: final hit/retract cue.
+                FBAudio.shared.playSFX("sfxIgnitedFreddy_Hit2")
+                stopAttackSounds()
                 if state.windowOccupant == Self.bossID { state.windowOccupant = -1 }
                 phase = .cooldown
                 return
+            } else if flashSoundCooldown <= 0 {
+                // 2.2.3 oFredbearAttack_BackWindow_Step_0: non-final flash hit.
+                FBAudio.shared.playSFX("sfxIgnitedFreddy_Hit1")
+                flashSoundCooldown = 0.25
             }
         }
         if killTimer > timeToKill {
+            stopAttackSounds()
             if state.windowOccupant == Self.bossID { state.windowOccupant = -1 }
             phase = .cooldown
             onJumpscare?(Self.bossID, -1)
