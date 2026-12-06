@@ -1,4 +1,4 @@
-﻿# Agent handoff â€” Frickbear's 3 native iOS port
+# Agent handoff â€” Frickbear's 3 native iOS port
 
 Read this before changing the project. This file exists so another AI/agent can
 continue the port without needing the original conversation.
@@ -39,21 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `0df0085f23` (Archie and Blank audio cues)
+- Last code commit built: `188db3bf86` (Phone Guy audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47688724138`
+- Successful workflow run: `47707469416`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47688724138/artifacts/16003829627`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47707469416/artifacts/16011921083`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `126,668,518` bytes (unsigned).
+- Local IPA size: `126,739,112` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest code batch (Phone Guy audio cues)
+
+- `FBOfficeCharacterManager.swift`: ring on call start, click+stop-ring on mute, pickup on natural call end (2.2.3 `oPhoneGuy_Step_0/Draw_77`, simplified; call voice/music ducking not ported).
+- Added/converted/registered `sfxPhonePickup` (230 sounds total).
+
+Build result: run `47707469416` on commit `188db3bf86` **succeeded**; artifact `16011921083`, IPA `126,739,112` bytes unsigned.
 ### Latest code batch (Archie and Blank audio cues)
 
 - `FBArchieManager.swift`: panel open/close/select + correct/win/fail cues (2.2.3 `oArchie_*`).
