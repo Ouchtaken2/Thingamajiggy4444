@@ -54,6 +54,8 @@ final class FBExtraWindowManager {
         monty = Monty()
         roxy.waitTime = roxyResetWait(ai: 0)
         monty.waitTime = montyResetWait(ai: 0)
+        FBAudio.shared.stopSFX("sfxRoxyAmbience")
+        FBAudio.shared.stopSFX("sfxRoxyCharge")
     }
 
     func update(dt: TimeInterval, hour: Int) {
@@ -90,6 +92,8 @@ final class FBExtraWindowManager {
                 let target: Double = roxy.frame < 90 ? 0 : 160
                 roxy.yOffsetSpeed = lerp(roxy.yOffsetSpeed, (target - roxy.yOffset) * 0.2, 0.25)
                 if roxy.frame >= 120 {
+                    FBAudio.shared.stopSFX("sfxRoxyAmbience")
+                    FBAudio.shared.stopSFX("sfxRoxyCharge")
                     roxy.active = false
                     roxy.waitTime = roxyResetWait(ai: ai)
                     if state.windowOccupant == Self.roxyID { state.windowOccupant = -1 }
@@ -103,6 +107,8 @@ final class FBExtraWindowManager {
                     roxy.angleOffset += ((20 - roxy.angleOffset) / 5.0) * step
                 } else if Int(roxy.frame) == Int(lookFrame) {
                     roxy.angleSpeed = -8
+                    // 2.2.3 oRoxy_Step_0: look/whip cue.
+                    FBAudio.shared.playSFX("sfxWhipCrack")
                 } else {
                     roxy.angleOffset += roxy.angleSpeed * step
                     roxy.angleSpeed = lerp(roxy.angleSpeed, (0 - roxy.angleOffset) * 0.3, 0.2)
@@ -116,12 +122,20 @@ final class FBExtraWindowManager {
                         roxy.satisfaction = max(0, roxy.satisfaction - dt / 2.0)
                         roxy.rage += dt * (state.camUp ? 0.5 : 1.0)
                     }
-                    if roxy.rage >= maxRage { onJumpscare?(Self.roxyID); roxy.active = false; if state.windowOccupant == Self.roxyID { state.windowOccupant = -1 }; return }
+                    if roxy.rage >= maxRage {
+                        FBAudio.shared.stopSFX("sfxRoxyAmbience")
+                        FBAudio.shared.stopSFX("sfxRoxyCharge")
+                        onJumpscare?(Self.roxyID); roxy.active = false; if state.windowOccupant == Self.roxyID { state.windowOccupant = -1 }; return
+                    }
                     if roxy.satisfaction >= 5.0 {
                         roxy.satisfied = true
                         roxy.angleSpeed = 2
                         roxy.yOffsetSpeed = 10
                         roxy.frame = 0
+                        // 2.2.3 oRoxy_Step_0: complete cue (voicelines omitted).
+                        FBAudio.shared.playSFX("sfxRoxyComplete")
+                        FBAudio.shared.stopSFX("sfxRoxyAmbience")
+                        FBAudio.shared.stopSFX("sfxRoxyCharge")
                     }
                 }
             }
@@ -140,6 +154,10 @@ final class FBExtraWindowManager {
                 roxy.satisfaction = 0
                 roxy.rage = 0
                 state.windowOccupant = Self.roxyID
+                // 2.2.3 oRoxy_Step_0: creak/ambience/charge on appear (simplified, no voicelines/gain).
+                FBAudio.shared.playSFX("sfxEndoCreak")
+                FBAudio.shared.playLoopedSFX("sfxRoxyAmbience")
+                FBAudio.shared.playLoopedSFX("sfxRoxyCharge")
             }
         }
     }
@@ -173,6 +191,8 @@ final class FBExtraWindowManager {
                     monty.changePose = false
                     monty.offsetTarget = 0
                     monty.yOffsetSpeed = -4
+                    // 2.2.3 oMonty_Step_0: pose change cue (voicelines omitted).
+                    FBAudio.shared.playSFX("sfxWhipCrack")
                     if monty.posesUntilVulnerable == 0 {
                         setMontyVulnerable(ai: ai)
                         monty.vulnerablePosesMissed -= 1
@@ -204,6 +224,8 @@ final class FBExtraWindowManager {
                 monty.offsetTarget = 0
                 monty.flashFrames = 0
                 if state.windowOccupant == Self.montyID { state.windowOccupant = -1 }
+                // 2.2.3 oMonty_Step_0: stunned cue (voicelines omitted).
+                FBAudio.shared.playSFX("sfxMontyStun")
             }
             monty.yOffset += monty.yOffsetSpeed * step
             if monty.flashFrames >= 60 {
@@ -226,6 +248,9 @@ final class FBExtraWindowManager {
                 setMontyVulnerable(ai: ai)
                 monty.vulnerablePosesMissed = Double(Int(round(6.0 - 2.0 * Double(ai) / 20.0)))
                 state.windowOccupant = Self.montyID
+                // 2.2.3 oMonty_Step_0: appear whoosh/whistle (voicelines omitted).
+                FBAudio.shared.playSFX("sfxMontyWoosh")
+                FBAudio.shared.playSFX("sfxMontyWhistle")
             }
         }
     }
