@@ -791,6 +791,8 @@
     "sfxTV_Static": "Sounds/sfxTV_Static.caf",
     "sfxHudsonWarning": "Sounds/sfxHudsonWarning.caf",
     "sfxClockTicking": "Sounds/sfxClockTicking.caf",
-    "sfxNoseHonk": "Sounds/sfxNoseHonk.caf"
+    "sfxNoseHonk": "Sounds/sfxNoseHonk.caf",
+    "sfxWindowAmbience": "Sounds/sfxWindowAmbience.caf",
+    "sfxFreddleScreech_Foxy": "Sounds/sfxFreddleScreech_Foxy.caf"
   }
 }

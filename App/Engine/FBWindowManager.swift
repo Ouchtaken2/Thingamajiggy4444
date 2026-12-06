@@ -173,6 +173,8 @@ final class FBWindowManager {
             actor.armY = 256
             actor.bodyAngle = 30
             actor.headAngle = 0
+            FBAudio.shared.stopSFX("sfxWindowAmbience")
+            FBAudio.shared.stopSFX("sfxFreddleScreech_Foxy")
         }
 
         if actor.mode == "Wait" && actor.timer <= 0 {
@@ -180,8 +182,9 @@ final class FBWindowManager {
                 state.windowOccupant = 13
                 actor.mode = "Rise"
                 actor.tolerance = 1
-                // 2.2.3 oWitheredFoxy_Draw_0: SOUND_Creak on appear.
+                // 2.2.3 oWitheredFoxy_Draw_0: SOUND_Creak on appear + screech loop.
                 FBAudio.shared.playSFX("sfxEndoCreak")
+                FBAudio.shared.playLoopedSFX("sfxFreddleScreech_Foxy")
             } else {
                 actor.timer += 1.0 / 60.0
             }
@@ -215,6 +218,8 @@ final class FBWindowManager {
             actor.mode = "Die"
             actor.armY += 50
             actor.timer = 0.25
+            FBAudio.shared.stopSFX("sfxWindowAmbience")
+            FBAudio.shared.stopSFX("sfxFreddleScreech_Foxy")
             if !willKill {
                 // block_tokens() from SimpleScripts.gml.
                 state.tokens += 1
@@ -225,6 +230,12 @@ final class FBWindowManager {
 
         if actor.mode != "Die" {
             if actor.timer < -1 {
+                if actor.timer >= -1 - 1.0 / 60.0 {
+                    // 2.2.3 oWitheredFoxy_Draw_0 Timer == -1: creak + scare + ambience loop.
+                    FBAudio.shared.playSFX("sfxEndoCreak")
+                    FBAudio.shared.playSFX("sfxWindowScare")
+                    FBAudio.shared.playLoopedSFX("sfxWindowAmbience")
+                }
                 actor.bodyY -= actor.bodyY / 8
                 actor.headY -= actor.headY / 10
                 actor.bodyAngle -= actor.bodyAngle / 10
