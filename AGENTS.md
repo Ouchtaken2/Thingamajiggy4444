@@ -39,27 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `488aebc04b` (Vent animatronic voice cues)
+- Last code commit built: `91b6da00f7` (Scrap Baby and Popgoes audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47600320709`
+- Successful workflow run: `47600849595`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47600320709/artifacts/15967066240`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47600849595/artifacts/15967480500`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `78,350,246` bytes (unsigned).
+- Local IPA size: `79,493,359` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Vent animatronic voice cues)
+### Latest code batch (Scrap Baby and Popgoes audio cues)
 
-- `FBVentManager.swift`: wired 2.2.3 `oVentParent` vent-character voice cues (simplified: non-positional `playSFX`, no reverb bus/position, no dynamic `get_misc_voicelines`). Entry voices on office-entry (Toy Bonnie/BB/JJ/Withered Chica/Lefty) with rare Withered Chica `BigButt` chance (no unlock-flag persistence); mask-success leave/cool-glasses lines (upgrade 37 gate, once per actor); BB/JJ in-office enter/leave voices on InOffice transition/timeout return.
-- Added/converted/registered 31 confirmed vent voice/SFX IDs (151 sounds total): Toy Bonnie, BB, JJ, Lefty, Withered Chica, `sfxVentSqueak2`, `voc_MrHippo_FakeDeathcoin` (asset registered).
+- `FBExtendedAIManager.swift`: Scrap Baby `sfxClatter` loop while attack active, stop on shock-clear/jumpscare/deactivate; one-shot `sfxScrapBabyRun` on powerout (2.2.3 `oScrapBaby_Step_0`, simplified). Popgoes `sfxPopgoesMove` on cam-1 -> target-cam move (`oPopgoes_Step_0`).
+- Added/converted/registered `sfxScrapBabyRun`, `sfxPopgoesMove` (153 sounds total).
 
-Build result: run `47600320709` on commit `488aebc04b` **succeeded**; artifact `15967066240`, IPA `78,350,246` bytes unsigned.
+Build result: run `47600849595` on commit `91b6da00f7` **succeeded**; artifact `15967480500`, IPA `79,493,359` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -463,7 +463,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 151 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, minigame sfx; broader event coverage pending |
+| Audio | 153 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring, office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, Scrap Baby/Popgoes cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
