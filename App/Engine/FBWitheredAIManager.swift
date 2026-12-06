@@ -96,6 +96,8 @@ final class FBWitheredAIManager {
         var flashed = false
         var jitter = CGPoint.zero
         var jumped = false
+        var fadeInPlaying = false
+        var fadeOutPlaying = false
     }
 
     private let toyChica = ToyChica()
@@ -150,6 +152,10 @@ final class FBWitheredAIManager {
         rwq.flashed = false
         rwq.jitter = .zero
         rwq.jumped = false
+        rwq.fadeInPlaying = false
+        rwq.fadeOutPlaying = false
+        FBAudio.shared.stopSFX("sfxRWQ")
+        FBAudio.shared.stopSFX("sfxRWQFade")
     }
 
     func level(for id: Int) -> Int { levels[id] ?? 0 }
@@ -602,6 +608,8 @@ final class FBWitheredAIManager {
             r.anger = -0.5
             r.flashed = false
             r.jitter = .zero
+            if r.fadeInPlaying { FBAudio.shared.stopSFX("sfxRWQ"); r.fadeInPlaying = false }
+            if r.fadeOutPlaying { FBAudio.shared.stopSFX("sfxRWQFade"); r.fadeOutPlaying = false }
             return
         }
         guard !r.jumped else { return }
@@ -610,8 +618,22 @@ final class FBWitheredAIManager {
         // GML tests abs(o3DMouse.x - 1100) < 256; the native office projects
         // logical X 0...640 onto the 1344-centred 3D range.
         let projectedX = 1344.0 + flashX
+        let wasFlashed = r.flashed
         r.flashed = flashlight && r.anger > 0 && abs(projectedX - 1100) < 256
             && !camUp && !turnedAround
+
+        // 2.2.3 oRWQFSFASXC_Draw_0: fade in/out loops (simplified, no gain/positional).
+        if r.anger > 0 {
+            if !r.fadeInPlaying { FBAudio.shared.playLoopedSFX("sfxRWQ"); r.fadeInPlaying = true }
+        } else if r.fadeInPlaying {
+            FBAudio.shared.stopSFX("sfxRWQ"); r.fadeInPlaying = false
+        }
+        if r.flashed {
+            if !r.fadeOutPlaying { FBAudio.shared.playLoopedSFX("sfxRWQFade"); r.fadeOutPlaying = true }
+        } else if r.fadeOutPlaying {
+            FBAudio.shared.stopSFX("sfxRWQFade"); r.fadeOutPlaying = false
+        }
+        _ = wasFlashed
 
         let fadeSpeed = ((1 + (ai / 10.0)) / 3.0) * (1 + max(0, state.temperature / 20.0))
         if r.flashed {
@@ -630,6 +652,10 @@ final class FBWitheredAIManager {
 
         if r.anger >= 1 {
             r.jumped = true
+            FBAudio.shared.stopSFX("sfxRWQ")
+            FBAudio.shared.stopSFX("sfxRWQFade")
+            r.fadeInPlaying = false
+            r.fadeOutPlaying = false
             onJumpscare?(Self.rwqID)
         }
     }
