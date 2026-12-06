@@ -1063,15 +1063,18 @@ final class FBOfficeScene: FBScene {
 
     /// oPhantoms_Step_0 forces the monitor down when Aggro reaches 1.
     private func forceMonitorDown() {
+        let wasUp = boss.isBossNight ? bossPanelUp : state.camUp
         if boss.isBossNight {
             bossPanelUp = false
         } else {
             state.camUp = false
         }
+        if wasUp { FBAudio.shared.playSFX("sfxMonitor") } // 2.2.3 monitor toggle cue
         if state.heater {
             state.heater = false
             FBAudio.shared.stopSFX("sfxHeater")
         }
+    }
         if !boss.isBossNight { ai.monitorDidChange(up: false, maskDown: maskDown) }
         say("MONITOR LOST")
     }
