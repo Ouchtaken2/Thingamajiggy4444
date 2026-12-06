@@ -39,27 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `83236330f0` (Doofas and Endoplush audio cues)
+- Last code commit built: `b9e6121e5f` (Grimm Foxy audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47607923653`
+- Successful workflow run: `47610689576`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47607923653/artifacts/15969886684`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47610689576/artifacts/15971311742`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `88,658,162` bytes (unsigned).
+- Local IPA size: `90,415,794` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batch (Doofas and Endoplush audio cues)
+### Latest code batch (Grimm Foxy audio cues)
 
-- `FBOverlayThreatManager.swift`: Doofas `sfxDoofas_Pop` on spawn, `sfxDoofas_Collect` on pickup, `sfxBitPunish` on miss; Endoplush `sfxBitPunish` on drain (2.2.3 `oDoofas_*`/`oEndoplush_Step_0`, simplified; voicelines omitted).
-- Added/converted/registered `sfxDoofas_Pop`, `sfxDoofas_Collect` (185 sounds total).
+- `FBGrimmFoxyManager.swift`: `sfxGrimmFoxyScreech` loop start/stop + `sfxFireImpact` on flash hit (2.2.3 `oGrimmFoxy_*`, simplified; no burning-loop/gain).
+- Added/converted/registered `sfxGrimmFoxyScreech` (189 sounds total).
 
-Build result: run `47607923653` on commit `83236330f0` **succeeded**; artifact `15969886684`, IPA `88,658,162` bytes unsigned.
+Build result: run `47610689576` on commit `b9e6121e5f` **succeeded**; artifact `15971311742`, IPA `90,415,794` bytes unsigned.
 
 ### Latest code batch (Endo Chase minigame)
 
@@ -463,7 +463,7 @@ Implemented layers:
 | Turnaround drawing threat (80) | Done â€” `FBBlankManager` Blank pages (simplified) |
 | Deduction threat (81) | Done â€” `FBArchieManager` Archie Freddy-or-Not (simplified) |
 | Room flow / night clear | Done â€” title, night intro, office night end, clear/game over in `e43b33c97e` |
-| Audio | 185 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring (incl. phantom 19), office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB nightmare cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, Scrap Baby/Popgoes/Sparky/MXES cues, Frostbear wind/Electrobab cues, Coffee/Foxy.EXE/DJ Music Man/Security/Animdude cues, Bonnet/Deedee/Orville/Dreadbear/Nightmare Chica/Shadow Freddy/Toy Freddy+Bidybab/Happy Frog/Doofas+Endoplush cues, minigame sfx; broader event coverage pending |
+| Audio | 189 curated sounds converted/registered; `FBAudio` + jumpscare scream mapping/wiring (incl. phantom 19), office fan/error/powerdown/window scare cues, Golden Freddy giggle, phantom monitor scare cue, Music Man cue/scratch/chuckle audio, Springtrap move, Mangle garble, camera-button click/zap/heater cues, cam switch, 6AM night-clear stopAll, core Freddy/Bonnie/Chica/Foxy move/block/growl/run cues, vent/window-threat cues, Toy Chica/Withered Freddy/Withered Bonnie cues, Plushtrap/Nightmarionne/Nightmare BB nightmare cues, Molten Freddy/Twisted Wolf/Jack-O-Chica/Funtime Freddy cues, Ballora/Funtime Foxy cues, Mr Hugs/Candy cues, Nightmare Bonnie/Foxy cues, vent animatronic voice cues, Scrap Baby/Popgoes/Sparky/MXES cues, Frostbear wind/Electrobab cues, Coffee/Foxy.EXE/DJ Music Man/Security/Animdude cues, Bonnet/Deedee/Orville/Dreadbear/Nightmare Chica/Shadow Freddy/Toy Freddy+Bidybab/Happy Frog/Doofas+Endoplush/Toy Chica cupcake+Ballora click/Nightmare Mangle/Grimm Foxy cues, minigame sfx; broader event coverage pending |
 
 ## 4. Repository layout
 
