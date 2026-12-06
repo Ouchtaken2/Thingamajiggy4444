@@ -99,6 +99,8 @@ final class FBWindowThreatManager {
         mrHugs.windowPosition = 0
         mrHugs.framesWaiting = 0
         mrHugs.jumped = false
+        FBAudio.shared.stopSFX("sfxMrHugsApproach")
+        FBAudio.shared.stopSFX("sfxClockTickdown")
     }
 
     func level(for id: Int) -> Int { levels[id] ?? 0 }
@@ -128,6 +130,7 @@ final class FBWindowThreatManager {
         guard ai > 0 else {
             candy.mode = 2
             candy.waitTime = 999
+            FBAudio.shared.stopSFX("sfxClockTickdown")
             return
         }
         if candy.jumped { return }
@@ -156,9 +159,16 @@ final class FBWindowThreatManager {
         default:
             candy.speed -= 0.003 * frames
             candy.frame = 0
+            // 2.2.3 oCandy_Step_0: countdown sound in last 10s.
+            if candy.waitTime <= 10 {
+                FBAudio.shared.playLoopedSFX("sfxClockTickdown")
+            }
             if candy.waitTime <= 0 {
                 candy.speed = 0.05
                 candy.mode = 0
+                FBAudio.shared.stopSFX("sfxClockTickdown")
+                // 2.2.3 oCandy_Step_0: SOUND_Appear on pop-out.
+                FBAudio.shared.playSFX("sfxWindowScare")
             }
         }
         candy.position += candy.speed * frames
@@ -262,6 +272,7 @@ final class FBWindowThreatManager {
     private func updateMrHugs(dt: TimeInterval, maskDown: Bool) {
         let ai = Double(level(for: Self.mrHugsID))
         guard ai > 0 else {
+            if mrHugs.attacking { FBAudio.shared.stopSFX("sfxMrHugsApproach") }
             mrHugs.attacking = false
             mrHugs.framesWaiting = 0
             return
@@ -281,6 +292,8 @@ final class FBWindowThreatManager {
             mrHugs.angle = 0
             mrHugs.yOffset = 0
             mrHugs.ySpeed = 0
+            // 2.2.3 oMrHugs_Sprite_Create_0/attack: play approach loop.
+            FBAudio.shared.playLoopedSFX("sfxMrHugsApproach")
         }
 
         guard mrHugs.attacking else { return }
@@ -291,6 +304,7 @@ final class FBWindowThreatManager {
         }
         if mrHugs.windowPosition >= 1 {
             mrHugs.jumped = true
+            FBAudio.shared.stopSFX("sfxMrHugsApproach")
             onJumpscare?(Self.mrHugsID)
             return
         }
@@ -317,9 +331,15 @@ final class FBWindowThreatManager {
 
         mrHugs.angleSpeed += (10.0 * (Bool.random() ? 1 : -1)) / Double(max(1, mrHugs.hp))
         mrHugs.hp -= 1
+        // 2.2.3 oMrHugs_Sprite_Step_0: hit sound.
+        let hit = ["sfxPunch1", "sfxPunch2", "sfxPunch3"]
+        FBAudio.shared.playSFX(hit.randomElement() ?? hit[0])
         if mrHugs.hp == 0 {
             mrHugs.angle = 360 * mrHugs.direction
             mrHugs.ySpeed = -7
+            // 2.2.3 oMrHugs_Sprite_Step_0: slip + stop approach.
+            FBAudio.shared.playSFX("sfxCartoonHitSlip")
+            FBAudio.shared.stopSFX("sfxMrHugsApproach")
         }
         return true
     }
