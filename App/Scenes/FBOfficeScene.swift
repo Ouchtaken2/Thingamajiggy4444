@@ -546,6 +546,8 @@ final class FBOfficeScene: FBScene {
             if !powerOutTriggered {
                 powerOutTriggered = true
                 FBAudio.shared.playSFX("sfxPowerDown")
+                // 2.2.3 oCamera_Step_0: doors drop on power out.
+                FBAudio.shared.playSFX("sfxDoor")
                 if fanLoopActive {
                     FBAudio.shared.stopSFX("sfxFan")
                     fanLoopActive = false
@@ -553,6 +555,10 @@ final class FBOfficeScene: FBScene {
                 if state.heater {
                     state.heater = false
                     FBAudio.shared.stopSFX("sfxHeater")
+                }
+                if hudsonWarningPlaying {
+                    FBAudio.shared.stopSFX("sfxHudsonWarning")
+                    hudsonWarningPlaying = false
                 }
             }
             brightness = min(brightness + 0.01, 1)
