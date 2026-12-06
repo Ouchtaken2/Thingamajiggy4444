@@ -615,7 +615,7 @@
                    "sfxMaskOff":  "Sounds/sfxMaskOff.caf",
                    "voc_WitheredChica_TheWind":  "Sounds/voc_WitheredChica_TheWind.caf",
                    "sfx6AM":  "Sounds/sfx6AM.caf",
-                   "voc_ToyBonnie_FindYouEventually":  "Sounds/voc_ToyBonnie_FindYouEventually.caf",
+                   "sfxJumpscareRetro":  "Sounds/sfxJumpscareRetro.caf",
                    "voc_FuntimeFreddy_Doh1":  "Sounds/voc_FuntimeFreddy_Doh1.caf",
                    "sfxBitKnockout":  "Sounds/sfxBitKnockout.caf",
                    "sfxBitExplosionAlt":  "Sounds/sfxBitExplosionAlt.caf",
@@ -626,7 +626,7 @@
                    "sfxMoltenFreddyClatter":  "Sounds/sfxMoltenFreddyClatter.caf",
                    "voc_MrHippo_FakeDeathcoin":  "Sounds/voc_MrHippo_FakeDeathcoin.caf",
                    "voc_ToyBonnie_ISpy":  "Sounds/voc_ToyBonnie_ISpy.caf",
-                   "sfxJumpscareRetro":  "Sounds/sfxJumpscareRetro.caf",
+                   "sfxOrvilleAppears":  "Sounds/sfxOrvilleAppears.caf",
                    "sfxMalhareBlip":  "Sounds/sfxMalhareBlip.caf",
                    "voc_JJ_Oopsies":  "Sounds/voc_JJ_Oopsies.caf",
                    "voc_ToyBonnie_TimeForThis":  "Sounds/voc_ToyBonnie_TimeForThis.caf",
@@ -639,6 +639,7 @@
                    "sfxMXES_Rise":  "Sounds/sfxMXES_Rise.caf",
                    "sfxChildrenCheering":  "Sounds/sfxChildrenCheering.caf",
                    "voc_FuntimeFreddy_OverHere":  "Sounds/voc_FuntimeFreddy_OverHere.caf",
+                   "sfxSwoosh":  "Sounds/sfxSwoosh.caf",
                    "voc_NightmareBB_Laugh1":  "Sounds/voc_NightmareBB_Laugh1.caf",
                    "sfxBitJump":  "Sounds/sfxBitJump.caf",
                    "sfxTaunt":  "Sounds/sfxTaunt.caf",
@@ -727,6 +728,7 @@
                    "voc_FuntimeFreddy_Mumbling":  "Sounds/voc_FuntimeFreddy_Mumbling.caf",
                    "voc_BB_Shades":  "Sounds/voc_BB_Shades.caf",
                    "sfxBitPunish":  "Sounds/sfxBitPunish.caf",
+                   "voc_ToyBonnie_FindYouEventually":  "Sounds/voc_ToyBonnie_FindYouEventually.caf",
                    "sfxPlantFootstep":  "Sounds/sfxPlantFootstep.caf"
                }
 }

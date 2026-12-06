@@ -38,6 +38,9 @@ final class FBOrvilleManager {
             pickACard = true
             let keep = max(1, 6 - max(0, 6 - Int(round(2.0 + 4.0 * Double(ai) / 20.0))))
             cards = Array(cards.prefix(keep)).shuffled()
+            // 2.2.3 oOrville_*: appear cue (simplified; no dynamic guess voicelines).
+            FBAudio.shared.playSFX("sfxOrvilleAppears")
+            FBAudio.shared.playSFX("sfxSwoosh")
         }
     }
 
@@ -46,6 +49,8 @@ final class FBOrvilleManager {
         if cards[index].correct {
             cardDisappear = true
             pickACard = false
+            // 2.2.3 oOrville_Step_1: correct-card sparkle (voiceline omitted - dynamic/reverb).
+            FBAudio.shared.playSFX("sfxSparkleImpact")
         } else {
             onJumpscare?(Self.id)
         }
