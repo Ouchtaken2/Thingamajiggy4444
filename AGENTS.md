@@ -39,20 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `14ea362b7b` (Menu/transition scene audio cues)
+- Last code commit built: `bbe9668c42` (Office ambient warning/clock audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47709871160`
+- Successful workflow run: `47710688010`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47709871160/artifacts/16012189845`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47710688010/artifacts/16012944175`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `132,084,288` bytes (unsigned).
+- Local IPA size: `132,228,619` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Office ambient warning/clock audio cues)
+
+- `FBOfficeScene.swift`: low-power Hudson warning loop (power <= 20%, simplified) + periodic clock tick every 5 in-game seconds (2.2.3 `oCamera_Step_0`, simplified). Fix: initial build `47710491747` failed on `state.gameOver` (local `gameOver`); fixed in `bbe9668c42`.
+- Added/converted/registered `sfxHudsonWarning`, `sfxClockTicking` (240 sounds total).
+
+Build result: run `47710688010` on commit `bbe9668c42` **succeeded**; artifact `16012944175`, IPA `132,228,619` bytes unsigned.
 
 ### Latest code batch (Menu/transition scene audio cues)
 
