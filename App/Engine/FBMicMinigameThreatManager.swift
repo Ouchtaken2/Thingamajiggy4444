@@ -264,6 +264,8 @@ final class FBMicMinigameThreatManager {
                 animdude.playerY = 80
                 animdude.fallSpeed = -300
                 animdude.onGround = false
+                // 2.2.3 oAnimdude_Player_*: hit/trap cue.
+                FBAudio.shared.playSFX("sfxBitThud")
                 continue
             }
             survivors.append(obstacle)
@@ -272,10 +274,16 @@ final class FBMicMinigameThreatManager {
         if animdude.lives <= 0 {
             animdude.active = false
             animdude.cleared = true
+            // 2.2.3 oAnimdude_Player_*: death cue.
+            FBAudio.shared.playSFX("sfxBitPunish")
             onJumpscare?(Self.animdudeID)
             return
         }
-        if animdude.elapsed >= 25 { animdude.cleared = true; animdude.active = false }
+        if animdude.elapsed >= 25 {
+            animdude.cleared = true; animdude.active = false
+            // 2.2.3 oAnimdude_Player_*: victory cue (simplified).
+            FBAudio.shared.playSFX("sfxBitBoost")
+        }
     }
 
     /// Tap on the platformer window to jump the runner. Consumed only while the
@@ -284,7 +292,12 @@ final class FBMicMinigameThreatManager {
     func animdudeTap(at point: CGPoint) -> Bool {
         guard animdude.active, !animdude.cleared else { return false }
         if point.x > 0 && point.x < 640, point.y > 40, point.y < 250 {
-            if animdude.onGround { animdude.onGround = false; animdude.fallSpeed = -260; return true }
+            if animdude.onGround {
+                animdude.onGround = false; animdude.fallSpeed = -260
+                // 2.2.3 oAnimdude_Player_*: jump cue.
+                FBAudio.shared.playSFX("sfxBitJump")
+                return true
+            }
         }
         return false
     }
