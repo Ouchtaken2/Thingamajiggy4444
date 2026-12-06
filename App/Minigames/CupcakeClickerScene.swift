@@ -62,6 +62,8 @@ final class CupcakeClickerScene: FBScene {
             // left-click or primary fire → click cupcake
             score += 1
             cupcakeMeter += 1.0 / 30.0
+            // 2.2.3 oMinigame_CupcakeClicker_Draw_0: click/crunch cue.
+            FBAudio.shared.playSFX("sfxBitCrunch")
 
             // every 5 clicks grant 1 token
             if score % 5 == 0 {
@@ -82,7 +84,8 @@ final class CupcakeClickerScene: FBScene {
                 cupcakeY = -6  // initial rise speed via CupcakeYSpeed ≈ -6
                 cupcakeSize = 0  // start small (GML: CupcakeSize = 0 when meter >= 1)
                 cupcakeAngle += 15
-                // trophy/audio cues would be dispatched via delegate; omitted for scaffold
+                // 2.2.3 oMinigame_CupcakeClicker_Draw_0: burst on meter fill.
+                FBAudio.shared.playSFX("sfxBitExplosion")
             } else {
                 // otherwise shake briefly
                 shake = 5
