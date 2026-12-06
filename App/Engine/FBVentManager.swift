@@ -28,6 +28,7 @@ final class FBVentActor {
     var faceSide: Int = 0
     var eyeDegree: Double = 0
     var hippoTimer: Double = 0
+    var saidGlassesLine = false
 
     init(id: Int, ventX: Int, ventY: Int, randomValue: Double) {
         self.id = id
@@ -77,6 +78,38 @@ final class FBVentManager {
         61: FBVentConfig(id: 61, name: "Nedd Bear", lureChance: 1,
                          moveSpeed: 1.2, heaterSpeed: 1.25, fooledByMask: false,
                          eyeIndex: 7, lethalInOffice: true)
+    ]
+
+    // 2.2.3 oVentParent/oToyBonnie/oBB/oJJ/oLefty/oWitheredChica Create/Step voice IDs.
+    // Simplified: non-positional playSFX (no reverb_sound bus/position), no dynamic
+    // get_misc_voicelines lists (Pigpatch/NeddBear/MrHippo monologue) since names vary.
+    private static let entryVoices: [Int: [String]] = [
+        7:  ["voc_ToyBonnie_OhSecurityGuy", "voc_ToyBonnie_ISeeYou", "voc_ToyBonnie_ISpy"],
+        12: ["voc_WitheredChica_InHereSomewhere", "voc_WitheredChica_NeedAHug", "voc_WitheredChica_SqueezePastHere"],
+        14: ["voc_BB_Hello2", "voc_BB_Hello3", "voc_BB_Hi"],
+        15: ["voc_JJ_Hello", "voc_JJ_HelloThere2"],
+        33: ["voc_Lefty_Shhhhhhhhhh"]
+    ]
+    private static let leaveVoices: [Int: [String]] = [
+        7:  ["voc_ToyBonnie_JustFreddy", "voc_ToyBonnie_FindYouEventually", "voc_ToyBonnie_TimeForThis"],
+        12: ["voc_WitheredChica_MySensors", "voc_WitheredChica_SeeingThings", "voc_WitheredChica_TheWind"],
+        14: ["voc_BB_BuhBye", "voc_BB_Laugh1", "voc_BB_Laugh2"],
+        15: ["voc_JJ_ByeBye1", "voc_JJ_ByeBye2"],
+        33: ["sfxVentSqueak2"]
+    ]
+    private static let coolGlassesVoices: [Int: [String]] = [
+        7:  ["voc_ToyBonnie_Shades1", "voc_ToyBonnie_Shades2"],
+        12: ["voc_WitheredChica_Shades"],
+        14: ["voc_BB_Shades"],
+        15: ["voc_JJ_Shades1", "voc_JJ_Shades2"]
+    ]
+    private static let officeEnterVoices: [Int: String] = [
+        14: "voc_BB_Laugh3",
+        15: "voc_JJ_Oopsies"
+    ]
+    private static let officeLeaveVoices: [Int: String] = [
+        14: "voc_BB_Laugh2",
+        15: "voc_JJ_ByeBye1"
     ]
 
     /// Explicit `ai_set` values now live in FBNightSchedule. The generic
@@ -235,6 +268,8 @@ final class FBVentManager {
             actor.maskTime = 100
             // 2.2.3 oVentParent_Step_0: VentSound(1) on office entry.
             FBAudio.shared.playSFX("sfxVentRumble")
+            // 2.2.3 oVentParent_Step_0: entry voice (simplified, non-positional).
+            playEntryVoice(for: actor)
         }
 
         if actor.frame > 360 + (waitTime / 5) {
@@ -246,10 +281,12 @@ final class FBVentManager {
                 } else {
                     actor.frame = 0
                     actor.mode = "InOffice"
+                    if let s = Self.officeEnterVoices[actor.id] { FBAudio.shared.playSFX(s) }
                 }
             case 15:
                 actor.frame = 0
                 actor.mode = "InOffice"
+                if let s = Self.officeEnterVoices[actor.id] { FBAudio.shared.playSFX(s) }
             case 32:
                 actor.frame = 0
                 actor.mode = "InOffice"
@@ -269,6 +306,8 @@ final class FBVentManager {
         if actor.maskTime <= 0 {
             actor.frame = 0
             actor.mode = "Vents"
+            // 2.2.3 oVentParent_Step_0: leave voice / cool-glasses line (simplified).
+            playLeaveVoice(for: actor)
             actor.ventX = Int.random(in: -2...2)
             actor.ventY = -1
             decideTarget(actor)
@@ -366,11 +405,38 @@ final class FBVentManager {
     }
 
     private func returnToVents(_ actor: FBVentActor) {
+        // 2.2.3 oVentParent_Step_0: BB/JJ office-leave voice.
+        if actor.id == 14 || actor.id == 15, let s = Self.officeLeaveVoices[actor.id] {
+            FBAudio.shared.playSFX(s)
+        }
         actor.frame = 0
         actor.mode = "Vents"
         actor.ventX = Int.random(in: -2...2)
         actor.ventY = -1
         decideTarget(actor)
+    }
+
+    private func playEntryVoice(for actor: FBVentActor) {
+        // 2.2.3 oVentParent_Step_0: WitheredChica rare BigButt easter-egg line (simplified: random chance, no unlock flag persistence).
+        if actor.id == 12, Int.random(in: 0...1000) == 1 {
+            FBAudio.shared.playSFX("voc_WitheredChica_BigButt")
+            return
+        }
+        guard let options = Self.entryVoices[actor.id], let pick = options.randomElement() else { return }
+        FBAudio.shared.playSFX(pick)
+    }
+
+    private func playLeaveVoice(for actor: FBVentActor) {
+        // 2.2.3 oVentParent_Step_0: cool-glasses line (upgrade 37), else normal leave.
+        if !actor.saidGlassesLine,
+           let cool = Self.coolGlassesVoices[actor.id], !cool.isEmpty,
+           state.upgrades.contains(37), Int.random(in: 0...3) == 1 {
+            actor.saidGlassesLine = true
+            if let pick = cool.randomElement() { FBAudio.shared.playSFX(pick) }
+            return
+        }
+        guard let options = Self.leaveVoices[actor.id], let pick = options.randomElement() else { return }
+        FBAudio.shared.playSFX(pick)
     }
 
     private func fireJumpscare(_ actor: FBVentActor) {
