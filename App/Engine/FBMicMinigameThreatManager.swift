@@ -323,6 +323,8 @@ final class FBMicMinigameThreatManager {
             if security.enemyAttackTimer <= 0 {
                 security.enemyAttackTimer = (240 - 120 * (Double(ai) / 20)) / 60
                 security.playerHP -= 0.25
+                // 2.2.3 oSecurity_*: take-damage cue.
+                FBAudio.shared.playSFX("sfxBitPunish")
             }
         }
         if security.playerHP <= 0 {
@@ -330,6 +332,8 @@ final class FBMicMinigameThreatManager {
             security.enemyHP = 1
             security.heals = 1
             security.deathTimer = 2
+            // 2.2.3 oSecurity_*: death cue.
+            FBAudio.shared.playSFX("sfxBitExplosionAlt")
             return
         }
     }
@@ -342,12 +346,16 @@ final class FBMicMinigameThreatManager {
         guard security.battle, security.actionCooldown <= 0, security.enemyHP > 0 else { return false }
         security.actionCooldown = 1.0
         security.enemyHP -= 0.5
+        // 2.2.3 oSecurity_*: attack cue.
+        FBAudio.shared.playSFX("sfxBitCrunch")
         if security.enemyHP <= 0 {
             security.battle = false
             security.heals = 1
             security.enemyHP = 1
             state.tokens += 1
             security.encounterTimer = 60 * (24 - 16 * (Double(ai) / 20))
+            // 2.2.3 oSecurity_*: win cue.
+            FBAudio.shared.playSFX("sfxBitCollect")
         }
         return true
     }
@@ -361,6 +369,8 @@ final class FBMicMinigameThreatManager {
         security.actionCooldown = (30 + 15 * (Double(ai) / 20)) / 60
         security.playerHP = 1
         security.enemyAttackTimer += 0.5
+        // 2.2.3 oSecurity_*: heal cue.
+        FBAudio.shared.playSFX("sfxBitBoost")
         return true
     }
 
@@ -398,6 +408,8 @@ final class FBMicMinigameThreatManager {
             let score = max(0, 100 - 25 * Double(djMusicMan.notes.count - djMusicMan.goodHits))
             if score >= 50 {
                 state.tokens += 1
+                // 2.2.3 oDJMusicMan_*: pass cue.
+                FBAudio.shared.playSFX("sfxBitCollect")
                 djMusicMan.tracksCompleted += 1
                 if djMusicMan.tracksCompleted >= djMusicMan.tracksToComplete {
                     djMusicMan.cleared = true
@@ -410,6 +422,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.goodHits = 0
             } else {
                 djMusicMan.missCount += 1
+                // 2.2.3 oDJMusicMan_*: fail cue.
+                FBAudio.shared.playSFX("sfxBitPunish")
                 if djMusicMan.missCount > djMusicMan.tracksToComplete / 2 {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
@@ -426,6 +440,8 @@ final class FBMicMinigameThreatManager {
         guard djMusicMan.active, !djMusicMan.cleared else { return false }
         guard djMusicMan.pendingIndex < djMusicMan.notes.count else { return false }
         djMusicMan.pendingHit = true
+        // 2.2.3 oDJMusicMan_*: note input cue (simplified).
+        FBAudio.shared.playSFX("sfxTaunt")
         return true
     }
 
