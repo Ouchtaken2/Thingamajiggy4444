@@ -264,6 +264,7 @@ if (-not $SkipAudio) {
         "sfxBonClatter", "sfxBonJauntyTune", "sfxZap2",
         "sfxJackie_Released", "sfxJackie_Crank",
         "sfxMagicRainbow_Charge", "sfxSalvageGarble", "sfxVentSqueak",
+        "sfxPaperFlip",
         "voc_FuntimeFreddy_Laugh1", "voc_FuntimeFreddy_CountTheWays", "voc_FuntimeFreddy_OverHere",
         "voc_FuntimeFreddy_BlowOutTheCandles", "voc_FuntimeFreddy_CheckThisOut", "voc_FuntimeFreddy_SeeSomethingCool",
         "voc_FuntimeFreddy_BigHug", "voc_FuntimeFreddy_HereICome", "voc_FuntimeFreddy_TakeItAway", "voc_FuntimeFreddy_ASurprise",

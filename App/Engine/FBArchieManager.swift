@@ -56,12 +56,16 @@ final class FBArchieManager {
         guard isActive, turnaroundAccessible, !wonGame else { return }
         tabletUp = true
         state.panelUp = true
+        // 2.2.3 oArchie_*: open cue.
+        FBAudio.shared.playSFX("sfxControlPanel_Open")
     }
 
     func closeMachine() {
+        guard tabletUp else { return }
         tabletUp = false
         state.panelUp = false
         guessingMode = false
+        FBAudio.shared.playSFX("sfxControlPanel_Close")
     }
 
     func makeGuess(_ id: Int) {
@@ -73,11 +77,17 @@ final class FBArchieManager {
         exclusionList.append(id)
         guessesAllowed -= 1
         guessingMode = false
+        // 2.2.3 oArchie_*: select/submit cue.
+        FBAudio.shared.playSFX("sfxControlPanel_Select")
         if correct {
             wonGame = true
             gamesLeft = max(0, gamesLeft - 1)
+            FBAudio.shared.playSFX("sfxControlPanel_TaskDone")
+            FBAudio.shared.playSFX("sfxSparkleImpact")
+            FBAudio.shared.playSFX("sfxChildrenCheering")
         } else if guessesAllowed == 0 {
             failFrames = 0
+            FBAudio.shared.playSFX("sfxBitExplosion")
         }
     }
 

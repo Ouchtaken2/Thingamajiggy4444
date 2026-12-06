@@ -51,11 +51,15 @@ final class FBBlankManager {
         guard isActive, turnaroundAccessible, !rated else { return }
         paperUp = true
         state.panelUp = true
+        // 2.2.3 oBlank_PaperStack_*: paper cue.
+        FBAudio.shared.playSFX("sfxPaperFlip")
     }
 
     func closePaper() {
+        guard paperUp else { return }
         paperUp = false
         state.panelUp = false
+        FBAudio.shared.playSFX("sfxPaperFlip")
     }
 
     /// Simplified drawing submission. `score` 0...100; no canvas trace matching.
@@ -64,6 +68,14 @@ final class FBBlankManager {
         totalScore = min(100, max(0, totalScore * 0.5 + score * 0.5))
         pagesCompleted += 1
         paperUp = false
+        // 2.2.3 oBlank_*: submit quality cue (simplified threshold).
+        if score >= 80 {
+            FBAudio.shared.playSFX("sfxSparkleImpact")
+        } else if score >= 40 {
+            FBAudio.shared.playSFX("sfxBitCollect")
+        } else {
+            FBAudio.shared.playSFX("sfxBitFail")
+        }
         if pagesCompleted >= totalPages {
             rated = true
             state.panelUp = false
