@@ -261,8 +261,10 @@ final class CircusSorterScene: FBScene {
                     if let g = grabbedBaby { if g == i { grabbedBaby = nil } else if g > i { grabbedBaby = g - 1 } }
                     if wasBidybab {
                         babySpeed = -3; babyHappy = true; score += 1; state.tokens += 1; state.addTokensPerMinigame(id: 6, amount: 1)
+                        FBAudio.shared.playSFX("sfxBitPlace") // 2.2.3 oMinigame_CircusSorter
                     } else {
                         dead = true; jumpscareType = true
+                        FBAudio.shared.playSFX("sfxBitExplosion")
                     }
                     continue
                 }
@@ -272,8 +274,10 @@ final class CircusSorterScene: FBScene {
                     if let g = grabbedBaby { if g == i { grabbedBaby = nil } else if g > i { grabbedBaby = g - 1 } }
                     if !wasBidybab {
                         balloraSpeed = -3; balloraHappy = true; score += 1; state.tokens += 1; state.addTokensPerMinigame(id: 6, amount: 1)
+                        FBAudio.shared.playSFX("sfxBitPlace") // 2.2.3 oMinigame_CircusSorter
                     } else {
                         dead = true; jumpscareType = false
+                        FBAudio.shared.playSFX("sfxBitExplosion")
                     }
                     continue
                 }
@@ -282,6 +286,7 @@ final class CircusSorterScene: FBScene {
             if babies[i].timer == 0 {
                 jumpscareType = !babies[i].isBidybab
                 dead = true
+                FBAudio.shared.playSFX("sfxBitExplosion")
                 return
             }
             i += 1
