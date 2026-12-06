@@ -174,6 +174,8 @@ final class FBExtendedAIManager {
             sparky.shockTimer = 3
             sparky.shakeSpeed = 180
             sparky.killTimer = 999
+            // 2.2.3 oCamButtonSpecial_Step_0: Sparky zap sound.
+            FBAudio.shared.playSFX("sfxSparkyDie")
             shocked = true
         }
 
@@ -194,6 +196,8 @@ final class FBExtendedAIManager {
             mxes.destinationQueue = []
             mxes.currentCam = 0
             mxes.infectedCamera = 0
+            // 2.2.3 oMXES_Create_0 / oCamButtonSpecial: zap sound.
+            FBAudio.shared.playSFX("sfxMXES_Zap")
             shocked = true
         }
 
@@ -296,6 +300,8 @@ final class FBExtendedAIManager {
                 sparky.lastCam = gmlCam
                 sparky.killTimer = findTime
                 sparky.waitTime = 0
+                // 2.2.3 oSparky_Step_0: appear cue (simplified, non-positional).
+                FBAudio.shared.playSFX("sfxSparkyCue")
             }
         }
 
@@ -466,6 +472,8 @@ final class FBExtendedAIManager {
                 mxes.infectedCamera = mxes.targetCam
                 mxes.waitRemaining = mxes.camWait
                 mxes.sizeSpeed = 0.2
+                // 2.2.3 oMXES_Step_0: fall cue on camera arrival.
+                FBAudio.shared.playSFX("sfxMXES_Fall")
             }
         }
     }
@@ -481,6 +489,8 @@ final class FBExtendedAIManager {
         mxes.size = 0
         mxes.sizeSpeed = 0.5
         mxes.fullSize = true
+        // 2.2.3 oMXES_Create_0: rise cue on startup.
+        FBAudio.shared.playSFX("sfxMXES_Rise")
         setDestinationMXES()
     }
 
