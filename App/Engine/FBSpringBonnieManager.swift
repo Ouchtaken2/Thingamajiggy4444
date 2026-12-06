@@ -25,6 +25,7 @@ final class FBSpringBonnieManager {
     private(set) var timeToTop: Double = 30
     private(set) var hitsToBottom: Double = 2
     private(set) var timeToKill: Double = 10
+    private var ambiencePlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
@@ -34,12 +35,23 @@ final class FBSpringBonnieManager {
         self.difficulty = max(1, difficulty)
         appliedHour = -1
         reset()
+        FBAudio.shared.stopSFX("sfxSpringBonnieAmbience")
+        ambiencePlaying = false
     }
 
     func update(dt: TimeInterval, hour: Int, camUp: Bool, currentCam: Int) {
         applySchedule(upToHour: hour)
         let ai = state.aiLevels[Self.id]
-        guard ai > 0 else { balls = []; return }
+        guard ai > 0 else {
+            balls = []
+            if ambiencePlaying { FBAudio.shared.stopSFX("sfxSpringBonnieAmbience"); ambiencePlaying = false }
+            return
+        }
+        if !ambiencePlaying {
+            // 2.2.3 oSpringBonnie_Create_0: ambience loop (gain simplified).
+            FBAudio.shared.playLoopedSFX("sfxSpringBonnieAmbience")
+            ambiencePlaying = true
+        }
 
         timeToTop = 30.0 - 14.0 * Double(ai) / 20.0
         hitsToBottom = 2.0 + 4.0 * Double(ai) / 20.0
@@ -63,7 +75,12 @@ final class FBSpringBonnieManager {
         else if hitFrames <= 0 && mode == 2 { mode = 0 }
         else if hitFrames <= 0 && aggro >= 1 && mode != 1 { mode = 1 }
         if mode == 1 { killFrames += dt }
-        if killFrames > timeToKill { onJumpscare?(Self.id); return }
+        if killFrames > timeToKill {
+            FBAudio.shared.stopSFX("sfxSpringBonnieAmbience")
+            ambiencePlaying = false
+            onJumpscare?(Self.id)
+            return
+        }
         if mode == 0 && aggro < 1 { aggro += dt / max(0.001, timeToTop) }
 
         hitFrames -= dt * 60
@@ -75,6 +92,10 @@ final class FBSpringBonnieManager {
         guard let i = balls.firstIndex(where: { $0.camera == gmlCam && !$0.collected }) else { return }
         balls[i].collected = true
         ballz += 1
+        // 2.2.3 oSpringBonnie_Ball_*: click/collect cues.
+        let hits = ["sfxPunch1", "sfxPunch2", "sfxPunch3"]
+        FBAudio.shared.playSFX(hits.randomElement() ?? hits[0])
+        FBAudio.shared.playSFX("sfxBitCollect")
     }
 
     func collectNextBall(currentCam gmlCam: Int) {
@@ -89,6 +110,8 @@ final class FBSpringBonnieManager {
         killFrames = 0
         ballz -= 1
         if aggro <= 0 { aggro = -0.5 }
+        // 2.2.3 oSpringBonnie_*: hurt on hit (simplified).
+        FBAudio.shared.playSFX("sfxSpringBonnieHurt")
     }
 
     func ballsOnCamera(_ gmlCam: Int) -> [Ball] { balls.filter { $0.camera == gmlCam && !$0.collected } }

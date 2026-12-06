@@ -37,6 +37,7 @@ final class FBReagentManager {
         randomizer = Double.random(in: 0.8...1.2)
         wetFloorSide = Bool.random() ? -1 : 1
         fuzzDegree = 0
+        FBAudio.shared.stopSFX("sfxReagentBubbling")
     }
 
     func update(dt: TimeInterval, hour: Int) {
@@ -60,6 +61,9 @@ final class FBReagentManager {
                 timer = 0
                 inHallway = true
                 fuzzUp(2)
+                // 2.2.3 oReagent_Step_0: appear + bubbling.
+                FBAudio.shared.playSFX("sfxReagentAppear")
+                FBAudio.shared.playLoopedSFX("sfxReagentBubbling")
             }
         } else {
             let timeToKill = 32.0 - 16.0 * Double(ai) / 20.0
@@ -71,7 +75,11 @@ final class FBReagentManager {
                 side = 0
                 timer = 0
                 fuzzUp(4 + signToBinary(side))
+                // 2.2.3 oReagent_Step_0: leave + stop bubbling.
+                FBAudio.shared.playSFX("sfxReagentLeave")
+                FBAudio.shared.stopSFX("sfxReagentBubbling")
             } else if timer >= timeToKill && !state.doors[signToBinary(side)] {
+                FBAudio.shared.stopSFX("sfxReagentBubbling")
                 onJumpscare?(Self.id)
                 return
             }
@@ -89,6 +97,8 @@ final class FBReagentManager {
 
     func toggleWetFloorSide() {
         wetFloorSide = -wetFloorSide
+        // 2.2.3 oReagent_Step_0: wet floor bot place/pluck cue (simplified).
+        FBAudio.shared.playSFX("sfxPluck")
     }
 
     var isVisible: Bool {

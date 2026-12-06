@@ -255,6 +255,8 @@ if (-not $SkipAudio) {
         "sfxBigTopMusicBox",
         "sfxRalphMoan_Far1", "sfxRalphMoan_Far2", "sfxRalphMoan_Close",
         "sfxMetalImpact", "sfxScoop", "sfxGlamrockFreddy_Footstep1", "sfxGlamrockFreddy_Footstep2",
+        "sfxSpringBonnieAmbience", "sfxSpringBonnieHurt",
+        "sfxReagentBubbling", "sfxReagentAppear", "sfxReagentLeave",
         "voc_FuntimeFreddy_Laugh1", "voc_FuntimeFreddy_CountTheWays", "voc_FuntimeFreddy_OverHere",
         "voc_FuntimeFreddy_BlowOutTheCandles", "voc_FuntimeFreddy_CheckThisOut", "voc_FuntimeFreddy_SeeSomethingCool",
         "voc_FuntimeFreddy_BigHug", "voc_FuntimeFreddy_HereICome", "voc_FuntimeFreddy_TakeItAway", "voc_FuntimeFreddy_ASurprise",
