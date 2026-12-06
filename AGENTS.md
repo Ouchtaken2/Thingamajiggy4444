@@ -54,6 +54,12 @@ At handoff:
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+### Latest code batch (Salvage boss minigame audio polish)
+
+- `FBBossMinigames.swift`: Salvage camera-switch `sfxCamSwitch`, mask toggle `sfxMaskOn`/`sfxMaskOff`, and win/fail cues `sfxBitBoost`/`sfxError`; Nightmare win/fail cues `sfxBitBoost`/`sfxError` (2.2.3 boss minigame/office cue refs, simplified). No new assets.
+
+Build result: run `47714973522` on commit `01721bc887` **succeeded**; artifact `16014911561`, IPA `132,228,636` bytes unsigned.
+
 ### Latest code batch (Boss minigame audio cues)
 
 - `FBBossMinigames.swift`: Happiest Day collect/win cues (`sfxBitCollect`/`sfxBitBoost`), Salvage hit/mask-block/fail cues (`sfxMetalImpact`/`sfxBump`/`sfxError`), Nightmare microgame success/fail cues (`sfxBitCollect`/`sfxBitFail`) (2.2.3 boss minigame SFX refs, simplified). No new assets.
