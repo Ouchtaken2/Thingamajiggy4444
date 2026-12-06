@@ -39,20 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `188db3bf86` (Phone Guy audio cues)
+- Last code commit built: `0529d32adb` (Fredbear boss attack audio cues)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47707469416`
+- Successful workflow run: `47708322140`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47707469416/artifacts/16011921083`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47708322140/artifacts/16011982774`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `126,739,112` bytes (unsigned).
+- Local IPA size: `130,588,300` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Fredbear boss attack audio cues)
+
+- `FBBossFredbearManager.swift`: window-attack static loop start/stop, non-final flash `sfxIgnitedFreddy_Hit1` + final repel `sfxIgnitedFreddy_Hit2`, claw door `sfxFredbearDoor` on spawn/stop on resolve (2.2.3 `oFredbearAttack_BackWindow_*/Claw_*`, simplified; no gain ramp/voicelines).
+- Added/converted/registered `sfxPhonyBoss_WindowStatic`, `sfxFredbearDoor` (232 sounds total).
+
+Build result: run `47708322140` on commit `0529d32adb` **succeeded**; artifact `16011982774`, IPA `130,588,300` bytes unsigned.
 
 ### Latest code batch (Phone Guy audio cues)
 
