@@ -170,19 +170,23 @@ final class FBMicMinigameThreatManager {
             coffee.ballX = edgeL
             coffee.ballXSpeed = -coffee.ballXSpeed
             coffee.passed = true
+            FBAudio.shared.playSFX("sfxCoffeeBounce") // 2.2.3 oCoffee bounce
         } else if coffee.ballX + dx >= 568 && !coffee.cleared {
             coffee.ballX = 568
             coffee.ballXSpeed = -coffee.ballXSpeed
             coffee.rallies += 1
+            FBAudio.shared.playSFX("sfxCoffeeBounce")
         } else {
             coffee.ballX += dx
         }
         if coffee.ballY + dy <= 16 {
             coffee.ballY = 16
             coffee.ballYSpeed = -coffee.ballYSpeed
+            FBAudio.shared.playSFX("sfxCoffeeBounce")
         } else if coffee.ballY + dy >= 344 {
             coffee.ballY = 344
             coffee.ballYSpeed = -coffee.ballYSpeed
+            FBAudio.shared.playSFX("sfxCoffeeBounce")
         } else {
             coffee.ballY += dy
         }
@@ -195,7 +199,10 @@ final class FBMicMinigameThreatManager {
 
         if abs(coffee.ballX - 320) > 352 {
             coffee.cleared = true
+            // 2.2.3 oCoffee_Step_0: warning/fail sounds.
+            FBAudio.shared.playSFX("sfxCoffeeWarning")
             if coffee.ballX < 320 {
+                FBAudio.shared.playSFX("sfxBitExplosion")
                 state.drainPower(100)
                 onPowerDrained?()
             }
@@ -426,9 +433,24 @@ final class FBMicMinigameThreatManager {
 
     private func updateFoxyEXE(dt: TimeInterval) {
         let ai = state.aiLevels[Self.foxyEXEID]
-        if ai <= 0 { foxyEXE.active = false; foxyEXE.cleared = false; foxyEXE.anomalies = []; return }
-        if foxyEXE.cleared { return }
-        if !foxyEXE.active { foxyEXE.spawnTimer = 0; return }
+        if ai <= 0 {
+            if foxyEXE.active || !foxyEXE.anomalies.isEmpty {
+                FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
+                FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
+            }
+            foxyEXE.active = false; foxyEXE.cleared = false; foxyEXE.anomalies = []; return
+        }
+        if foxyEXE.cleared {
+            FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
+            FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
+            return
+        }
+        if !foxyEXE.active {
+            foxyEXE.spawnTimer = 0
+            FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
+            FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
+            return
+        }
         foxyEXE.spawnTimer += dt
         let timeToSpawn = 35 - 23 * (Double(ai) / 20)
         while foxyEXE.spawnTimer >= timeToSpawn, foxyEXE.anomalies.count < 4 {
@@ -436,14 +458,21 @@ final class FBMicMinigameThreatManager {
             spawnFoxyAnomaly()
         }
         if foxyEXE.anomalies.count >= 3 {
+            // 2.2.3 oFoxyEXE_Step_0: countdown/static pressure (simplified no gain ramp).
+            FBAudio.shared.playLoopedSFX("sfxFoxyEXECountdown")
+            FBAudio.shared.playLoopedSFX("sfxIgnitedFreddy_Static")
             foxyEXE.aggro += dt / 6.0
             if foxyEXE.aggro >= 1 {
                 foxyEXE.cleared = true
                 foxyEXE.active = false
+                FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
+                FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
                 onJumpscare?(Self.foxyEXEID)
             }
         } else {
             foxyEXE.aggro = max(0, foxyEXE.aggro - dt)
+            FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
+            FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
         }
         if foxyEXE.scareTimer > 0 { foxyEXE.scareTimer -= dt }
     }
@@ -457,6 +486,9 @@ final class FBMicMinigameThreatManager {
         faker.id = chosen
         faker.rect = foxyAnomalyRect(for: chosen)
         foxyEXE.anomalies.append(faker)
+        // 2.2.3 oFoxyEXE_Create_0: glitch + laugh on spawn (kitty mode omitted).
+        FBAudio.shared.playSFX("sfxMalhareBlip")
+        FBAudio.shared.playSFX("voc_FoxyEXE_Laugh")
     }
 
     private func foxyAnomalyRect(for id: Int) -> CGRect {
