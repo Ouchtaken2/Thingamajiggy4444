@@ -1,4 +1,4 @@
-﻿import UIKit
+import UIKit
 
 /// Native slice of the office/night loop. The state transitions and power math
 /// follow oCamera_Create_0 and oCamera_Step_0 from the 2.2.2 dump; the GameMaker
@@ -98,6 +98,8 @@ final class FBOfficeScene: FBScene {
     private var brightness: Double = 0.5
     private var tick = 0
     private var lastPointer: CGPoint = .zero
+    private var hudsonWarningPlaying = false
+    private var lastClockTickMark = -1
     private var message = ""
     private var messageTime: Double = 0
     private var maskDown = false
@@ -554,6 +556,22 @@ final class FBOfficeScene: FBScene {
                 }
             }
             brightness = min(brightness + 0.01, 1)
+        }
+
+        // 2.2.3 oCamera_Step_0: low-power Hudson warning loop (simplified: power <= 20%).
+        let wantHudson = !state.gameOver && state.power > 0 && state.power <= 20
+        if wantHudson != hudsonWarningPlaying {
+            hudsonWarningPlaying = wantHudson
+            if wantHudson { FBAudio.shared.playLoopedSFX("sfxHudsonWarning") }
+            else { FBAudio.shared.stopSFX("sfxHudsonWarning") }
+        }
+        // 2.2.3 oCamera_Step_0: periodic clock tick (every 5 in-game seconds, simplified).
+        let tickMark = Int(timer)
+        if tickMark != lastClockTickMark && tickMark > 0 && tickMark % 5 == 0 {
+            FBAudio.shared.playSFX("sfxClockTicking")
+            lastClockTickMark = tickMark
+        } else if tickMark != lastClockTickMark {
+            lastClockTickMark = tickMark
         }
     }
 

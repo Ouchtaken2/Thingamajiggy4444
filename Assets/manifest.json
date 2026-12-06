@@ -788,6 +788,8 @@
     "sfxMinigameStartup": "Sounds/sfxMinigameStartup.caf",
     "sfxMoonLaugh": "Sounds/sfxMoonLaugh.caf",
     "sfxTV_SwitchOn": "Sounds/sfxTV_SwitchOn.caf",
-    "sfxTV_Static": "Sounds/sfxTV_Static.caf"
+    "sfxTV_Static": "Sounds/sfxTV_Static.caf",
+    "sfxHudsonWarning": "Sounds/sfxHudsonWarning.caf",
+    "sfxClockTicking": "Sounds/sfxClockTicking.caf"
   }
 }
