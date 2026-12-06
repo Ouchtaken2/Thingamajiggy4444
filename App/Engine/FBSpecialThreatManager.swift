@@ -76,6 +76,7 @@ final class FBSpecialThreatManager {
         nightmareMangle = NightmareMangle()
         yenndo = Yenndo()
         bonnet = Bonnet()
+        FBAudio.shared.stopSFX("sfxEnnardWarning")
     }
 
     func level(for id: Int) -> Int { state.aiLevels[id] }
@@ -107,7 +108,12 @@ final class FBSpecialThreatManager {
 
     private func updateNightmareMangle(dt: TimeInterval) {
         let ai = state.aiLevels[Self.nightmareMangleID]
-        guard ai > 0 else { return }
+        guard ai > 0 else {
+            FBAudio.shared.stopSFX("sfxEnnardWarning")
+            return
+        }
+        // 2.2.3 oNightmareMangle_Create_0/Step_0: ambience loop (gain simplified).
+        FBAudio.shared.playLoopedSFX("sfxEnnardWarning")
         let stepScale = dt * 60.0
         let leftLure = state.audioLure.x == 87 && state.audioLure.y == 87
         let rightLure = state.audioLureAlt.x == 87 && state.audioLureAlt.y == 87
@@ -122,11 +128,14 @@ final class FBSpecialThreatManager {
                 let seconds = Int(round(15.0 + 15.0 * (Double(ai) / 20.0)))
                 if leftLure { onDisableAudioLure?(seconds, 0) }
                 if rightLure { onDisableAudioLure?(seconds, 1) }
+                // 2.2.3 oNightmareMangle_Step_0: bite when lure catches.
+                FBAudio.shared.playSFX("sfxBiteOf87")
             }
         } else {
             nightmareMangle.progress += (1.0 / (60.0 * (120.0 - 70.0 * (Double(ai) / 20.0)))) * stepScale
             if nightmareMangle.progress >= 1 {
                 nightmareMangle.progress = 1
+                FBAudio.shared.stopSFX("sfxEnnardWarning")
                 onJumpscare?(Self.nightmareMangleID)
             }
         }
@@ -141,6 +150,8 @@ final class FBSpecialThreatManager {
         } else {
             state.audioLure = (87, 87)
         }
+        // 2.2.3 oNightmareMangle_Step_0: lure place cue.
+        FBAudio.shared.playSFX("sfxCamSwitch")
     }
 
     var nightmareMangleActive: Bool { state.aiLevels[Self.nightmareMangleID] > 0 }
