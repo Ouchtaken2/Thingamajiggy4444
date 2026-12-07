@@ -84,9 +84,12 @@ final class TrashStackerScene: FBScene {
     // Inputs sampled per frame
     private var inLeft = false, inRight = false, inSD = false, inHD = false
     private var inCCW = false, inCW = false, in180 = false, inHold = false
-    // Touch helpers
+    // Touch helpers (DAS/ARR-friendly hold)
     private var pointerDown = false
     private var pointerPos = CGPoint.zero
+    private var pointerHeldLeft = false
+    private var pointerHeldRight = false
+    private var pointerHeldSD = false
 
     func update(_ dt: TimeInterval) {
         if initializeRunFlag { resetGame() }
@@ -438,15 +441,20 @@ final class TrashStackerScene: FBScene {
                 pointerDown = true
                 // Touch controls: bottom buttons / board sides
                 handlePointerTap(p)
+                updatePointerHold(p)
+            } else if phase == .moved {
+                if pointerDown { updatePointerHold(p) }
             } else if phase == .ended || phase == .cancelled {
                 pointerDown = false
+                pointerHeldLeft = false
+                pointerHeldRight = false
+                pointerHeldSD = false
             }
         }
     }
 
     private func handlePointerTap(_ p: CGPoint) {
-        // Simple touch zones: left/right of board moves, bottom center hard drop, top corners rotate/hold.
-        let bx: CGFloat = 40, bw: CGFloat = 80
+        // Simple touch zones: top corners rotate/hold, bottom center hard drop.
         if p.y < 18 {
             if p.x < 40 { inHold = true }
             else if p.x > 120 { inCCW = true }
@@ -454,23 +462,40 @@ final class TrashStackerScene: FBScene {
             return
         }
         if p.y > 126 {
-            if p.x < 54 { inLeft = true }
-            else if p.x > 106 { inRight = true }
-            else { inHD = true }
+            if p.x >= 54 && p.x <= 106 { inHD = true }
             return
         }
-        if p.x < bx { inLeft = true }
-        else if p.x > bx + bw { inRight = true }
-        else if p.y > 100 { inSD = true }
-        else { inCW = true }
+        // Board/body taps: rotate on upper middle, soft drop on lower middle.
+        let bx: CGFloat = 40, bw: CGFloat = 80
+        if p.x >= bx && p.x <= bx + bw {
+            if p.y > 100 { inSD = true } else { inCW = true }
+        }
+    }
+
+    /// Hold-to-move: while finger is down, steer toward the touched board side.
+    private func updatePointerHold(_ p: CGPoint) {
+        let bx: CGFloat = 40, bw: CGFloat = 80
+        pointerHeldLeft = p.x < bx
+        pointerHeldRight = p.x > bx + bw
+        pointerHeldSD = pointerDown && p.y > 100 && p.x >= bx && p.x <= bx + bw
+        if p.y > 126 {
+            // Bottom side zones act as held movement (except center hard-drop tap).
+            pointerHeldLeft = p.x < 54
+            pointerHeldRight = p.x > 106
+            pointerHeldSD = false
+        }
     }
 
     private func clearInputs() {
-        inLeft = false; inRight = false; inSD = false; inHD = false
+        // Tap actions are one-shot; held direction/soft-drop come from pointer state.
+        inLeft = pointerHeldLeft
+        inRight = pointerHeldRight
+        inSD = pointerHeldSD
+        inHD = false
         inCCW = false; inCW = false; in180 = false; inHold = false
     }
 
-    func suspend() { paused = true; clearInputs() }
+    func suspend() { paused = true; pointerDown = false; pointerHeldLeft = false; pointerHeldRight = false; pointerHeldSD = false; clearInputs() }
     func resume() {}
 
     // MARK: - Piece logic
@@ -533,6 +558,7 @@ final class TrashStackerScene: FBScene {
         dasTimer = 0; dasDir = 0; arrTimer = 0; dcdTimer = 0
         lockTimer = 0; lockResets = 0; lastMoveRotate = false; lastKickIndex = 0
         spinKicked = false; isImmobile = false
+        pointerDown = false; pointerHeldLeft = false; pointerHeldRight = false; pointerHeldSD = false
         combo = 0; b2b = 0; clearText = ""; clearAttack = 0; clearTextTimer = 0; allClearTimer = 0
         linesToLevelBase = 8; linesToLevelScale = 2; levelLinesRemaining = 8
         hardDropLockoutTimer = 0
