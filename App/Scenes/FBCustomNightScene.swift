@@ -25,6 +25,8 @@ final class FBCustomNightScene: FBScene {
     }
 
     func update(_ dt: TimeInterval) {}
+    func suspend() {}
+    func resume() {}
 
     func perform(_ action: FBAction) {
         switch action {
