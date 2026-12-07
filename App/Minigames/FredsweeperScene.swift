@@ -89,7 +89,7 @@ final class FredsweeperScene: FBScene {
 
     private func awardWin() {
         let id = golden ? 7 : 0
-        let amount = (FBGameState.shared.night == .endless) ? 20 : 30
+        let amount = (FBGameState.shared.night == .mode("Endless")) ? 20 : 30
         let state = FBGameState.shared
         state.tokens += amount
         // 2.2.3 GML: TokensPerMinigame[0] += 30 even when Endless awards 20 tokens.
