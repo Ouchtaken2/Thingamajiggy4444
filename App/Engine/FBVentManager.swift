@@ -422,7 +422,10 @@ final class FBVentManager {
             FBAudio.shared.playSFX("voc_WitheredChica_BigButt")
             return
         }
-        guard let options = Self.entryVoices[actor.id], let pick = options.randomElement() else { return }
+        guard let options = Self.entryVoices[actor.id], let pick = options.randomElement() else {
+            FBAudio.shared.playSFX("sfxVentSqueak") // 2.2.3 default SOUND_Enter
+            return
+        }
         FBAudio.shared.playSFX(pick)
     }
 
@@ -435,7 +438,10 @@ final class FBVentManager {
             if let pick = cool.randomElement() { FBAudio.shared.playSFX(pick) }
             return
         }
-        guard let options = Self.leaveVoices[actor.id], let pick = options.randomElement() else { return }
+        guard let options = Self.leaveVoices[actor.id], let pick = options.randomElement() else {
+            FBAudio.shared.playSFX("sfxVentSqueak2") // 2.2.3 default SOUND_Leave
+            return
+        }
         FBAudio.shared.playSFX(pick)
     }
 
