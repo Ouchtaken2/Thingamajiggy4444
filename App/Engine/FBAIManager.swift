@@ -62,6 +62,7 @@ final class FBAIManager {
 
     private var nightNumber = 1
     private var difficulty = 1
+    private var isCustomNight = false
     private var appliedHour = -1
     private var levels: [Int: Int] = [:]
     private var freezeRemaining: Double = 0
@@ -77,8 +78,12 @@ final class FBAIManager {
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
-        case .number(let value): nightNumber = max(1, value)
-        case .mode: nightNumber = 5
+        case .number(let value):
+            nightNumber = max(1, value)
+            isCustomNight = false
+        case .mode(let m):
+            nightNumber = 5
+            isCustomNight = (m == "Custom")
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
@@ -87,8 +92,11 @@ final class FBAIManager {
         freezeRemaining = 0
         timeSinceFlipped = 0
         pendingPowerDrain = 0
-        for id in Self.coreIDs where state.aiLevels.indices.contains(id) {
-            state.aiLevels[id] = 0
+        // Custom night uses player-selected AI levels; do not wipe them.
+        if !isCustomNight {
+            for id in Self.coreIDs where state.aiLevels.indices.contains(id) {
+                state.aiLevels[id] = 0
+            }
         }
     }
 
@@ -377,11 +385,20 @@ final class FBAIManager {
     private func applyLevelsIfNeeded(hour: Int) {
         guard hour != appliedHour else { return }
         appliedHour = hour
-        levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour,
-                                        difficulty: difficulty)
-            .filter { Self.coreIDs.contains($0.key) }
-        for (id, value) in levels where state.aiLevels.indices.contains(id) {
-            state.aiLevels[id] = value
+        if isCustomNight {
+            // Custom night: preserve player-selected levels from state.
+            levels = [:]
+            for id in Self.coreIDs {
+                let v = (state.aiLevels.indices.contains(id) ? state.aiLevels[id] : 0)
+                if v > 0 { levels[id] = v }
+            }
+        } else {
+            levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour,
+                                            difficulty: difficulty)
+                .filter { Self.coreIDs.contains($0.key) }
+            for (id, value) in levels where state.aiLevels.indices.contains(id) {
+                state.aiLevels[id] = value
+            }
         }
 
         for id in Self.coreIDs where (levels[id] ?? 0) > 0 && actors[id] == nil {

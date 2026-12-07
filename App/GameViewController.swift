@@ -204,17 +204,16 @@ final class GameViewController: UIViewController {
         presentNightIntro()
     }
 
-    /// GML `oCustomNight_*`: `global.Night = "Custom"`, duration via
-    /// `global.NightSpeedup = 6 / arg0`. The default duration maps to a 6-minute
-    /// night (NightSpeedup 1); full challenge routing arrives with the custom
-    /// night challenge content batch.
+    /// GML `oCustomNight_*` (simplified): show native custom-night setup, then start.
     private func startCustomNight() {
-        let state = FBGameState.shared
-        state.night = .mode("Custom")
-        state.nightSpeedup = 1
-        state.canContinue = true
-        state.save()
-        presentNightIntro()
+        presentCustomNight()
+    }
+
+    private func presentCustomNight() {
+        let scene = FBCustomNightScene()
+        scene.onStart = { [weak self] in self?.presentNightIntro() }
+        scene.onBack = { [weak self] in self?.presentTitle() }
+        activate(scene)
     }
 
     /// GML `oEndless_NewOrContinue`: `global.Night = "Endless"`,
