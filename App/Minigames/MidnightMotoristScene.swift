@@ -42,12 +42,15 @@ final class MidnightMotoristScene: FBScene {
     private var holdBrake = false
     private var holdAccel = false
     private var pointerDown = false
+    private var buttonHoldBrake = false
+    private var buttonHoldAccel = false
 
     func update(_ dt: TimeInterval) {}
 
     func suspend() {
         paused = true
         holdBrake = false; holdAccel = false; pointerDown = false
+        buttonHoldBrake = false; buttonHoldAccel = false
         FBAudio.shared.stopSFX("sfxBitMotor")
     }
     func resume() {}
@@ -58,9 +61,11 @@ final class MidnightMotoristScene: FBScene {
             paused.toggle()
             if paused { FBAudio.shared.stopSFX("sfxBitMotor") }
         case .primary, .left:
-            if paused { paused = false } else { holdBrake = true; holdAccel = false }
+            if paused { paused = false } else { buttonHoldBrake = true; buttonHoldAccel = false }
         case .secondary, .right, .extra:
-            if paused { paused = false } else { holdAccel = true; holdBrake = false }
+            if paused { paused = false } else { buttonHoldAccel = true; buttonHoldBrake = false }
+        case .up:
+            if paused { paused = false } else { buttonHoldBrake = false; buttonHoldAccel = false }
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             mouseX = p.x; mouseY = p.y
@@ -143,6 +148,7 @@ final class MidnightMotoristScene: FBScene {
         cars.removeAll()
         mouseX = 80; mouseY = 56
         holdBrake = false; holdAccel = false; pointerDown = false
+        buttonHoldBrake = false; buttonHoldAccel = false
         FBAudio.shared.stopSFX("sfxBitMotor")
         initializeRunFlag = false
     }
@@ -168,10 +174,10 @@ final class MidnightMotoristScene: FBScene {
 
         if carSlowdownFrames > 60 {
             speed += ((0 - speed) / 50)
-        } else if holdBrake {
+        } else if (holdBrake || buttonHoldBrake) && !(holdAccel || buttonHoldAccel) {
             speed += ((1 - speed) / 50)
             speedingCombo = 0
-        } else if holdAccel {
+        } else if (holdAccel || buttonHoldAccel) && !(holdBrake || buttonHoldBrake) {
             speed += ((5 - speed) / 200)
         } else {
             speed += ((speedTarget - speed) / 100)
