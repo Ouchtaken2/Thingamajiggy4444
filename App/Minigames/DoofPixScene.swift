@@ -128,10 +128,12 @@ static let doofPixPuzzles: [[Bool]] = [
             paused.toggle()
         case .primary, .left:
             if paused { paused = false; return }
+            markMode = 0
             pointerDown = true; pointerRight = false
         case .secondary, .right, .extra:
             if paused { paused = false; return }
-            pointerDown = true; pointerRight = true
+            // Toggle mark mode for touch play (simplified; GML uses mouse right button).
+            markMode = markMode == 0 ? 1 : 0
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             pointerPos = p
@@ -214,6 +216,9 @@ static let doofPixPuzzles: [[Bool]] = [
         if waitForClick {
             FBRenderer.text("CLICK\nANY\nTILE\nTO\nSTART", at: CGPoint(x: r.origin.x + 81*s, y: r.origin.y + 65*s), size: 6*s, color: UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1), context: context)
         }
+        if markMode == 1 {
+            FBRenderer.text("MARK", at: CGPoint(x: r.origin.x + 8*s, y: r.origin.y + 134*s), size: 6*s, color: UIColor(red: 136/255, green: 0, blue: 0, alpha: 1), context: context)
+        }
         if winFrames > 0 {
             if !(Int(floor(winFrames * 10)) % 2 != 0 && winFrames > 2.5) {
                 drawSolution(origin: r.origin, scale: s, context: context)
@@ -225,9 +230,9 @@ static let doofPixPuzzles: [[Bool]] = [
     }
 
     private func handleTile(idx: Int, x: Int, y: Int) {
-        if pointerDown && !pointerRight {
-            if lastTile != idx || !pointerDown { /* allow press */ }
-            if (pointerDown && lastTile != idx) && tileStates[idx] == 0 {
+        let marking = pointerRight || markMode == 1
+        if pointerDown && !marking {
+            if lastTile != idx && tileStates[idx] == 0 {
                 FBAudio.shared.playSFX("sfxBitCrunch")
                 if waitForClick {
                     waitForClick = false
@@ -248,12 +253,12 @@ static let doofPixPuzzles: [[Bool]] = [
                         pointsLeft = max(pointsLeft - 10, 5)
                     }
                     if checkIfSolved() { win() }
-                    lastTile = idx
                 }
                 lastTile = idx
             }
-        } else if pointerDown && pointerRight && tileStates[idx] != 1 && !waitForClick {
-            if tileStates[idx] != 2 { // mark mode simple
+        } else if pointerDown && marking && tileStates[idx] != 1 && !waitForClick {
+            if lastTile == idx { return }
+            if tileStates[idx] != 2 {
                 FBAudio.shared.playSFX("sfxBitPlace")
                 tileStates[idx] = 2
             } else {
@@ -261,7 +266,7 @@ static let doofPixPuzzles: [[Bool]] = [
                 tileStates[idx] = 0
             }
             lastTile = idx
-            pointerDown = false // consume right-click once per press for simplicity
+            if pointerRight && markMode == 0 { pointerDown = false } // consume one-shot right action
         }
     }
 
