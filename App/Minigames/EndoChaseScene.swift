@@ -368,12 +368,33 @@ final class EndoChaseScene: FBScene {
         switch action {
         case .menu, .systemPause: paused.toggle()
         case .primary, .extra: if paused { paused = false }
-        case .left: inLeft = true; if paused { paused = false }
-        case .right: inRight = true; if paused { paused = false }
-        case .up: inUp = true; if paused { paused = false }
-        case .down: inDown = true; if paused { paused = false }
-        case .pointer(_, let phase):
-            if phase == .began { if paused { paused = false } }
+        case .left:
+            if paused { paused = false }
+            inLeft = true; inRight = false
+        case .right:
+            if paused { paused = false }
+            inRight = true; inLeft = false
+        case .up:
+            if paused { paused = false }
+            inUp = true; inDown = false
+        case .down:
+            if paused { paused = false }
+            inDown = true; inUp = false
+        case .pointer(let raw, let phase):
+            let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
+            if phase == .began || phase == .moved {
+                if paused { paused = false }
+                // 2.2.3 touch: steer toward pointer relative to player screen position.
+                let dx = p.x - (px - camX + surface.width / 2)
+                let dy = p.y - (py - camY + surface.height / 2)
+                if abs(dx) > abs(dy) {
+                    if dx < -4 { inLeft = true; inRight = false }
+                    else if dx > 4 { inRight = true; inLeft = false }
+                } else {
+                    if dy < -4 { inUp = true; inDown = false }
+                    else if dy > 4 { inDown = true; inUp = false }
+                }
+            }
         default: break
         }
     }
