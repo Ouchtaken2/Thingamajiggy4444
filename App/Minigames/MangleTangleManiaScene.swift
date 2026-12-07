@@ -47,7 +47,7 @@ final class MangleTangleManiaScene: FBScene {
         switch action {
         case .menu, .systemPause:
             waitForClick.toggle()
-            if waitForClick { queuedInputs.removeAll() }
+            if waitForClick { controlQueue.removeAll() }
         case .up: enqueue(90)
         case .left: enqueue(180)
         case .down: enqueue(270)

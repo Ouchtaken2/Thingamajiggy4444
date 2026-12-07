@@ -53,7 +53,11 @@ final class CircusSorterScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
-            if paused { heldBaby = -1; pointerDown = false; pointerBegan = false }
+            if paused {
+                pointerDown = false; pointerBegan = false
+                if let g = grabbedBaby, babies.indices.contains(g) { babies[g].grabbed = false }
+                grabbedBaby = nil
+            }
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             pointerPos = p
