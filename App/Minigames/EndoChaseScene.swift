@@ -71,7 +71,7 @@ final class EndoChaseScene: FBScene {
 
     private var inLeft=false,inRight=false,inUp=false,inDown=false
 
-    func suspend() { paused = true }
+    func suspend() { paused = true; inLeft = false; inRight = false; inUp = false; inDown = false }
     func resume() {}
     func update(_ dt: TimeInterval) {
         if initFlag { initialize() }
@@ -162,6 +162,7 @@ final class EndoChaseScene: FBScene {
                         freezeFrames = 120
                         pDeathFrames = 120
                         pDir = 0
+                        pSpeedX = 0; pSpeedY = 0
                         FBAudio.shared.playSFX("sfxBitFail")
                     }
                 }
@@ -339,6 +340,7 @@ final class EndoChaseScene: FBScene {
         // Also ensure ghost house tiles are not pellets (already in data)
         px = 144; py = 80; pSpeedX = 0; pSpeedY = 0; pDir = 0; pWalk = 0; pSimDebt = 0; pSimSpeed = pBaseSpeed; pDeathFrames = 0
         score = 0; scoreThisRound = 0; tokensPaid = 0; ghostCombo = 0
+        inLeft = false; inRight = false; inUp = false; inDown = false
         lightsOnTimer = 0; flickerTimer = 0; chaseMode = false; scatterDuration = 300; modeSwitchTimer = 300
         freezeFrames = 0; won = false; paused = true
         camX = px; camY = py
