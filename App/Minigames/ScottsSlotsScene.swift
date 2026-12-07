@@ -35,14 +35,27 @@ final class ScottsSlotsScene: FBScene {
         case .primary, .extra:
             let available = buttonAvailability()
             if available[2] { startSpin() }
-            else if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+            else if available[0] {
+                // 2.2.3 oMinigame_ScottsSlots_Draw_0: bet+1 button plays sfxBump.
+                FBAudio.shared.playSFX("sfxBump")
+                FBGameState.shared.tokens -= 1; bet += 1
+            }
         case .secondary:
             let available = buttonAvailability()
-            if available[1] { FBGameState.shared.tokens -= (5 - bet); bet = 5 }
-            else if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+            if available[1] {
+                // 2.2.3 oMinigame_ScottsSlots_Draw_0: max-bet button plays sfxBump.
+                FBAudio.shared.playSFX("sfxBump")
+                FBGameState.shared.tokens -= (5 - bet); bet = 5
+            } else if available[0] {
+                FBAudio.shared.playSFX("sfxBump")
+                FBGameState.shared.tokens -= 1; bet += 1
+            }
         case .left:
             let available = buttonAvailability()
-            if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+            if available[0] {
+                FBAudio.shared.playSFX("sfxBump")
+                FBGameState.shared.tokens -= 1; bet += 1
+            }
         case .right:
             let available = buttonAvailability()
             if available[2] { startSpin() }
@@ -176,7 +189,8 @@ final class ScottsSlotsScene: FBScene {
         guard match01 && match12 && match02 else { return false }
         let earnings = max(faceValues[s0], faceValues[s1], faceValues[s2])
         tokenQueue += earnings
-        FBAudio.shared.playSFX("sfxBitPlace")
+        // 2.2.3 oMinigame_ScottsSlots_Create_0 check_for_match: audio_play_sound(sfxBitCollect,5,false) per line match.
+        FBAudio.shared.playSFX("sfxBitCollect")
         return true
     }
 
@@ -194,9 +208,13 @@ final class ScottsSlotsScene: FBScene {
     private func handleClick(at p: CGPoint) {
         let available = buttonAvailability()
         if CGRect(x: 48, y: 128, width: 32, height: 16).contains(p), available[0] {
+            // 2.2.3 oMinigame_ScottsSlots_Draw_0: bet+1 button plays sfxBump.
+            FBAudio.shared.playSFX("sfxBump")
             FBGameState.shared.tokens -= 1
             bet += 1
         } else if CGRect(x: 80, y: 128, width: 32, height: 16).contains(p), available[1] {
+            // 2.2.3 oMinigame_ScottsSlots_Draw_0: max-bet button plays sfxBump.
+            FBAudio.shared.playSFX("sfxBump")
             FBGameState.shared.tokens -= (5 - bet)
             bet = 5
         } else if CGRect(x: 112, y: 128, width: 32, height: 16).contains(p), available[2] {
@@ -205,6 +223,8 @@ final class ScottsSlotsScene: FBScene {
     }
 
     private func startSpin() {
+        // 2.2.3 oMinigame_ScottsSlots_Draw_0: spin button plays sfxBitDash.
+        FBAudio.shared.playSFX("sfxBitDash")
         spinTimer[0] = Int.random(in: 8...16) * 16
         spinTimer[1] = spinTimer[0] + Int.random(in: 5...10) * 16
         spinTimer[2] = spinTimer[1] + Int.random(in: 5...10) * 16
