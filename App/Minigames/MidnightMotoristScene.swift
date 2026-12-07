@@ -59,7 +59,11 @@ final class MidnightMotoristScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
-            if paused { FBAudio.shared.stopSFX("sfxBitMotor") }
+            if paused {
+                holdBrake = false; holdAccel = false; pointerDown = false
+                buttonHoldBrake = false; buttonHoldAccel = false
+                FBAudio.shared.stopSFX("sfxBitMotor")
+            }
         case .primary, .left:
             if paused { paused = false } else { buttonHoldBrake = true; buttonHoldAccel = false }
         case .secondary, .right, .extra:

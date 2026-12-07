@@ -126,6 +126,7 @@ static let doofPixPuzzles: [[Bool]] = [
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+            if paused { pointerDown = false; pointerRight = false }
         case .primary, .left:
             if paused { paused = false; return }
             markMode = 0

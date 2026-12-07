@@ -412,6 +412,10 @@ final class TrashStackerScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+            if paused {
+                pointerDown = false; pointerHeldLeft = false; pointerHeldRight = false; pointerHeldSD = false
+                clearInputs()
+            }
         case .primary:
             if paused { paused = false; return }
             inHD = true // space/hard drop
