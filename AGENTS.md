@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b0654dba68` (Vent squeak audio cues + ingest fix)
+- Last code commit built: `2b1fffe394` (Trash Stacker touch/DAS controls)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47720168669`
+- Successful workflow run: `47726518606`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47720168669/artifacts/16016654925`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47726518606/artifacts/16019148714`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,477,947` bytes (unsigned).
+- Local IPA size: `136,478,189` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Trash Stacker touch/DAS controls)
+
+- `TrashStackerScene.swift`: pointer hold-to-move/soft-drop support (updates on move, persists while held) so DAS/ARR works on touch; tap zones kept for rotate/hold/hard drop; held state cleared on release/suspend/reset (2.2.3 `oMinigame_TrashStacker_Step_0` input semantics, simplified).
+
+Build result: run `47726518606` on commit `2b1fffe394` **succeeded**; artifact `16019148714`, IPA `136,478,189` bytes unsigned.
 
 ### Latest code batch (Vent squeak audio cues + ingest fix)
 
