@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `3ab33eb5ea` (custom-night AI preservation for window/camera managers)
+- Last code commit built: `a1af584928` (custom-night AI preservation for remaining threat managers)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47922352841`
-- Artifact: `Frickbears3Native-IPA` (`16106581500`)
+- Successful workflow run: `47927170467`
+- Artifact: `Frickbears3Native-IPA` (`16107203430`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47922352841/artifacts/16106581500`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47927170467/artifacts/16107203430`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,486,475` bytes (unsigned).
+- Local IPA size: `136,489,442` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - night/custom-night fidelity)
+### Latest code batches (this round - custom-night AI-level preservation)
 
-- **Night timer start/6AM end semantics** (`fa48b3e1db`, run `47917781749` success, artifact `16103869612`, IPA `136,480,842`): `FBBossRoute.swift` exposes `nightStart` (`360-360/NightSpeedup`) and `progressToMake` (`360`) (kept `nightLength` alias); `FBOfficeScene.swift` seeds timer/progress from `nightStart` and ends at `progressToMake` (fixes instant-end from start==end; 2.2.3 `oCamera_Create_0`/`Step_0`, simplified). Duplicate dispatch `47918547546` also green.
-- **Custom night setup + core/vent AI-level preservation** (`4fd8fba823` compile fail `47919543975` missing FBScene `suspend()`/`resume()`; fixed `3bfd3d22ad`, run `47920789595` success, artifact `16104109723`, IPA `136,486,185`): new `App/Scenes/FBCustomNightScene.swift` (simplified 2.2.3 `oCustomNight_*`: per-animatronic AI 0-20 + duration/NightSpeedup selector, start/back); `GameViewController` opens setup; `FBAIManager`/`FBVentManager` preserve player-selected AI levels on Custom night (do not zero/schedule-overwrite).
-- **Custom night AI preservation (window/camera)** (`3ab33eb5ea`, run `47922352841` success, artifact `16106581500`, IPA `136,486,475`): `FBWindowManager`/`FBCameraManager` preserve player-selected AI levels on Custom night (same pattern, simplified).
+- **Batch 1 (schedule-driven managers)** (`9f8c3f1aa0`, run `47926060620` success, artifact `16107867405`, IPA `136,487,234`): `FBScheduleObjectiveManager`, `FBOfficeCharacterManager`, `FBScheduleOnlyGroupManager`, `FBChicasMagicRainbowManager`, `FBDeedeeManager`, `FBEnnardManager`, `FBOrvilleManager`, `FBHappyFrogManager` — skip schedule overwrite on Custom night so player-selected AI levels are preserved (simplified).
+- **Batch 2 (threat managers 1)** (`3ccb96414b`, run `47926567211` success, artifact `16107187944`, IPA `136,488,439`): `FBExtraWindowManager`, `FBGlamrockChicaManager`, `FBGlamrockFreddyManager`, `FBJackieManager`, `FBSpringBonnieManager`, `FBReagentManager`, `FBCaptainCobaltManager`, `FBHallwayManager` — preserve player-selected AI levels on Custom night.
+- **Batch 3 (threat managers 2)** (`a1af584928`, run `47927170467` success, artifact `16107203430`, IPA `136,489,442`): `FBBonManager`, `FBArchieManager`, `FBBlankManager`, `FBFiveGroupManager`, `FBOverlayThreatManager`, `FBGrimmFoxyManager`, `FBIgnitedFreddyManager`, `FBTrashGangManager`, `FBFuntimeChicaManager`, `FBPopupThreatManager`, `FBSpecialThreatManager` — preserve player-selected AI levels on Custom night.
 
 ## 4. Repository layout
 

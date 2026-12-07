@@ -29,7 +29,7 @@ boss/shopkeeper/story/data-only and are not part of normal office AI. The
 milestone continues with audio conversion/wiring and remaining minigame/boss
 fidelity.
 
-Latest built batch: `3ab33eb5ea` (run `47922352841`, 2026-12-07) - custom-night AI preservation for window/camera managers (simplified). Prior same-day batches: `3bfd3d22ad` (run `47920789595`) custom-night setup scene + core/vent AI-level preservation (fix after `4fd8fba823` compile fail `47919543975`); `fa48b3e1db` (run `47917781749`) night timer start/6AM end semantics (`nightStart` vs `progressToMake`); earlier `fd55eec913` minigame pause/audio hygiene.
+Latest built batch: `a1af584928` (run `47927170467`, 2026-12-07) - custom-night AI-level preservation across remaining threat/schedule managers (3 batches: `9f8c3f1aa0`/`47926060620`, `3ccb96414b`/`47926567211`, `a1af584928`/`47927170467`). Prior same-day: `3ab33eb5ea` window/camera custom-AI preservation; `3bfd3d22ad` custom-night setup + core/vent preservation; `fa48b3e1db` night timer start/6AM end semantics.
 
 The source of truth for porting is now the Hotfix 2.2.3 decompile
 (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML
