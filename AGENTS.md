@@ -39,21 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `d196a3ae43` (Minigame input accessibility)
+- Last code commit built: `fb1148ccd3` (Hare Pairs / Puppet Patrol pause-input consistency)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47734996329`
+- Successful workflow run: `47735428300`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47734996329/artifacts/16023153363`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47735428300/artifacts/16023029144`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,579` bytes (unsigned).
+- Local IPA size: `136,478,652` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
+
+
+### Latest code batch (Hare Pairs / Puppet Patrol pause-input consistency)
+
+- `HarePairsScene.swift`: common action buttons unpause; pointer tap unpauses when paused instead of consuming action.
+- `PuppetPatrolScene.swift`: common action buttons unpause; secondary toggles flashlight only when active (unpauses when paused); pointer tap unpauses when paused (simplified minigame input consistency).
+
+Build result: run `47735428300` on commit `fb1148ccd3` **succeeded**; artifact `16023029144`, IPA `136,478,652` bytes unsigned.
 
 ### Latest code batch (Minigame input accessibility)
 
