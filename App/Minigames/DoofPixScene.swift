@@ -88,7 +88,37 @@ static let doofPixPuzzles: [[Bool]] = [
     private var pointerRight = false
     private var pointerPos = CGPoint.zero
 
-    func update(_ dt: TimeInterval) {}
+    func update(_ dt: TimeInterval) {
+        if initializeRunFlag { initialize() }
+        let active = winFrames == 0
+        if !waitForClick && active && !paused {
+            timer += dt
+        }
+        if mistakeFreeze > 0 {
+            mistakeFreeze -= dt
+            if mistakeFreeze < 0 { mistakeFreeze = 0 }
+        }
+        if winFrames > 0 {
+            winFrames -= dt
+            if winFrames <= 0 { initializeRunFlag = true; return }
+        }
+        // 2.2.3 DoofPix_Draw_0: pointer interpolation (clamp 4px per step) and tile processing.
+        var steps = 0
+        repeat {
+            mouseX += max(-4, min(4, pointerPos.x - mouseX))
+            mouseY += max(-4, min(4, pointerPos.y - mouseY))
+            if pointerDown && mistakeFreeze <= 0 && active && !paused {
+                applyPointerAtCurrentPosition()
+            }
+            steps += 1
+            if steps > 64 { mouseX = pointerPos.x; mouseY = pointerPos.y; break }
+        } while hypot(pointerPos.x - mouseX, pointerPos.y - mouseY) > 0.5
+
+        let pointChange = pointsLeft == visualPoints ? 0 : (pointsLeft > visualPoints ? 1 : -1)
+        if abs(pointChange) > 0 && (Int(visualPoints) % 2 != 0) { FBAudio.shared.playSFX("sfxTick") }
+        visualPoints += pointChange
+    }
+
     func suspend() { paused = true; pointerDown = false; pointerRight = false }
     func resume() {}
 
@@ -109,9 +139,8 @@ static let doofPixPuzzles: [[Bool]] = [
                 if paused { paused = false; return }
                 pointerDown = true
                 pointerRight = false
-                mouseX = p.x; mouseY = p.y
             } else if phase == .moved {
-                // keep pointerDown state
+                // keep pointerDown state; interpolation handled in update()
             } else {
                 pointerDown = false
                 pointerRight = false
@@ -119,6 +148,18 @@ static let doofPixPuzzles: [[Bool]] = [
             }
         default:
             break
+        }
+    }
+
+    private func applyPointerAtCurrentPosition() {
+        for x in 0..<10 {
+            for y in 0..<10 {
+                let tileX = CGFloat(72 + (8 * x))
+                let tileY = CGFloat(56 + (8 * y))
+                if mouseX >= tileX && mouseX < tileX + 8 && mouseY >= tileY && mouseY < tileY + 8 {
+                    handleTile(idx: x + (y * 10), x: x, y: y)
+                }
+            }
         }
     }
 
@@ -150,42 +191,26 @@ static let doofPixPuzzles: [[Bool]] = [
             }
         }
 
-        let actualMouse = pointerDown ? pointerPos : CGPoint(x: mouseX, y: mouseY)
-        if !pointerDown { mouseX = actualMouse.x; mouseY = actualMouse.y }
-
-        var steps = 0
-        var touched: [Int] = []
-        repeat {
-            mouseX += max(-4, min(4, actualMouse.x - mouseX))
-            mouseY += max(-4, min(4, actualMouse.y - mouseY))
-            for x in 0..<10 {
-                for y in 0..<10 {
-                    let tileX = CGFloat(72 + (8 * x))
-                    let tileY = CGFloat(56 + (8 * y))
-                    let idx = x + (y * 10)
-                    if mouseX >= tileX && mouseX < tileX + 8 && mouseY >= tileY && mouseY < tileY + 8 && mistakeFreeze <= 0 && active && !paused {
-                        handleTile(idx: idx, x: x, y: y)
-                    }
-                    let rect = CGRect(x: r.origin.x + tileX*s, y: r.origin.y + tileY*s, width: 8*s, height: 8*s)
-                    let state = tileStates[idx]
-                    let col: UIColor = state == 1 ? UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1) : (state == 2 ? UIColor(red: 160/255, green: 160/255, blue: 160/255, alpha: 1) : UIColor.white)
-                    FBRenderer.fill(col, rect: rect, context: context)
-                    FBRenderer.stroke(.black, rect: rect, width: 0.5, context: context)
-                    if idx == lastTile && mistakeFreeze > 0 && Int(floor(mistakeFreeze * 10)) % 2 != 0 {
-                        FBRenderer.fill(UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 0.5), rect: rect, context: context)
-                    }
-                    if !touched.contains(idx) { touched.append(idx) }
+        for x in 0..<10 {
+            for y in 0..<10 {
+                let tileX = CGFloat(72 + (8 * x))
+                let tileY = CGFloat(56 + (8 * y))
+                let idx = x + (y * 10)
+                let rect = CGRect(x: r.origin.x + tileX*s, y: r.origin.y + tileY*s, width: 8*s, height: 8*s)
+                let state = tileStates[idx]
+                let col: UIColor = state == 1 ? UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1) : (state == 2 ? UIColor(red: 160/255, green: 160/255, blue: 160/255, alpha: 1) : UIColor.white)
+                FBRenderer.fill(col, rect: rect, context: context)
+                FBRenderer.stroke(.black, rect: rect, width: 0.5, context: context)
+                if idx == lastTile && mistakeFreeze > 0 && Int(floor(mistakeFreeze * 10)) % 2 != 0 {
+                    FBRenderer.fill(UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 0.5), rect: rect, context: context)
                 }
             }
-            steps += 1
-            if steps > 40 { break }
-        } while hypot(actualMouse.x - mouseX, actualMouse.y - mouseY) > 0.5
-
-        var doofImg = Int(floor(timer * 2)) % 2
-        if mistakeFreeze > 0 {
-            mistakeFreeze -= 1.0/60.0
-            doofImg = 2
         }
+
+        // Cursor (visual aid)
+        let cursorRect = CGRect(x: r.origin.x + (mouseX - 1)*s, y: r.origin.y + (mouseY - 1)*s, width: 3*s, height: 3*s)
+        FBRenderer.fill(UIColor.black.withAlphaComponent(0.25), rect: cursorRect, context: context)
+
         if waitForClick {
             FBRenderer.text("CLICK\nANY\nTILE\nTO\nSTART", at: CGPoint(x: r.origin.x + 81*s, y: r.origin.y + 65*s), size: 6*s, color: UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1), context: context)
         }
@@ -197,18 +222,6 @@ static let doofPixPuzzles: [[Bool]] = [
             FBRenderer.fill(UIColor(red: 0, green: 47/255, blue: 51/255, alpha: 1), rect: CGRect(x: r.origin.x + 7*s, y: r.origin.y + 7*s, width: 146*s, height: 14*s), context: context)
             FBRenderer.text(name, at: CGPoint(x: r.origin.x + 8*s, y: r.origin.y + 9*s), size: 6*s, color: UIColor(red: 224/255, green: 248/255, blue: 208/255, alpha: 1), context: context)
         }
-        if !waitForClick && active && !paused {
-            timer += 1.0/60.0
-        }
-        if winFrames > 0 {
-            winFrames -= 1.0/60.0
-            if winFrames <= 0 { initializeRunFlag = true }
-            doofImg = 3
-        }
-        let pointChange = pointsLeft == visualPoints ? 0 : (pointsLeft > visualPoints ? 1 : -1)
-        if abs(pointChange) > 0 && (visualPoints % 2 != 0) { FBAudio.shared.playSFX("sfxTick") }
-        visualPoints += pointChange
-        _ = doofImg
     }
 
     private func handleTile(idx: Int, x: Int, y: Int) {
@@ -283,6 +296,7 @@ static let doofPixPuzzles: [[Bool]] = [
         solutionImg = Int.random(in: 0..<Self.doofPixPuzzles.count)
         answer = Self.doofPixPuzzles[solutionImg]
         mouseX = 0; mouseY = 0
+        pointerPos = .zero
         pointsLeft = 60
         visualPoints = 60
         winFrames = 0
