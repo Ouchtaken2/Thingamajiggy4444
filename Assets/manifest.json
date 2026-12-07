@@ -796,6 +796,7 @@
     "sfxFreddleScreech_Foxy": "Sounds/sfxFreddleScreech_Foxy.caf",
     "sfxFreddleScreech": "Sounds/sfxFreddleScreech.caf",
     "sfxWindowNotif": "Sounds/sfxWindowNotif.caf",
-    "sfxJackie_Popup": "Sounds/sfxJackie_Popup.caf"
+    "sfxJackie_Popup": "Sounds/sfxJackie_Popup.caf",
+    "sfxJackie_Pull": "Sounds/sfxJackie_Pull.caf"
   }
 }

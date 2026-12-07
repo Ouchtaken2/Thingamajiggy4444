@@ -78,7 +78,9 @@ final class FBJackieManager {
         if headTargetY <= defeatPosition && !defeated {
             defeated = true
             cranking = false
-            // 2.2.3 oJackie_Step_0: release cue (simplified).
+            // 2.2.3 oJackie_Step_0: impact/release cues (simplified).
+            FBAudio.shared.stopSFX("sfxJackie_Pull")
+            FBAudio.shared.playSFX("sfxMetalImpact")
             FBAudio.shared.playSFX("sfxJackie_Released")
         }
         if defeated && frame > 1 {
@@ -88,6 +90,7 @@ final class FBJackieManager {
                 active = false
                 defeated = false
                 frame = 0
+                FBAudio.shared.stopSFX("sfxJackie_Pull")
             }
         }
     }
@@ -107,6 +110,7 @@ final class FBJackieManager {
             permanentProgressGain += crankitude / (2.0 + 3.0 * Double(ai) / 20.0)
         }
         cranking = true
+        FBAudio.shared.playLoopedSFX("sfxJackie_Pull") // 2.2.3 oJackie_Draw_77: pull loop while cranking.
         crankSoundCooldown -= 1
         if crankSoundCooldown <= 0 {
             FBAudio.shared.playSFX("sfxJackie_Crank")
@@ -114,7 +118,7 @@ final class FBJackieManager {
         }
     }
 
-    func releaseCrank() { cranking = false }
+    func releaseCrank() { cranking = false; FBAudio.shared.stopSFX("sfxJackie_Pull") }
 
     var isActive: Bool { state.aiLevels[Self.id] > 0 && active }
 
@@ -127,6 +131,7 @@ final class FBJackieManager {
         headTargetY = defaultHeadTarget
         permanentProgressGain = 0
         randomizer = Double.random(in: 0.8...1.2)
+        FBAudio.shared.stopSFX("sfxJackie_Pull")
     }
 
     private func applySchedule(upToHour hour: Int) {
