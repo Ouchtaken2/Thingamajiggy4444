@@ -29,9 +29,10 @@ boss/shopkeeper/story/data-only and are not part of normal office AI. The
 milestone continues with audio conversion/wiring and remaining minigame/boss
 fidelity.
 
-Latest built batch: `ea8dafea7a` (run `47895288151`, 2026-12-07) — Hare Pairs
-unsolvable fail sound, Cupcake Clicker burst/state handling, minigame
-pause-toggle hold-state hygiene.
+Latest built batch: `fd55eec913` (run `47915496415`, 2026-12-07) — Music Maniac
+audio cues, Scott's Slots GML audio cues, minigame pause-toggle hold/queue/grab
+hygiene (Midnight Motorist/DoofPix/TrashStacker/Circus Sorter/Mangle Tangle
+Mania).
 
 The source of truth for porting is now the Hotfix 2.2.3 decompile
 (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML
