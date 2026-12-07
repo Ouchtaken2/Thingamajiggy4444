@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `479a6917f4` (Puppet Patrol suspend flashlight reset)
+- Last code commit built: `01efaebdf1` (Fazsweeper endless token reward fix)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47747639665`
+- Successful workflow run: `47751399777`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47747639665/artifacts/16028772766`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47751399777/artifacts/16029179301`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,970` bytes (unsigned).
+- Local IPA size: `136,479,461` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -57,6 +57,24 @@ At handoff:
 
 
 
+
+### Latest code batch (Fazsweeper endless token reward fix)
+
+- `FredsweeperScene.swift`: use `FBNight.mode("Endless")` for Endless token payout (20 tokens, 30 TokensPerMinigame) per 2.2.3 Fazsweep win branch.
+
+Build result: run `47751399777` on commit `01efaebdf1` **succeeded**; artifact `16029179301`, IPA `136,479,461` bytes unsigned.
+
+### Latest code batch (Fredsweeper audio and win reward cues)
+
+- `FredsweeperScene.swift`: added reveal/flag/mine SFX (`sfxBitCrunch`/`sfxBitPlace`/`sfxBitExplosion`), win token award + hi-score update + `sfxBitBoost` (2.2.3 `oMinigame_FreddyFazsweep_Draw_0`, simplified).
+
+Build result: run `47750643885` on commit `1167e5fb8e` **succeeded**; artifact `16029779219`, IPA `136,479,440` bytes unsigned.
+
+### Latest code batch (Circus Sorter grab sound cue)
+
+- `CircusSorterScene.swift`: play `sfxBitPlace` when a baby is grabbed (2.2.3 `oMinigame_CircusSorter_Draw_0` grab branch).
+
+Build result: run `47749980179` on commit `b3ed80ff33` **succeeded**; artifact `16029537721`, IPA `136,479,002` bytes unsigned.
 
 ### Latest code batch (Puppet Patrol suspend flashlight reset)
 
