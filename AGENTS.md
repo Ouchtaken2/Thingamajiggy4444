@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `aa2bf6f2ce` (Minigame suspend state reset)
+- Last code commit built: `19e7744039` (Endo Chase pause-toggle input clear)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47738272261`
+- Successful workflow run: `47739758434`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47738272261/artifacts/16023914220`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47739758434/artifacts/16024788935`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,658` bytes (unsigned).
+- Local IPA size: `136,478,859` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -56,6 +56,26 @@ At handoff:
 
 
 
+
+
+### Latest code batch (Endo Chase pause-toggle input clear)
+
+- `EndoChaseScene.swift`: clear direction latches when menu pause is toggled on to prevent stale movement after pause (2.2.3 input-state hygiene, simplified).
+
+Build result: run `47739758434` on commit `19e7744039` **succeeded**; artifact `16024788935`, IPA `136,478,859` bytes unsigned.
+
+### Latest code batch (Scott's Slots button controls)
+
+- `ScottsSlotsScene.swift`: added primary/secondary/left/right button mappings for bet/spin actions (2.2.3 mouse-first minigame, native accessibility simplification).
+
+Build result: run `47739418814` on commit `0f6153c046` **succeeded**; artifact `16025004663`, IPA `136,478,859` bytes unsigned.
+
+### Latest code batch (Minigame button-hold toggle fix)
+
+- `ChicasFeedingFrenzyScene.swift`: action buttons toggle mouth hold (no-release controls) and removed forced clear that broke button input.
+- `TipsyTapperScene.swift`: action buttons toggle pour state (simplified, avoids stuck pour on button press).
+
+Build result: run `47739128398` on commit `4ab7539919` **succeeded**; artifact `16025251952`, IPA `136,478,676` bytes unsigned.
 
 ### Latest code batch (Minigame suspend state reset)
 
