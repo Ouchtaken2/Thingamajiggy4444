@@ -29,6 +29,10 @@ boss/shopkeeper/story/data-only and are not part of normal office AI. The
 milestone continues with audio conversion/wiring and remaining minigame/boss
 fidelity.
 
+Latest built batch: `ea8dafea7a` (run `47895288151`, 2026-12-07) — Hare Pairs
+unsolvable fail sound, Cupcake Clicker burst/state handling, minigame
+pause-toggle hold-state hygiene.
+
 The source of truth for porting is now the Hotfix 2.2.3 decompile
 (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML
 files exported 2026-12-01 via UndertaleModTool CLI); hotfix fixes are ported from
