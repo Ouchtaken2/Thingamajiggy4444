@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `19e7744039` (Endo Chase pause-toggle input clear)
+- Last code commit built: `479a6917f4` (Puppet Patrol suspend flashlight reset)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47739758434`
+- Successful workflow run: `47747639665`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47739758434/artifacts/16024788935`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47747639665/artifacts/16028772766`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,859` bytes (unsigned).
+- Local IPA size: `136,478,970` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -57,6 +57,24 @@ At handoff:
 
 
 
+
+### Latest code batch (Puppet Patrol suspend flashlight reset)
+
+- `PuppetPatrolScene.swift`: clear `flashlightHeld` on suspend (simplified lifecycle hygiene).
+
+Build result: run `47747639665` on commit `479a6917f4` **succeeded**; artifact `16028772766`, IPA `136,478,970` bytes unsigned.
+
+### Latest code batch (Fredsweeper flag mode toggle input)
+
+- `FredsweeperScene.swift`: secondary/extra toggles flag mode only (no accidental flag placement on toggle); removed extra from no-op case (simplified input fix).
+
+Build result: run `47746934775` on commit `0e8967a5a8` **succeeded**; artifact `16028317697`, IPA `136,478,970` bytes unsigned.
+
+### Latest code batch (Scott's Slots payout tally sound)
+
+- `ScottsSlotsScene.swift`: play `sfxTally` on each token payout tick (2.2.3 `oMinigame_ScottsSlots_Draw_0` payout loop, simplified).
+
+Build result: run `47746413163` on commit `6940543183` **succeeded**; artifact `16028571390`, IPA `136,478,963` bytes unsigned.
 
 ### Latest code batch (Endo Chase pause-toggle input clear)
 
