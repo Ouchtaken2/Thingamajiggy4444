@@ -405,6 +405,8 @@ final class EndoChaseScene: FBScene {
                     if dy < -4 { inUp = true; inDown = false }
                     else if dy > 4 { inDown = true; inUp = false }
                 }
+            } else if phase == .ended || phase == .cancelled {
+                inLeft = false; inRight = false; inUp = false; inDown = false
             }
         default: break
         }
