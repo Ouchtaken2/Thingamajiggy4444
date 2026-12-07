@@ -46,7 +46,7 @@ final class CircusSorterScene: FBScene {
     private var pointerPos = CGPoint(x: 80, y: 72)
 
     func update(_ dt: TimeInterval) { if !initialized { initializeRun() } }
-    func suspend() {}
+    func suspend() { paused = true; pointerDown = false; pointerBegan = false; if let g = grabbedBaby, babies.indices.contains(g) { babies[g].grabbed = false }; grabbedBaby = nil }
     func resume() {}
 
     func perform(_ action: FBAction) {

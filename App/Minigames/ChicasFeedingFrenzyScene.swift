@@ -38,7 +38,7 @@ final class ChicasFeedingFrenzyScene: FBScene {
         if !initialized { initializeRun() }
         if !pointerDown { mouseHeld = false }
     }
-    func suspend() {}
+    func suspend() { paused = true; pointerDown = false; mouseHeld = false }
     func resume() {}
 
     func perform(_ action: FBAction) {
