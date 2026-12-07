@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `2c595f4629` (Endo Chase input reset hardening)
+- Last code commit built: `ded5ba7499` (DoofPix mark mode toggle)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47730136005`
+- Successful workflow run: `47730549738`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47730136005/artifacts/16020948493`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47730549738/artifacts/16021747246`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,343` bytes (unsigned).
+- Local IPA size: `136,478,525` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (DoofPix mark mode toggle)
+
+- `DoofPixScene.swift`: secondary action toggles persistent mark mode for touch play (mark/unmark without one-shot consume), primary returns to chisel mode; small MARK HUD indicator (2.2.3 `oMinigame_DoofPix_Draw_0` input, simplified).
+
+Build result: run `47730549738` on commit `ded5ba7499` **succeeded**; artifact `16021747246`, IPA `136,478,525` bytes unsigned.
 
 ### Latest code batch (Endo Chase input reset hardening)
 
