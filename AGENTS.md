@@ -39,20 +39,27 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `5e9973dfb7` (Jackie pull and impact audio cues)
+- Last code commit built: `b0654dba68` (Vent squeak audio cues + ingest fix)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47719589919`
+- Successful workflow run: `47720168669`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47719589919/artifacts/16016856268`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47720168669/artifacts/16016654925`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,487,057` bytes (unsigned).
+- Local IPA size: `136,477,947` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Vent squeak audio cues + ingest fix)
+
+- `FBVentManager.swift`: default vent entry/leave squeaks when no character-specific voice (`sfxVentSqueak`/`sfxVentSqueak2`, 2.2.3 `oVentParent_Create_0`/`oVentParent_Step_0`, simplified).
+- Added/converted squeak CAFs and fixed missing `sfxJackie_Pull` entry in `Scripts/ingest-umt.ps1` (247 sounds total).
+
+Build result: run `47720168669` on commit `b0654dba68` **succeeded**; artifact `16016654925`, IPA `136,477,947` bytes unsigned.
 
 ### Latest code batch (Jackie pull and impact audio cues)
 
