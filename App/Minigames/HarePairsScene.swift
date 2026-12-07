@@ -35,8 +35,11 @@ final class HarePairsScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+        case .primary, .secondary, .extra, .left, .right, .up, .down:
+            if paused { paused = false }
         case .pointer(let raw, let phase):
             guard phase == .began else { return }
+            if paused { paused = false; return }
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             handleClick(at: p)
         default:

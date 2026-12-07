@@ -56,11 +56,16 @@ final class PuppetPatrolScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+        case .primary, .extra, .left, .right, .up, .down:
+            if paused { paused = false }
         case .secondary:
-            flashlightHeld.toggle()
+            if paused { paused = false } else { flashlightHeld.toggle() }
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
-            if phase == .began { handleClick(at: p) }
+            if phase == .began {
+                if paused { paused = false; return }
+                handleClick(at: p)
+            }
         default:
             break
         }
