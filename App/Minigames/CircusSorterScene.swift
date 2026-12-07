@@ -206,7 +206,7 @@ final class CircusSorterScene: FBScene {
     private func handleGrab() {
         let mx = Double(pointerPos.x)
         let my = Double(pointerPos.y)
-        if pointerBegan && grabbedBaby == nil {
+        if pointerDown && grabbedBaby == nil {
             if let idx = babies.indices.min(by: { hypot(babies[$0].x + 8 - mx, babies[$0].y + 8 - my) < hypot(babies[$1].x + 8 - mx, babies[$1].y + 8 - my) }) {
                 let b = babies[idx]
                 if mx >= b.x && mx <= b.x + 16 && my >= b.y && my <= b.y + 16 {
