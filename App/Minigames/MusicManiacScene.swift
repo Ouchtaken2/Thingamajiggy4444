@@ -28,11 +28,19 @@ final class MusicManiacScene: FBScene {
     private var minigameFailed = false
     private var targetHit = false
     private var beatOffset = 0.0
+    private var started = false
+    private var lastBeat = -1
 
     /// Token prize for clearing the run; the GML pays out through `add_tokens`.
     private let winTokenPayout = 5
 
     func update(_ dt: TimeInterval) {
+        if !started {
+            started = true
+            // 2.2.3 oMinigame_MusicManiac_Create_0: audio_stop_all(); global.Music = audio_play_sound(mus_Carnie,10,true)
+            // Simplified: start Carnie music without global audio_stop_all.
+            FBAudio.shared.playMusic("mus_Carnie")
+        }
         elapsed += dt
         frame = Int(elapsed / 0.15) % 6
         notes = notes.map { $0 + CGFloat(dt) * 0.35 }
@@ -42,6 +50,12 @@ final class MusicManiacScene: FBScene {
         notes.removeAll { $0 > 1 }
 
         guard !minigameFailed, !targetHit else { return }
+        // 2.2.3 oMinigame_MusicManiac_Draw_0: beat tick plays sfxBitCrunch when floor(CurrentBeat) changes.
+        let currentBeat = Int(floor((elapsed * bpm) / 60.0))
+        if currentBeat != lastBeat {
+            lastBeat = currentBeat
+            FBAudio.shared.playSFX("sfxBitCrunch")
+        }
         // `oCarnieMinigame_Step_0.gml`: TimeLimit drains down and fails at zero.
         timer -= dt
         if timer <= 0 {
@@ -71,12 +85,15 @@ final class MusicManiacScene: FBScene {
     /// on the beat scores. The native port has no audio clock yet, so the beat value is
     /// simulated from the fixed-step elapsed time.
     private func registerBeatHit() {
+        guard !minigameFailed, !targetHit else { return }
         let currentBeat = (elapsed * bpm) / 60
         beatOffset = abs(currentBeat - floor(currentBeat) - 0.5)
+        // 2.2.3 oMinigame_MusicManiac_Draw_0: input press plays sfxBitCrunch.
+        FBAudio.shared.playSFX("sfxBitCrunch")
         if beatOffset <= 0.5 {
             score += 1
         }
-        if !minigameFailed && !targetHit && score >= targetScore {
+        if score >= targetScore {
             // `oCarnieMinigame_Step_0.gml` win branch: whistle, stop music, pay prize.
             targetHit = true
             FBAudio.shared.stopMusic()
