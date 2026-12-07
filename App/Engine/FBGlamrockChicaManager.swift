@@ -13,6 +13,7 @@ final class FBGlamrockChicaManager {
     private let state = FBGameState.shared
     private var nightNumber = 1
     private var difficulty = 1
+    private var isCustomNight = false
     private var appliedHour = -1
 
     private(set) var active = false
@@ -30,8 +31,12 @@ final class FBGlamrockChicaManager {
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
-        case .number(let value): nightNumber = max(1, value)
-        case .mode: nightNumber = 5
+        case .number(let value):
+            nightNumber = max(1, value)
+            isCustomNight = false
+        case .mode(let m):
+            nightNumber = 5
+            isCustomNight = (m == "Custom")
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
@@ -148,6 +153,10 @@ final class FBGlamrockChicaManager {
 
     private func applySchedule(upToHour hour: Int) {
         guard hour != appliedHour else { return }
+        if isCustomNight {
+            appliedHour = hour
+            return
+        }
         let levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour, difficulty: difficulty)
         for (id, value) in levels { state.aiLevels[id] = max(state.aiLevels[id], value) }
         appliedHour = hour
