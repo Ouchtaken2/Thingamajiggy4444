@@ -49,7 +49,7 @@ final class PuppetPatrolScene: FBScene {
 
     func update(_ dt: TimeInterval) {}
 
-    func suspend() { paused = true }
+    func suspend() { paused = true; flashlightHeld = false }
     func resume() {}
 
     func perform(_ action: FBAction) {
