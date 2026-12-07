@@ -58,6 +58,8 @@ final class CircusSorterScene: FBScene {
             pointerPos = p
             if phase == .began { pointerDown = true; pointerBegan = true; if paused { paused = false } }
             if phase == .ended || phase == .cancelled { pointerDown = false }
+        case .primary, .secondary, .extra, .left, .right, .up, .down:
+            if paused { paused = false }
         default: break
         }
     }

@@ -56,12 +56,12 @@ final class MusicManiacScene: FBScene {
 
     func perform(_ action: FBAction) {
         switch action {
-        case .primary:
+        case .primary, .secondary, .extra, .up, .down, .left, .right:
             registerBeatHit()
         case .pointer(_, let phase):
             guard phase == .began else { return }
             registerBeatHit()
-        case .up, .down, .left, .right, .secondary, .extra, .menu, .systemPause:
+        case .menu, .systemPause:
             break
         }
     }
