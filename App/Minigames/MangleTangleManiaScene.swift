@@ -40,7 +40,7 @@ final class MangleTangleManiaScene: FBScene {
 
     func update(_ dt: TimeInterval) {}
 
-    func suspend() { waitForClick = true }
+    func suspend() { waitForClick = true; controlQueue.removeAll() }
     func resume() {}
 
     func perform(_ action: FBAction) {

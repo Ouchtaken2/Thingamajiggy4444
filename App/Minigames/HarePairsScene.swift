@@ -28,7 +28,7 @@ final class HarePairsScene: FBScene {
         guard initialized else { initializeRun(); return }
     }
 
-    func suspend() {}
+    func suspend() { paused = true }
     func resume() {}
 
     func perform(_ action: FBAction) {
