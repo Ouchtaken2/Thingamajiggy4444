@@ -32,7 +32,21 @@ final class ScottsSlotsScene: FBScene {
             guard phase == .began else { return }
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             handleClick(at: p)
-        default:
+        case .primary, .extra:
+            let available = buttonAvailability()
+            if available[2] { startSpin() }
+            else if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+        case .secondary:
+            let available = buttonAvailability()
+            if available[1] { FBGameState.shared.tokens -= (5 - bet); bet = 5 }
+            else if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+        case .left:
+            let available = buttonAvailability()
+            if available[0] { FBGameState.shared.tokens -= 1; bet += 1 }
+        case .right:
+            let available = buttonAvailability()
+            if available[2] { startSpin() }
+        case .up, .down, .menu, .systemPause:
             break
         }
     }
