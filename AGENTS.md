@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `ded5ba7499` (DoofPix mark mode toggle)
+- Last code commit built: `57e1dbb653` (Endo Chase freeze-frame death reset)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47730549738`
+- Successful workflow run: `47734484911`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47730549738/artifacts/16021747246`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47734484911/artifacts/16022444377`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,525` bytes (unsigned).
+- Local IPA size: `136,478,610` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Endo Chase freeze-frame death reset)
+
+- `EndoChaseScene.swift`: continue death/win timer progression during freeze frames so round reset resolves (2.2.3 `oEndoChase_Player_Step_0`/`oMinigame_EndoChase` freeze behavior, simplified).
+
+Build result: run `47734484911` on commit `57e1dbb653` **succeeded**; artifact `16022444377`, IPA `136,478,610` bytes unsigned.
 
 ### Latest code batch (DoofPix mark mode toggle)
 
