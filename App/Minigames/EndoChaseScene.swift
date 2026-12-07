@@ -76,7 +76,16 @@ final class EndoChaseScene: FBScene {
     func update(_ dt: TimeInterval) {
         if initFlag { initialize() }
         if paused { if freezeFrames < 2 { freezeFrames = 2 } else { freezeFrames += 1 }; return }
-        if freezeFrames > 0 { freezeFrames -= 1; return }
+        if freezeFrames > 0 {
+            freezeFrames -= 1
+            // 2.2.3: freezeframe stops simulation, but death/reset timer still progresses.
+            if pDeathFrames > 0 {
+                pDeathFrames -= 1
+                pDir += min(45, (1800 - pDir) / 10)
+                if pDeathFrames == 0 { resetRound() }
+            }
+            return
+        }
 
         if flickerTimer > 0 { flickerTimer -= 1 }
         if lightsOnTimer > 0 {
