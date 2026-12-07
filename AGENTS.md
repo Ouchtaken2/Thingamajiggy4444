@@ -39,20 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `5675dd0f77` (Midnight Motorist button hold controls)
+- Last code commit built: `9e508ecc09` (Endo Chase touch and direction controls)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47727553669`
+- Successful workflow run: `47729701302`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47727553669/artifacts/16020132430`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47729701302/artifacts/16021252761`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,242` bytes (unsigned).
+- Local IPA size: `136,478,367` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Endo Chase touch and direction controls)
+
+- `EndoChaseScene.swift`: direction latches now clear opposite axis on press and pointer drag/began steers relative to player (2.2.3 `oMinigame_EndoChase_*` input semantics, simplified).
+
+Build result: run `47729701302` on commit `9e508ecc09` **succeeded**; artifact `16021252761`, IPA `136,478,367` bytes unsigned.
 
 ### Latest code batch (Midnight Motorist button hold controls)
 
