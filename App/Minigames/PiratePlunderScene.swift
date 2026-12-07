@@ -44,13 +44,14 @@ final class PiratePlunderScene: FBScene {
         case .menu, .systemPause:
             paused.toggle()
         case .left:
-            queueMove(-1)
+            if paused { paused = false } else { queueMove(-1) }
         case .right, .secondary, .extra:
-            queueMove(1)
-        case .primary:
-            queueMove(-1) // primary defaults to left; pointer gives directional choice
+            if paused { paused = false } else { queueMove(1) }
+        case .primary, .up, .down:
+            if paused { paused = false } else { queueMove(-1) } // primary defaults to left; pointer gives directional choice
         case .pointer(let raw, let phase):
             guard phase == .began else { return }
+            if paused { paused = false; return }
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             queueMove(p.x < 80 ? -1 : 1)
         default:

@@ -44,11 +44,11 @@ final class AirAdventureScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
-        case .primary, .extra:
-            flap()
+        case .primary, .secondary, .extra, .left, .right, .up, .down:
+            if paused { paused = false } else { flap() }
         case .pointer(_, let phase):
             guard phase == .began else { return }
-            flap()
+            if paused { paused = false } else { flap() }
         default:
             break
         }

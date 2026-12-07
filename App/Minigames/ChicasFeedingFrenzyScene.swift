@@ -43,14 +43,17 @@ final class ChicasFeedingFrenzyScene: FBScene {
 
     func perform(_ action: FBAction) {
         switch action {
-        case .primary, .extra:
-            mouseHeld = true
+        case .primary, .secondary, .extra, .left, .right, .up, .down:
+            if paused { paused = false } else { mouseHeld = true }
         case .menu, .systemPause:
             paused.toggle()
         case .pointer(_, let phase):
-            if phase == .began { pointerDown = true; mouseHeld = true; if paused { paused = false } }
+            if phase == .began {
+                pointerDown = true
+                if paused { paused = false } else { mouseHeld = true }
+            }
             if phase == .ended || phase == .cancelled { pointerDown = false; mouseHeld = false }
-            if phase == .moved { if pointerDown { mouseHeld = true } }
+            if phase == .moved { if pointerDown && !paused { mouseHeld = true } }
         default:
             break
         }
