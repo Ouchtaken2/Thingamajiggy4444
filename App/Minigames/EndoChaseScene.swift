@@ -377,8 +377,11 @@ final class EndoChaseScene: FBScene {
 
     func perform(_ action: FBAction) {
         switch action {
-        case .menu, .systemPause: paused.toggle()
-        case .primary, .extra: if paused { paused = false }
+        case .menu, .systemPause:
+            paused.toggle()
+            if paused { inLeft = false; inRight = false; inUp = false; inDown = false }
+        case .primary, .extra:
+            if paused { paused = false }
         case .left:
             if paused { paused = false }
             inLeft = true; inRight = false
