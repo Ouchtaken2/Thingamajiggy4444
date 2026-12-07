@@ -8,6 +8,7 @@ final class FBIgnitedFreddyManager {
     private let state = FBGameState.shared
     private var nightNumber = 1
     private var difficulty = 1
+    private var isCustomNight = false
     private var appliedHour = -1
     private(set) var active = false
     private(set) var killTimer: Double = 0
@@ -18,7 +19,10 @@ final class FBIgnitedFreddyManager {
     private var staticPlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
-        switch night { case .number(let v): nightNumber = max(1, v); case .mode: nightNumber = 5 }
+        switch night {
+        case .number(let v): nightNumber = max(1, v); isCustomNight = false
+        case .mode(let m): nightNumber = 5; isCustomNight = (m == "Custom")
+        }
         self.difficulty = max(1, difficulty); appliedHour = -1
         active = false; killTimer = 0; totalFlashesNeeded = 0; flashHP = 1; timer = 0
         randomizer = Double.random(in: 0.8...1.2)
@@ -66,6 +70,7 @@ final class FBIgnitedFreddyManager {
     var isActive: Bool { state.aiLevels[Self.id] > 0 && active }
     private func applySchedule(upToHour hour: Int) {
         guard hour != appliedHour else { return }
+        if isCustomNight { appliedHour = hour; return }
         let levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour, difficulty: difficulty)
         for (id, value) in levels { state.aiLevels[id] = max(state.aiLevels[id], value) }; appliedHour = hour
     }

@@ -8,6 +8,7 @@ final class FBGrimmFoxyManager {
     private let state = FBGameState.shared
     private var nightNumber = 1
     private var difficulty = 1
+    private var isCustomNight = false
     private var appliedHour = -1
     private(set) var attackDegree: Double = 0
     private(set) var animMode = "Approach"
@@ -15,7 +16,10 @@ final class FBGrimmFoxyManager {
     private var screechPlaying = false
 
     func configure(night: FBNight, difficulty: Int) {
-        switch night { case .number(let v): nightNumber = max(1, v); case .mode: nightNumber = 5 }
+        switch night {
+        case .number(let v): nightNumber = max(1, v); isCustomNight = false
+        case .mode(let m): nightNumber = 5; isCustomNight = (m == "Custom")
+        }
         self.difficulty = max(1, difficulty); appliedHour = -1
         attackDegree = Double.random(in: 0...0.1); animMode = "Approach"
         flashed = false
@@ -60,6 +64,7 @@ final class FBGrimmFoxyManager {
     var isActive: Bool { state.aiLevels[Self.id] > 0 }
     private func applySchedule(upToHour hour: Int) {
         guard hour != appliedHour else { return }
+        if isCustomNight { appliedHour = hour; return }
         let levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour, difficulty: difficulty)
         for (id, value) in levels { state.aiLevels[id] = max(state.aiLevels[id], value) }; appliedHour = hour
     }
