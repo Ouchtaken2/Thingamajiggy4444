@@ -39,20 +39,32 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `2b1fffe394` (Trash Stacker touch/DAS controls)
+- Last code commit built: `5675dd0f77` (Midnight Motorist button hold controls)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47726518606`
+- Successful workflow run: `47727553669`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47726518606/artifacts/16019148714`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47727553669/artifacts/16020132430`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,189` bytes (unsigned).
+- Local IPA size: `136,478,242` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+### Latest code batch (Midnight Motorist button hold controls)
+
+- `MidnightMotoristScene.swift`: button brake/accel latch as hold (instead of clearing after a frame when no pointer hold), pointer hold still works; neutral `up` clears button hold (2.2.3 `oMinigame_MidnightMotorist_*` input semantics, simplified).
+
+Build result: run `47727553669` on commit `5675dd0f77` **succeeded**; artifact `16020132430`, IPA `136,478,242` bytes unsigned.
+
+### Latest code batch (DoofPix pointer interpolation/drag fidelity)
+
+- `DoofPixScene.swift`: moved interpolation/interaction into `update()` (4px/step toward pointer, drag across tiles), removed duplicate draw-time stepping/timer/points mutation; kept mark-consume behavior (2.2.3 `oMinigame_DoofPix_Draw_0`, simplified).
+
+Build result: run `47727153232` on commit `8f36ca7a9c` **succeeded**; artifact `16020490884`, IPA `136,478,104` bytes unsigned.
 
 ### Latest code batch (Trash Stacker touch/DAS controls)
 
