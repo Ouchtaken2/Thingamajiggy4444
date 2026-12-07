@@ -39,20 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `57e1dbb653` (Endo Chase freeze-frame death reset)
+- Last code commit built: `d196a3ae43` (Minigame input accessibility)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47734484911`
+- Successful workflow run: `47734996329`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47734484911/artifacts/16022444377`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47734996329/artifacts/16023153363`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,610` bytes (unsigned).
+- Local IPA size: `136,478,579` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
+
+
+### Latest code batch (Minigame input accessibility)
+
+- `CircusSorterScene.swift`: unpause on common action buttons (not only pointer).
+- `MusicManiacScene.swift`: accept alternate action buttons as beat-hit input (2.2.3 minigame input semantics, simplified).
+
+Build result: run `47734996329` on commit `d196a3ae43` **succeeded**; artifact `16023153363`, IPA `136,478,579` bytes unsigned.
 
 ### Latest code batch (Endo Chase freeze-frame death reset)
 
