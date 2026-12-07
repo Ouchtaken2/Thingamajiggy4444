@@ -214,6 +214,7 @@ final class CircusSorterScene: FBScene {
                     grabX = mx - b.x
                     grabY = my - b.y
                     babies[idx].grabbed = true
+                    FBAudio.shared.playSFX("sfxBitPlace")
                 }
             }
         }
