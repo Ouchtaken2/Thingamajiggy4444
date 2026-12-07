@@ -43,6 +43,7 @@ final class FBWindowManager {
     private(set) var actors: [Int: FBWindowActor] = [:]
 
     private var nightNumber = 1
+    private var isCustomNight = false
     private var appliedHour = -1
 
     private static let order = [5, 13, 47]
@@ -54,8 +55,12 @@ final class FBWindowManager {
 
     func configure(night: FBNight) {
         switch night {
-        case .number(let value): nightNumber = max(1, value)
-        case .mode: nightNumber = 5
+        case .number(let value):
+            nightNumber = max(1, value)
+            isCustomNight = false
+        case .mode(let m):
+            nightNumber = 5
+            isCustomNight = (m == "Custom")
         }
         appliedHour = -1
         actors = [:]
@@ -379,6 +384,7 @@ final class FBWindowManager {
     private func applyLevelsIfNeeded(hour: Int) {
         guard hour != appliedHour else { return }
         appliedHour = hour
+        if isCustomNight { return }
 
         let lvl = 2 + sqrt(Double(nightNumber)) * 4
         let minLvl = max(1, lvl / 2)

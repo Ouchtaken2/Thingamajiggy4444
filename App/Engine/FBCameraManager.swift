@@ -152,6 +152,7 @@ final class FBCameraManager {
     private let state = FBGameState.shared
     private var nightNumber = 1
     private var difficulty = 1
+    private var isCustomNight = false
     private var appliedHour = -1
     private var levels: [Int: Int] = [:]
 
@@ -160,8 +161,12 @@ final class FBCameraManager {
 
     func configure(night: FBNight, difficulty: Int) {
         switch night {
-        case .number(let value): nightNumber = max(1, value)
-        case .mode: nightNumber = 5
+        case .number(let value):
+            nightNumber = max(1, value)
+            isCustomNight = false
+        case .mode(let m):
+            nightNumber = 5
+            isCustomNight = (m == "Custom")
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
@@ -461,11 +466,19 @@ final class FBCameraManager {
         guard hour != appliedHour else { return }
         appliedHour = hour
 
-        levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour,
-                                        difficulty: difficulty)
-            .filter { Self.order.contains($0.key) }
-        for (id, value) in levels where state.aiLevels.indices.contains(id) {
-            state.aiLevels[id] = value
+        if isCustomNight {
+            levels = [:]
+            for id in Self.order {
+                let v = (state.aiLevels.indices.contains(id) ? state.aiLevels[id] : 0)
+                if v > 0 { levels[id] = v }
+            }
+        } else {
+            levels = FBNightSchedule.levels(night: nightNumber, throughHour: hour,
+                                            difficulty: difficulty)
+                .filter { Self.order.contains($0.key) }
+            for (id, value) in levels where state.aiLevels.indices.contains(id) {
+                state.aiLevels[id] = value
+            }
         }
 
         if (levels[Self.mangleID] ?? 0) > 0 && mangle == nil {
