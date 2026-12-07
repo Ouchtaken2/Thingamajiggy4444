@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `fb1148ccd3` (Hare Pairs / Puppet Patrol pause-input consistency)
+- Last code commit built: `aa2bf6f2ce` (Minigame suspend state reset)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47735428300`
+- Successful workflow run: `47738272261`
 - Artifact: `Frickbears3Native-IPA`
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47735428300/artifacts/16023029144`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47738272261/artifacts/16023914220`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,478,652` bytes (unsigned).
+- Local IPA size: `136,478,658` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -55,6 +55,39 @@ At handoff:
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
 
+
+
+### Latest code batch (Minigame suspend state reset)
+
+- `HarePairsScene.swift`: pause on suspend.
+- `MangleTangleManiaScene.swift`: clear queued controls on suspend (simplified lifecycle hygiene).
+
+Build result: run `47738272261` on commit `aa2bf6f2ce` **succeeded**; artifact `16023914220`, IPA `136,478,658` bytes unsigned.
+
+### Latest code batch (Endo Chase touch release steering reset)
+
+- `EndoChaseScene.swift`: clear direction latches on pointer release/cancel to prevent stuck touch steering (2.2.3 touch control semantics, simplified).
+
+Build result: run `47737989874` on commit `910c407f98` **succeeded**; artifact `16024347629`, IPA `136,478,658` bytes unsigned.
+
+### Latest code batch (Minigame suspend input reset)
+
+- `ChicasFeedingFrenzyScene.swift`: pause/clear pointer+mouth-hold state on suspend.
+- `CircusSorterScene.swift`: pause/clear pointer/grab state on suspend (simplified lifecycle hygiene).
+
+Build result: run `47737679174` on commit `8fe380175d` **succeeded**; artifact `16023783348`, IPA `136,478,702` bytes unsigned.
+
+### Latest code batch (Circus Sorter drag-grab handling)
+
+- `CircusSorterScene.swift`: allow grab while pointer is held over a baby (not only initial began frame), improving touch drag pickup (2.2.3 `oMinigame_CircusSorter_*`, simplified).
+
+Build result: run `47737213841` on commit `292ac2ae9e` **succeeded**; artifact `16024537758`, IPA `136,478,702` bytes unsigned.
+
+### Latest code batch (Minigame pause/input consistency)
+
+- `AirAdventureScene.swift`, `ChicasFeedingFrenzyScene.swift`, `PiratePlunderScene.swift`: common action/pointer inputs unpause consistently; paused taps no longer consume gameplay actions (2.2.3 minigame input semantics, simplified).
+
+Build result: run `47736893818` on commit `7b1d542359` **succeeded**; artifact `16024257656`, IPA `136,478,726` bytes unsigned.
 
 ### Latest code batch (Hare Pairs / Puppet Patrol pause-input consistency)
 
