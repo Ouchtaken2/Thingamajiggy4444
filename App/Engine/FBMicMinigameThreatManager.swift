@@ -467,19 +467,16 @@ final class FBMicMinigameThreatManager {
                 FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
                 FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
             }
-            foxyEXE.active = false; foxyEXE.cleared = false; foxyEXE.anomalies = []; return
+            foxyEXE.active = false; foxyEXE.cleared = false; foxyEXE.anomalies = []; foxyEXE.spawnTimer = 0; foxyEXE.aggro = 0
+            return
         }
         if foxyEXE.cleared {
             FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
             FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
             return
         }
-        if !foxyEXE.active {
-            foxyEXE.spawnTimer = 0
-            FBAudio.shared.stopSFX("sfxFoxyEXECountdown")
-            FBAudio.shared.stopSFX("sfxIgnitedFreddy_Static")
-            return
-        }
+        // 2.2.3 oFoxyEXE_Step_0: always active when AI>0; spawn anomalies over time.
+        foxyEXE.active = true
         foxyEXE.spawnTimer += dt
         let timeToSpawn = 35 - 23 * (Double(ai) / 20)
         while foxyEXE.spawnTimer >= timeToSpawn, foxyEXE.anomalies.count < 4 {
@@ -530,13 +527,19 @@ final class FBMicMinigameThreatManager {
     }
 
     /// Click a live fake anomaly to destroy it and drop aggro.
+    /// 2.2.3 oFoxyEXE_Create_0 destroy_faker(): destroy fakers, play glitch+laugh, reset aggro, stun timer (simplified).
     @discardableResult
     func foxyEXEHandleTap(at point: CGPoint) -> Bool {
         guard foxyEXE.active, !foxyEXE.cleared else { return false }
         let hit = foxyEXE.anomalies.first { $0.rect.contains(point) }
         guard let hit else { return false }
-        foxyEXE.anomalies.removeAll { $0 === hit }
+        let stunBonus = 2 - foxyEXE.anomalies.count
+        foxyEXE.spawnTimer -= Double(stunBonus * 8)
+        foxyEXE.anomalies.removeAll()
         foxyEXE.aggro = 0
+        foxyEXE.scareTimer = 1
+        FBAudio.shared.playSFX("sfxMalhareBlip")
+        FBAudio.shared.playSFX("voc_FoxyEXE_Laugh")
         return true
     }
 
