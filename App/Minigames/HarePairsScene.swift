@@ -185,7 +185,8 @@ final class HarePairsScene: FBScene {
             let currentOverall = state.records.hiScoresOverall.count > 4 ? state.records.hiScoresOverall[4] : 0
             if currentOverall == 0 || overall < Double(currentOverall) { state.setOverallHiScore(id: 4, value: Int(ceil(overall))) }
         } else {
-            FBAudio.shared.playSFX("sfxBitExplosion")
+            // 2.2.3 oMinigame_HarePairs_Draw_0: unsolvable board loses with sfxBitFail.
+            FBAudio.shared.playSFX("sfxBitFail")
             deathFrames = 0
         }
     }
