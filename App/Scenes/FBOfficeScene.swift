@@ -8,7 +8,8 @@ final class FBOfficeScene: FBScene {
     var viewport: CGRect = .zero
 
     private let logical = CGSize(width: 640, height: 360)
-    private var nightLength: Double { boss.nightLength }
+    private var nightStart: Double { boss.nightStart }
+    private var progressToMake: Double { boss.progressToMake }
     private let state = FBGameState.shared
     private let ai = FBAIManager()
     private let vents = FBVentManager()
@@ -164,17 +165,17 @@ final class FBOfficeScene: FBScene {
         state.savedCam = 1
         state.tvCam = [1, 0]
         state.tokens = 0
-        timer = boss.nightLength
+        timer = boss.nightStart
         state.temperature = 0
         brightness = boss.brightness(forPhase: state.bossPhase)
 
         // oCamera_Create_0: DrainRate = lerp(NightSpeedup, 1, 0.25), forced to 2
-        // on the Fredbear route. global.Progress starts frozen at 0.
+        // on the Fredbear route. global.Progress starts at Timer offset.
         state.nightSpeedup = boss.nightSpeedup
         state.baseBrightness = boss.baseBrightness
         state.drainRate = boss.drainRate
-        state.progress = 0
-        state.progressToMake = boss.nightLength
+        state.progress = timer
+        state.progressToMake = boss.progressToMake
         state.bossTimer = 0
         state.bossPhase = 0
         bossPanelUp = false
@@ -367,7 +368,7 @@ final class FBOfficeScene: FBScene {
         }
 
         let hour = min(5, Int(timer / 60))
-        if !nightEnded && !bossCompleted && timer >= nightLength {
+        if !nightEnded && !bossCompleted && timer >= progressToMake {
             // GML jumpscare_at_6AM: Toy Freddy / Circus Baby / Chipper win-prevent checks.
             if !boss.isBossNight && (objective.toyFreddyJumpscareAt6AM()
                 || objective.circusBabyJumpscareAt6AM()
@@ -2084,7 +2085,7 @@ final class FBOfficeScene: FBScene {
                  surface: surface, context: context)
         }
 
-        if timer >= nightLength {
+        if timer >= progressToMake {
             text("6 AM - SURVIVED", at: CGPoint(x: 206, y: 178), size: 22,
                  color: UIColor(red: 0.4, green: 0.9, blue: 0.5, alpha: 1),
                  surface: surface, context: context)

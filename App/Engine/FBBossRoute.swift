@@ -28,9 +28,12 @@ struct FBBossRoute {
     let nightSpeedup: Double
     /// `DrainRate = lerp(NightSpeedup, 1, 0.25)`, overridden to 2 on route 4.
     let drainRate: Double
-    /// `global.Timer` start and `global.ProgressToMake` = `360 - (360 /
-    /// global.NightSpeedup)` from `oCamera_Create_0`.
-    var nightLength: Double { 360 - (360 / nightSpeedup) }
+    /// `global.Timer` start = `360 - (360 / global.NightSpeedup)` from `oCamera_Create_0`.
+    var nightStart: Double { 360 - (360 / nightSpeedup) }
+    /// `global.ProgressToMake` for normal nights (6:00 AM = 360s).
+    var progressToMake: Double { 360 }
+    /// Back-compat alias; prefer `nightStart` / `progressToMake`.
+    var nightLength: Double { nightStart }
     /// `global.BaseBrightness` after the route override.
     let baseBrightness: Double
     /// `oCamera_Step_0` skips the clock block for BossMode 1 and 2.
