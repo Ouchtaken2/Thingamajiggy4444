@@ -46,9 +46,8 @@ final class FredsweeperScene: FBScene {
                     board.chord(x: x, y: y)
                 }
             }
-        case .secondary:
+        case .secondary, .extra:
             flagMode.toggle()
-            board.toggleFlag(x: board.cursor.x, y: board.cursor.y)
         case .pointer(let rawPoint, let phase):
             guard phase == .began else { return }
             let point = FBRenderer.logicalPoint(rawPoint, logical: surface, in: viewport)
@@ -60,7 +59,7 @@ final class FredsweeperScene: FBScene {
                 let outcome = board.reveal(x: cell.x, y: cell.y)
                 if !outcome.changed { board.chord(x: cell.x, y: cell.y) }
             }
-        case .menu, .extra, .systemPause:
+        case .menu, .systemPause:
             break
         }
     }
