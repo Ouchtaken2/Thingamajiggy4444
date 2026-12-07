@@ -22,33 +22,43 @@ final class CupcakeClickerScene: FBScene {
     private var cupcakeY: CGFloat = 72
     private var cupcakeSize: CGFloat = 1.0
     private var cupcakeAngle: CGFloat = 0
+    private var cupcakeYSpeed: CGFloat = 0
 
     // Asset set name — curated by ingest-umt.ps1; falls back to placeholder.
     private let cupcakeSet = "cupcake"
 
     func update(_ dt: TimeInterval) {
         frameTime += dt
+        // advance at ~30 fps (matches GML frame pacing for this minigame)
         if frameTime >= (1.0 / 30.0) {
             frameTime = 0
             frame = (frame + 1) % 4
             animFrame += 1
 
-            // blink logic from GML: BlinkFrame timer, alternate frames
             if animFrame > blinkFrame {
                 let blink = (animFrame - blinkFrame) / 5
-                let bonFrame = 2 - abs((blink % 4) - 2)
                 if blink >= 4 {
-                    blinkFrame += 60  // irandom_range(60, 240) approximated
-                }
-                shake = max(0, shake - (shake / 10))
-                if shake > 0 || cupcakeMeter >= 1 {
-                    // force "bonked" frame when shaking or meter full
+                    blinkFrame += Int.random(in: 60...240)
                 }
             }
+            shake -= (shake / 10)
+            if shake < 0.1 { shake = 0 }
 
-            // meter drain / decay approximation
-            // GML doesn't explicitly drain meter except via the >= 1 check;
-            // we keep it persistent until reset by a trophy.
+            // 2.2.3 oMinigame_CupcakeClicker_Draw_0: burst animation when meter full.
+            if cupcakeMeter >= 1.0 {
+                cupcakeAngle += 15
+                cupcakeSize -= (cupcakeSize / 10)
+                cupcakeYSpeed += 0.3
+                cupcakeY += cupcakeYSpeed
+                if cupcakeY > 220 {
+                    // reset after cupcake exits screen
+                    cupcakeMeter = 0
+                    cupcakeY = 72
+                    cupcakeYSpeed = 0
+                    cupcakeSize = 1.0
+                    cupcakeAngle = 0
+                }
+            }
         }
     }
 
@@ -59,36 +69,34 @@ final class CupcakeClickerScene: FBScene {
     func perform(_ action: FBAction) {
         switch action {
         case .primary, .extra:
-            // left-click or primary fire → click cupcake
+            guard cupcakeMeter < 1.0 else { return }
             score += 1
             cupcakeMeter += 1.0 / 30.0
+            shake = 5
             // 2.2.3 oMinigame_CupcakeClicker_Draw_0: click/crunch cue.
             FBAudio.shared.playSFX("sfxBitCrunch")
 
             // every 5 clicks grant 1 token
             if score % 5 == 0 {
-                addTokens(1)
+                let state = FBGameState.shared
+                state.tokens += 1
+                state.addTokensPerMinigame(id: 9, amount: 1)
             }
 
-            // update high scores (mirrors GML)
-            if score > HiScore(for: .cupcakeClicker) {
-                setHiScore(.cupcakeClicker, score)
-            }
-            if score > HiScoreOverall(for: .cupcakeClicker) {
-                setHiScoreOverall(.cupcakeClicker, score)
-            }
+            // update high scores (mirrors GML, minigame id 9)
+            let state = FBGameState.shared
+            if score > state.hiScores[9] { state.setRunHiScore(id: 9, value: score) }
+            let overall = state.records.hiScoresOverall.count > 9 ? state.records.hiScoresOverall[9] : 0
+            if score > overall { state.setOverallHiScore(id: 9, value: score) }
 
-            // when meter fills, rise cupcake and award trophy
+            // when meter fills, start burst (GML keeps CupcakeMeter >= 1)
             if cupcakeMeter >= 1.0 {
-                cupcakeMeter = 0
-                cupcakeY = -6  // initial rise speed via CupcakeYSpeed ≈ -6
-                cupcakeSize = 0  // start small (GML: CupcakeSize = 0 when meter >= 1)
-                cupcakeAngle += 15
+                cupcakeY = 72
+                cupcakeYSpeed = -6
+                cupcakeSize = 1.0
+                cupcakeAngle = 0
                 // 2.2.3 oMinigame_CupcakeClicker_Draw_0: burst on meter fill.
                 FBAudio.shared.playSFX("sfxBitExplosion")
-            } else {
-                // otherwise shake briefly
-                shake = 5
             }
         case .pointer(_, let phase):
             guard phase == .began else { return }
