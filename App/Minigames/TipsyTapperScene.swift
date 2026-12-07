@@ -69,7 +69,7 @@ final class TipsyTapperScene: FBScene {
         case .primary, .secondary, .extra, .left, .right:
             if paused { paused = false; return }
             guard !paused, deathFrames <= 0 else { return }
-            if drinkFill >= 1 { holdingPour = false } else { holdingPour = true }
+            if drinkFill >= 1 { holdingPour = false } else { holdingPour.toggle() }
         case .pointer(let raw, let phase):
             let p = FBRenderer.logicalPoint(raw, logical: surface, in: viewport)
             let mousedAlley = min(3, max(0, Int(floor(p.y / 32))))

@@ -36,7 +36,6 @@ final class ChicasFeedingFrenzyScene: FBScene {
 
     func update(_ dt: TimeInterval) {
         if !initialized { initializeRun() }
-        if !pointerDown { mouseHeld = false }
     }
     func suspend() { paused = true; pointerDown = false; mouseHeld = false }
     func resume() {}
@@ -44,7 +43,7 @@ final class ChicasFeedingFrenzyScene: FBScene {
     func perform(_ action: FBAction) {
         switch action {
         case .primary, .secondary, .extra, .left, .right, .up, .down:
-            if paused { paused = false } else { mouseHeld = true }
+            if paused { paused = false } else { mouseHeld.toggle() }
         case .menu, .systemPause:
             paused.toggle()
         case .pointer(_, let phase):
