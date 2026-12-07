@@ -39,11 +39,16 @@ final class FredsweeperScene: FBScene {
             let x = board.cursor.x
             let y = board.cursor.y
             if flagMode {
-                board.toggleFlag(x: x, y: y)
+                let toggled = board.toggleFlag(x: x, y: y)
+                if toggled { FBAudio.shared.playSFX("sfxBitPlace") }
             } else {
+                let before = board.phase
                 let outcome = board.reveal(x: x, y: y)
+                handleRevealOutcome(outcome, beforePhase: before)
                 if !outcome.changed {
-                    board.chord(x: x, y: y)
+                    let chordBefore = board.phase
+                    let chord = board.chord(x: x, y: y)
+                    handleRevealOutcome(chord, beforePhase: chordBefore)
                 }
             }
         case .secondary, .extra:
@@ -54,14 +59,49 @@ final class FredsweeperScene: FBScene {
             let cell = cell(at: point)
             guard cell.x >= 0, cell.y >= 0 else { return }
             if flagMode {
-                board.toggleFlag(x: cell.x, y: cell.y)
+                let toggled = board.toggleFlag(x: cell.x, y: cell.y)
+                if toggled { FBAudio.shared.playSFX("sfxBitPlace") }
             } else {
+                let before = board.phase
                 let outcome = board.reveal(x: cell.x, y: cell.y)
-                if !outcome.changed { board.chord(x: cell.x, y: cell.y) }
+                handleRevealOutcome(outcome, beforePhase: before)
+                if !outcome.changed { 
+                    let chordBefore = board.phase
+                    let chord = board.chord(x: cell.x, y: cell.y)
+                    handleRevealOutcome(chord, beforePhase: chordBefore)
+                }
             }
         case .menu, .systemPause:
             break
         }
+    }
+
+    private func handleRevealOutcome(_ outcome: FredsweeperOutcome, beforePhase: FredsweeperPhase) {
+        if outcome.hitMine {
+            FBAudio.shared.playSFX("sfxBitExplosion")
+        } else if outcome.changed {
+            FBAudio.shared.playSFX("sfxBitCrunch")
+        }
+        if beforePhase != .won && board.phase == .won {
+            awardWin()
+        }
+    }
+
+    private func awardWin() {
+        let id = golden ? 7 : 0
+        let amount = 30
+        let state = FBGameState.shared
+        state.tokens += amount
+        state.addTokensPerMinigame(id: id, amount: amount)
+        let time = Int(board.elapsed.rounded(.down))
+        // GML: lower timer is better for timer-based hi-score.
+        if time > 0 {
+            let current = state.hiScores[id]
+            if current == 0 || time < current { state.setRunHiScore(id: id, value: time) }
+            let overall = state.records.hiScoresOverall.count > id ? state.records.hiScoresOverall[id] : 0
+            if overall == 0 || time < overall { state.setOverallHiScore(id: id, value: time) }
+        }
+        FBAudio.shared.playSFX("sfxBitBoost")
     }
 
     private func cell(at point: CGPoint) -> (x: Int, y: Int) {
