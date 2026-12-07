@@ -46,6 +46,7 @@ final class ChicasFeedingFrenzyScene: FBScene {
             if paused { paused = false } else { mouseHeld.toggle() }
         case .menu, .systemPause:
             paused.toggle()
+            if paused { mouseHeld = false; pointerDown = false }
         case .pointer(_, let phase):
             if phase == .began {
                 pointerDown = true

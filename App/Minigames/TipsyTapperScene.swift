@@ -62,6 +62,7 @@ final class TipsyTapperScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+            if paused { holdingPour = false; pointerDown = false }
         case .up:
             if !paused && deathFrames <= 0 { alley = max(0, alley - 1); throwFrames = 0 }
         case .down:

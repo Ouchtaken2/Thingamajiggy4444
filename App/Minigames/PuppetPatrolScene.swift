@@ -56,6 +56,7 @@ final class PuppetPatrolScene: FBScene {
         switch action {
         case .menu, .systemPause:
             paused.toggle()
+            if paused { flashlightHeld = false }
         case .primary, .extra, .left, .right, .up, .down:
             if paused { paused = false }
         case .secondary:
