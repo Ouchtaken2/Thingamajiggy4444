@@ -114,6 +114,7 @@ final class ScottsSlotsScene: FBScene {
             state.addTokensPerMinigame(id: 10, amount: 1)
             totalEarnings += 1
             tokenQueue -= 1
+            FBAudio.shared.playSFX("sfxTally")
             if totalEarnings > state.hiScores[10] { state.setRunHiScore(id: 10, value: totalEarnings) }
             let overall = state.records.hiScoresOverall.count > 10 ? state.records.hiScoresOverall[10] : 0
             if totalEarnings > overall { state.setOverallHiScore(id: 10, value: totalEarnings) }
