@@ -210,6 +210,8 @@ final class FBOfficeScene: FBScene {
         state.maskDown = false
         state.heater = false
         FBAudio.shared.stopSFX("sfxHeater")
+        // 2.2.3 oCamera_Create_0: office ambience loop at gain 0.3 (simplified; no exclusions).
+        FBAudio.shared.playLoopedSFX("sfxAmbience", volume: 0.3)
         // oCamera_Create_0 resets global.AILevels on every numbered night.
         state.aiLevels = [Int](repeating: 0, count: 201)
         ai.configure(night: state.night, difficulty: state.difficulty)
@@ -1093,6 +1095,7 @@ final class FBOfficeScene: FBScene {
         jumpscareID = id
         jumpscareTimer = 1.2
         gameOverEndTimer = 1.5
+        FBAudio.shared.stopSFX("sfxAmbience")
         if let sfx = FBAudio.jumpscareSoundID(for: id) {
             FBAudio.shared.playSFX(sfx)
         }

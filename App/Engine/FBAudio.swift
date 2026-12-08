@@ -11,10 +11,13 @@ final class FBAudio {
 
     private init() {}
 
-    func playSFX(_ id: String) {
+    func playSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0) {
         guard let url = FBAssets.shared.soundURL(id) else { return }
         do {
             let player = try AVAudioPlayer(contentsOf: url)
+            player.enableRate = true
+            player.rate = max(0.1, min(2.0, rate))
+            player.volume = max(0.0, min(1.0, volume))
             player.prepareToPlay()
             player.play()
             sfxPlayers[id] = player
@@ -23,10 +26,11 @@ final class FBAudio {
         }
     }
 
-    func playLoopedSFX(_ id: String, rate: Float = 1.0) {
+    func playLoopedSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0) {
         if let existing = sfxPlayers[id], existing.isPlaying {
             existing.enableRate = true
-            existing.rate = max(0.5, min(2.0, rate))
+            existing.rate = max(0.1, min(2.0, rate))
+            existing.volume = max(0.0, min(1.0, volume))
             return
         }
         guard let url = FBAssets.shared.soundURL(id) else { return }
@@ -34,7 +38,8 @@ final class FBAudio {
             let player = try AVAudioPlayer(contentsOf: url)
             player.numberOfLoops = -1
             player.enableRate = true
-            player.rate = max(0.5, min(2.0, rate))
+            player.rate = max(0.1, min(2.0, rate))
+            player.volume = max(0.0, min(1.0, volume))
             player.prepareToPlay()
             player.play()
             sfxPlayers[id] = player
