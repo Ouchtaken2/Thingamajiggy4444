@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `a1af584928` (custom-night AI preservation for remaining threat managers)
+- Last code commit built: `486e06da2b` (DJ Music Man beat cues; Phase 5 audio + Foxy.EXE/Animdude/DJMM batches)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47927170467`
-- Artifact: `Frickbears3Native-IPA` (`16107203430`)
+- Successful workflow run: `47953768801`
+- Artifact: `Frickbears3Native-IPA` (`16121025887`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47927170467/artifacts/16107203430`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47953768801/artifacts/16121025887`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `136,489,442` bytes (unsigned).
+- Local IPA size: `138,600,026` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - custom-night AI-level preservation)
+### Latest code batches (this round - Phase 5 audio event wiring + Foxy.EXE fidelity)
 
-- **Batch 1 (schedule-driven managers)** (`9f8c3f1aa0`, run `47926060620` success, artifact `16107867405`, IPA `136,487,234`): `FBScheduleObjectiveManager`, `FBOfficeCharacterManager`, `FBScheduleOnlyGroupManager`, `FBChicasMagicRainbowManager`, `FBDeedeeManager`, `FBEnnardManager`, `FBOrvilleManager`, `FBHappyFrogManager` — skip schedule overwrite on Custom night so player-selected AI levels are preserved (simplified).
-- **Batch 2 (threat managers 1)** (`3ccb96414b`, run `47926567211` success, artifact `16107187944`, IPA `136,488,439`): `FBExtraWindowManager`, `FBGlamrockChicaManager`, `FBGlamrockFreddyManager`, `FBJackieManager`, `FBSpringBonnieManager`, `FBReagentManager`, `FBCaptainCobaltManager`, `FBHallwayManager` — preserve player-selected AI levels on Custom night.
-- **Batch 3 (threat managers 2)** (`a1af584928`, run `47927170467` success, artifact `16107203430`, IPA `136,489,442`): `FBBonManager`, `FBArchieManager`, `FBBlankManager`, `FBFiveGroupManager`, `FBOverlayThreatManager`, `FBGrimmFoxyManager`, `FBIgnitedFreddyManager`, `FBTrashGangManager`, `FBFuntimeChicaManager`, `FBPopupThreatManager`, `FBSpecialThreatManager` — preserve player-selected AI levels on Custom night.
+- **Batch 1 — Foxy.EXE activation/fidelity + faker-destroy audio** (`1ce0b46c96`, run `47928762963` success, artifact `16109094451`, IPA `136,487,636`): `FBMicMinigameThreatManager.swift` Foxy.EXE now activates/spawns when AI>0; `destroy_faker()` alignment (clears fakers, resets aggro, applies stun, sets scare timer, plays `sfxMalhareBlip` + `voc_FoxyEXE_Laugh`); reset on AI disable. 2.2.3 `oFoxyEXE_*`, simplified (no kitty/meow/static-gain ramp).
+- **Batch 2 — Animdude audio cues** (`73fccb8352` failed `47953091855`: no-arg `stopMusic()` vs per-ID call; fixed `c61f047f4c`, run `47953371935` success, artifact `16120521763`, IPA `137,534,475`): converted/registered `sfxBitCountdown`, `mus_Animdude`; `sfxBitCountdown` + `mus_Animdude` looped-SFX on activation; stop on death/victory/AI disable. 2.2.3 `oAnimdude_Player_*`, simplified (`mus_Animdude` uses `playLoopedSFX`, not `FBAudio.playMusic`, so other music is not stopped).
+- **Batch 3 — DJ Music Man beat cues** (`486e06da2b`, run `47953768801` success, artifact `16121025887`, IPA `138,600,026`): converted/registered `sfxDJMMBeat`, `sfxDJMMBeatEnd`; `sfxDJMMBeat` loop on activation; stop + `sfxDJMMBeatEnd` on final clear / fail-jumpscare; stop on AI disable. 2.2.3 `oDJMusicMan_RhythmBar_*`, simplified.
 
 ## 4. Repository layout
 
