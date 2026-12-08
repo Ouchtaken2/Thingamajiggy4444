@@ -460,6 +460,7 @@ final class FBMicMinigameThreatManager {
                     djMusicMan.active = false
                     FBAudio.shared.stopSFX("sfxDJMMBeat")
                     FBAudio.shared.playSFX("sfxDJMMBeatEnd")
+                    FBAudio.shared.playSFX("voc_DJMusicMan_Win1")
                     return
                 }
                 djMusicMan.trackTime = 0
