@@ -48,7 +48,10 @@ final class FBReagentManager {
     func update(dt: TimeInterval, hour: Int) {
         applySchedule(upToHour: hour)
         let ai = state.aiLevels[Self.id]
-        guard ai > 0 else { return }
+        if ai <= 0 {
+            FBAudio.shared.stopSFX("sfxReagentBubbling")
+            return
+        }
 
         let timeToMove = (60.0 - 30.0 * Double(ai) / 20.0) * randomizer
 
@@ -66,9 +69,9 @@ final class FBReagentManager {
                 timer = 0
                 inHallway = true
                 fuzzUp(2)
-                // 2.2.3 oReagent_Step_0: appear + bubbling.
+                // 2.2.3 oReagent_Step_0: appear + bubbling (gain/pitch simplified match).
                 FBAudio.shared.playSFX("sfxReagentAppear")
-                FBAudio.shared.playLoopedSFX("sfxReagentBubbling")
+                FBAudio.shared.playLoopedSFX("sfxReagentBubbling", rate: 0.6, volume: 0.8)
             }
         } else {
             let timeToKill = 32.0 - 16.0 * Double(ai) / 20.0
