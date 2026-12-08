@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `7ed623cd62` (DJMM `SOUND_Cue`, `SOUND_YourTurn`, `SOUND_BeatEnd` -> `SOUND_Win`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Left`, `SOUND_Right`, `SOUND_Win`; Phase 5 audio)
+- Last code commit built: `1dc257d52a` (DJMM `skin_sound_generate_array` variant pools: `SOUND_Left`/`SOUND_Right`, `SOUND_YourTurn`, `SOUND_Win`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48181320936`
-- Artifact: `Frickbears3Native-IPA` (`16228075141`)
+- Successful workflow run: `48188714019`
+- Artifact: `Frickbears3Native-IPA` (`16231276373`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48181320936/artifacts/16228075141`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48188714019/artifacts/16231276373`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `147,889,504` bytes (unsigned).
+- Local IPA size: `149,528,370` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJ Music Man cue/voice + staging)
+### Latest code batches (this round - DJMM voice variants)
 
-- **Batch 1 ? `SOUND_Cue`** (`d4f5b13cd1`, run `48180071437` success, artifact `16226209921`, IPA `147,769,500`): `cuePlayed`; play `SOUND_Cue` `sfxBitCollect` before note placement at first-note cue; reset per track. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified `BeforeCue`/cue threshold.
-- **Batch 2 ? `SOUND_YourTurn`** (`080b28bf3a`, run `48180712478` success, artifact `16227305461`, IPA `147,889,381`): converted/registered `voc_DJMusicMan_YourTurn1`; `SOUND_YourTurn` with `SOUND_Cue`. 2.2.3 `oDJMusicMan_Create_0` / `RhythmBar_Step_1`, simplified no reverb/positional effects.
-- **Batch 3 ? `SOUND_BeatEnd` -> `SOUND_Win` staging** (`7ed623cd62`, run `48181320936` success, artifact `16228075141`, IPA `147,889,504`): `FBAudio.isSFXPlaying`; `winPending`; final clear stops `sfxDJMMBeat`, plays `sfxDJMMBeatEnd`, then `SOUND_Win` only after `sfxDJMMBeatEnd` is no longer playing. Replaces simultaneous `SOUND_Win`. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified.
+- **Batch 1 ? `SOUND_Left` + `SOUND_Right` variants** (`f132f9fc0d`, run `48187521498` success, artifact `16230835077`, IPA `148,201,957`): converted/registered `Left2`, `Left3`, `Right2`, `Right3` (`voc_DJMusicMan_*`); `Left1-3` / `Right1-3`, random selection for `SOUND_Left` / `SOUND_Right`. 2.2.3 `oDJMusicMan_Create_0` `skin_sound_generate_array`, `choose_from_array`, simplified.
+- **Batch 2 ? `SOUND_YourTurn` variants** (`7e0d532647`, run `48188136524` success, artifact `16230221630`, IPA `148,383,702`): converted/registered `voc_DJMusicMan_YourTurn2`, `YourTurn3`; `SOUND_YourTurn` pool `YourTurn1-3`, random choose. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified.
+- **Batch 3 ? `SOUND_Win` variants** (`1dc257d52a`, run `48188714019` success, artifact `16231276373`, IPA `149,528,370`): converted/registered `voc_DJMusicMan_Win2`...`Win6`; `SOUND_Win` pool `Win1-6`, random choose after `SOUND_BeatEnd`. 2.2.3 `oDJMusicMan_Create_0` `SOUND_Win` `skin_sound_generate_array` + `RhythmBar` `choose_from_array`, simplified.
 
 ## 4. Repository layout
 
