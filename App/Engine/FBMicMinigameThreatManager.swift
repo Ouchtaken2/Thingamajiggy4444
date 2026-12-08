@@ -436,7 +436,15 @@ final class FBMicMinigameThreatManager {
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_BeatEnd -> SOUND_Win (simplified staging).
         if djMusicMan.winPending, !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
             djMusicMan.winPending = false
-            FBAudio.shared.playSFX("voc_DJMusicMan_Win1")
+            let winSounds = [
+                "voc_DJMusicMan_Win1",
+                "voc_DJMusicMan_Win2",
+                "voc_DJMusicMan_Win3",
+                "voc_DJMusicMan_Win4",
+                "voc_DJMusicMan_Win5",
+                "voc_DJMusicMan_Win6"
+            ]
+            FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
