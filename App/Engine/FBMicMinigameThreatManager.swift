@@ -437,6 +437,7 @@ final class FBMicMinigameThreatManager {
             let noteInput = djMusicMan.noteInputs.indices.contains(djMusicMan.notePlaceIndex)
                 ? djMusicMan.noteInputs[djMusicMan.notePlaceIndex] : false
             FBAudio.shared.playSFX("sfxDoofas_Pop", rate: noteInput ? 1.2 : 0.8)
+            FBAudio.shared.playSFX(noteInput ? "voc_DJMusicMan_Right1" : "voc_DJMusicMan_Left1")
             djMusicMan.notePlaceIndex += 1
         }
         if djMusicMan.pendingIndex < djMusicMan.notes.count, djMusicMan.pendingHit {
