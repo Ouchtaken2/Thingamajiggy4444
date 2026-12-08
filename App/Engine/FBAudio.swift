@@ -59,6 +59,10 @@ final class FBAudio {
         sfxPlayers.removeValue(forKey: id)
     }
 
+    func isSFXPlaying(_ id: String) -> Bool {
+        sfxPlayers[id]?.isPlaying ?? false
+    }
+
     func playMusic(_ id: String, loop: Bool = true) {
         if currentMusic == id, musicPlayer?.isPlaying == true { return }
         stopMusic()

@@ -96,6 +96,7 @@ final class FBMicMinigameThreatManager {
         var noteInputs: [Bool] = []
         var notePlaceIndex = 0
         var cuePlayed = false
+        var winPending = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -408,7 +409,7 @@ final class FBMicMinigameThreatManager {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
             if djMusicMan.active { FBAudio.shared.stopSFX("sfxDJMMBeat") }
-            djMusicMan.active = false; djMusicMan.cleared = false
+            djMusicMan.active = false; djMusicMan.cleared = false; djMusicMan.winPending = false
             return
         }
         if !djMusicMan.active {
@@ -422,6 +423,7 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.noteInputs = djMusicMan.notes.map { _ in Bool.random() }
                 djMusicMan.notePlaceIndex = 0
                 djMusicMan.cuePlayed = false
+                djMusicMan.winPending = false
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -430,6 +432,11 @@ final class FBMicMinigameThreatManager {
                 FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
             }
             return
+        }
+        // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_BeatEnd -> SOUND_Win (simplified staging).
+        if djMusicMan.winPending, !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
+            djMusicMan.winPending = false
+            FBAudio.shared.playSFX("voc_DJMusicMan_Win1")
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
@@ -471,7 +478,7 @@ final class FBMicMinigameThreatManager {
                     djMusicMan.active = false
                     FBAudio.shared.stopSFX("sfxDJMMBeat")
                     FBAudio.shared.playSFX("sfxDJMMBeatEnd")
-                    FBAudio.shared.playSFX("voc_DJMusicMan_Win1")
+                    djMusicMan.winPending = true
                     return
                 }
                 djMusicMan.trackTime = 0
