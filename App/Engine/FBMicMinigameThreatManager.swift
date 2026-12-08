@@ -403,7 +403,11 @@ final class FBMicMinigameThreatManager {
 
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
-        if ai <= 0 { djMusicMan.active = false; djMusicMan.cleared = false; return }
+        if ai <= 0 {
+            if djMusicMan.active { FBAudio.shared.stopSFX("sfxDJMMBeat") }
+            djMusicMan.active = false; djMusicMan.cleared = false
+            return
+        }
         if !djMusicMan.active {
             if timer >= djMusicMan.activationTime {
                 djMusicMan.active = true
@@ -416,6 +420,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
                 djMusicMan.missCount = 0
+                // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
+                FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
             }
             return
         }
@@ -439,6 +445,8 @@ final class FBMicMinigameThreatManager {
                 if djMusicMan.tracksCompleted >= djMusicMan.tracksToComplete {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
+                    FBAudio.shared.stopSFX("sfxDJMMBeat")
+                    FBAudio.shared.playSFX("sfxDJMMBeatEnd")
                     return
                 }
                 djMusicMan.trackTime = 0
@@ -452,6 +460,8 @@ final class FBMicMinigameThreatManager {
                 if djMusicMan.missCount > djMusicMan.tracksToComplete / 2 {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
+                    FBAudio.shared.stopSFX("sfxDJMMBeat")
+                    FBAudio.shared.playSFX("sfxDJMMBeatEnd")
                     onJumpscare?(Self.djMusicManID)
                 }
             }
