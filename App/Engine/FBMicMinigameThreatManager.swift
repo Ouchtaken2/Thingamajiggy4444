@@ -170,23 +170,23 @@ final class FBMicMinigameThreatManager {
             coffee.ballX = edgeL
             coffee.ballXSpeed = -coffee.ballXSpeed
             coffee.passed = true
-            FBAudio.shared.playSFX("sfxCoffeeBounce") // 2.2.3 oCoffee bounce
+            FBAudio.shared.playSFX("sfxCoffeeBounce", rate: 0.5) // 2.2.3 oCoffee horizontal bounce
         } else if coffee.ballX + dx >= 568 && !coffee.cleared {
             coffee.ballX = 568
             coffee.ballXSpeed = -coffee.ballXSpeed
             coffee.rallies += 1
-            FBAudio.shared.playSFX("sfxCoffeeBounce")
+            FBAudio.shared.playSFX("sfxCoffeeBounce", rate: 0.5)
         } else {
             coffee.ballX += dx
         }
         if coffee.ballY + dy <= 16 {
             coffee.ballY = 16
             coffee.ballYSpeed = -coffee.ballYSpeed
-            FBAudio.shared.playSFX("sfxCoffeeBounce")
+            FBAudio.shared.playSFX("sfxCoffeeBounce", rate: 0.25)
         } else if coffee.ballY + dy >= 344 {
             coffee.ballY = 344
             coffee.ballYSpeed = -coffee.ballYSpeed
-            FBAudio.shared.playSFX("sfxCoffeeBounce")
+            FBAudio.shared.playSFX("sfxCoffeeBounce", rate: 0.25)
         } else {
             coffee.ballY += dy
         }
