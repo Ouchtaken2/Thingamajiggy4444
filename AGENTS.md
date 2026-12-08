@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `486e06da2b` (DJ Music Man beat cues; Phase 5 audio + Foxy.EXE/Animdude/DJMM batches)
+- Last code commit built: `07579ffc3a` (Coffee bounce pitch; Phase 5 audio batches: ambience/Reagent/Coffee)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47953768801`
-- Artifact: `Frickbears3Native-IPA` (`16121025887`)
+- Successful workflow run: `47956058682`
+- Artifact: `Frickbears3Native-IPA` (`16121323325`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47953768801/artifacts/16121025887`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47956058682/artifacts/16121323325`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `138,600,026` bytes (unsigned).
+- Local IPA size: `147,477,451` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - Phase 5 audio event wiring + Foxy.EXE fidelity)
+### Latest code batches (this round - Phase 5 audio event wiring)
 
-- **Batch 1 — Foxy.EXE activation/fidelity + faker-destroy audio** (`1ce0b46c96`, run `47928762963` success, artifact `16109094451`, IPA `136,487,636`): `FBMicMinigameThreatManager.swift` Foxy.EXE now activates/spawns when AI>0; `destroy_faker()` alignment (clears fakers, resets aggro, applies stun, sets scare timer, plays `sfxMalhareBlip` + `voc_FoxyEXE_Laugh`); reset on AI disable. 2.2.3 `oFoxyEXE_*`, simplified (no kitty/meow/static-gain ramp).
-- **Batch 2 — Animdude audio cues** (`73fccb8352` failed `47953091855`: no-arg `stopMusic()` vs per-ID call; fixed `c61f047f4c`, run `47953371935` success, artifact `16120521763`, IPA `137,534,475`): converted/registered `sfxBitCountdown`, `mus_Animdude`; `sfxBitCountdown` + `mus_Animdude` looped-SFX on activation; stop on death/victory/AI disable. 2.2.3 `oAnimdude_Player_*`, simplified (`mus_Animdude` uses `playLoopedSFX`, not `FBAudio.playMusic`, so other music is not stopped).
-- **Batch 3 — DJ Music Man beat cues** (`486e06da2b`, run `47953768801` success, artifact `16121025887`, IPA `138,600,026`): converted/registered `sfxDJMMBeat`, `sfxDJMMBeatEnd`; `sfxDJMMBeat` loop on activation; stop + `sfxDJMMBeatEnd` on final clear / fail-jumpscare; stop on AI disable. 2.2.3 `oDJMusicMan_RhythmBar_*`, simplified.
+- **Batch 1 — Office ambience + FBAudio volume/pitch** (`ca29f09ddd`, run `47955317090` success, artifact `16120123176`, IPA `147,477,271`): converted/registered `sfxAmbience`; `FBOfficeScene` starts office `sfxAmbience` looped at volume `0.3`, stops on jumpscare; `FBAudio.playSFX` / `playLoopedSFX` optional `rate` + `volume`. 2.2.3 `oCamera_Create_0`, simplified.
+- **Batch 2 — The Reagent bubbling gain/pitch** (`aef2060db4`, run `47955653129` success, artifact `16120692098`, IPA `147,477,454`): `FBReagentManager` `sfxReagentBubbling` `rate: 0.6`, `volume: 0.8`; stop on inactive/clear/fail. 2.2.3 `oReagent_*`, simplified.
+- **Batch 3 — Coffee bounce pitch** (`07579ffc3a`, run `47956058682` success, artifact `16121323325`, IPA `147,477,451`): `FBMicMinigameThreatManager` Coffee `sfxCoffeeBounce` horizontal `rate: 0.5`, vertical `rate: 0.25`. 2.2.3 `oCoffee_*`, simplified.
 
 ## 4. Repository layout
 
