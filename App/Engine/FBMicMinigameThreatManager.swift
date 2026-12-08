@@ -229,9 +229,19 @@ final class FBMicMinigameThreatManager {
 
     private func updateAnimdude(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.animdudeID]
-        if ai <= 0 { animdude.active = false; animdude.cleared = false; animdude.obstacles = []; return }
+        if ai <= 0 {
+            if animdude.active { FBAudio.shared.stopMusic("mus_Animdude") }
+            animdude.active = false; animdude.cleared = false; animdude.obstacles = []
+            return
+        }
         if !animdude.active {
-            if timer >= animdude.activationTime { animdude.active = true; animdude.cleared = false; animdude.elapsed = 0; animdude.lives = Int(round(1.0 / max(0.05, 1.0 - Double(ai) / 20))) }
+            if timer >= animdude.activationTime {
+                animdude.active = true; animdude.cleared = false; animdude.elapsed = 0
+                animdude.lives = Int(round(1.0 / max(0.05, 1.0 - Double(ai) / 20)))
+                // 2.2.3 oAnimdude_Player_Create_0/Step_0: opening/countdown/music cues (simplified).
+                FBAudio.shared.playSFX("sfxBitCountdown")
+                FBAudio.shared.playMusic("mus_Animdude")
+            }
             return
         }
         guard !animdude.cleared else { return }
@@ -274,6 +284,7 @@ final class FBMicMinigameThreatManager {
         if animdude.lives <= 0 {
             animdude.active = false
             animdude.cleared = true
+            FBAudio.shared.stopMusic("mus_Animdude")
             // 2.2.3 oAnimdude_Player_*: death cue.
             FBAudio.shared.playSFX("sfxBitPunish")
             onJumpscare?(Self.animdudeID)
@@ -281,6 +292,7 @@ final class FBMicMinigameThreatManager {
         }
         if animdude.elapsed >= 25 {
             animdude.cleared = true; animdude.active = false
+            FBAudio.shared.stopMusic("mus_Animdude")
             // 2.2.3 oAnimdude_Player_*: victory cue (simplified).
             FBAudio.shared.playSFX("sfxBitBoost")
         }
