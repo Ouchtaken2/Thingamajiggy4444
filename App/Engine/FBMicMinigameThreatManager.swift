@@ -93,6 +93,8 @@ final class FBMicMinigameThreatManager {
         var tracksCompleted = 0
         var trackTime = 0.0
         var notes: [Double] = []
+        var noteInputs: [Bool] = []
+        var notePlaceIndex = 0
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -416,6 +418,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.tracksCompleted = 0
                 djMusicMan.trackTime = 0
                 djMusicMan.notes = [0.75, 1.5, 2.25, 3.0, 3.75, 4.5]
+                djMusicMan.noteInputs = djMusicMan.notes.map { _ in Bool.random() }
+                djMusicMan.notePlaceIndex = 0
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -427,6 +431,14 @@ final class FBMicMinigameThreatManager {
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
+        // 2.2.3 oDJMusicMan_RhythmBar_Step_1: note placement cue + pitch.
+        if djMusicMan.notePlaceIndex < djMusicMan.notes.count,
+           djMusicMan.trackTime >= djMusicMan.notes[djMusicMan.notePlaceIndex] {
+            let noteInput = djMusicMan.noteInputs.indices.contains(djMusicMan.notePlaceIndex)
+                ? djMusicMan.noteInputs[djMusicMan.notePlaceIndex] : false
+            FBAudio.shared.playSFX("sfxDoofas_Pop", rate: noteInput ? 1.2 : 0.8)
+            djMusicMan.notePlaceIndex += 1
+        }
         if djMusicMan.pendingIndex < djMusicMan.notes.count, djMusicMan.pendingHit {
             djMusicMan.pendingHit = false
             djMusicMan.pendingIndex += 1
@@ -450,6 +462,8 @@ final class FBMicMinigameThreatManager {
                     return
                 }
                 djMusicMan.trackTime = 0
+                djMusicMan.noteInputs = djMusicMan.notes.map { _ in Bool.random() }
+                djMusicMan.notePlaceIndex = 0
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -475,8 +489,8 @@ final class FBMicMinigameThreatManager {
         guard djMusicMan.active, !djMusicMan.cleared else { return false }
         guard djMusicMan.pendingIndex < djMusicMan.notes.count else { return false }
         djMusicMan.pendingHit = true
-        // 2.2.3 oDJMusicMan_*: note input cue (simplified).
-        FBAudio.shared.playSFX("sfxTaunt")
+        // 2.2.3 oDJMusicMan_RhythmBar_Step_1: note input cue + pitch.
+        FBAudio.shared.playSFX("sfxTaunt", rate: 1.2)
         return true
     }
 
