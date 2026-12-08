@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `07579ffc3a` (Coffee bounce pitch; Phase 5 audio batches: ambience/Reagent/Coffee)
+- Last code commit built: `057293a44c` (DJ Music Man `SOUND_Win`; DJMM `SOUND_NotePlace`/`SOUND_NotePlay`/`SOUND_Left`/`SOUND_Right`/`SOUND_Win`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `47956058682`
-- Artifact: `Frickbears3Native-IPA` (`16121323325`)
+- Successful workflow run: `48175600170`
+- Artifact: `Frickbears3Native-IPA` (`16224264274`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/47956058682/artifacts/16121323325`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48175600170/artifacts/16224264274`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `147,477,451` bytes (unsigned).
+- Local IPA size: `147,769,486` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - Phase 5 audio event wiring)
+### Latest code batches (this round - DJ Music Man rhythm/audio)
 
-- **Batch 1 — Office ambience + FBAudio volume/pitch** (`ca29f09ddd`, run `47955317090` success, artifact `16120123176`, IPA `147,477,271`): converted/registered `sfxAmbience`; `FBOfficeScene` starts office `sfxAmbience` looped at volume `0.3`, stops on jumpscare; `FBAudio.playSFX` / `playLoopedSFX` optional `rate` + `volume`. 2.2.3 `oCamera_Create_0`, simplified.
-- **Batch 2 — The Reagent bubbling gain/pitch** (`aef2060db4`, run `47955653129` success, artifact `16120692098`, IPA `147,477,454`): `FBReagentManager` `sfxReagentBubbling` `rate: 0.6`, `volume: 0.8`; stop on inactive/clear/fail. 2.2.3 `oReagent_*`, simplified.
-- **Batch 3 — Coffee bounce pitch** (`07579ffc3a`, run `47956058682` success, artifact `16121323325`, IPA `147,477,451`): `FBMicMinigameThreatManager` Coffee `sfxCoffeeBounce` horizontal `rate: 0.5`, vertical `rate: 0.25`. 2.2.3 `oCoffee_*`, simplified.
+- **Batch 1 — `SOUND_NotePlace` + `SOUND_NotePlay`** (`787e09a72e`, run `48170697269` success after infra re-run, artifact `16223009097`, IPA `147,478,938`): track `noteInputs`, schedule `SOUND_NotePlace` (`sfxDoofas_Pop`, rate `1.2/0.8`), `SOUND_NotePlay` (`sfxTaunt`, rate `1.2`); reset per track. 2.2.3 `oDJMusicMan_RhythmBar_*`, simplified. (Initial run attempt cancelled before steps, infra.)
+- **Batch 2 — `SOUND_Left` + `SOUND_Right`** (`8517d870d4`, run `48175227010` success, artifact `16222454857`, IPA `147,611,392`): converted/registered `voc_DJMusicMan_Left1`, `voc_DJMusicMan_Right1`; on note placement `Left` when `noteInput=false`, `Right` when `noteInput=true`. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified.
+- **Batch 3 — `SOUND_Win`** (`057293a44c`, run `48175600170` success after infra re-run, artifact `16224264274`, IPA `147,769,486`): converted/registered `voc_DJMusicMan_Win1`; `SOUND_Win` on final track clear + `SOUND_BeatEnd`, not fail-jumpscare. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified. (Initial run attempt cancelled before steps, infra.)
 
 ## 4. Repository layout
 
