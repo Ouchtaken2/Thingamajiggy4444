@@ -445,7 +445,12 @@ final class FBMicMinigameThreatManager {
             let firstNote = djMusicMan.notes.first ?? 0
             if djMusicMan.trackTime >= max(0, firstNote - 0.5) {
                 FBAudio.shared.playSFX("sfxBitCollect")
-                FBAudio.shared.playSFX("voc_DJMusicMan_YourTurn1")
+                let yourTurnSounds = [
+                    "voc_DJMusicMan_YourTurn1",
+                    "voc_DJMusicMan_YourTurn2",
+                    "voc_DJMusicMan_YourTurn3"
+                ]
+                FBAudio.shared.playSFX(yourTurnSounds.randomElement() ?? "voc_DJMusicMan_YourTurn1")
                 djMusicMan.cuePlayed = true
             }
         }
