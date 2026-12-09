@@ -566,6 +566,11 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.ySpeed *= 0.75
             }
         }
+        if djMusicMan.prying {
+            // `oDoor_Step_0`: any DJMM `Prying` forces both doors open; `YOffset` drives door travel.
+            if state.doors.indices.contains(0) { state.doors[0] = false }
+            if state.doors.indices.contains(1) { state.doors[1] = false }
+        }
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
         if !djMusicMan.cuePlayed {
             let firstNote = djMusicMan.notes.first ?? 0
