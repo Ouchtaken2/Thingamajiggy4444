@@ -565,6 +565,12 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.yOffset = max(djMusicMan.yOffset + (djMusicMan.ySpeed - 1), 0)
                 djMusicMan.ySpeed *= 0.75
             }
+        } else if djMusicMan.handStage == "Remove" {
+            // `Remove`: `Prying=false`, `YOffset += YSpeed`, `YSpeed += -1.25`, `Size -= Size/50`.
+            djMusicMan.prying = false
+            djMusicMan.yOffset += djMusicMan.ySpeed
+            djMusicMan.ySpeed += -1.25
+            djMusicMan.size -= djMusicMan.size / 50
         }
         if djMusicMan.prying {
             // `oDoor_Step_0`: any DJMM `Prying` forces both doors open; `YOffset` drives door travel.
