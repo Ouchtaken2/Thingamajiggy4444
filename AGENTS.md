@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `1dc257d52a` (DJMM `skin_sound_generate_array` variant pools: `SOUND_Left`/`SOUND_Right`, `SOUND_YourTurn`, `SOUND_Win`)
+- Last code commit built: `28251270e8` (DJMM `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48188714019`
-- Artifact: `Frickbears3Native-IPA` (`16231276373`)
+- Successful workflow run: `48197492352`
+- Artifact: `Frickbears3Native-IPA` (`16233079590`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48188714019/artifacts/16231276373`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48197492352/artifacts/16233079590`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `149,528,370` bytes (unsigned).
+- Local IPA size: `150,390,791` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJMM voice variants)
+### Latest code batches (this round - DJMM physical-hands audio)
 
-- **Batch 1 ? `SOUND_Left` + `SOUND_Right` variants** (`f132f9fc0d`, run `48187521498` success, artifact `16230835077`, IPA `148,201,957`): converted/registered `Left2`, `Left3`, `Right2`, `Right3` (`voc_DJMusicMan_*`); `Left1-3` / `Right1-3`, random selection for `SOUND_Left` / `SOUND_Right`. 2.2.3 `oDJMusicMan_Create_0` `skin_sound_generate_array`, `choose_from_array`, simplified.
-- **Batch 2 ? `SOUND_YourTurn` variants** (`7e0d532647`, run `48188136524` success, artifact `16230221630`, IPA `148,383,702`): converted/registered `voc_DJMusicMan_YourTurn2`, `YourTurn3`; `SOUND_YourTurn` pool `YourTurn1-3`, random choose. 2.2.3 `oDJMusicMan_RhythmBar_Step_1`, simplified.
-- **Batch 3 ? `SOUND_Win` variants** (`1dc257d52a`, run `48188714019` success, artifact `16231276373`, IPA `149,528,370`): converted/registered `voc_DJMusicMan_Win2`...`Win6`; `SOUND_Win` pool `Win1-6`, random choose after `SOUND_BeatEnd`. 2.2.3 `oDJMusicMan_Create_0` `SOUND_Win` `skin_sound_generate_array` + `RhythmBar` `choose_from_array`, simplified.
+- **Batch 1 ? `SOUND_Creak`** (`11c7fff2c6`, run `48195019974` success, artifact `16233728284`, IPA `149,528,762`): `SOUND_Creak` `sfxEndoCreak` on DJMM activation. 2.2.3 `oDJMusicMan_Create_0`, `oDJMusicMan_Step_0`, simplified no hands rendered.
+- **Batch 2 ? `SOUND_Slam`** (`411f7d21db`, run `48196984552` success, artifact `16233987631`, IPA `149,528,861`): `handTimer`, `slamPlayed`; `SOUND_Slam` `sfxMetalSlam` after 0.5s (`Frame >= 30`); `HandAnimStage` simplified. 2.2.3 `oDJMusicMan_Step_0`.
+- **Batch 3 ? `SOUND_Appear`** (`28251270e8`, run `48197492352` success, artifact `16233079590`, IPA `150,390,791`): converted/registered `voc_DJMusicMan_Appear1`...`Appear4`; `appearPlayed`; random `SOUND_Appear` with `SOUND_Slam` after 0.5s. 2.2.3 `oDJMusicMan_Create_0` `skin_sound_generate_array`, `Step_0` `choose_from_array`, simplified.
 
 ## 4. Repository layout
 
