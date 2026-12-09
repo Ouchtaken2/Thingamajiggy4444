@@ -29,7 +29,7 @@ boss/shopkeeper/story/data-only and are not part of normal office AI. The
 milestone continues with audio conversion/wiring and remaining minigame/boss
 fidelity.
 
-Latest built batch: `28251270e8` (run `48197492352`, 2026-12-08) - Phase 5 DJMM physical-hands sound batch: `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear`; `SOUND_Creak` `sfxEndoCreak` on activation; `SOUND_Slam` `sfxMetalSlam` + `SOUND_Appear` `Appear1-4` after 0.5s (`Frame >= 30`, simplified); random `SOUND_Appear`. B1 `11c7fff2c6`/`48195019974`, B2 `411f7d21db`/`48196984552`, B3 `28251270e8`/`48197492352`. Converted/registered `voc_DJMusicMan_Appear1`, `Appear2`, `Appear3`, `Appear4`. Total sounds 271. No physical hands rendered. Prior DJMM voice variants + custom-night + Phase 5 remain.
+Latest built batch: `6ccc73365e` (run `48209137058`, 2026-12-08) - Phase 5 DJMM physical-hands gating/timing/release: B1 `Occupied` reservation `[leftDoor, window, rightDoor]`, checks `state.doors`, `doorOccupant`, `windowOccupant`, reserves for DJMM id; B2 `handStage` + `handFrame`, `Lower`->`Upward`, trigger at `Frame >= 30`, match `SOUND_Creak` + `SOUND_Slam` + `SOUND_Appear`, reset frame, replace 0.5s; B3 `Remove`, `releaseDJMusicManPhysicalSlots`, clear `doorOccupant`, `windowOccupant`, `occupied`, stop `sfxDJMMBeat`, `sfxDJMMBeatEnd`, release on `SOUND_Win`, AI disable, fail; `CleanUp`. B1 `05e3459b55`/`48208123793`, B2 `d1b4e3bc19`/`48208593138`, B3 `6ccc73365e`/`48209137058`. Total sounds 271. No physical hands rendered. Prior DJMM audio + custom-night + Phase 5 remain.
 
 The source of truth for porting is now the Hotfix 2.2.3 decompile
 (`C:\Users\coolt\Downloads\frickbears3-4ld-v2.2.3`, `Export_Code` with 3,391 GML

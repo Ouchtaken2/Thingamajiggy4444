@@ -39,26 +39,26 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `28251270e8` (DJMM `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear`)
+- Last code commit built: `6ccc73365e` (DJMM `Occupied`, `HandAnimStage`, `Remove`, `CleanUp`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48197492352`
-- Artifact: `Frickbears3Native-IPA` (`16233079590`)
+- Successful workflow run: `48209137058`
+- Artifact: `Frickbears3Native-IPA` (`16240051315`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48197492352/artifacts/16233079590`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48209137058/artifacts/16240051315`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,390,791` bytes (unsigned).
+- Local IPA size: `150,391,167` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJMM physical-hands audio)
+### Latest code batches (this round - DJMM physical-hands gating/timing/release)
 
-- **Batch 1 ? `SOUND_Creak`** (`11c7fff2c6`, run `48195019974` success, artifact `16233728284`, IPA `149,528,762`): `SOUND_Creak` `sfxEndoCreak` on DJMM activation. 2.2.3 `oDJMusicMan_Create_0`, `oDJMusicMan_Step_0`, simplified no hands rendered.
-- **Batch 2 ? `SOUND_Slam`** (`411f7d21db`, run `48196984552` success, artifact `16233987631`, IPA `149,528,861`): `handTimer`, `slamPlayed`; `SOUND_Slam` `sfxMetalSlam` after 0.5s (`Frame >= 30`); `HandAnimStage` simplified. 2.2.3 `oDJMusicMan_Step_0`.
-- **Batch 3 ? `SOUND_Appear`** (`28251270e8`, run `48197492352` success, artifact `16233079590`, IPA `150,390,791`): converted/registered `voc_DJMusicMan_Appear1`...`Appear4`; `appearPlayed`; random `SOUND_Appear` with `SOUND_Slam` after 0.5s. 2.2.3 `oDJMusicMan_Create_0` `skin_sound_generate_array`, `Step_0` `choose_from_array`, simplified.
+- **Batch 1 ? `Occupied` + slot reservation** (`05e3459b55`, run `48208123793` success, artifact `16239427532`, IPA `150,391,145`): `occupied=[leftDoor,window,rightDoor]`; `reserveDJMusicManPhysicalSlots()`; check `state.doors`, `doorOccupant`, `windowOccupant`; reserve `doorway_available(...,false)`, `window_available`, `occupy_doorway`, DJMM id; activation requires all `Occupied`. 2.2.3 `oDJMusicMan_Step_0`, `SimpleScripts`.
+- **Batch 2 ? `HandAnimStage` `Lower`?`Upward` + exact `Frame`** (`d1b4e3bc19`, run `48208593138` success, artifact `16238883518`, IPA `150,391,211`): `handStage`, `handFrame`; trigger `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear` at `Frame >= 30`; `Frame=0`; replace `handTimer` `.5s`; `Lower`?`Upward`. 2.2.3 `oDJMusicMan_Step_0`.
+- **Batch 3 ? `Remove` + `CleanUp` release** (`6ccc73365e`, run `48209137058` success, artifact `16240051315`, IPA `150,391,167`): `releaseDJMusicManPhysicalSlots()`; `handStage="Remove"`; clear `doorOccupant`, `windowOccupant`, `occupied`; stop `sfxDJMMBeat`, `sfxDJMMBeatEnd`; `SOUND_Win`, `Remove`, AI disable, fail; `CleanUp`. 2.2.3 `oDJMusicMan_CleanUp_0`, `Step_0`.
 
 ## 4. Repository layout
 
