@@ -39,26 +39,28 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `6ccc73365e` (DJMM `Occupied`, `HandAnimStage`, `Remove`, `CleanUp`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear`)
+- Last code commit built: `331871f72a` (DJMM physical `Settle`, `Upward`, `Attacking`, `Prying`, `Remove`, rendering, `YOffset`, `YSpeed`, `YStretch`, `Size`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48209137058`
-- Artifact: `Frickbears3Native-IPA` (`16240051315`)
+- Successful workflow run: `48427141359`
+- Artifact: `Frickbears3Native-IPA` (`16346121788`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48209137058/artifacts/16240051315`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48427141359/artifacts/16346121788`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,391,167` bytes (unsigned).
+- Local IPA size: `150,392,209` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJMM physical-hands gating/timing/release)
+### Latest code batches (this round - DJMM physical-hands 5-batch)
 
-- **Batch 1 ? `Occupied` + slot reservation** (`05e3459b55`, run `48208123793` success, artifact `16239427532`, IPA `150,391,145`): `occupied=[leftDoor,window,rightDoor]`; `reserveDJMusicManPhysicalSlots()`; check `state.doors`, `doorOccupant`, `windowOccupant`; reserve `doorway_available(...,false)`, `window_available`, `occupy_doorway`, DJMM id; activation requires all `Occupied`. 2.2.3 `oDJMusicMan_Step_0`, `SimpleScripts`.
-- **Batch 2 ? `HandAnimStage` `Lower`?`Upward` + exact `Frame`** (`d1b4e3bc19`, run `48208593138` success, artifact `16238883518`, IPA `150,391,211`): `handStage`, `handFrame`; trigger `SOUND_Creak`, `SOUND_Slam`, `SOUND_Appear` at `Frame >= 30`; `Frame=0`; replace `handTimer` `.5s`; `Lower`?`Upward`. 2.2.3 `oDJMusicMan_Step_0`.
-- **Batch 3 ? `Remove` + `CleanUp` release** (`6ccc73365e`, run `48209137058` success, artifact `16240051315`, IPA `150,391,167`): `releaseDJMusicManPhysicalSlots()`; `handStage="Remove"`; clear `doorOccupant`, `windowOccupant`, `occupied`; stop `sfxDJMMBeat`, `sfxDJMMBeatEnd`; `SOUND_Win`, `Remove`, AI disable, fail; `CleanUp`. 2.2.3 `oDJMusicMan_CleanUp_0`, `Step_0`.
+- **Batch 1 ? `Settle` + `Upward`.** `a44a243386`, run `48420662670`, artifact `16343193333`, IPA `150,391,673`. `Lower`->`Upward`->`Settle`; `handFrame`; `yOffset`, `ySpeed`, `yStretch`, `size`; `Lower`/`Upward` motion; `Settle` `Prying`, `Attacking`. GML `oDJMusicMan_Step_0`. Build+rebuild recovered.
+- **Batch 2 ? `Attacking`.** `c7c29a8a5d`, run `48422986643`, artifact `16342289341`, IPA `150,391,512`. `Attacking` `yStretch`, `Prying`, `YOffset`, `YSpeed`, `YOffset = max(YOffset + (YSpeed - 1), 0)`, `YSpeed *= 0.75`; `KillTime` declared but unused in GML; `oLaserDoor` not implemented.
+- **Batch 3 ? `Prying`.** `5c0b67a51e`, run `48425188698`, artifact `16344932591`, IPA `150,391,516`. `Prying` + `YOffset`; force `state.doors[0]=false`, `state.doors[1]=false`; `oDoor_Step_0`. `Global.Tools.Doors` not implemented.
+- **Batch 4 ? `Remove`.** `b272c7f0b8`, run `48426614148`, artifact `16344756599`, IPA `150,391,736`. `Remove`; `Prying=false`; `YOffset += YSpeed`; `YSpeed += -1.25`; `Size -= Size/50`; `releaseDJMusicManPhysicalSlots` still clears slots/audio from prior batch.
+- **Batch 5 ? physical-hands rendering.** `331871f72a`, run `48427141359` success, artifact `16346121788`, IPA `150,392,209`. `drawDJMusicManPhysicalHands`, `HandL`/`HandR`, left/right; `YOffset`, `YStretch`, `Size`; simplified shapes, **not** original `sDJMusicMan_Hand`; called after doors.
 
 ## 4. Repository layout
 
