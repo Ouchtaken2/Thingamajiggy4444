@@ -558,6 +558,14 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.handFrame = 0
             }
         }
+        if djMusicMan.handStage == "Attacking" {
+            // `KillTime` is declared but unused in 2.2.3 `oDJMusicMan_Step_0`; `Prying` drives `YOffset`.
+            djMusicMan.yStretch += (1 - djMusicMan.yStretch) / 5
+            if djMusicMan.prying {
+                djMusicMan.yOffset = max(djMusicMan.yOffset + (djMusicMan.ySpeed - 1), 0)
+                djMusicMan.ySpeed *= 0.75
+            }
+        }
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
         if !djMusicMan.cuePlayed {
             let firstNote = djMusicMan.notes.first ?? 0
