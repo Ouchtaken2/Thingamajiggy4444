@@ -433,11 +433,29 @@ final class FBMicMinigameThreatManager {
         return !djMusicMan.occupied.contains(false)
     }
 
+    /// 2.2.3 `CleanUp` + `Remove`: clear doorway/window reservations and stop physical-hands audio.
+    private func releaseDJMusicManPhysicalSlots() {
+        let id = Self.djMusicManID
+        if state.doorOccupant.indices.contains(0), state.doorOccupant[0] == id {
+            state.doorOccupant[0] = -1
+        }
+        if state.windowOccupant == id {
+            state.windowOccupant = -1
+        }
+        if state.doorOccupant.indices.contains(1), state.doorOccupant[1] == id {
+            state.doorOccupant[1] = -1
+        }
+        djMusicMan.occupied = [false, false, false]
+        djMusicMan.handStage = "Remove"
+    }
+
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
-            if djMusicMan.active { FBAudio.shared.stopSFX("sfxDJMMBeat") }
+            FBAudio.shared.stopSFX("sfxDJMMBeat")
+            FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
             djMusicMan.active = false; djMusicMan.cleared = false; djMusicMan.winPending = false
+            releaseDJMusicManPhysicalSlots()
             return
         }
         if !djMusicMan.active {
@@ -479,6 +497,10 @@ final class FBMicMinigameThreatManager {
                 "voc_DJMusicMan_Win6"
             ]
             FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
+            djMusicMan.handStage = "Remove"
+            FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
+            FBAudio.shared.stopSFX("sfxDJMMBeat")
+            releaseDJMusicManPhysicalSlots()
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
@@ -574,6 +596,7 @@ final class FBMicMinigameThreatManager {
                     djMusicMan.active = false
                     FBAudio.shared.stopSFX("sfxDJMMBeat")
                     FBAudio.shared.playSFX("sfxDJMMBeatEnd")
+                    releaseDJMusicManPhysicalSlots()
                     onJumpscare?(Self.djMusicManID)
                 }
             }
