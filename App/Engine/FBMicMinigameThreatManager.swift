@@ -107,6 +107,7 @@ final class FBMicMinigameThreatManager {
         var yStretch = 1.0
         var size = 0.5
         var prying = false
+        var laserDoor = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -560,6 +561,9 @@ final class FBMicMinigameThreatManager {
         }
         if djMusicMan.handStage == "Attacking" {
             // `KillTime` is declared but unused in 2.2.3 `oDJMusicMan_Step_0`; `Prying` drives `YOffset`.
+            if djMusicMan.laserDoor {
+                djMusicMan.yOffset = 201
+            }
             djMusicMan.yStretch += (1 - djMusicMan.yStretch) / 5
             if djMusicMan.prying {
                 djMusicMan.yOffset = max(djMusicMan.yOffset + (djMusicMan.ySpeed - 1), 0)
@@ -656,6 +660,9 @@ final class FBMicMinigameThreatManager {
             }
         }
     }
+
+    /// Native `oLaserDoor` bridge. When true, `Attacking` pins `YOffset` to 201.
+    func setDJMusicManLaserDoor(_ active: Bool) { djMusicMan.laserDoor = active }
 
     /// Tap a door button while a rhythm note is pending. Simplified: any tap on
     /// a live pending note counts as a good hit.
