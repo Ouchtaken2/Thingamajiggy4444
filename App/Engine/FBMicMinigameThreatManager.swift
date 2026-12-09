@@ -102,6 +102,11 @@ final class FBMicMinigameThreatManager {
         var slamPlayed = false
         var appearPlayed = false
         var occupied = [false, false, false] // left doorway, window, right doorway
+        var yOffset = 32.0
+        var ySpeed = 0.0
+        var yStretch = 1.0
+        var size = 0.5
+        var prying = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -474,6 +479,11 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.handStage = "Lower"
                 djMusicMan.slamPlayed = false
                 djMusicMan.appearPlayed = false
+                djMusicMan.yOffset = 32
+                djMusicMan.ySpeed = 0
+                djMusicMan.yStretch = 1
+                djMusicMan.size = 0.5
+                djMusicMan.prying = false
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -504,7 +514,11 @@ final class FBMicMinigameThreatManager {
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
-        // 2.2.3 oDJMusicMan_Step_0 HandAnimStage.Lower Frame>=30 -> Upward + Creak/Slam/Appear (no hands rendered).
+        // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
+        if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
+            djMusicMan.yOffset += (150 - djMusicMan.yOffset) / 12
+            djMusicMan.size += (1 - djMusicMan.size) / 12
+        }
         if djMusicMan.handStage == "Lower" {
             djMusicMan.handFrame += 1
             if djMusicMan.handFrame >= 30 {
@@ -521,6 +535,27 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.handStage = "Upward"
                 djMusicMan.slamPlayed = true
                 djMusicMan.appearPlayed = true
+            }
+        }
+        if djMusicMan.handStage == "Upward" {
+            djMusicMan.ySpeed -= 5
+            djMusicMan.yOffset += djMusicMan.ySpeed
+            djMusicMan.yStretch = 1 + (abs(djMusicMan.ySpeed) - 1) * 0.02
+            if djMusicMan.yOffset < 0 {
+                djMusicMan.handFrame = 0
+                djMusicMan.handStage = "Settle"
+                djMusicMan.yStretch = 0.9
+                djMusicMan.yOffset = 0
+            }
+        } else if djMusicMan.handStage == "Settle" {
+            // 2.2.3 oDJMusicMan_Step_0 `Settle` -> `Attacking`, `Prying`.
+            djMusicMan.yOffset += (0 - djMusicMan.yOffset) / 5
+            djMusicMan.yStretch += (1 - djMusicMan.yStretch) / 5
+            djMusicMan.prying = true
+            if Int(djMusicMan.yOffset.rounded()) == 0 {
+                djMusicMan.yOffset = 0
+                djMusicMan.handStage = "Attacking"
+                djMusicMan.handFrame = 0
             }
         }
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
