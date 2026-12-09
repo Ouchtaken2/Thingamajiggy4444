@@ -99,6 +99,7 @@ final class FBMicMinigameThreatManager {
         var winPending = false
         var handTimer = 0.0
         var slamPlayed = false
+        var appearPlayed = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -428,6 +429,7 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.winPending = false
                 djMusicMan.handTimer = 0
                 djMusicMan.slamPlayed = false
+                djMusicMan.appearPlayed = false
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -454,11 +456,21 @@ final class FBMicMinigameThreatManager {
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
-        // 2.2.3 oDJMusicMan_Step_0 Frame>=30: physical-hands SOUND_Slam (simplified 0.5s; no hands rendered).
+        // 2.2.3 oDJMusicMan_Step_0 Frame>=30: physical-hands SOUND_Slam + SOUND_Appear (simplified 0.5s; no hands rendered).
         djMusicMan.handTimer += dt
         if !djMusicMan.slamPlayed, djMusicMan.handTimer >= 30.0 / 60.0 {
             FBAudio.shared.playSFX("sfxMetalSlam")
             djMusicMan.slamPlayed = true
+        }
+        if !djMusicMan.appearPlayed, djMusicMan.handTimer >= 30.0 / 60.0 {
+            let appearSounds = [
+                "voc_DJMusicMan_Appear1",
+                "voc_DJMusicMan_Appear2",
+                "voc_DJMusicMan_Appear3",
+                "voc_DJMusicMan_Appear4"
+            ]
+            FBAudio.shared.playSFX(appearSounds.randomElement() ?? "voc_DJMusicMan_Appear1")
+            djMusicMan.appearPlayed = true
         }
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
         if !djMusicMan.cuePlayed {
