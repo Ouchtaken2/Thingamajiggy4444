@@ -428,6 +428,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
                 djMusicMan.missCount = 0
+                // 2.2.3 oDJMusicMan_Step_0: physical-hands SOUND_Creak on activation (simplified).
+                FBAudio.shared.playSFX("sfxEndoCreak")
                 // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
                 FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
             }
