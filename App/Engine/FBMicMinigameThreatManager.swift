@@ -97,6 +97,8 @@ final class FBMicMinigameThreatManager {
         var notePlaceIndex = 0
         var cuePlayed = false
         var winPending = false
+        var handTimer = 0.0
+        var slamPlayed = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -424,6 +426,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.notePlaceIndex = 0
                 djMusicMan.cuePlayed = false
                 djMusicMan.winPending = false
+                djMusicMan.handTimer = 0
+                djMusicMan.slamPlayed = false
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -450,6 +454,12 @@ final class FBMicMinigameThreatManager {
         }
         guard !djMusicMan.cleared else { return }
         djMusicMan.trackTime += dt
+        // 2.2.3 oDJMusicMan_Step_0 Frame>=30: physical-hands SOUND_Slam (simplified 0.5s; no hands rendered).
+        djMusicMan.handTimer += dt
+        if !djMusicMan.slamPlayed, djMusicMan.handTimer >= 30.0 / 60.0 {
+            FBAudio.shared.playSFX("sfxMetalSlam")
+            djMusicMan.slamPlayed = true
+        }
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
         if !djMusicMan.cuePlayed {
             let firstNote = djMusicMan.notes.first ?? 0
