@@ -100,6 +100,7 @@ final class FBMicMinigameThreatManager {
         var handTimer = 0.0
         var slamPlayed = false
         var appearPlayed = false
+        var occupied = [false, false, false] // left doorway, window, right doorway
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -408,6 +409,29 @@ final class FBMicMinigameThreatManager {
 
     // MARK: DJ Music Man
 
+    /// 2.2.3 oDJMusicMan_Step_0 physical-hands `Occupied` slots:
+    /// left doorway, window, right doorway; uses `doorway_available(...,false)` + `window_available`.
+    private func reserveDJMusicManPhysicalSlots() -> Bool {
+        let id = Self.djMusicManID
+        if !djMusicMan.occupied[0],
+           !state.doors[0],
+           state.doorOccupant.indices.contains(0), state.doorOccupant[0] == -1 {
+            djMusicMan.occupied[0] = true
+            state.doorOccupant[0] = id
+        }
+        if !djMusicMan.occupied[1], state.windowOccupant == -1 {
+            djMusicMan.occupied[1] = true
+            state.windowOccupant = id
+        }
+        if !djMusicMan.occupied[2],
+           !state.doors[1],
+           state.doorOccupant.indices.contains(1), state.doorOccupant[1] == -1 {
+            djMusicMan.occupied[2] = true
+            state.doorOccupant[1] = id
+        }
+        return !djMusicMan.occupied.contains(false)
+    }
+
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
@@ -416,7 +440,7 @@ final class FBMicMinigameThreatManager {
             return
         }
         if !djMusicMan.active {
-            if timer >= djMusicMan.activationTime {
+            if timer >= djMusicMan.activationTime, reserveDJMusicManPhysicalSlots() {
                 djMusicMan.active = true
                 djMusicMan.cleared = false
                 djMusicMan.tracksToComplete = Int((6.0 / ((max(1.0, state.nightSpeedup) + 3.0) / 2.0)).rounded())
