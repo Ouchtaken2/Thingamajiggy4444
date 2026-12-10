@@ -348,15 +348,15 @@ final class FBAIManager {
                 actor.mode = "Run"
                 actor.phase = 0
                 state.doorOccupant[0] = 3
-                // 2.2.3 oFoxy_Step_0: simple_sound(SOUND_Run=sfxFoxyRun, ...)
-                FBAudio.shared.playSFX("sfxFoxyRun")
+                // 2.2.3 oFoxy_Step_0 `SOUND_Run` `simple_sound(...,1.5)`.
+                FBAudio.shared.playSFX("sfxFoxyRun", volume: 1.5)
             }
         } else {
             actor.phase += dt
             if actor.phase >= 1.5 {
                 if doors[0] {
-                    // 2.2.3 oFoxy_Step_0: simple_sound(sfxBlock, -300, 0, false, 1)
-                    FBAudio.shared.playSFX("sfxBlock")
+                    // `simple_sound(sfxBlock,...,1)`.
+                    FBAudio.shared.playSFX("sfxBlock", volume: 1.0)
                     pendingPowerDrain += 1
                     actor.phase = 0
                     actor.mode = "Wait"
