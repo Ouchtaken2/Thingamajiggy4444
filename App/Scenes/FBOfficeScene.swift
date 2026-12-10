@@ -1852,10 +1852,33 @@ final class FBOfficeScene: FBScene {
                         flippedHorizontally: false, context: context)
         FBRenderer.draw(handImage, in: viewRect(right, surface: surface), alpha: CGFloat(alpha),
                         flippedHorizontally: true, context: context)
-        // `Head` sprite from `oDJMusicMan_Alarm_0`, frame 0 (native placement simplified).
-        let headImage = FBAssets.shared.frame(set: "djMusicManHead", index: 0)
+        // `oDJMusicMan_Head_Step_0`: `image_index`, `image_angle`, `x`, `y`, `sDJMusicMan_Head`.
+        let headFrame: Int
+        if dj.success != 0 {
+            headFrame = dj.success > 0 ? 3 : 4
+        } else if dj.turnDir == 0 {
+            headFrame = 0
+        } else {
+            headFrame = dj.turnDir < 0 ? 1 : 2
+        }
+        let headImage = FBAssets.shared.frame(set: "djMusicManHead", index: headFrame)
         let headRect = CGRect(x: 268, y: 82, width: 104, height: 104)
-        FBRenderer.draw(headImage, in: viewRect(headRect, surface: surface), context: context)
+        let renderedHeadRect = viewRect(headRect, surface: surface)
+        let angleOffsetDirection = Double(dj.angleOffsetDirection)
+        let angleLerpBase = 45.0 * angleOffsetDirection
+        let angleLerped = angleLerpBase + (0.0 - angleLerpBase) * dj.headPos
+        let headAngleDegrees = -(angleLerped + dj.turn + dj.angleOffset)
+        let headAngleRadians = CGFloat(headAngleDegrees * .pi / 180.0)
+        let headX = renderedHeadRect.midX
+        let headY = renderedHeadRect.midY
+        let headW = renderedHeadRect.width
+        let headH = renderedHeadRect.height
+        context.saveGState()
+        context.translateBy(x: headX, y: headY)
+        context.rotate(by: headAngleRadians)
+        context.interpolationQuality = .none
+        headImage.draw(in: CGRect(x: -headW / 2, y: -headH / 2, width: headW, height: headH))
+        context.restoreGState()
     }
 
     /// Vent eyes from oVentParent_Step_0: one shared 8-frame sprite, selected

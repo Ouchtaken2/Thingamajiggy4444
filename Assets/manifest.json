@@ -82,7 +82,7 @@
     "djMusicManHead": {
       "prefix": "sDJMusicMan_Head_",
       "folder": "Sprites/DJMusicMan",
-      "count": 1
+      "count": 5
     },
     "door": {
       "prefix": "sDoor_",
