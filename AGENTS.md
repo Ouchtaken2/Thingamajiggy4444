@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `d7bae3ff93` (Freddy `SOUND_Laugh2`, `SOUND_Steps`, `SOUND_Blocked`, `sfxFreddyLaugh2`, `sfxSteps`, `sfxBlock`, volume matching)
+- Last code commit built: `0af0f488ed` (Bonnie + Chica `SOUND_Steps`, `SOUND_Growl`, `SOUND_Block`, `sfxSteps`, `sfxGrowl`, `sfxBlock`, `Blocked`, `Kill`, volume matching)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48467341173`
-- Artifact: `Frickbears3Native-IPA` (`16364279139`)
+- Successful workflow run: `48468052273`
+- Artifact: `Frickbears3Native-IPA` (`16364781357`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48467341173/artifacts/16364279139`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48468052273/artifacts/16364781357`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,458,012` bytes (unsigned).
+- Local IPA size: `150,458,015` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -66,6 +66,8 @@ At handoff:
 ### Latest code batches (this round - Core audio matching 5-batch)
 
 - **Batch 1 Freddy `SOUND_*`.** `d7bae3ff93`, run `48467341173`, artifact `16364279139`, IPA `150,458,012`. `SOUND_Laugh1`, `SOUND_Laugh2`, `sfxSteps`, `sfxBlock`, `sfxFreddyLaugh2`, `sfxFreddyLaugh1`. `sfxSteps` `.5`,`.5`,`1`; `SOUND_Laugh2` `sfxFreddyLaugh2` `volume=.8`; `sfxBlock`. `SOUND_Laugh1` not registered; `pan`, `arg1`,`arg2`, `priority`, `rate`, `offset` remain simplified. GML `oFreddy_Step_0`, `oFreddy_Create_0`, `SimpleScripts`. No new sounds.
+
+- **Batch 2 Bonnie + Chica `SOUND_*`.** `0af0f488ed`, run `48468052273`, artifact `16364781357`, IPA `150,458,015`. Shared `updateWalker`. `SOUND_Steps`, `SOUND_Growl`, `sfxSteps`, `sfxBlock`, `sfxGrowl`, `Blocked`, `Kill`. `sfxSteps` `ShowStage=.5`, `DiningArea=.75`, `Hallway=1`; `sfxGrowl volume=1`; `sfxBlock volume=1`; `Blocked` + `Kill`. `SOUND_Growl` per-instance `Growl`, `audio_stop_sound`, `arg1`,`arg2`,`priority`,`pan`,`rate`,`offset`, `Side`, `SOUND_*` variants simplified. GML `oBonnie`, `oChica`, `SimpleScripts`. No new sounds. Invalid pre-CI `4f3c38f75e` superseded; not built.
 
 ## 4. Repository layout
 
