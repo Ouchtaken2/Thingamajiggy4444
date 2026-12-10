@@ -1862,9 +1862,11 @@ final class FBOfficeScene: FBScene {
         let stretch = max(0.1, min(3.0, dj.yStretch))
         let handW: CGFloat = max(8, 34 * CGFloat(scale) / CGFloat(stretch))
         let handH: CGFloat = max(8, 52 * CGFloat(scale) * CGFloat(stretch))
-        let y: CGFloat = 300 - CGFloat(dj.yOffset) * 0.15 - (handH / 2)
-        let left = CGRect(x: -4, y: y, width: handW, height: handH)
-        let right = CGRect(x: 640 - handW + 4, y: y, width: handW, height: handH)
+        let handY: CGFloat = 300 - CGFloat(dj.yOffset) * 0.15 - (handH / 2)
+        let leftX: CGFloat = 0
+        let rightX: CGFloat = 640 - handW
+        let left = CGRect(x: leftX, y: handY, width: handW, height: handH)
+        let right = CGRect(x: rightX, y: handY, width: handW, height: handH)
         let handFrame = (dj.handStage == "Settle" || dj.handStage == "Attacking") ? 1 : 0
         let handImage = FBAssets.shared.frame(set: "djMusicManHand", index: handFrame)
         let alpha = max(0.2, min(1.0, scale))
