@@ -39,22 +39,22 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `3c87b2652b` (DJMM `oDJMusicMan` `oLaserDoor`, `RhythmBar`, `Remove`/`CleanUp`, `HandL`, `HandR`, `Head`, `SOUND_*`, `reverb_sound`, `simple_sound`, `pan`, reverb/positional matching)
+- Last code commit built: `d7bae3ff93` (Freddy `SOUND_Laugh2`, `SOUND_Steps`, `SOUND_Blocked`, `sfxFreddyLaugh2`, `sfxSteps`, `sfxBlock`, volume matching)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48456568417`
-- Artifact: `Frickbears3Native-IPA` (`16358902612`)
+- Successful workflow run: `48467341173`
+- Artifact: `Frickbears3Native-IPA` (`16364279139`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48456568417/artifacts/16358902612`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48467341173/artifacts/16364279139`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,457,875` bytes (unsigned).
+- Local IPA size: `150,458,012` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJMM `oDJMusicMan` physical-hands + audio 5-batch)
+### Previous round - DJMM `oDJMusicMan` physical-hands + audio 5-batch
 
 - **Batch 1 `oLaserDoor`.** `2bbc452e0d`, run `48452967422`, artifact `16358350500`, IPA `150,455,106`. `laserDoor`, `laserDoorTimer`, `YOffset=201`, `setDJMusicManLaserDoor`, `drawDJMusicManLaserDoor`; `Attacking` applies `oLaserDoor` before `Prying`. GML `oLaserDoor`, `oDJMusicMan_Step_0`. Laser visuals are native translucent shapes; original `oLaserDoor` sprite was not bundled.
 - **Batch 2 `RhythmBar`.** `af0c4c45ef`, run `48453440589`, artifact `16356804010`, IPA `150,455,055`. `barOffset`, `showBar`; `barOffset += ((showBar ? 0 : -64) - barOffset)/5`; `SOUND_Win` `showBar=false`. GML `oDJMusicMan_RhythmBar_Draw_77`, `Step_1`. Original `sDJMM_NoteBar` / `sDJMM_Notes` rendering remains simplified.
@@ -62,6 +62,10 @@ At handoff:
 - **Batch 4 `HandL` + `HandR` + `Head`.** `ffdd186cb1`, run `48454490186`, artifact `16357069366`, IPA `150,455,032`. `djMusicManHand`, `djMusicManHead`; `image_index`, `image_angle`; flush native `x`,`y`, `handY`, `leftX`, `rightX`; `image_xscale`, `image_yscale`, `SOUND_*`. Original 3D `x`,`y`, sprite scaling, rendering/color/layer projection remains simplified; source `x`,`y`, `HandL`, `HandR`, `Head` checked. GML `oDJMusicMan_Step_0`, `oDJMusicMan_Head_Step_0`, `SurfaceHandling`.
 - **Batch 5 `SOUND_*` + `reverb_sound` + `simple_sound`.** `3c87b2652b`, run `48456568417` success, artifact `16358902612`, IPA `150,457,875`. `FBAudio.playSFX` `pan`; `playSFXReverb` `reverbSize`, `reverbMix`, `reverbGain`, `AVAudioEngine`, `AVAudioPlayerNode`, `AVAudioUnitVarispeed`, `AVAudioUnitReverb`, `AVAudioUnitEQ`, `reverbEngines`, `stopAll`. `SOUND_Creak` `simple_sound` `rate`,`volume`; `SOUND_Appear`, `SOUND_Slam`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Win` `reverb_sound` `reverbGain`,`reverbSize`,`reverbMix`; `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`. `SOUND_BeatEnd` `volume=0.5`; `SOUND_BeatEnd`->`SOUND_Win`. Failed attempt `48456389018` `AVAudioUnitReverb.Preset`; fixed type `AVAudioUnitReverbPreset` in `3c87b2652b`. Simplified preset reverb, not GM `Reverb1`; `SOUND_Creak` `simple_sound` output gain `2` clamped; positional `arg1`,`arg2`,`pan` simplified. GML `reverb_sound`, `simple_sound`, `oDJMusicMan*`. No new sounds; 271 remain.
 - **Still simplified / not added.** `KillTime`, `YStretchSpeed` unread; no per-instance `skin_sprite` deletion; shared `FBAssets` frames; `SavedMusicLevel`, `audio_sound_gain(global.Music)` gain fade, `reverb` bus reuse, reverb completion cleanup, `pan` positional mapping, `Completed` separate from `cleared`, `image_xscale`, `image_yscale`, original 3D projection. `oLaserDoor`, `RhythmBar`, `Remove`, `CleanUp`, `SOUND_*`, reverb/positional effects now partially wired, not full parity.
+
+### Latest code batches (this round - Core audio matching 5-batch)
+
+- **Batch 1 Freddy `SOUND_*`.** `d7bae3ff93`, run `48467341173`, artifact `16364279139`, IPA `150,458,012`. `SOUND_Laugh1`, `SOUND_Laugh2`, `sfxSteps`, `sfxBlock`, `sfxFreddyLaugh2`, `sfxFreddyLaugh1`. `sfxSteps` `.5`,`.5`,`1`; `SOUND_Laugh2` `sfxFreddyLaugh2` `volume=.8`; `sfxBlock`. `SOUND_Laugh1` not registered; `pan`, `arg1`,`arg2`, `priority`, `rate`, `offset` remain simplified. GML `oFreddy_Step_0`, `oFreddy_Create_0`, `SimpleScripts`. No new sounds.
 
 ## 4. Repository layout
 
