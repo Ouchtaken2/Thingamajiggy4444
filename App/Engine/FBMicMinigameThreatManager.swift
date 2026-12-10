@@ -120,6 +120,8 @@ final class FBMicMinigameThreatManager {
         var turn = 0.0
         var turnDir = 0 // -1/0/1
         var success = 0 // -1 fail, 0 neutral, 1 pass/win
+        var barOffset = -64.0
+        var showBar = true
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -529,6 +531,9 @@ final class FBMicMinigameThreatManager {
             return
         }
         if djMusicMan.laserDoor { djMusicMan.laserDoorTimer += 1 }
+        // `oDJMusicMan_RhythmBar_Draw_77`: `BarOffset` eases to `ShowBar ? 0 : -64`.
+        let barOffsetTarget = djMusicMan.showBar ? 0.0 : -64.0
+        djMusicMan.barOffset += ((barOffsetTarget - djMusicMan.barOffset) / 5)
         if djMusicMan.active || djMusicMan.winPending || djMusicMan.handStage == "Remove" {
             if djMusicMan.active {
                 updateDJMusicManHeadPos()
@@ -632,6 +637,7 @@ final class FBMicMinigameThreatManager {
             ]
             FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
             djMusicMan.handStage = "Remove"
+            djMusicMan.showBar = false // `SOUND_Win` sets `ShowBar=false`.
             FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
             FBAudio.shared.stopSFX("sfxDJMMBeat")
             releaseDJMusicManPhysicalSlots()
@@ -659,6 +665,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.prying = false
                 djMusicMan.leaving = false
                 djMusicMan.success = 0
+                djMusicMan.barOffset = -64
+                djMusicMan.showBar = true
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
