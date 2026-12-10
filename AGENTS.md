@@ -39,29 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `edeb9a6b3a` (DJMM `oDJMusicMan_Head` `HeadPos`, `Angle`, `Turn`, `Success`, `Leaving`, `image_index`, `image_angle`, `x`,`y`, `sDJMusicMan_Head_0..4`)
+- Last code commit built: `3c87b2652b` (DJMM `oDJMusicMan` `oLaserDoor`, `RhythmBar`, `Remove`/`CleanUp`, `HandL`, `HandR`, `Head`, `SOUND_*`, `reverb_sound`, `simple_sound`, `pan`, reverb/positional matching)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48451112249`
-- Artifact: `Frickbears3Native-IPA` (`16356219026`)
+- Successful workflow run: `48456568417`
+- Artifact: `Frickbears3Native-IPA` (`16358902612`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48451112249/artifacts/16356219026`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48456568417/artifacts/16358902612`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,455,093` bytes (unsigned).
+- Local IPA size: `150,457,875` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - `oDJMusicMan_Head` 5-batch)
+### Latest code batches (this round - DJMM `oDJMusicMan` physical-hands + audio 5-batch)
 
-- **Batch 1 ? `HeadPos`.** `ff4b41828e`, run `48449210347`, artifact `16355499998`, IPA `150,409,306`. `HeadPos`, `HeadPosSpeed`, `Leaving`; `HeadPos += HeadPosSpeed`; `HeadPosSpeed` spring `(!Leaving-HeadPos)*(Leaving ? .05:.1)` blend `Leaving ? .05:.2`. GML `oDJMusicMan_Head_Step_0`.
-- **Batch 2 ? `Angle`.** `f95cff3bcc`, run `48449670996`, artifact `16356400389`, IPA `150,410,818`. `AngleOffset`, `AngleOffsetSpeed`, `AngleOffsetTarget`, `AngleOffsetDirection`; `SOUND_Win` `Leaving`; `HeadPosSpeed<1 && AngleOffsetTarget==180` `AngleOffsetTarget=5`,`AngleOffsetSpeed=10`; `Leaving` `AngleOffsetTarget=150`. GML `AngleOffsetSpeed`.
-- **Batch 3 ? `Turn`.** `7586f5dbbb`, run `48450087481`, artifact `16357130968`, IPA `150,411,851`. `Turn`, `TurnDir`; `Turn += (TurnDir * -10 - Turn)/4`. `SOUND_Cue` `TurnDir=0`; `SOUND_NotePlace` `Turn=0`, `TurnDir=binary_to_sign(Inputs)` native `noteInput ?1:-1`; `SOUND_YourTurn` `TurnDir=0`. `SOUND_Left`, `SOUND_Right`. `image_index`.
-- **Batch 4 ? `Success`.** `eb16edee7b`, run `48450663607`, artifact `16355448696`, IPA `150,411,839`. `Success`; `SOUND_Pass` `Success=1`; `SOUND_Fail` `Success=-1`; `SOUND_Cue` `Success=0`; `SOUND_Win` `Leaving=true`; `CleanUp`. `Success ?3:4`, `Success!=0`, `Success=-1 ->4`, `Success=1 ->3`. 
-- **Batch 5 ? render `Head`.** `edeb9a6b3a`, run `48451112249` success, artifact `16356219026`, IPA `150,455,093`. `sDJMusicMan_Head_0..4`; `djMusicManHead`. `image_index` `TurnDir`,`Success`. `image_angle = (lerp(45*AngleOffsetDirection,0,HeadPos) + Turn + AngleOffset) * -1`. `x=lerp(0,0,HeadPos)+256+1088`, `y=lerp(-80,224,HeadPos)+448`, `y=max(-80,y)` source match; native placement simplified. CG context `translate`, `rotate`, `draw`. 
-- **Still simplified / not added.** `x`,`y` rendering uses native `headRect`, not original 3D projection. `oLaserDoor`, `KillTime`, `YStretchSpeed`, exact `Remove`, `SOUND_*`, reverb/positional effects remain separate. No per-instance `skin_sprite` deletion; shared `FBAssets` frames.
+- **Batch 1 `oLaserDoor`.** `2bbc452e0d`, run `48452967422`, artifact `16358350500`, IPA `150,455,106`. `laserDoor`, `laserDoorTimer`, `YOffset=201`, `setDJMusicManLaserDoor`, `drawDJMusicManLaserDoor`; `Attacking` applies `oLaserDoor` before `Prying`. GML `oLaserDoor`, `oDJMusicMan_Step_0`. Laser visuals are native translucent shapes; original `oLaserDoor` sprite was not bundled.
+- **Batch 2 `RhythmBar`.** `af0c4c45ef`, run `48453440589`, artifact `16356804010`, IPA `150,455,055`. `barOffset`, `showBar`; `barOffset += ((showBar ? 0 : -64) - barOffset)/5`; `SOUND_Win` `showBar=false`. GML `oDJMusicMan_RhythmBar_Draw_77`, `Step_1`. Original `sDJMM_NoteBar` / `sDJMM_Notes` rendering remains simplified.
+- **Batch 3 `Remove` + `CleanUp`.** `293d3aee2d`, run `48454017335`, artifact `16357607575`, IPA `150,455,306`. `Remove` `prying=false`, `yOffset += ySpeed`, `ySpeed -= 1.25`, `size -= size/50`; replace `removeTimer=30` with GML `Completed`, `!SOUND_BeatEnd`, `round(barOffset)==-64`, `BarOffset`; `cleanUpDJMusicManPhysicalHands`. `SOUND_BeatEnd`, `SOUND_Win`. GML `oDJMusicMan_RhythmBar_Step_1`, `oDJMusicMan_CleanUp_0`.
+- **Batch 4 `HandL` + `HandR` + `Head`.** `ffdd186cb1`, run `48454490186`, artifact `16357069366`, IPA `150,455,032`. `djMusicManHand`, `djMusicManHead`; `image_index`, `image_angle`; flush native `x`,`y`, `handY`, `leftX`, `rightX`; `image_xscale`, `image_yscale`, `SOUND_*`. Original 3D `x`,`y`, sprite scaling, rendering/color/layer projection remains simplified; source `x`,`y`, `HandL`, `HandR`, `Head` checked. GML `oDJMusicMan_Step_0`, `oDJMusicMan_Head_Step_0`, `SurfaceHandling`.
+- **Batch 5 `SOUND_*` + `reverb_sound` + `simple_sound`.** `3c87b2652b`, run `48456568417` success, artifact `16358902612`, IPA `150,457,875`. `FBAudio.playSFX` `pan`; `playSFXReverb` `reverbSize`, `reverbMix`, `reverbGain`, `AVAudioEngine`, `AVAudioPlayerNode`, `AVAudioUnitVarispeed`, `AVAudioUnitReverb`, `AVAudioUnitEQ`, `reverbEngines`, `stopAll`. `SOUND_Creak` `simple_sound` `rate`,`volume`; `SOUND_Appear`, `SOUND_Slam`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Win` `reverb_sound` `reverbGain`,`reverbSize`,`reverbMix`; `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`. `SOUND_BeatEnd` `volume=0.5`; `SOUND_BeatEnd`->`SOUND_Win`. Failed attempt `48456389018` `AVAudioUnitReverb.Preset`; fixed type `AVAudioUnitReverbPreset` in `3c87b2652b`. Simplified preset reverb, not GM `Reverb1`; `SOUND_Creak` `simple_sound` output gain `2` clamped; positional `arg1`,`arg2`,`pan` simplified. GML `reverb_sound`, `simple_sound`, `oDJMusicMan*`. No new sounds; 271 remain.
+- **Still simplified / not added.** `KillTime`, `YStretchSpeed` unread; no per-instance `skin_sprite` deletion; shared `FBAssets` frames; `SavedMusicLevel`, `audio_sound_gain(global.Music)` gain fade, `reverb` bus reuse, reverb completion cleanup, `pan` positional mapping, `Completed` separate from `cleared`, `image_xscale`, `image_yscale`, original 3D projection. `oLaserDoor`, `RhythmBar`, `Remove`, `CleanUp`, `SOUND_*`, reverb/positional effects now partially wired, not full parity.
 
 ## 4. Repository layout
 

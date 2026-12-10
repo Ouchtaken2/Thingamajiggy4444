@@ -1870,7 +1870,7 @@ final class FBOfficeScene: FBScene {
         let handFrame = (dj.handStage == "Settle" || dj.handStage == "Attacking") ? 1 : 0
         let handImage = FBAssets.shared.frame(set: "djMusicManHand", index: handFrame)
         let alpha = max(0.2, min(1.0, scale))
-        // `image_xscale = size/stretch`, `image_yscale=size*stretch`; right hand mirrors X.
+        // Original `image_xscale`/`image_yscale` are simplified to native rect scaling; right hand mirrors X.
         FBRenderer.draw(handImage, in: viewRect(left, surface: surface), alpha: CGFloat(alpha),
                         flippedHorizontally: false, context: context)
         FBRenderer.draw(handImage, in: viewRect(right, surface: surface), alpha: CGFloat(alpha),
