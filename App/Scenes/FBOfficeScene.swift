@@ -644,6 +644,7 @@ final class FBOfficeScene: FBScene {
                 }
             }
 
+            drawDJMusicManLaserDoor(surface: surface, context: context)
             drawDJMusicManPhysicalHands(surface: surface, context: context)
             drawVentEyes(surface: surface, context: context)
             drawWitheredFrontLayer(surface: surface, context: context)
@@ -1830,6 +1831,26 @@ final class FBOfficeScene: FBScene {
                 FBRenderer.fill(color, rect: viewRect(cell, surface: surface), context: context)
             }
         }
+    }
+
+    /// `oLaserDoor` native renderer; original sprite sheet not bundled, so uses translucent laser-field shapes.
+    private func drawDJMusicManLaserDoor(surface: CGRect, context: CGContext) {
+        let dj = minigameThreats.djMusicMan
+        guard dj.laserDoor else { return }
+        let timer = dj.laserDoorTimer
+        let targetAlpha = 0.95 + sin(timer * 2) * 0.05
+        let alpha: Double
+        if timer < 30 {
+            alpha = max(0, min(1, targetAlpha * (1 - exp(-timer / 5))))
+        } else {
+            alpha = targetAlpha
+        }
+        FBRenderer.fill(UIColor(red: 0.55, green: 0.75, blue: 1.0, alpha: alpha * 0.18),
+                        rect: viewRect(CGRect(x: 0, y: 0, width: 640, height: 360), surface: surface),
+                        context: context)
+        FBRenderer.stroke(UIColor(red: 0.7, green: 0.9, blue: 1.0, alpha: alpha * 0.45),
+                          rect: viewRect(CGRect(x: 8, y: 8, width: 624, height: 344), surface: surface),
+                          context: context)
     }
 
     /// Native physical-hands rendering for DJMM `HandL` / `HandR`, using curated `sDJMusicMan_Hand`.
