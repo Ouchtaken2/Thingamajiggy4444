@@ -835,7 +835,11 @@ final class FBOfficeScene: FBScene {
                     say("Door blocked")
                 } else {
                     state.toggleDoor(0)
-                    FBAudio.shared.playSFX("sfxDoor")
+                    FBAudio.shared.playSFX(
+                        "sfxDoor",
+                        rate: state.doors[0] ? 1.0 : 1.1,
+                        pan: -0.4
+                    )
                     if state.doors[0] { glamrock.onDoorClosed(side: 0) }
                     say(state.doors[0] ? "Left door closed" : "Left door open")
                 }
@@ -853,7 +857,11 @@ final class FBOfficeScene: FBScene {
                     say("Door blocked")
                 } else {
                     state.toggleDoor(1)
-                    FBAudio.shared.playSFX("sfxDoor")
+                    FBAudio.shared.playSFX(
+                        "sfxDoor",
+                        rate: state.doors[1] ? 1.0 : 1.1,
+                        pan: 0.4
+                    )
                     if state.doors[1] { glamrock.onDoorClosed(side: 1) }
                     say(state.doors[1] ? "Right door closed" : "Right door open")
                 }
