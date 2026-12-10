@@ -116,6 +116,8 @@ final class FBMicMinigameThreatManager {
         var angleOffset = 180.0
         var angleOffsetSpeed = 0.0
         var angleOffsetTarget = 180.0
+        var turn = 0.0
+        var turnDir = 0 // -1/0/1
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -509,6 +511,11 @@ final class FBMicMinigameThreatManager {
         djMusicMan.angleOffsetSpeed += (angleSpeedTarget - djMusicMan.angleOffsetSpeed) * angleSpeedBlend
     }
 
+    /// `Turn`, `TurnDir`, `image_index` source; `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Cue`.
+    private func updateDJMusicManHeadTurn() {
+        djMusicMan.turn += (((Double(djMusicMan.turnDir) * -10) - djMusicMan.turn) / 4)
+    }
+
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
@@ -520,6 +527,7 @@ final class FBMicMinigameThreatManager {
             if djMusicMan.active {
                 updateDJMusicManHeadPos()
                 updateDJMusicManHeadAngle()
+                updateDJMusicManHeadTurn()
             }
             // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
             if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
@@ -660,7 +668,9 @@ final class FBMicMinigameThreatManager {
         if !djMusicMan.cuePlayed {
             let firstNote = djMusicMan.notes.first ?? 0
             if djMusicMan.trackTime >= max(0, firstNote - 0.5) {
+                djMusicMan.turnDir = 0
                 FBAudio.shared.playSFX("sfxBitCollect")
+                djMusicMan.turnDir = 0
                 let yourTurnSounds = [
                     "voc_DJMusicMan_YourTurn1",
                     "voc_DJMusicMan_YourTurn2",
@@ -687,6 +697,8 @@ final class FBMicMinigameThreatManager {
                 "voc_DJMusicMan_Right3"
             ]
             let directionSounds = noteInput ? rightSounds : leftSounds
+            djMusicMan.turn = 0
+            djMusicMan.turnDir = noteInput ? 1 : -1
             FBAudio.shared.playSFX(directionSounds.randomElement() ?? (noteInput ? "voc_DJMusicMan_Right1" : "voc_DJMusicMan_Left1"))
             djMusicMan.notePlaceIndex += 1
         }
