@@ -109,6 +109,9 @@ final class FBMicMinigameThreatManager {
         var prying = false
         var laserDoor = false
         var removeTimer = 0.0
+        var headPos = 0.0
+        var headPosSpeed = 0.0
+        var leaving = false
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -479,6 +482,15 @@ final class FBMicMinigameThreatManager {
         FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
     }
 
+    /// 2.2.3 `oDJMusicMan_Head_Step_0` `HeadPos` spring + `Leaving`.
+    private func updateDJMusicManHeadPos() {
+        let targetBias = djMusicMan.leaving ? 0.0 : 1.0
+        let speedTarget = (targetBias - djMusicMan.headPos) * (djMusicMan.leaving ? 0.05 : 0.1)
+        let speedBlend = djMusicMan.leaving ? 0.05 : 0.2
+        djMusicMan.headPos += djMusicMan.headPosSpeed
+        djMusicMan.headPosSpeed += (speedTarget - djMusicMan.headPosSpeed) * speedBlend
+    }
+
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
@@ -487,8 +499,9 @@ final class FBMicMinigameThreatManager {
             return
         }
         if djMusicMan.active || djMusicMan.winPending || djMusicMan.handStage == "Remove" {
-        // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
-        if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
+            if djMusicMan.active { updateDJMusicManHeadPos() }
+            // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
+            if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
             djMusicMan.yOffset += (150 - djMusicMan.yOffset) / 12
             djMusicMan.size += (1 - djMusicMan.size) / 12
         }
