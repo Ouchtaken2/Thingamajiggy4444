@@ -1851,6 +1851,10 @@ final class FBOfficeScene: FBScene {
                         flippedHorizontally: false, context: context)
         FBRenderer.draw(handImage, in: viewRect(right, surface: surface), alpha: CGFloat(alpha),
                         flippedHorizontally: true, context: context)
+        // `Head` sprite from `oDJMusicMan_Alarm_0`, frame 0 (native placement simplified).
+        let headImage = FBAssets.shared.frame(set: "djMusicManHead", index: 0)
+        let headRect = CGRect(x: 268, y: 82, width: 104, height: 104)
+        FBRenderer.draw(headImage, in: viewRect(headRect, surface: surface), context: context)
     }
 
     /// Vent eyes from oVentParent_Step_0: one shared 8-frame sprite, selected
