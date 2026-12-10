@@ -208,21 +208,27 @@ final class FBAIManager {
         case "ShowStage":
             if actor.frame > wait {
                 actor.side = Bool.random() ? -1 : 1
-                // 2.2.3 oFreddy_Step_0: simple_sound(sfxSteps, 0, -200, ...)
-                FBAudio.shared.playSFX("sfxSteps")
+                // 2.2.3 oFreddy_Step_0 `ShowStage` `sfxSteps` `volume=.5`; `SOUND_Laugh1` unregistered.
+                FBAudio.shared.playSFX("sfxSteps", volume: 0.5)
                 reset(actor, to: "DiningArea")
             }
         case "DiningArea":
             if actor.frame > wait {
-                FBAudio.shared.playSFX("sfxSteps")
+                // `simple_sound(sfxSteps,...,0.5)`.
+                FBAudio.shared.playSFX("sfxSteps", volume: 0.5)
                 reset(actor, to: "Hallway")
             }
         case "Hallway":
             if actor.frame > wait {
-                FBAudio.shared.playSFX("sfxSteps")
+                // `simple_sound(sfxSteps,...,1)`.
+                FBAudio.shared.playSFX("sfxSteps", volume: 1.0)
                 reset(actor, to: "Doorway")
             }
         case "Doorway":
+            if actor.frame == 1 {
+                // `SOUND_Laugh2`, `simple_sound(...,0.8)`.
+                FBAudio.shared.playSFX("sfxFreddyLaugh2", volume: 0.8)
+            }
             if actor.frame > wait || (camUp && actor.frame > 180) {
                 reset(actor, to: "Kill")
             }
