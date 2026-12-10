@@ -109,7 +109,6 @@ final class FBMicMinigameThreatManager {
         var prying = false
         var laserDoor = false
         var laserDoorTimer = 0.0
-        var removeTimer = 0.0
         var headPos = 0.0
         var headPosSpeed = 0.0
         var leaving = false
@@ -467,7 +466,6 @@ final class FBMicMinigameThreatManager {
         }
         djMusicMan.occupied = [false, false, false]
         djMusicMan.handStage = "Remove"
-        djMusicMan.removeTimer = 0
         djMusicMan.leaving = true // `oDJMusicMan_Head_Alarm_0` on `SOUND_Win`.
     }
 
@@ -480,7 +478,6 @@ final class FBMicMinigameThreatManager {
         djMusicMan.occupied = [false, false, false]
         djMusicMan.handStage = "CleanUp"
         djMusicMan.handFrame = 0
-        djMusicMan.removeTimer = 0
         djMusicMan.yOffset = 32
         djMusicMan.ySpeed = 0
         djMusicMan.yStretch = 1
@@ -601,8 +598,9 @@ final class FBMicMinigameThreatManager {
             djMusicMan.ySpeed += -1.25
             djMusicMan.size -= djMusicMan.size / 50
             djMusicMan.handFrame = 0
-            djMusicMan.removeTimer += 1
-            if djMusicMan.removeTimer >= 30 {
+            // `oDJMusicMan_RhythmBar_Step_1` `Completed`, `SOUND_BeatEnd`, `BarOffset`, `CleanUp`.
+            if Int(djMusicMan.barOffset.rounded()) == -64,
+               !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
                 cleanUpDJMusicManPhysicalHands()
             }
         }
