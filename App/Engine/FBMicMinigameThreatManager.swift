@@ -545,15 +545,28 @@ final class FBMicMinigameThreatManager {
         if djMusicMan.handStage == "Lower" {
             djMusicMan.handFrame += 1
             if djMusicMan.handFrame >= 30 {
-                FBAudio.shared.playSFX("sfxEndoCreak")
-                FBAudio.shared.playSFX("sfxMetalSlam")
+                // `reverb_sound(choose_from_array(SOUND_Appear),0,500,false,2)`.
                 let appearSounds = [
                     "voc_DJMusicMan_Appear1",
                     "voc_DJMusicMan_Appear2",
                     "voc_DJMusicMan_Appear3",
                     "voc_DJMusicMan_Appear4"
                 ]
-                FBAudio.shared.playSFX(appearSounds.randomElement() ?? "voc_DJMusicMan_Appear1")
+                FBAudio.shared.playSFXReverb(
+                    appearSounds.randomElement() ?? "voc_DJMusicMan_Appear1",
+                    reverbSize: 1.0,
+                    reverbMix: 0.2,
+                    reverbGain: 2.0
+                )
+                // `reverb_sound(SOUND_Slam,0,0,false,3,0.5,0.5)`.
+                FBAudio.shared.playSFXReverb(
+                    "sfxMetalSlam",
+                    reverbSize: 0.5,
+                    reverbMix: 0.5,
+                    reverbGain: 3.0
+                )
+                // `simple_sound(SOUND_Creak,0,0,false,0.7,20,0.5)`.
+                FBAudio.shared.playSFX("sfxEndoCreak", rate: 0.5, volume: 0.7)
                 djMusicMan.handFrame = 0
                 djMusicMan.handStage = "Upward"
                 djMusicMan.slamPlayed = true
@@ -625,6 +638,7 @@ final class FBMicMinigameThreatManager {
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_BeatEnd -> SOUND_Win (simplified staging).
         if djMusicMan.winPending, !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
             djMusicMan.winPending = false
+            // `reverb_sound(choose_from_array(SOUND_Win),0,500,false,2,0.5,0.25)`.
             let winSounds = [
                 "voc_DJMusicMan_Win1",
                 "voc_DJMusicMan_Win2",
@@ -633,7 +647,12 @@ final class FBMicMinigameThreatManager {
                 "voc_DJMusicMan_Win5",
                 "voc_DJMusicMan_Win6"
             ]
-            FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
+            FBAudio.shared.playSFXReverb(
+                winSounds.randomElement() ?? "voc_DJMusicMan_Win1",
+                reverbSize: 0.5,
+                reverbMix: 0.25,
+                reverbGain: 2.0
+            )
             djMusicMan.handStage = "Remove"
             djMusicMan.showBar = false // `SOUND_Win` sets `ShowBar=false`.
             FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
@@ -669,8 +688,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
                 djMusicMan.missCount = 0
-                // 2.2.3 oDJMusicMan_Step_0: physical-hands SOUND_Creak on activation (simplified).
-                FBAudio.shared.playSFX("sfxEndoCreak")
+                // 2.2.3 oDJMusicMan_Step_0 `SOUND_Creak`: pitch .75; GML gain 2, FBAudio clamps output volume.
+                FBAudio.shared.playSFX("sfxEndoCreak", rate: 0.75, volume: 1.0)
                 // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
                 FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
             }
@@ -691,7 +710,13 @@ final class FBMicMinigameThreatManager {
                     "voc_DJMusicMan_YourTurn2",
                     "voc_DJMusicMan_YourTurn3"
                 ]
-                FBAudio.shared.playSFX(yourTurnSounds.randomElement() ?? "voc_DJMusicMan_YourTurn1")
+                // `reverb_sound(choose_from_array(SOUND_YourTurn),0,500,false,2,0.5,0.25)`.
+                FBAudio.shared.playSFXReverb(
+                    yourTurnSounds.randomElement() ?? "voc_DJMusicMan_YourTurn1",
+                    reverbSize: 0.5,
+                    reverbMix: 0.25,
+                    reverbGain: 2.0
+                )
                 djMusicMan.cuePlayed = true
             }
         }
@@ -714,7 +739,13 @@ final class FBMicMinigameThreatManager {
             let directionSounds = noteInput ? rightSounds : leftSounds
             djMusicMan.turn = 0
             djMusicMan.turnDir = noteInput ? 1 : -1
-            FBAudio.shared.playSFX(directionSounds.randomElement() ?? (noteInput ? "voc_DJMusicMan_Right1" : "voc_DJMusicMan_Left1"))
+            // `reverb_sound(choose_from_array(Inputs ? SOUND_Right : SOUND_Left),0,500,false,2,0.5,0.25)`.
+            FBAudio.shared.playSFXReverb(
+                directionSounds.randomElement() ?? (noteInput ? "voc_DJMusicMan_Right1" : "voc_DJMusicMan_Left1"),
+                reverbSize: 0.5,
+                reverbMix: 0.25,
+                reverbGain: 2.0
+            )
             djMusicMan.notePlaceIndex += 1
         }
         if djMusicMan.pendingIndex < djMusicMan.notes.count, djMusicMan.pendingHit {
@@ -737,7 +768,7 @@ final class FBMicMinigameThreatManager {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
                     FBAudio.shared.stopSFX("sfxDJMMBeat")
-                    FBAudio.shared.playSFX("sfxDJMMBeatEnd")
+                    FBAudio.shared.playSFX("sfxDJMMBeatEnd", volume: 0.5)
                     djMusicMan.winPending = true
                     return
                 }
@@ -757,7 +788,7 @@ final class FBMicMinigameThreatManager {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
                     FBAudio.shared.stopSFX("sfxDJMMBeat")
-                    FBAudio.shared.playSFX("sfxDJMMBeatEnd")
+                    FBAudio.shared.playSFX("sfxDJMMBeatEnd", volume: 0.5)
                     releaseDJMusicManPhysicalSlots()
                     onJumpscare?(Self.djMusicManID)
                 }

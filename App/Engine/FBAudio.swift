@@ -6,24 +6,79 @@ import Foundation
 final class FBAudio {
     static let shared = FBAudio()
     private var sfxPlayers: [String: AVAudioPlayer] = [:]
+    private var reverbEngines: [AVAudioEngine] = []
     private var musicPlayer: AVAudioPlayer?
     private var currentMusic: String?
 
     private init() {}
 
-    func playSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0) {
+    func playSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0, pan: Float = 0.0) {
         guard let url = FBAssets.shared.soundURL(id) else { return }
         do {
             let player = try AVAudioPlayer(contentsOf: url)
             player.enableRate = true
             player.rate = max(0.1, min(2.0, rate))
             player.volume = max(0.0, min(1.0, volume))
+            player.pan = max(-1.0, min(1.0, pan))
             player.prepareToPlay()
             player.play()
             sfxPlayers[id] = player
         } catch {
             FBLog.caught(error, context: "FBAudio.playSFX(\(id))")
         }
+    }
+
+    /// `reverb_sound` simplified match:
+    /// `reverbGain`=arg4, `reverbSize`=arg5, `reverbMix`=arg6; `pan` is native stereo.
+    func playSFXReverb(
+        _ id: String,
+        rate: Float = 1.0,
+        volume: Float = 1.0,
+        pan: Float = 0.0,
+        reverbSize: Float = 1.0,
+        reverbMix: Float = 0.2,
+        reverbGain: Float = 1.0
+    ) {
+        guard let url = FBAssets.shared.soundURL(id) else { return }
+        do {
+            let engine = AVAudioEngine()
+            let player = AVAudioPlayerNode()
+            let varispeed = AVAudioUnitVarispeed()
+            let reverb = AVAudioUnitReverb()
+            let gain = AVAudioUnitEQ(numberOfBands: 0)
+            let file = try AVAudioFile(forReading: url)
+            varispeed.rate = max(0.1, min(2.0, rate))
+            player.pan = max(-1.0, min(1.0, pan))
+            player.volume = max(0.0, min(1.0, volume))
+            reverb.wetDryMix = max(0.0, min(100.0, reverbMix * 100.0))
+            reverb.loadFactoryPreset(Self.reverbPreset(forSize: reverbSize))
+            let safeGain = max(0.0001, reverbGain)
+            gain.globalGain = Float(20.0 * log10(Double(safeGain)))
+            engine.attach(player)
+            engine.attach(varispeed)
+            engine.attach(reverb)
+            engine.attach(gain)
+            engine.connect(player, to: varispeed, format: nil)
+            engine.connect(varispeed, to: reverb, format: nil)
+            engine.connect(reverb, to: gain, format: nil)
+            engine.connect(gain, to: engine.mainMixerNode, format: nil)
+            try engine.start()
+            player.scheduleFile(file, at: nil)
+            player.play()
+            reverbEngines.append(engine)
+            if reverbEngines.count > 16 { reverbEngines.removeFirst().stop() }
+        } catch {
+            FBLog.caught(error, context: "FBAudio.playSFXReverb(\(id))")
+        }
+    }
+
+    private static func reverbPreset(forSize size: Float) -> AVAudioUnitReverb.Preset {
+        if size < 0.25 { return .smallRoom }
+        if size < 0.5 { return .mediumRoom }
+        if size < 0.75 { return .largeRoom }
+        if size < 1.0 { return .mediumHall }
+        if size < 1.5 { return .largeHall }
+        return .cathedral
     }
 
     func playLoopedSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0) {
@@ -91,6 +146,10 @@ final class FBAudio {
             player.stop()
         }
         sfxPlayers.removeAll()
+        for engine in reverbEngines {
+            engine.stop()
+        }
+        reverbEngines.removeAll()
     }
 
     /// 2.2.3 gml_GlobalScript_ExtrasDescriptions.gml get_animatronic_scream mapping.
