@@ -112,6 +112,10 @@ final class FBMicMinigameThreatManager {
         var headPos = 0.0
         var headPosSpeed = 0.0
         var leaving = false
+        var angleOffsetDirection = 0
+        var angleOffset = 180.0
+        var angleOffsetSpeed = 0.0
+        var angleOffsetTarget = 180.0
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -491,6 +495,20 @@ final class FBMicMinigameThreatManager {
         djMusicMan.headPosSpeed += (speedTarget - djMusicMan.headPosSpeed) * speedBlend
     }
 
+    /// `AngleOffset*`, `AngleOffsetDirection`, `AngleOffsetTarget`, `Leaving`.
+    private func updateDJMusicManHeadAngle() {
+        if djMusicMan.headPosSpeed < 1, djMusicMan.angleOffsetTarget == 180 {
+            djMusicMan.angleOffsetSpeed = 10
+            djMusicMan.angleOffsetTarget = 5
+        }
+        if djMusicMan.leaving { djMusicMan.angleOffsetTarget = 150 }
+        djMusicMan.angleOffset += djMusicMan.angleOffsetSpeed
+        let angleSpeedTarget = (djMusicMan.angleOffsetTarget - djMusicMan.angleOffset)
+            * (djMusicMan.leaving ? 0.05 : 0.1)
+        let angleSpeedBlend = djMusicMan.leaving ? 0.02 : 0.1
+        djMusicMan.angleOffsetSpeed += (angleSpeedTarget - djMusicMan.angleOffsetSpeed) * angleSpeedBlend
+    }
+
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
@@ -499,7 +517,10 @@ final class FBMicMinigameThreatManager {
             return
         }
         if djMusicMan.active || djMusicMan.winPending || djMusicMan.handStage == "Remove" {
-            if djMusicMan.active { updateDJMusicManHeadPos() }
+            if djMusicMan.active {
+                updateDJMusicManHeadPos()
+                updateDJMusicManHeadAngle()
+            }
             // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
             if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
             djMusicMan.yOffset += (150 - djMusicMan.yOffset) / 12
