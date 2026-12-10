@@ -72,7 +72,7 @@ final class FBAudio {
         }
     }
 
-    private static func reverbPreset(forSize size: Float) -> AVAudioUnitReverb.Preset {
+    private static func reverbPreset(forSize size: Float) -> AVAudioUnitReverbPreset {
         if size < 0.25 { return .smallRoom }
         if size < 0.5 { return .mediumRoom }
         if size < 0.75 { return .largeRoom }
