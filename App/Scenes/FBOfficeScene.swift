@@ -1835,7 +1835,8 @@ final class FBOfficeScene: FBScene {
     /// Native physical-hands rendering for DJMM `HandL` / `HandR`, using curated `sDJMusicMan_Hand`.
     private func drawDJMusicManPhysicalHands(surface: CGRect, context: CGContext) {
         let dj = minigameThreats.djMusicMan
-        guard dj.occupied.contains(true) || dj.handStage != "Lower" else { return }
+        let renderingStages = ["Lower", "Upward", "Settle", "Attacking", "Remove"]
+        guard renderingStages.contains(dj.handStage) || dj.occupied.contains(true) else { return }
         let scale = max(0.05, min(1.2, dj.size))
         let stretch = max(0.1, min(3.0, dj.yStretch))
         let handW: CGFloat = max(8, 34 * CGFloat(scale) / CGFloat(stretch))

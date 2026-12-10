@@ -108,6 +108,7 @@ final class FBMicMinigameThreatManager {
         var size = 0.5
         var prying = false
         var laserDoor = false
+        var removeTimer = 0.0
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -453,68 +454,39 @@ final class FBMicMinigameThreatManager {
         }
         djMusicMan.occupied = [false, false, false]
         djMusicMan.handStage = "Remove"
+        djMusicMan.removeTimer = 0
+    }
+
+    /// `oDJMusicMan_CleanUp_0` + `Remove`: destroy physical hands/head, release slots/audio, reset.
+    private func cleanUpDJMusicManPhysicalHands() {
+        let id = Self.djMusicManID
+        if state.doorOccupant.indices.contains(0), state.doorOccupant[0] == id { state.doorOccupant[0] = -1 }
+        if state.doorOccupant.indices.contains(1), state.doorOccupant[1] == id { state.doorOccupant[1] = -1 }
+        if state.windowOccupant == id { state.windowOccupant = -1 }
+        djMusicMan.occupied = [false, false, false]
+        djMusicMan.handStage = "CleanUp"
+        djMusicMan.handFrame = 0
+        djMusicMan.removeTimer = 0
+        djMusicMan.yOffset = 32
+        djMusicMan.ySpeed = 0
+        djMusicMan.yStretch = 1
+        djMusicMan.size = 0.5
+        djMusicMan.prying = false
+        djMusicMan.winPending = false
+        djMusicMan.active = false
+        djMusicMan.cleared = true
+        FBAudio.shared.stopSFX("sfxDJMMBeat")
+        FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
     }
 
     private func updateDJMusicMan(dt: TimeInterval, timer: Double) {
         let ai = state.aiLevels[Self.djMusicManID]
         if ai <= 0 {
-            FBAudio.shared.stopSFX("sfxDJMMBeat")
-            FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
-            djMusicMan.active = false; djMusicMan.cleared = false; djMusicMan.winPending = false
-            releaseDJMusicManPhysicalSlots()
+            djMusicMan.active = false; djMusicMan.cleared = false
+            cleanUpDJMusicManPhysicalHands()
             return
         }
-        if !djMusicMan.active {
-            if timer >= djMusicMan.activationTime, reserveDJMusicManPhysicalSlots() {
-                djMusicMan.active = true
-                djMusicMan.cleared = false
-                djMusicMan.tracksToComplete = Int((6.0 / ((max(1.0, state.nightSpeedup) + 3.0) / 2.0)).rounded())
-                djMusicMan.tracksCompleted = 0
-                djMusicMan.trackTime = 0
-                djMusicMan.notes = [0.75, 1.5, 2.25, 3.0, 3.75, 4.5]
-                djMusicMan.noteInputs = djMusicMan.notes.map { _ in Bool.random() }
-                djMusicMan.notePlaceIndex = 0
-                djMusicMan.cuePlayed = false
-                djMusicMan.winPending = false
-                djMusicMan.handFrame = 0
-                djMusicMan.handStage = "Lower"
-                djMusicMan.slamPlayed = false
-                djMusicMan.appearPlayed = false
-                djMusicMan.yOffset = 32
-                djMusicMan.ySpeed = 0
-                djMusicMan.yStretch = 1
-                djMusicMan.size = 0.5
-                djMusicMan.prying = false
-                djMusicMan.pendingIndex = 0
-                djMusicMan.pendingHit = false
-                djMusicMan.goodHits = 0
-                djMusicMan.missCount = 0
-                // 2.2.3 oDJMusicMan_Step_0: physical-hands SOUND_Creak on activation (simplified).
-                FBAudio.shared.playSFX("sfxEndoCreak")
-                // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
-                FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
-            }
-            return
-        }
-        // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_BeatEnd -> SOUND_Win (simplified staging).
-        if djMusicMan.winPending, !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
-            djMusicMan.winPending = false
-            let winSounds = [
-                "voc_DJMusicMan_Win1",
-                "voc_DJMusicMan_Win2",
-                "voc_DJMusicMan_Win3",
-                "voc_DJMusicMan_Win4",
-                "voc_DJMusicMan_Win5",
-                "voc_DJMusicMan_Win6"
-            ]
-            FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
-            djMusicMan.handStage = "Remove"
-            FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
-            FBAudio.shared.stopSFX("sfxDJMMBeat")
-            releaseDJMusicManPhysicalSlots()
-        }
-        guard !djMusicMan.cleared else { return }
-        djMusicMan.trackTime += dt
+        if djMusicMan.active || djMusicMan.winPending || djMusicMan.handStage == "Remove" {
         // 2.2.3 oDJMusicMan_Step_0 physical-hands motion + `Lower` Frame>=30 sound trigger.
         if djMusicMan.handStage == "Lower" || djMusicMan.handStage == "Upward" {
             djMusicMan.yOffset += (150 - djMusicMan.yOffset) / 12
@@ -575,6 +547,11 @@ final class FBMicMinigameThreatManager {
             djMusicMan.yOffset += djMusicMan.ySpeed
             djMusicMan.ySpeed += -1.25
             djMusicMan.size -= djMusicMan.size / 50
+            djMusicMan.handFrame = 0
+            djMusicMan.removeTimer += 1
+            if djMusicMan.removeTimer >= 30 {
+                cleanUpDJMusicManPhysicalHands()
+            }
         }
         let physicalDoorBlocking = djMusicMan.handStage == "Lower"
             || djMusicMan.handStage == "Upward"
@@ -593,6 +570,58 @@ final class FBMicMinigameThreatManager {
             if state.doors.indices.contains(0) { state.doors[0] = false }
             if state.doors.indices.contains(1) { state.doors[1] = false }
         }
+        }
+        // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_BeatEnd -> SOUND_Win (simplified staging).
+        if djMusicMan.winPending, !FBAudio.shared.isSFXPlaying("sfxDJMMBeatEnd") {
+            djMusicMan.winPending = false
+            let winSounds = [
+                "voc_DJMusicMan_Win1",
+                "voc_DJMusicMan_Win2",
+                "voc_DJMusicMan_Win3",
+                "voc_DJMusicMan_Win4",
+                "voc_DJMusicMan_Win5",
+                "voc_DJMusicMan_Win6"
+            ]
+            FBAudio.shared.playSFX(winSounds.randomElement() ?? "voc_DJMusicMan_Win1")
+            djMusicMan.handStage = "Remove"
+            FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
+            FBAudio.shared.stopSFX("sfxDJMMBeat")
+            releaseDJMusicManPhysicalSlots()
+        }
+        if !djMusicMan.active {
+            if !djMusicMan.cleared, timer >= djMusicMan.activationTime, reserveDJMusicManPhysicalSlots() {
+                djMusicMan.active = true
+                djMusicMan.cleared = false
+                djMusicMan.tracksToComplete = Int((6.0 / ((max(1.0, state.nightSpeedup) + 3.0) / 2.0)).rounded())
+                djMusicMan.tracksCompleted = 0
+                djMusicMan.trackTime = 0
+                djMusicMan.notes = [0.75, 1.5, 2.25, 3.0, 3.75, 4.5]
+                djMusicMan.noteInputs = djMusicMan.notes.map { _ in Bool.random() }
+                djMusicMan.notePlaceIndex = 0
+                djMusicMan.cuePlayed = false
+                djMusicMan.winPending = false
+                djMusicMan.handFrame = 0
+                djMusicMan.handStage = "Lower"
+                djMusicMan.slamPlayed = false
+                djMusicMan.appearPlayed = false
+                djMusicMan.yOffset = 32
+                djMusicMan.ySpeed = 0
+                djMusicMan.yStretch = 1
+                djMusicMan.size = 0.5
+                djMusicMan.prying = false
+                djMusicMan.pendingIndex = 0
+                djMusicMan.pendingHit = false
+                djMusicMan.goodHits = 0
+                djMusicMan.missCount = 0
+                // 2.2.3 oDJMusicMan_Step_0: physical-hands SOUND_Creak on activation (simplified).
+                FBAudio.shared.playSFX("sfxEndoCreak")
+                // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
+                FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
+            }
+            return
+        }
+        guard !djMusicMan.cleared else { return }
+        djMusicMan.trackTime += dt
         // 2.2.3 oDJMusicMan_RhythmBar_Step_1: SOUND_Cue before note placement (simplified).
         if !djMusicMan.cuePlayed {
             let firstNote = djMusicMan.notes.first ?? 0
