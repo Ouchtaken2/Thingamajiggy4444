@@ -39,29 +39,29 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `3ffd86ee76` (DJMM `oLaserDoor`, `Global.Tools.Doors`, `sDJMusicMan_Hand`, `sDJMusicMan_Head`, `Remove`+`CleanUp`; physical `Settle`, `Upward`, `Attacking`, `Prying`, rendering, `YOffset`, `YSpeed`, `YStretch`, `Size`)
+- Last code commit built: `edeb9a6b3a` (DJMM `oDJMusicMan_Head` `HeadPos`, `Angle`, `Turn`, `Success`, `Leaving`, `image_index`, `image_angle`, `x`,`y`, `sDJMusicMan_Head_0..4`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48444415486`
-- Artifact: `Frickbears3Native-IPA` (`16354025762`)
+- Successful workflow run: `48451112249`
+- Artifact: `Frickbears3Native-IPA` (`16356219026`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48444415486/artifacts/16354025762`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48451112249/artifacts/16356219026`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,409,157` bytes (unsigned).
+- Local IPA size: `150,455,093` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
 - Append-only build history: `BUILD_LOG.md`
 - Repeatable commands: `/continue`, `/build`, `/handoff`
 
-### Latest code batches (this round - DJMM physical-hands 5-batch + `Remove`/`CleanUp`)
+### Latest code batches (this round - `oDJMusicMan_Head` 5-batch)
 
-- **Batch 1 ? `oLaserDoor`.** `860bca2530`, run `48435511568`, artifact `16349836346`, IPA `150,392,243`. `laserDoor`; `setDJMusicManLaserDoor`; `Attacking` `if laserDoor` `YOffset=201`; ordered before `Prying`. GML `oLaserDoor`, `oDJMusicMan_Step_0`.
-- **Batch 2 ? `Global.Tools.Doors`.** `73eee597e6`, run `48436065016`, artifact `16350076824`, IPA `150,392,271`. `state.doorToolsDisabled[0/1]`; `1/30`; `Lower`, `Upward`, `Settle`; decay; `oDoor` checks; `Prying`. GML `global.Tools.Doors`. `doorsDisabled` remains BB/JJ scalar.
-- **Batch 3 ? original `sDJMusicMan_Hand`.** `cecf59bd86`, run `48437920173`, artifact `16349368784`, IPA `150,397,688`. `Assets/Sprites/DJMusicMan/sDJMusicMan_Hand_0/1.png`; `djMusicManHand`; `image_index` `0/1`; `image_xscale=size/stretch`, `image_yscale=size*stretch`; right `flippedHorizontally`; no shapes.
-- **Batch 4 ? original `sDJMusicMan_Head`.** `bcd4813fa7`, run `48438416879`, artifact `16350073658`, IPA `150,408,504`. `Assets/Sprites/DJMusicMan/sDJMusicMan_Head_0.png`; `djMusicManHead`; `Head`; frame `0`; simplified placement. `oDJMusicMan_Alarm_0`, `Step_0`.
-- **Batch 5 ? `Remove`?`CleanUp`.** `3ffd86ee76`, run `48444415486` success, artifact `16354025762`, IPA `150,409,157`. `removeTimer`; `Remove`; `handFrame=0`; `size`; `yOffset`,`ySpeed`,`yStretch`; `prying`; `winPending`; `occupied`; `doorOccupant`,`windowOccupant`; `sfxDJMMBeat`,`sfxDJMMBeatEnd`; `CleanUp`. Recovered `updateDJMusicMan` gating + physical/rhythm split. `Remove` `image_index=0`; rendering `Remove`, not `CleanUp`. GML `oDJMusicMan_Step_0`, `CleanUp`. 
-- **Not implemented / honest limits.** `KillTime` declared but not read in GML. `YStretchSpeed` created + `SOUND_Win` sets it but not read. Original head `image_index` animation and `Remove` exact external `SOUND_BeatEnd`/`SOUND_Win` timing simplified `removeTimer=30`. `oLaserDoor` flag exists but no native `oLaserDoor` object/renderer. `CleanUp` sprite assets are shared bundle; no per-instance `skin_sprite` deletion; sound deletion replaced by `FBAudio.stopSFX` for active DJMM sounds.
+- **Batch 1 ? `HeadPos`.** `ff4b41828e`, run `48449210347`, artifact `16355499998`, IPA `150,409,306`. `HeadPos`, `HeadPosSpeed`, `Leaving`; `HeadPos += HeadPosSpeed`; `HeadPosSpeed` spring `(!Leaving-HeadPos)*(Leaving ? .05:.1)` blend `Leaving ? .05:.2`. GML `oDJMusicMan_Head_Step_0`.
+- **Batch 2 ? `Angle`.** `f95cff3bcc`, run `48449670996`, artifact `16356400389`, IPA `150,410,818`. `AngleOffset`, `AngleOffsetSpeed`, `AngleOffsetTarget`, `AngleOffsetDirection`; `SOUND_Win` `Leaving`; `HeadPosSpeed<1 && AngleOffsetTarget==180` `AngleOffsetTarget=5`,`AngleOffsetSpeed=10`; `Leaving` `AngleOffsetTarget=150`. GML `AngleOffsetSpeed`.
+- **Batch 3 ? `Turn`.** `7586f5dbbb`, run `48450087481`, artifact `16357130968`, IPA `150,411,851`. `Turn`, `TurnDir`; `Turn += (TurnDir * -10 - Turn)/4`. `SOUND_Cue` `TurnDir=0`; `SOUND_NotePlace` `Turn=0`, `TurnDir=binary_to_sign(Inputs)` native `noteInput ?1:-1`; `SOUND_YourTurn` `TurnDir=0`. `SOUND_Left`, `SOUND_Right`. `image_index`.
+- **Batch 4 ? `Success`.** `eb16edee7b`, run `48450663607`, artifact `16355448696`, IPA `150,411,839`. `Success`; `SOUND_Pass` `Success=1`; `SOUND_Fail` `Success=-1`; `SOUND_Cue` `Success=0`; `SOUND_Win` `Leaving=true`; `CleanUp`. `Success ?3:4`, `Success!=0`, `Success=-1 ->4`, `Success=1 ->3`. 
+- **Batch 5 ? render `Head`.** `edeb9a6b3a`, run `48451112249` success, artifact `16356219026`, IPA `150,455,093`. `sDJMusicMan_Head_0..4`; `djMusicManHead`. `image_index` `TurnDir`,`Success`. `image_angle = (lerp(45*AngleOffsetDirection,0,HeadPos) + Turn + AngleOffset) * -1`. `x=lerp(0,0,HeadPos)+256+1088`, `y=lerp(-80,224,HeadPos)+448`, `y=max(-80,y)` source match; native placement simplified. CG context `translate`, `rotate`, `draw`. 
+- **Still simplified / not added.** `x`,`y` rendering uses native `headRect`, not original 3D projection. `oLaserDoor`, `KillTime`, `YStretchSpeed`, exact `Remove`, `SOUND_*`, reverb/positional effects remain separate. No per-instance `skin_sprite` deletion; shared `FBAssets` frames.
 
 ## 4. Repository layout
 
