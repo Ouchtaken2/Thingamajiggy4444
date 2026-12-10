@@ -118,6 +118,7 @@ final class FBMicMinigameThreatManager {
         var angleOffsetTarget = 180.0
         var turn = 0.0
         var turnDir = 0 // -1/0/1
+        var success = 0 // -1 fail, 0 neutral, 1 pass/win
         var pendingIndex = 0
         var pendingHit = false
         var goodHits = 0
@@ -464,6 +465,7 @@ final class FBMicMinigameThreatManager {
         djMusicMan.occupied = [false, false, false]
         djMusicMan.handStage = "Remove"
         djMusicMan.removeTimer = 0
+        djMusicMan.leaving = true // `oDJMusicMan_Head_Alarm_0` on `SOUND_Win`.
     }
 
     /// `oDJMusicMan_CleanUp_0` + `Remove`: destroy physical hands/head, release slots/audio, reset.
@@ -484,6 +486,8 @@ final class FBMicMinigameThreatManager {
         djMusicMan.winPending = false
         djMusicMan.active = false
         djMusicMan.cleared = true
+        djMusicMan.leaving = false
+        djMusicMan.success = 0
         FBAudio.shared.stopSFX("sfxDJMMBeat")
         FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
     }
@@ -651,6 +655,8 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.yStretch = 1
                 djMusicMan.size = 0.5
                 djMusicMan.prying = false
+                djMusicMan.leaving = false
+                djMusicMan.success = 0
                 djMusicMan.pendingIndex = 0
                 djMusicMan.pendingHit = false
                 djMusicMan.goodHits = 0
@@ -669,6 +675,7 @@ final class FBMicMinigameThreatManager {
             let firstNote = djMusicMan.notes.first ?? 0
             if djMusicMan.trackTime >= max(0, firstNote - 0.5) {
                 djMusicMan.turnDir = 0
+                djMusicMan.success = 0
                 FBAudio.shared.playSFX("sfxBitCollect")
                 djMusicMan.turnDir = 0
                 let yourTurnSounds = [
@@ -716,6 +723,7 @@ final class FBMicMinigameThreatManager {
                 state.tokens += 1
                 // 2.2.3 oDJMusicMan_*: pass cue.
                 FBAudio.shared.playSFX("sfxBitCollect")
+                djMusicMan.success = 1
                 djMusicMan.tracksCompleted += 1
                 if djMusicMan.tracksCompleted >= djMusicMan.tracksToComplete {
                     djMusicMan.cleared = true
@@ -736,6 +744,7 @@ final class FBMicMinigameThreatManager {
                 djMusicMan.missCount += 1
                 // 2.2.3 oDJMusicMan_*: fail cue.
                 FBAudio.shared.playSFX("sfxBitPunish")
+                djMusicMan.success = -1
                 if djMusicMan.missCount > djMusicMan.tracksToComplete / 2 {
                     djMusicMan.cleared = true
                     djMusicMan.active = false
