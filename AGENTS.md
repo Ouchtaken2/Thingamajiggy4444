@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `b61497370d` (Foxy `SOUND_Run`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `sfxFoxyRun`, `sfxBlock`, volume matching)
+- Last code commit built: `4f521e85c3` (Office `sfxDoor`, `sfxError`, `arg1`,`arg2`, `arg4`, `arg5`, `arg6`, `pan`, `rate`, `priority`, `offset`, `oLaserDoor`, `BossMode`, `Tools.Doors` matching)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48468628480`
-- Artifact: `Frickbears3Native-IPA` (`16365621897`)
+- Successful workflow run: `48469254188`
+- Artifact: `Frickbears3Native-IPA` (`16363734050`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48468628480/artifacts/16365621897`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48469254188/artifacts/16363734050`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,458,018` bytes (unsigned).
+- Local IPA size: `150,458,010` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -70,6 +70,8 @@ At handoff:
 - **Batch 2 Bonnie + Chica `SOUND_*`.** `0af0f488ed`, run `48468052273`, artifact `16364781357`, IPA `150,458,015`. Shared `updateWalker`. `SOUND_Steps`, `SOUND_Growl`, `sfxSteps`, `sfxBlock`, `sfxGrowl`, `Blocked`, `Kill`. `sfxSteps` `ShowStage=.5`, `DiningArea=.75`, `Hallway=1`; `sfxGrowl volume=1`; `sfxBlock volume=1`; `Blocked` + `Kill`. `SOUND_Growl` per-instance `Growl`, `audio_stop_sound`, `arg1`,`arg2`,`priority`,`pan`,`rate`,`offset`, `Side`, `SOUND_*` variants simplified. GML `oBonnie`, `oChica`, `SimpleScripts`. No new sounds. Invalid pre-CI `4f3c38f75e` superseded; not built.
 
 - **Batch 3 Foxy `SOUND_*`.** `b61497370d`, run `48468628480`, artifact `16365621897`, IPA `150,458,018`. `updateFoxy`. `SOUND_Run`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_*`, `sfxFoxyRun`, `sfxBlock`. `SOUND_Run` `sfxFoxyRun volume=1.5`; `sfxBlock volume=1`. `sfxBlock`, `SOUND_Run` only registered. `Phase`, `Mode`, `Side`, `Wait`, `Run`, `Blocked`, `Kill`, `FreezeFrames`, `CheeseConditions`, `Anticheese`, `PowerDrain`, `TimeSinceFlipped`, `oLaserDoor`, `oMarionette`. Unregistered `voc_Foxy_*`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `arg1`,`arg2`,`priority`,`pan`,`rate`,`offset`, remaining `SOUND_*` simplified. GML `oFoxy_Step_0`, `oFoxy_Create_0`, `SimpleScripts`. No new sounds.
+
+- **Batch 4 Office `sfxDoor`.** `4f521e85c3`, run `48469254188`, artifact `16363734050`, IPA `150,458,010`. `FBOfficeScene`. Left/right `oCamera_Step_0` `sfxDoor`. `rate` `1/1.1` `global.Doors[n]`, `pan -.4/+.4`, `volume=1`. `sfxDoor`, `sfxError`, `arg1`,`arg2`, `arg4`, `arg5`, `arg6`, `priority`, `offset`, `oLaserDoor`, `BossMode`, `Tools.Doors`, `DoorSpeed`, `Bounce`, `Side`. `sfxError` blocked paths already present. `powerdown`, `disable_doors`, `Lockdown`, power-out `sfxDoor`, remaining `simple_sound`, `reverb`, `pan`, `pitch`, `SOUND_*` simplified. GML `oCamera_Step_0`, `SimpleScripts`, `oDoor`. No new sounds.
 
 ## 4. Repository layout
 
