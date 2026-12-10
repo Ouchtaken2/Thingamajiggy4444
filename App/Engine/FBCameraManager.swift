@@ -80,25 +80,27 @@ final class FBCameraManager {
         struct Cue {
             let sound: String
             let length: Double
+            let rate: Float
+            let volume: Float
         }
         static let cues: [Cue] = [
-            .init(sound: "sfxPhoneRing", length: 2),
-            .init(sound: "sfxSteps", length: 2),
-            .init(sound: "sfxGrowl", length: 2.5),
-            .init(sound: "sfxEndoCreak", length: 1),
-            .init(sound: "sfxFoxyRun", length: 1.2),
-            .init(sound: "sfxFreddyLaugh2", length: 2),
-            .init(sound: "sfxGoldenFreddyGiggle", length: 2),
-            // sfxFan omitted (conflicts with office fan loop)
-            .init(sound: "sfxBlock", length: 0.5),
-            .init(sound: "sfxKnocking", length: 1.25),
-            .init(sound: "sfxDiscordPing", length: 0.5),
-            .init(sound: "voc_ToyBonnie_OhSecurityGuy", length: 1.5),
-            .init(sound: "voc_BB_Hi", length: 0.5),
-            .init(sound: "voc_JJ_Hello", length: 1),
-            .init(sound: "sfxMoltenFreddyClatter", length: 2),
-            .init(sound: "sfxClatter", length: 2),
-            .init(sound: "sfxWindowScare", length: 1),
+            .init(sound: "sfxPhoneRing", length: 2, rate: 0.95, volume: 1),
+            .init(sound: "sfxSteps", length: 2, rate: 1.2, volume: 1.5),
+            .init(sound: "sfxGrowl", length: 2.5, rate: 0.9, volume: 1),
+            .init(sound: "sfxEndoCreak", length: 1, rate: 0.95, volume: 0.5),
+            .init(sound: "sfxFoxyRun", length: 1.2, rate: 0.9, volume: 1),
+            .init(sound: "sfxFreddyLaugh2", length: 2, rate: 0.95, volume: 1),
+            .init(sound: "sfxGoldenFreddyGiggle", length: 2, rate: 0.92, volume: 1),
+            // sfxFan omitted (conflicts with office fan loop); GML add_sound(sfxFan,3,.96,1).
+            .init(sound: "sfxBlock", length: 0.5, rate: 0.85, volume: 1),
+            .init(sound: "sfxKnocking", length: 1.25, rate: 1, volume: 1),
+            .init(sound: "sfxDiscordPing", length: 0.5, rate: 1, volume: 1),
+            .init(sound: "voc_ToyBonnie_OhSecurityGuy", length: 1.5, rate: 0.98, volume: 1),
+            .init(sound: "voc_BB_Hi", length: 0.5, rate: 0.98, volume: 1),
+            .init(sound: "voc_JJ_Hello", length: 1, rate: 0.98, volume: 1),
+            .init(sound: "sfxMoltenFreddyClatter", length: 2, rate: 0.92, volume: 0.5),
+            .init(sound: "sfxClatter", length: 2, rate: 0.9, volume: 0.5),
+            .init(sound: "sfxWindowScare", length: 1, rate: 0.95, volume: 0.8),
         ]
         static let laughSound = "voc_MusicMan_Chuckle"
         static let laughLength = 1.0
@@ -334,13 +336,13 @@ final class FBCameraManager {
 
         if !mm.playing && mm.frame >= (30 - ai) {
             // 2.2.3 oMusicMan_Step_0: pick random cue sound, play it, reset frame.
-            let cue = MusicMan.cues.randomElement() ?? .init(sound: "sfxGrowl", length: 2)
+            let cue = MusicMan.cues.randomElement() ?? .init(sound: "sfxGrowl", length: 2.5, rate: 0.9, volume: 1)
             mm.currentCueID = cue.sound
             mm.cueLength = cue.length
             mm.cueElapsed = 0
             mm.playing = true
             mm.frame = Double.random(in: -1...1)
-            FBAudio.shared.playSFX(cue.sound)
+            FBAudio.shared.playSFX(cue.sound, rate: cue.rate, volume: cue.volume)
         }
 
         if mm.playing {
