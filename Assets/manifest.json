@@ -4,89 +4,19 @@
   "sourceBuild": "Four Layers Down 2.2.2",
   "rooms": {},
   "spriteSets": {
-    "witheredBonnieArm": {
-      "prefix": "sWitheredBonnieArm_",
-      "folder": "Sprites/Animatronics/sWitheredBonnieArm",
-      "count": 1
+    "camBonnie": {
+      "prefix": "sCameras_Bonnie_",
+      "folder": "Sprites/Animatronics/sCameras_Bonnie",
+      "count": 3
     },
-    "camFreddy": {
-      "prefix": "sCameras_Freddy_",
-      "folder": "Sprites/Animatronics/sCameras_Freddy",
-      "count": 6
-    },
-    "endoWindow": {
-      "prefix": "sEndoskeleton_",
-      "folder": "Sprites/Animatronics/sEndoskeleton",
-      "count": 4
+    "camButton": {
+      "prefix": "sCamButton_",
+      "folder": "Sprites/Office/sCamButton",
+      "count": 2
     },
     "camChica": {
       "prefix": "sCameras_Chica_",
       "folder": "Sprites/Animatronics/sCameras_Chica",
-      "count": 3
-    },
-    "jumpPlushtrap": {
-      "prefix": "sJumpscare_Plushtrap_",
-      "folder": "Sprites/Animatronics/sJumpscare_Plushtrap",
-      "count": 3
-    },
-    "jumpToyChica": {
-      "prefix": "sJumpscare_ToyChica_",
-      "folder": "Sprites/Animatronics/sJumpscare_ToyChica",
-      "count": 3
-    },
-    "camMarionette": {
-      "prefix": "sCameras_Marionette_",
-      "folder": "Sprites/Animatronics/sCameras_Marionette",
-      "count": 2
-    },
-    "jumpRWQ": {
-      "prefix": "sJumpscare_RWQFSFASXC_",
-      "folder": "Sprites/Animatronics/sJumpscare_RWQFSFASXC",
-      "count": 3
-    },
-    "cameraView": {
-      "prefix": "sCameraViews_",
-      "folder": "Sprites/Office/sCameraViews",
-      "count": 8
-    },
-    "jumpNightmarionne": {
-      "prefix": "sJumpscare_Nightmarionne_",
-      "folder": "Sprites/Animatronics/sJumpscare_Nightmarionne",
-      "count": 3
-    },
-    "foxyBody": {
-      "prefix": "sWitheredFoxyBody_",
-      "folder": "Sprites/Animatronics/sWitheredFoxyBody",
-      "count": 1
-    },
-    "cameraUI": {
-      "prefix": "sCameraUI_",
-      "folder": "Sprites/Office/sCameraUI",
-      "count": 4
-    },
-    "foxyHead": {
-      "prefix": "sWitheredFoxyHead_",
-      "folder": "Sprites/Animatronics/sWitheredFoxyHead",
-      "count": 4
-    },
-    "radarFreddy": {
-      "prefix": "sCamRadarIcon_Freddy_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Freddy",
-      "count": 1
-    },
-    "witheredFreddyJaw": {
-      "prefix": "sWitheredFreddy_Jaw_",
-      "folder": "Sprites/Animatronics/sWitheredFreddy_Jaw",
-      "count": 1
-    },
-    "jumpPhantoms": {
-      "prefix": "sJumpscare_Phantoms_",
-      "folder": "Sprites/Animatronics/sJumpscare_Phantoms",
-      "count": 18
-    },
-    "jumpJackOBonnie": {
-      "prefix": "sJumpscare_JackOBonnie_",
-      "folder": "Sprites/Animatronics/sJumpscare_JackOBonnie",
       "count": 3
     },
     "camFoxy": {
@@ -94,294 +24,104 @@
       "folder": "Sprites/Animatronics/sCameras_Foxy",
       "count": 4
     },
-    "witheredFreddyTorso": {
-      "prefix": "sWitheredFreddy_Torso_",
-      "folder": "Sprites/Animatronics/sWitheredFreddy_Torso",
-      "count": 1
-    },
-    "radarNightmareBB": {
-      "prefix": "sCamRadarIcon_NightmareBB_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_NightmareBB",
-      "count": 1
-    },
-    "camButton": {
-      "prefix": "sCamButton_",
-      "folder": "Sprites/Office/sCamButton",
-      "count": 2
-    },
-    "radarBonnie": {
-      "prefix": "sCamRadarIcon_Bonnie_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Bonnie",
-      "count": 1
-    },
-    "jumpMrHugs": {
-      "prefix": "sJumpscare_MrHugs_",
-      "folder": "Sprites/Animatronics/sJumpscare_MrHugs",
-      "count": 3
-    },
-    "cupcake": {
-      "prefix": "sCC_Cupcake_",
-      "folder": "Sprites/CupcakeClicker/sCC_Cupcake",
-      "count": 4
-    },
-    "radarChica": {
-      "prefix": "sCamRadarIcon_Chica_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Chica",
-      "count": 1
-    },
-    "musicMan": {
-      "prefix": "sMManiac_MusicMan_",
-      "folder": "Sprites/MusicManiac/sMManiac_MusicMan",
+    "camFreddy": {
+      "prefix": "sCameras_Freddy_",
+      "folder": "Sprites/Animatronics/sCameras_Freddy",
       "count": 6
-    },
-    "jumpFredbear": {
-      "prefix": "sJumpscare_Fredbear_",
-      "folder": "Sprites/Animatronics/sJumpscare_Fredbear",
-      "count": 3
-    },
-    "camSpringtrap": {
-      "prefix": "sCameras_Springtrap_",
-      "folder": "Sprites/Animatronics/sCameras_Springtrap",
-      "count": 5
-    },
-    "jumpSalvage": {
-      "prefix": "sJumpscare_Salvage_",
-      "folder": "Sprites/Animatronics/sJumpscare_Salvage",
-      "count": 15
-    },
-    "camNightmareBBEye": {
-      "prefix": "sCameras_NightmareBBEye_",
-      "folder": "Sprites/Animatronics/sCameras_NightmareBBEye",
-      "count": 2
-    },
-    "jumpWitheredChica": {
-      "prefix": "sJumpscare_WitheredChica_",
-      "folder": "Sprites/Animatronics/sJumpscare_WitheredChica",
-      "count": 3
-    },
-    "radarSpringtrap": {
-      "prefix": "sCamRadarIcon_Springtrap_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Springtrap",
-      "count": 1
-    },
-    "jumpLefty": {
-      "prefix": "sJumpscare_Lefty_",
-      "folder": "Sprites/Animatronics/sJumpscare_Lefty",
-      "count": 3
-    },
-    "jumpMangle": {
-      "prefix": "sJumpscare_Mangle_",
-      "folder": "Sprites/Animatronics/sJumpscare_Mangle",
-      "count": 3
-    },
-    "jumpToyBonnie": {
-      "prefix": "sJumpscare_ToyBonnie_",
-      "folder": "Sprites/Animatronics/sJumpscare_ToyBonnie",
-      "count": 3
-    },
-    "jumpWitheredFoxy": {
-      "prefix": "sJumpscare_WitheredFoxy_",
-      "folder": "Sprites/Animatronics/sJumpscare_WitheredFoxy",
-      "count": 3
-    },
-    "nightmarionneHead": {
-      "prefix": "sNightmarionneHead_",
-      "folder": "Sprites/Animatronics/sNightmarionneHead",
-      "count": 3
-    },
-    "witheredBonnieLegs": {
-      "prefix": "sWitheredBonnieLegs_",
-      "folder": "Sprites/Animatronics/sWitheredBonnieLegs",
-      "count": 1
-    },
-    "jumpMoltenFreddy": {
-      "prefix": "sJumpscare_MoltenFreddy_",
-      "folder": "Sprites/Animatronics/sJumpscare_MoltenFreddy",
-      "count": 3
-    },
-    "jumpBB": {
-      "prefix": "sJumpscare_BB_",
-      "folder": "Sprites/Animatronics/sJumpscare_BB",
-      "count": 3
-    },
-    "jumpBonnie": {
-      "prefix": "sJumpscare_Bonnie_",
-      "folder": "Sprites/Animatronics/sJumpscare_Bonnie",
-      "count": 3
-    },
-    "witheredFreddyArmFront": {
-      "prefix": "sWitheredFreddy_ArmFront_",
-      "folder": "Sprites/Animatronics/sWitheredFreddy_ArmFront",
-      "count": 1
-    },
-    "officeUI": {
-      "prefix": "sOfficeUI_",
-      "folder": "Sprites/Office/sOfficeUI",
-      "count": 1
-    },
-    "radarMangle": {
-      "prefix": "sCamRadarIcon_Mangle_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Mangle",
-      "count": 1
-    },
-    "tiles": {
-      "prefix": "sFFS_Tiles_",
-      "folder": "Sprites/Fredsweeper/sFFS_Tiles",
-      "count": 17
-    },
-    "wallLeft": {
-      "prefix": "sOfficeWallLeft_",
-      "folder": "Sprites/Office/sOfficeWallLeft",
-      "count": 1
-    },
-    "nightmarionneArm": {
-      "prefix": "sNightmarionneArm_",
-      "folder": "Sprites/Animatronics/sNightmarionneArm",
-      "count": 2
-    },
-    "jumpFoxy": {
-      "prefix": "sJumpscare_Foxy_",
-      "folder": "Sprites/Animatronics/sJumpscare_Foxy",
-      "count": 3
-    },
-    "shadowFreddy": {
-      "prefix": "sShadowFreddy_",
-      "folder": "Sprites/Animatronics/sShadowFreddy",
-      "count": 1
-    },
-    "jumpNightmareBB": {
-      "prefix": "sJumpscare_NightmareBB_",
-      "folder": "Sprites/Animatronics/sJumpscare_NightmareBB",
-      "count": 3
-    },
-    "rwqOffice": {
-      "prefix": "sRWQOffice_",
-      "folder": "Sprites/Animatronics/sRWQOffice",
-      "count": 2
-    },
-    "officeFan": {
-      "prefix": "sOfficeFan_",
-      "folder": "Sprites/Office/sOfficeFan",
-      "count": 3
-    },
-    "stickyNote": {
-      "prefix": "sMangleStickyNote_",
-      "folder": "Sprites/Animatronics/sMangleStickyNote",
-      "count": 9
-    },
-    "officeDark": {
-      "prefix": "sOfficeDark_",
-      "folder": "Sprites/Office/sOfficeDark",
-      "count": 1
-    },
-    "radarFoxy": {
-      "prefix": "sCamRadarIcon_Foxy_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Foxy",
-      "count": 1
-    },
-    "nightmarionneBody": {
-      "prefix": "sNightmarionneTorso_",
-      "folder": "Sprites/Animatronics/sNightmarionneTorso",
-      "count": 1
-    },
-    "jumpMarionette": {
-      "prefix": "sJumpscare_Marionette_",
-      "folder": "Sprites/Animatronics/sJumpscare_Marionette",
-      "count": 3
-    },
-    "trashBlocks": {
-      "prefix": "sTrashStacker_Blocks_",
-      "folder": "Sprites/TrashStacker/sTrashStacker_Blocks",
-      "count": 8
-    },
-    "jumpJackOChica": {
-      "prefix": "sJumpscare_JackOChica_",
-      "folder": "Sprites/Animatronics/sJumpscare_JackOChica",
-      "count": 3
-    },
-    "wallFront": {
-      "prefix": "sOfficeWallFront_",
-      "folder": "Sprites/Office/sOfficeWallFront",
-      "count": 1
-    },
-    "jumpEndo": {
-      "prefix": "sJumpscare_Endoskeleton_",
-      "folder": "Sprites/Animatronics/sJumpscare_Endoskeleton",
-      "count": 3
-    },
-    "camNightmareBB": {
-      "prefix": "sCameras_NightmareBB_",
-      "folder": "Sprites/Animatronics/sCameras_NightmareBB",
-      "count": 2
-    },
-    "ventEyes": {
-      "prefix": "sVentEyes_",
-      "folder": "Sprites/Animatronics/sVentEyes",
-      "count": 8
     },
     "camMangle": {
       "prefix": "sCameras_Mangle_",
       "folder": "Sprites/Animatronics/sCameras_Mangle",
       "count": 1
     },
-    "jumpNeddBear": {
-      "prefix": "sJumpscare_NeddBear_",
-      "folder": "Sprites/Animatronics/sJumpscare_NeddBear",
-      "count": 3
+    "camMarionette": {
+      "prefix": "sCameras_Marionette_",
+      "folder": "Sprites/Animatronics/sCameras_Marionette",
+      "count": 2
     },
-    "jackHead": {
-      "prefix": "sJackOBonnie_Head_",
-      "folder": "Sprites/Animatronics/sJackOBonnie_Head",
+    "camNightmareBB": {
+      "prefix": "sCameras_NightmareBB_",
+      "folder": "Sprites/Animatronics/sCameras_NightmareBB",
+      "count": 2
+    },
+    "camNightmareBBEye": {
+      "prefix": "sCameras_NightmareBBEye_",
+      "folder": "Sprites/Animatronics/sCameras_NightmareBBEye",
+      "count": 2
+    },
+    "camPhantoms": {
+      "prefix": "sCameras_Phantoms_",
+      "folder": "Sprites/Animatronics/sCameras_Phantoms",
+      "count": 6
+    },
+    "camSpringtrap": {
+      "prefix": "sCameras_Springtrap_",
+      "folder": "Sprites/Animatronics/sCameras_Springtrap",
+      "count": 5
+    },
+    "cameraUI": {
+      "prefix": "sCameraUI_",
+      "folder": "Sprites/Office/sCameraUI",
+      "count": 4
+    },
+    "cameraView": {
+      "prefix": "sCameraViews_",
+      "folder": "Sprites/Office/sCameraViews",
+      "count": 8
+    },
+    "cupcake": {
+      "prefix": "sCC_Cupcake_",
+      "folder": "Sprites/CupcakeClicker/sCC_Cupcake",
+      "count": 4
+    },
+    "djMusicManHand": {
+      "prefix": "sDJMusicMan_Hand_",
+      "folder": "Sprites/DJMusicMan",
+      "count": 2
+    },
+    "door": {
+      "prefix": "sDoor_",
+      "folder": "Sprites/Office/sDoor",
       "count": 1
     },
-    "jackArm": {
-      "prefix": "sJackOBonnie_Arm_",
-      "folder": "Sprites/Animatronics/sJackOBonnie_Arm",
+    "endoWindow": {
+      "prefix": "sEndoskeleton_",
+      "folder": "Sprites/Animatronics/sEndoskeleton",
+      "count": 4
+    },
+    "foxyArm": {
+      "prefix": "sWitheredFoxyArm_",
+      "folder": "Sprites/Animatronics/sWitheredFoxyArm",
+      "count": 2
+    },
+    "foxyBody": {
+      "prefix": "sWitheredFoxyBody_",
+      "folder": "Sprites/Animatronics/sWitheredFoxyBody",
       "count": 1
     },
-    "jumpMXES": {
-      "prefix": "sJumpscare_MXES_",
-      "folder": "Sprites/Animatronics/sJumpscare_MXES",
-      "count": 3
-    },
-    "monitor": {
-      "prefix": "sMonitorScreen_",
-      "folder": "Sprites/Office/sMonitorScreen",
-      "count": 1
+    "foxyHead": {
+      "prefix": "sWitheredFoxyHead_",
+      "folder": "Sprites/Animatronics/sWitheredFoxyHead",
+      "count": 4
     },
     "fredbearJaw": {
       "prefix": "sFredbearJaw_",
       "folder": "Sprites/Animatronics/sFredbearJaw",
       "count": 2
     },
-    "witheredFreddyHead": {
-      "prefix": "sWitheredFreddy_Head_",
-      "folder": "Sprites/Animatronics/sWitheredFreddy_Head",
+    "jackArm": {
+      "prefix": "sJackOBonnie_Arm_",
+      "folder": "Sprites/Animatronics/sJackOBonnie_Arm",
       "count": 1
     },
-    "jumpFreddy": {
-      "prefix": "sJumpscare_Freddy_",
-      "folder": "Sprites/Animatronics/sJumpscare_Freddy",
-      "count": 3
-    },
-    "jumpSparky": {
-      "prefix": "sJumpscare_Sparky_",
-      "folder": "Sprites/Animatronics/sJumpscare_Sparky",
-      "count": 3
-    },
-    "wallBase": {
-      "prefix": "sOfficeWallBase_",
-      "folder": "Sprites/Office/sOfficeWallBase",
+    "jackHead": {
+      "prefix": "sJackOBonnie_Head_",
+      "folder": "Sprites/Animatronics/sJackOBonnie_Head",
       "count": 1
     },
-    "wallBack": {
-      "prefix": "sOfficeWallBack_",
-      "folder": "Sprites/Office/sOfficeWallBack",
-      "count": 1
-    },
-    "jumpFelix": {
-      "prefix": "sJumpscare_FelixTheShark_",
-      "folder": "Sprites/Animatronics/sJumpscare_FelixTheShark",
+    "jumpBB": {
+      "prefix": "sJumpscare_BB_",
+      "folder": "Sprites/Animatronics/sJumpscare_BB",
       "count": 3
     },
     "jumpBallora": {
@@ -389,9 +129,9 @@
       "folder": "Sprites/Animatronics/sJumpscare_Ballora",
       "count": 3
     },
-    "camBonnie": {
-      "prefix": "sCameras_Bonnie_",
-      "folder": "Sprites/Animatronics/sCameras_Bonnie",
+    "jumpBonnie": {
+      "prefix": "sJumpscare_Bonnie_",
+      "folder": "Sprites/Animatronics/sJumpscare_Bonnie",
       "count": 3
     },
     "jumpCandy": {
@@ -399,9 +139,39 @@
       "folder": "Sprites/Animatronics/sJumpscare_Candy",
       "count": 3
     },
-    "jumpScrapBaby": {
-      "prefix": "sJumpscare_ScrapBaby_",
-      "folder": "Sprites/Animatronics/sJumpscare_ScrapBaby",
+    "jumpChica": {
+      "prefix": "sJumpscare_Chica_",
+      "folder": "Sprites/Animatronics/sJumpscare_Chica",
+      "count": 3
+    },
+    "jumpEndo": {
+      "prefix": "sJumpscare_Endoskeleton_",
+      "folder": "Sprites/Animatronics/sJumpscare_Endoskeleton",
+      "count": 3
+    },
+    "jumpEndoChaser": {
+      "prefix": "sJumpscare_EndoChaser_",
+      "folder": "Sprites/Animatronics/sJumpscare_EndoChaser",
+      "count": 2
+    },
+    "jumpFelix": {
+      "prefix": "sJumpscare_FelixTheShark_",
+      "folder": "Sprites/Animatronics/sJumpscare_FelixTheShark",
+      "count": 3
+    },
+    "jumpFoxy": {
+      "prefix": "sJumpscare_Foxy_",
+      "folder": "Sprites/Animatronics/sJumpscare_Foxy",
+      "count": 3
+    },
+    "jumpFredbear": {
+      "prefix": "sJumpscare_Fredbear_",
+      "folder": "Sprites/Animatronics/sJumpscare_Fredbear",
+      "count": 3
+    },
+    "jumpFreddy": {
+      "prefix": "sJumpscare_Freddy_",
+      "folder": "Sprites/Animatronics/sJumpscare_Freddy",
       "count": 3
     },
     "jumpFuntimeFoxy": {
@@ -409,54 +179,154 @@
       "folder": "Sprites/Animatronics/sJumpscare_FuntimeFoxy",
       "count": 3
     },
-    "wallOutside": {
-      "prefix": "sOfficeWallOutside_",
-      "folder": "Sprites/Office/sOfficeWallOutside",
+    "jumpFuntimeFreddy": {
+      "prefix": "sJumpscare_FuntimeFreddy_",
+      "folder": "Sprites/Animatronics/sJumpscare_FuntimeFreddy",
+      "count": 6
+    },
+    "jumpJackOBonnie": {
+      "prefix": "sJumpscare_JackOBonnie_",
+      "folder": "Sprites/Animatronics/sJumpscare_JackOBonnie",
       "count": 3
+    },
+    "jumpJackOChica": {
+      "prefix": "sJumpscare_JackOChica_",
+      "folder": "Sprites/Animatronics/sJumpscare_JackOChica",
+      "count": 3
+    },
+    "jumpLefty": {
+      "prefix": "sJumpscare_Lefty_",
+      "folder": "Sprites/Animatronics/sJumpscare_Lefty",
+      "count": 3
+    },
+    "jumpMXES": {
+      "prefix": "sJumpscare_MXES_",
+      "folder": "Sprites/Animatronics/sJumpscare_MXES",
+      "count": 3
+    },
+    "jumpMangle": {
+      "prefix": "sJumpscare_Mangle_",
+      "folder": "Sprites/Animatronics/sJumpscare_Mangle",
+      "count": 3
+    },
+    "jumpMarionette": {
+      "prefix": "sJumpscare_Marionette_",
+      "folder": "Sprites/Animatronics/sJumpscare_Marionette",
+      "count": 3
+    },
+    "jumpMoltenFreddy": {
+      "prefix": "sJumpscare_MoltenFreddy_",
+      "folder": "Sprites/Animatronics/sJumpscare_MoltenFreddy",
+      "count": 3
+    },
+    "jumpMrHugs": {
+      "prefix": "sJumpscare_MrHugs_",
+      "folder": "Sprites/Animatronics/sJumpscare_MrHugs",
+      "count": 3
+    },
+    "jumpNeddBear": {
+      "prefix": "sJumpscare_NeddBear_",
+      "folder": "Sprites/Animatronics/sJumpscare_NeddBear",
+      "count": 3
+    },
+    "jumpNightmareBB": {
+      "prefix": "sJumpscare_NightmareBB_",
+      "folder": "Sprites/Animatronics/sJumpscare_NightmareBB",
+      "count": 3
+    },
+    "jumpNightmareFredbear": {
+      "prefix": "sJumpscare_NightmareFredbear_",
+      "folder": "Sprites/Animatronics/sJumpscare_NightmareFredbear",
+      "count": 3
+    },
+    "jumpNightmarionne": {
+      "prefix": "sJumpscare_Nightmarionne_",
+      "folder": "Sprites/Animatronics/sJumpscare_Nightmarionne",
+      "count": 3
+    },
+    "jumpPhantoms": {
+      "prefix": "sJumpscare_Phantoms_",
+      "folder": "Sprites/Animatronics/sJumpscare_Phantoms",
+      "count": 18
     },
     "jumpPhonyBoss": {
       "prefix": "sJumpscare_PhonyBoss_",
       "folder": "Sprites/Animatronics/sJumpscare_PhonyBoss",
       "count": 46
     },
-    "jumpWitheredBonnie": {
-      "prefix": "sJumpscare_WitheredBonnie_",
-      "folder": "Sprites/Animatronics/sJumpscare_WitheredBonnie",
-      "count": 3
-    },
     "jumpPigpatch": {
       "prefix": "sJumpscare_Pigpatch_",
       "folder": "Sprites/Animatronics/sJumpscare_Pigpatch",
       "count": 3
     },
-    "jumpFuntimeFreddy": {
-      "prefix": "sJumpscare_FuntimeFreddy_",
-      "folder": "Sprites/Animatronics/sJumpscare_FuntimeFreddy",
-      "count": 6
+    "jumpPlushtrap": {
+      "prefix": "sJumpscare_Plushtrap_",
+      "folder": "Sprites/Animatronics/sJumpscare_Plushtrap",
+      "count": 3
     },
-    "radarPhantoms": {
-      "prefix": "sCamRadarIcon_Phantoms_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Phantoms",
-      "count": 6
+    "jumpPopgoes": {
+      "prefix": "sJumpscare_Popgoes_",
+      "folder": "Sprites/Animatronics/sJumpscare_Popgoes",
+      "count": 3
     },
-    "witheredFreddyArmBack": {
-      "prefix": "sWitheredFreddy_ArmBack_",
-      "folder": "Sprites/Animatronics/sWitheredFreddy_ArmBack",
-      "count": 1
+    "jumpRWQ": {
+      "prefix": "sJumpscare_RWQFSFASXC_",
+      "folder": "Sprites/Animatronics/sJumpscare_RWQFSFASXC",
+      "count": 3
     },
-    "jumpEndoChaser": {
-      "prefix": "sJumpscare_EndoChaser_",
-      "folder": "Sprites/Animatronics/sJumpscare_EndoChaser",
-      "count": 2
-    },
-    "tilesSmall": {
-      "prefix": "sFFS_TilesSmall_",
-      "folder": "Sprites/Fredsweeper/sFFS_TilesSmall",
+    "jumpSalvage": {
+      "prefix": "sJumpscare_Salvage_",
+      "folder": "Sprites/Animatronics/sJumpscare_Salvage",
       "count": 15
     },
-    "officeCupcake": {
-      "prefix": "sCupcake_",
-      "folder": "Sprites/Animatronics/sCupcake",
+    "jumpScrapBaby": {
+      "prefix": "sJumpscare_ScrapBaby_",
+      "folder": "Sprites/Animatronics/sJumpscare_ScrapBaby",
+      "count": 3
+    },
+    "jumpSparky": {
+      "prefix": "sJumpscare_Sparky_",
+      "folder": "Sprites/Animatronics/sJumpscare_Sparky",
+      "count": 3
+    },
+    "jumpSpringtrap": {
+      "prefix": "sJumpscare_Springtrap_",
+      "folder": "Sprites/Animatronics/sJumpscare_Springtrap",
+      "count": 3
+    },
+    "jumpToyBonnie": {
+      "prefix": "sJumpscare_ToyBonnie_",
+      "folder": "Sprites/Animatronics/sJumpscare_ToyBonnie",
+      "count": 3
+    },
+    "jumpToyChica": {
+      "prefix": "sJumpscare_ToyChica_",
+      "folder": "Sprites/Animatronics/sJumpscare_ToyChica",
+      "count": 3
+    },
+    "jumpTwistedWolf": {
+      "prefix": "sJumpscare_TwistedWolf_",
+      "folder": "Sprites/Animatronics/sJumpscare_TwistedWolf",
+      "count": 3
+    },
+    "jumpWitheredBonnie": {
+      "prefix": "sJumpscare_WitheredBonnie_",
+      "folder": "Sprites/Animatronics/sJumpscare_WitheredBonnie",
+      "count": 3
+    },
+    "jumpWitheredChica": {
+      "prefix": "sJumpscare_WitheredChica_",
+      "folder": "Sprites/Animatronics/sJumpscare_WitheredChica",
+      "count": 3
+    },
+    "jumpWitheredFoxy": {
+      "prefix": "sJumpscare_WitheredFoxy_",
+      "folder": "Sprites/Animatronics/sJumpscare_WitheredFoxy",
+      "count": 3
+    },
+    "jumpWitheredFreddy": {
+      "prefix": "sJumpscare_WitheredFreddy_",
+      "folder": "Sprites/Animatronics/sJumpscare_WitheredFreddy",
       "count": 3
     },
     "marionetteWarning": {
@@ -464,90 +334,225 @@
       "folder": "Sprites/Animatronics/sMarionetteWarning",
       "count": 2
     },
-    "jumpSpringtrap": {
-      "prefix": "sJumpscare_Springtrap_",
-      "folder": "Sprites/Animatronics/sJumpscare_Springtrap",
-      "count": 3
+    "monitor": {
+      "prefix": "sMonitorScreen_",
+      "folder": "Sprites/Office/sMonitorScreen",
+      "count": 1
     },
-    "camPhantoms": {
-      "prefix": "sCameras_Phantoms_",
-      "folder": "Sprites/Animatronics/sCameras_Phantoms",
+    "musicMan": {
+      "prefix": "sMManiac_MusicMan_",
+      "folder": "Sprites/MusicManiac/sMManiac_MusicMan",
       "count": 6
-    },
-    "witheredBonnieTorso": {
-      "prefix": "sWitheredBonnieTorso_",
-      "folder": "Sprites/Animatronics/sWitheredBonnieTorso",
-      "count": 1
-    },
-    "jumpTwistedWolf": {
-      "prefix": "sJumpscare_TwistedWolf_",
-      "folder": "Sprites/Animatronics/sJumpscare_TwistedWolf",
-      "count": 3
-    },
-    "witheredBonnieHead": {
-      "prefix": "sWitheredBonnieHead_",
-      "folder": "Sprites/Animatronics/sWitheredBonnieHead",
-      "count": 1
-    },
-    "door": {
-      "prefix": "sDoor_",
-      "folder": "Sprites/Office/sDoor",
-      "count": 1
-    },
-    "jumpChica": {
-      "prefix": "sJumpscare_Chica_",
-      "folder": "Sprites/Animatronics/sJumpscare_Chica",
-      "count": 3
     },
     "musicManHead": {
       "prefix": "sMusicManHead_",
       "folder": "Sprites/Animatronics/sMusicManHead",
       "count": 1
     },
-    "foxyArm": {
-      "prefix": "sWitheredFoxyArm_",
-      "folder": "Sprites/Animatronics/sWitheredFoxyArm",
+    "nightmarionneArm": {
+      "prefix": "sNightmarionneArm_",
+      "folder": "Sprites/Animatronics/sNightmarionneArm",
       "count": 2
+    },
+    "nightmarionneBody": {
+      "prefix": "sNightmarionneTorso_",
+      "folder": "Sprites/Animatronics/sNightmarionneTorso",
+      "count": 1
+    },
+    "nightmarionneHead": {
+      "prefix": "sNightmarionneHead_",
+      "folder": "Sprites/Animatronics/sNightmarionneHead",
+      "count": 3
     },
     "note": {
       "prefix": "sMManiac_Note_",
       "folder": "Sprites/MusicManiac/sMManiac_Note",
       "count": 4
     },
-    "witheredBonnieWires": {
-      "prefix": "sWitheredBonnieWires_",
-      "folder": "Sprites/Animatronics/sWitheredBonnieWires",
-      "count": 1
-    },
-    "jumpNightmareFredbear": {
-      "prefix": "sJumpscare_NightmareFredbear_",
-      "folder": "Sprites/Animatronics/sJumpscare_NightmareFredbear",
+    "officeCupcake": {
+      "prefix": "sCupcake_",
+      "folder": "Sprites/Animatronics/sCupcake",
       "count": 3
     },
-    "radarMarionette": {
-      "prefix": "sCamRadarIcon_Marionette_",
-      "folder": "Sprites/Animatronics/sCamRadarIcon_Marionette",
+    "officeDark": {
+      "prefix": "sOfficeDark_",
+      "folder": "Sprites/Office/sOfficeDark",
       "count": 1
     },
-    "jumpPopgoes": {
-      "prefix": "sJumpscare_Popgoes_",
-      "folder": "Sprites/Animatronics/sJumpscare_Popgoes",
+    "officeFan": {
+      "prefix": "sOfficeFan_",
+      "folder": "Sprites/Office/sOfficeFan",
       "count": 3
+    },
+    "officeUI": {
+      "prefix": "sOfficeUI_",
+      "folder": "Sprites/Office/sOfficeUI",
+      "count": 1
     },
     "plushtrapEar": {
       "prefix": "sPlushtrapEar_",
       "folder": "Sprites/Animatronics/sPlushtrapEar",
       "count": 2
     },
-    "jumpWitheredFreddy": {
-      "prefix": "sJumpscare_WitheredFreddy_",
-      "folder": "Sprites/Animatronics/sJumpscare_WitheredFreddy",
-      "count": 3
-    },
     "plushtrapHead": {
       "prefix": "sPlushtrapHead_",
       "folder": "Sprites/Animatronics/sPlushtrapHead",
       "count": 2
+    },
+    "radarBonnie": {
+      "prefix": "sCamRadarIcon_Bonnie_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Bonnie",
+      "count": 1
+    },
+    "radarChica": {
+      "prefix": "sCamRadarIcon_Chica_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Chica",
+      "count": 1
+    },
+    "radarFoxy": {
+      "prefix": "sCamRadarIcon_Foxy_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Foxy",
+      "count": 1
+    },
+    "radarFreddy": {
+      "prefix": "sCamRadarIcon_Freddy_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Freddy",
+      "count": 1
+    },
+    "radarMangle": {
+      "prefix": "sCamRadarIcon_Mangle_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Mangle",
+      "count": 1
+    },
+    "radarMarionette": {
+      "prefix": "sCamRadarIcon_Marionette_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Marionette",
+      "count": 1
+    },
+    "radarNightmareBB": {
+      "prefix": "sCamRadarIcon_NightmareBB_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_NightmareBB",
+      "count": 1
+    },
+    "radarPhantoms": {
+      "prefix": "sCamRadarIcon_Phantoms_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Phantoms",
+      "count": 6
+    },
+    "radarSpringtrap": {
+      "prefix": "sCamRadarIcon_Springtrap_",
+      "folder": "Sprites/Animatronics/sCamRadarIcon_Springtrap",
+      "count": 1
+    },
+    "rwqOffice": {
+      "prefix": "sRWQOffice_",
+      "folder": "Sprites/Animatronics/sRWQOffice",
+      "count": 2
+    },
+    "shadowFreddy": {
+      "prefix": "sShadowFreddy_",
+      "folder": "Sprites/Animatronics/sShadowFreddy",
+      "count": 1
+    },
+    "stickyNote": {
+      "prefix": "sMangleStickyNote_",
+      "folder": "Sprites/Animatronics/sMangleStickyNote",
+      "count": 9
+    },
+    "tiles": {
+      "prefix": "sFFS_Tiles_",
+      "folder": "Sprites/Fredsweeper/sFFS_Tiles",
+      "count": 17
+    },
+    "tilesSmall": {
+      "prefix": "sFFS_TilesSmall_",
+      "folder": "Sprites/Fredsweeper/sFFS_TilesSmall",
+      "count": 15
+    },
+    "trashBlocks": {
+      "prefix": "sTrashStacker_Blocks_",
+      "folder": "Sprites/TrashStacker/sTrashStacker_Blocks",
+      "count": 8
+    },
+    "ventEyes": {
+      "prefix": "sVentEyes_",
+      "folder": "Sprites/Animatronics/sVentEyes",
+      "count": 8
+    },
+    "wallBack": {
+      "prefix": "sOfficeWallBack_",
+      "folder": "Sprites/Office/sOfficeWallBack",
+      "count": 1
+    },
+    "wallBase": {
+      "prefix": "sOfficeWallBase_",
+      "folder": "Sprites/Office/sOfficeWallBase",
+      "count": 1
+    },
+    "wallFront": {
+      "prefix": "sOfficeWallFront_",
+      "folder": "Sprites/Office/sOfficeWallFront",
+      "count": 1
+    },
+    "wallLeft": {
+      "prefix": "sOfficeWallLeft_",
+      "folder": "Sprites/Office/sOfficeWallLeft",
+      "count": 1
+    },
+    "wallOutside": {
+      "prefix": "sOfficeWallOutside_",
+      "folder": "Sprites/Office/sOfficeWallOutside",
+      "count": 3
+    },
+    "witheredBonnieArm": {
+      "prefix": "sWitheredBonnieArm_",
+      "folder": "Sprites/Animatronics/sWitheredBonnieArm",
+      "count": 1
+    },
+    "witheredBonnieHead": {
+      "prefix": "sWitheredBonnieHead_",
+      "folder": "Sprites/Animatronics/sWitheredBonnieHead",
+      "count": 1
+    },
+    "witheredBonnieLegs": {
+      "prefix": "sWitheredBonnieLegs_",
+      "folder": "Sprites/Animatronics/sWitheredBonnieLegs",
+      "count": 1
+    },
+    "witheredBonnieTorso": {
+      "prefix": "sWitheredBonnieTorso_",
+      "folder": "Sprites/Animatronics/sWitheredBonnieTorso",
+      "count": 1
+    },
+    "witheredBonnieWires": {
+      "prefix": "sWitheredBonnieWires_",
+      "folder": "Sprites/Animatronics/sWitheredBonnieWires",
+      "count": 1
+    },
+    "witheredFreddyArmBack": {
+      "prefix": "sWitheredFreddy_ArmBack_",
+      "folder": "Sprites/Animatronics/sWitheredFreddy_ArmBack",
+      "count": 1
+    },
+    "witheredFreddyArmFront": {
+      "prefix": "sWitheredFreddy_ArmFront_",
+      "folder": "Sprites/Animatronics/sWitheredFreddy_ArmFront",
+      "count": 1
+    },
+    "witheredFreddyHead": {
+      "prefix": "sWitheredFreddy_Head_",
+      "folder": "Sprites/Animatronics/sWitheredFreddy_Head",
+      "count": 1
+    },
+    "witheredFreddyJaw": {
+      "prefix": "sWitheredFreddy_Jaw_",
+      "folder": "Sprites/Animatronics/sWitheredFreddy_Jaw",
+      "count": 1
+    },
+    "witheredFreddyTorso": {
+      "prefix": "sWitheredFreddy_Torso_",
+      "folder": "Sprites/Animatronics/sWitheredFreddy_Torso",
+      "count": 1
     }
   },
   "sounds": {

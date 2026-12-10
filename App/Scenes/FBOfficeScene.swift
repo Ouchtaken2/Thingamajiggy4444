@@ -1832,23 +1832,25 @@ final class FBOfficeScene: FBScene {
         }
     }
 
-    /// Simplified native physical-hands rendering for DJMM `HandL` / `HandR`.
-    /// Uses shapes, not the original `sDJMusicMan_Hand` sprite sheet.
+    /// Native physical-hands rendering for DJMM `HandL` / `HandR`, using curated `sDJMusicMan_Hand`.
     private func drawDJMusicManPhysicalHands(surface: CGRect, context: CGContext) {
         let dj = minigameThreats.djMusicMan
         guard dj.occupied.contains(true) || dj.handStage != "Lower" else { return }
         let scale = max(0.05, min(1.2, dj.size))
         let stretch = max(0.1, min(3.0, dj.yStretch))
-        let handW: CGFloat = max(8, 34 * CGFloat(scale))
+        let handW: CGFloat = max(8, 34 * CGFloat(scale) / CGFloat(stretch))
         let handH: CGFloat = max(8, 52 * CGFloat(scale) * CGFloat(stretch))
         let y: CGFloat = 300 - CGFloat(dj.yOffset) * 0.15 - (handH / 2)
-        let shade = UIColor(white: max(0.15, min(0.95, 1.0 - scale)), alpha: max(0.2, min(1.0, scale)))
         let left = CGRect(x: -4, y: y, width: handW, height: handH)
         let right = CGRect(x: 640 - handW + 4, y: y, width: handW, height: handH)
-        for r in [left, right] {
-            FBRenderer.fill(shade, rect: viewRect(r, surface: surface), context: context)
-            FBRenderer.stroke(UIColor(white: 0.8, alpha: 0.45), rect: viewRect(r, surface: surface), context: context)
-        }
+        let handFrame = (dj.handStage == "Settle" || dj.handStage == "Attacking") ? 1 : 0
+        let handImage = FBAssets.shared.frame(set: "djMusicManHand", index: handFrame)
+        let alpha = max(0.2, min(1.0, scale))
+        // `image_xscale = size/stretch`, `image_yscale=size*stretch`; right hand mirrors X.
+        FBRenderer.draw(handImage, in: viewRect(left, surface: surface), alpha: CGFloat(alpha),
+                        flippedHorizontally: false, context: context)
+        FBRenderer.draw(handImage, in: viewRect(right, surface: surface), alpha: CGFloat(alpha),
+                        flippedHorizontally: true, context: context)
     }
 
     /// Vent eyes from oVentParent_Step_0: one shared 8-frame sprite, selected
