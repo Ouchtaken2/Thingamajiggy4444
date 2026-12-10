@@ -576,6 +576,18 @@ final class FBMicMinigameThreatManager {
             djMusicMan.ySpeed += -1.25
             djMusicMan.size -= djMusicMan.size / 50
         }
+        let physicalDoorBlocking = djMusicMan.handStage == "Lower"
+            || djMusicMan.handStage == "Upward"
+            || djMusicMan.handStage == "Settle"
+        if physicalDoorBlocking {
+            // `global.Tools.Doors[0/1] = 1/30` in `Lower`, `Upward`, `Settle`.
+            if state.doorToolsDisabled.indices.contains(0) {
+                state.doorToolsDisabled[0] = max(state.doorToolsDisabled[0], 1.0 / 30.0)
+            }
+            if state.doorToolsDisabled.indices.contains(1) {
+                state.doorToolsDisabled[1] = max(state.doorToolsDisabled[1], 1.0 / 30.0)
+            }
+        }
         if djMusicMan.prying {
             // `oDoor_Step_0`: any DJMM `Prying` forces both doors open; `YOffset` drives door travel.
             if state.doors.indices.contains(0) { state.doors[0] = false }

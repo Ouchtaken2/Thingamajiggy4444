@@ -405,6 +405,9 @@ final class FBOfficeScene: FBScene {
         // the tools stay jammed only while the character is in the office.
         state.flashlightDisabled = max(0, state.flashlightDisabled - dt)
         state.doorsDisabled = max(0, state.doorsDisabled - dt)
+        for i in state.doorToolsDisabled.indices {
+            state.doorToolsDisabled[i] = max(0, state.doorToolsDisabled[i] - dt)
+        }
         if !boss.isBossNight {
             vents.update(hour: hour)
             windows.update(hour: hour)
@@ -823,7 +826,7 @@ final class FBOfficeScene: FBScene {
                 } else if boss.doorsDisabled {
                     FBAudio.shared.playSFX("sfxError")
                     say("Doors offline")
-                } else if state.doorsDisabled > 0 {
+                } else if state.doorsDisabled > 0 || (state.doorToolsDisabled.indices.contains(0) && state.doorToolsDisabled[0] > 0) {
                     FBAudio.shared.playSFX("sfxError")
                     say("Doors jammed")
                 } else if glamrock.functionallyHit && glamrock.doorSide == -1 {
@@ -841,7 +844,7 @@ final class FBOfficeScene: FBScene {
                 } else if boss.doorsDisabled {
                     FBAudio.shared.playSFX("sfxError")
                     say("Doors offline")
-                } else if state.doorsDisabled > 0 {
+                } else if state.doorsDisabled > 0 || (state.doorToolsDisabled.indices.contains(1) && state.doorToolsDisabled[1] > 0) {
                     FBAudio.shared.playSFX("sfxError")
                     say("Doors jammed")
                 } else if glamrock.functionallyHit && glamrock.doorSide == 1 {

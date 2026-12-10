@@ -64,6 +64,8 @@ final class FBGameState {
     /// Tool disable timers written by BB and JJ while they sit in the office.
     var flashlightDisabled: Double = 0
     var doorsDisabled: Double = 0
+    /// GML `global.Tools.Doors[0/1]` per-door tool disable timers.
+    var doorToolsDisabled = [Double](repeating: 0, count: 2)
     /// Owned upgrades used by vent lure chance and escape voice lines.
     var upgrades = Set<Int>()
     /// global.WindowOccupant and global.DoorOccupant (one window, two doors).
