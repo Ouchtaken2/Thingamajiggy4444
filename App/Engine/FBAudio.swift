@@ -39,6 +39,16 @@ enum FBAudioGroup {
     case voicelinesSelection
 }
 
+final class FBAudioGroupFade {
+    let group: FBAudioGroup
+    var startGain = 1.0
+    var targetGain = 1.0
+    var elapsed = 0.0
+    var duration = 0.0
+
+    init(group: FBAudioGroup) { self.group = group }
+}
+
 /// Minimal manifest-driven audio. Curated sounds are converted by ingest-umt.ps1
 /// (OGG -> CAF/M4A) and registered in Assets/manifest.json.
 final class FBAudio {
@@ -52,6 +62,7 @@ final class FBAudio {
     private var voicelinesDeathGain: Float = 1.0
     private var voicelinesDeathcoinGain: Float = 1.0
     private var voicelinesSelectionGain: Float = 1.0
+    private var audioGroupFades: [FBAudioGroupFade] = []
     private var savedSoundEffectsGainForMusicMan: Float?
     private var savedVoicelinesIngameGainForMusicMan: Float?
     private var savedVoicelinesDeathcoinGainForMusicMan: Float?
@@ -331,8 +342,20 @@ final class FBAudio {
         musicGain
     }
 
-    func setAudioGroupGain(_ group: FBAudioGroup, gain: Float) {
-        let clamped = max(0.0, min(1.0, gain))
+    func audioGroupGain(_ group: FBAudioGroup) -> Float {
+        switch group {
+        case .soundEffects: return soundEffectsGain
+        case .music: return musicGain
+        case .jumpScreams: return jumpScreamsGain
+        case .voicelinesIngame: return voicelinesIngameGain
+        case .voicelinesDeath: return voicelinesDeathGain
+        case .voicelinesDeathcoin: return voicelinesDeathcoinGain
+        case .voicelinesSelection: return voicelinesSelectionGain
+        }
+    }
+
+    private func applyAudioGroupGain(_ group: FBAudioGroup, value: Float) {
+        let clamped = max(0.0, min(1.0, value))
         switch group {
         case .soundEffects: soundEffectsGain = clamped
         case .music:
@@ -347,8 +370,44 @@ final class FBAudio {
         applySFXGains()
     }
 
+    /// `audio_group_set_gain`, `FBAudioGroup`, `durationMilliseconds`; GML `time`.
+    func setAudioGroupGain(_ group: FBAudioGroup, gain: Float, durationMilliseconds: Float = 0) {
+        let target = max(0.0, min(1.0, gain))
+        let duration = max(0.0, Double(durationMilliseconds)) / 1000.0
+        if let index = audioGroupFades.firstIndex(where: { $0.group == group }) {
+            audioGroupFades.remove(at: index)
+        }
+        if duration == 0 {
+            applyAudioGroupGain(group, value: target)
+            return
+        }
+        let fade = FBAudioGroupFade(group: group)
+        fade.startGain = Double(audioGroupGain(group))
+        fade.targetGain = Double(target)
+        fade.elapsed = 0
+        fade.duration = duration
+        audioGroupFades.append(fade)
+    }
+
+    func updateAudioGroupGains(dt: TimeInterval) {
+        var index = 0
+        while index < audioGroupFades.count {
+            let fade = audioGroupFades[index]
+            fade.elapsed += dt
+            let progress = min(1.0, fade.elapsed / fade.duration)
+            let value = fade.startGain + ((fade.targetGain - fade.startGain) * progress)
+            applyAudioGroupGain(fade.group, value: Float(value))
+            if progress >= 1 {
+                audioGroupFades.remove(at: index)
+            } else {
+                index += 1
+            }
+        }
+    }
+
     /// `set_audio_volumes`, `FBGameState.records`, `FBRecordsSave`, `global.Settings`.
     func setAudioVolumes() {
+        audioGroupFades.removeAll()
         let records = FBGameState.shared.records
         let audioSettings = records.settings.count > 2 ? records.settings[2] : []
         func value(at index: Int, defaultValue: Int) -> Int {
@@ -403,18 +462,17 @@ final class FBAudio {
             if savedSoundEffectsGainForMusicMan == nil { savedSoundEffectsGainForMusicMan = soundEffectsGain }
             if savedVoicelinesIngameGainForMusicMan == nil { savedVoicelinesIngameGainForMusicMan = voicelinesIngameGain }
             if savedVoicelinesDeathcoinGainForMusicMan == nil { savedVoicelinesDeathcoinGainForMusicMan = voicelinesDeathcoinGain }
-            soundEffectsGain = 0
-            voicelinesIngameGain = 0
-            voicelinesDeathcoinGain = 0
+            setAudioGroupGain(.soundEffects, gain: 0, durationMilliseconds: 0)
+            setAudioGroupGain(.voicelinesIngame, gain: 0, durationMilliseconds: 0)
+            setAudioGroupGain(.voicelinesDeathcoin, gain: 0, durationMilliseconds: 0)
         } else {
-            soundEffectsGain = savedSoundEffectsGainForMusicMan ?? 1
-            voicelinesIngameGain = savedVoicelinesIngameGainForMusicMan ?? 1
-            voicelinesDeathcoinGain = savedVoicelinesDeathcoinGainForMusicMan ?? 1
+            setAudioGroupGain(.soundEffects, gain: savedSoundEffectsGainForMusicMan ?? 1, durationMilliseconds: 0)
+            setAudioGroupGain(.voicelinesIngame, gain: savedVoicelinesIngameGainForMusicMan ?? 1, durationMilliseconds: 0)
+            setAudioGroupGain(.voicelinesDeathcoin, gain: savedVoicelinesDeathcoinGainForMusicMan ?? 1, durationMilliseconds: 0)
             savedSoundEffectsGainForMusicMan = nil
             savedVoicelinesIngameGainForMusicMan = nil
             savedVoicelinesDeathcoinGainForMusicMan = nil
         }
-        applySFXGains()
     }
 
     private func sfxOutputGain(forSoundID id: String) -> Float {

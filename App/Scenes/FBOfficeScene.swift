@@ -304,6 +304,7 @@ final class FBOfficeScene: FBScene {
 
     func update(_ dt: TimeInterval) {
         FBAudio.shared.updateReverbInstanceGains(dt: dt)
+        FBAudio.shared.updateAudioGroupGains(dt: dt)
         tick += 1
 
         if gameOver {
