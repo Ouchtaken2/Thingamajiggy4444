@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `ec5933614c` (Round 2 B3 `PlayingSound`, `AudioLength`, `audio_sound_get_track_position`, `audio_stop_sound`, `SOUND_*`)
+- Last code commit built: `eac027fe8f` (Round 2 B4 `SavedMusicLevel`, `audio_sound_gain`, `audio_sound_get_gain`, `SOUND_Win`, `Remove`, `CleanUp`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48689021576`
-- Artifact: `Frickbears3Native-IPA` (`16475577762`)
+- Successful workflow run: `48689667711`
+- Artifact: `Frickbears3Native-IPA` (`16475643188`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48689021576/artifacts/16475577762`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48689667711/artifacts/16475643188`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,458,272` bytes (unsigned).
+- Local IPA size: `150,458,641` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -82,6 +82,8 @@ At handoff:
 - **Batch 2 `Chuckle`.** `7bc474f7d9`, run `48688322003`, artifact `16475162551`, IPA `150,457,804`. `FBAudio.isSFXPlayingInstance`. `MusicMan.chuckleInstanceID`. Replaces synthetic `chuckle`, `chucklePlaying`, `laughLength`; checks `audio_is_playing`. `Chuckle`, `SOUND_Laugh`, `HeadDown`, `HeadYSpeed`, `HeadYOffset`, `SOUND_*`. `MusicMan.laughSound`, `voc_MusicMan_Chuckle`. `SOUND_Laugh` base `Misc_Laugh` absent; `Misc` `voc_MusicMan_Chuckle`; `sfxNOTHING` unregistered. No new sounds.
 
 - **Batch 3 `PlayingSound`.** `ec5933614c`, run `48689021576`, artifact `16475577762`, IPA `150,458,272`. `FBAudio.soundTrackPosition`. `soundTrackPosition(instanceID)`. `AudioLength`, `AudioPitch`, `AudioGain`, `ChosenSound`, `SoundLibrary`, `SOUND_*`. `cueLength`. Replace `cueElapsed` check. Match `audio_sound_get_track_position(PlayingSound)>AudioLength`. `PlayingSound`, `audio_stop_sound`, `audio_play_sound`, `SOUND_Laugh`, `Chuckle`, `sfxRecordScratch`. `cueElapsed` fallback. No new sounds.
+
+- **Batch 4 `SavedMusicLevel`.** `eac027fe8f`, run `48689667711`, artifact `16475643188`, IPA `150,458,641`. `FBAudio`. `musicGain`, `currentMusicGain`, `setMusicGain`. `savedMusicGainForDJMM`. `saveAndDuckMusicForDJMM`, `restoreDJMusicManMusicGain`. `audio_sound_get_gain`, `audio_sound_gain`, `global.Music`, `Music`, `SavedMusicLevel`. `playMusic`. `FBMicMinigameThreatManager`. DJMM `Active`, `SOUND_Win`, `SOUND_BeatEnd`, `Remove`, `CleanUp`, `Completed`, `BarOffset`, `SOUND_*`. `oDJMusicMan_Alarm_0`, `oDJMusicMan_CleanUp_0`, `RhythmBar`. `audio_sound_gain(global.Music,0,1000)`, `audio_sound_gain(global.Music,SavedMusicLevel,2000)`, `audio_sound_gain(global.Music,SavedMusicLevel,1000)`. Simplified immediate fade; no timed `audio_sound_gain`; saved-level restoration. No new sounds.
 
 ## 4. Repository layout
 
