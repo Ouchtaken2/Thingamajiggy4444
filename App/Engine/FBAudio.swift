@@ -7,6 +7,13 @@ final class FBAudio {
     static let shared = FBAudio()
     private var sfxPlayers: [UUID: AVAudioPlayer] = [:]
     private var sfxSoundIDs: [UUID: String] = [:]
+    private var sfxBaseVolumes: [UUID: Float] = [:]
+    private var soundEffectsGain: Float = 1.0
+    private var voicelinesIngameGain: Float = 1.0
+    private var voicelinesDeathcoinGain: Float = 1.0
+    private var savedSoundEffectsGainForMusicMan: Float?
+    private var savedVoicelinesIngameGainForMusicMan: Float?
+    private var savedVoicelinesDeathcoinGainForMusicMan: Float?
     private var reverbEngines: [AVAudioEngine] = []
     private var musicPlayer: AVAudioPlayer?
     private var currentMusic: String?
@@ -22,13 +29,15 @@ final class FBAudio {
             let player = try AVAudioPlayer(contentsOf: url)
             player.enableRate = true
             player.rate = max(0.1, min(2.0, rate))
-            player.volume = max(0.0, min(1.0, volume))
+            let baseVolume = max(0.0, min(1.0, volume))
             player.pan = max(-1.0, min(1.0, pan))
-            player.prepareToPlay()
-            player.play()
             let instanceID = UUID()
             sfxPlayers[instanceID] = player
             sfxSoundIDs[instanceID] = id
+            sfxBaseVolumes[instanceID] = baseVolume
+            applySFXGains()
+            player.prepareToPlay()
+            player.play()
             return instanceID
         } catch {
             FBLog.caught(error, context: "FBAudio.playSFX(\(id))")
@@ -103,12 +112,14 @@ final class FBAudio {
             player.numberOfLoops = -1
             player.enableRate = true
             player.rate = max(0.1, min(2.0, rate))
-            player.volume = max(0.0, min(1.0, volume))
-            player.prepareToPlay()
-            player.play()
+            let baseVolume = max(0.0, min(1.0, volume))
             let instanceID = UUID()
             sfxPlayers[instanceID] = player
             sfxSoundIDs[instanceID] = id
+            sfxBaseVolumes[instanceID] = baseVolume
+            applySFXGains()
+            player.prepareToPlay()
+            player.play()
         } catch {
             FBLog.caught(error, context: "FBAudio.playLoopedSFX(\(id))")
         }
@@ -127,6 +138,7 @@ final class FBAudio {
             sfxPlayers[instanceID]?.stop()
             sfxPlayers.removeValue(forKey: instanceID)
             sfxSoundIDs.removeValue(forKey: instanceID)
+            sfxBaseVolumes.removeValue(forKey: instanceID)
         }
     }
 
@@ -134,6 +146,7 @@ final class FBAudio {
         sfxPlayers[instanceID]?.stop()
         sfxPlayers.removeValue(forKey: instanceID)
         sfxSoundIDs.removeValue(forKey: instanceID)
+        sfxBaseVolumes.removeValue(forKey: instanceID)
     }
 
     func isSFXPlaying(_ id: String) -> Bool {
@@ -174,6 +187,44 @@ final class FBAudio {
         savedMusicGainForDJMM = nil
     }
 
+
+    // MARK: `oMusicMan` `AI==21`, `audio_group_set_gain`, `set_audio_volumes`
+
+    func setMusicManAudioMuted(_ muted: Bool) {
+        if muted {
+            if savedSoundEffectsGainForMusicMan == nil { savedSoundEffectsGainForMusicMan = soundEffectsGain }
+            if savedVoicelinesIngameGainForMusicMan == nil { savedVoicelinesIngameGainForMusicMan = voicelinesIngameGain }
+            if savedVoicelinesDeathcoinGainForMusicMan == nil { savedVoicelinesDeathcoinGainForMusicMan = voicelinesDeathcoinGain }
+            soundEffectsGain = 0
+            voicelinesIngameGain = 0
+            voicelinesDeathcoinGain = 0
+        } else {
+            soundEffectsGain = savedSoundEffectsGainForMusicMan ?? 1
+            voicelinesIngameGain = savedVoicelinesIngameGainForMusicMan ?? 1
+            voicelinesDeathcoinGain = savedVoicelinesDeathcoinGainForMusicMan ?? 1
+            savedSoundEffectsGainForMusicMan = nil
+            savedVoicelinesIngameGainForMusicMan = nil
+            savedVoicelinesDeathcoinGainForMusicMan = nil
+        }
+        applySFXGains()
+    }
+
+    private func sfxOutputGain(forSoundID id: String) -> Float {
+        if id.hasPrefix("voc_") {
+            let lower = id.lowercased()
+            if lower.contains("deathcoin") { return voicelinesDeathcoinGain }
+            return voicelinesIngameGain
+        }
+        return soundEffectsGain
+    }
+
+    private func applySFXGains() {
+        for (instanceID, player) in sfxPlayers {
+            guard let id = sfxSoundIDs[instanceID], let baseVolume = sfxBaseVolumes[instanceID] else { continue }
+            player.volume = max(0.0, min(1.0, baseVolume * sfxOutputGain(forSoundID: id)))
+        }
+    }
+
     func playMusic(_ id: String, loop: Bool = true) {
         if currentMusic == id, musicPlayer?.isPlaying == true { return }
         stopMusic()
@@ -204,6 +255,7 @@ final class FBAudio {
         }
         sfxPlayers.removeAll()
         sfxSoundIDs.removeAll()
+        sfxBaseVolumes.removeAll()
         for engine in reverbEngines {
             engine.stop()
         }

@@ -157,6 +157,7 @@ final class FBCameraManager {
     private var isCustomNight = false
     private var appliedHour = -1
     private var levels: [Int: Int] = [:]
+    private var musicManMuted = false
 
 
     // MARK: Lifecycle
@@ -178,6 +179,7 @@ final class FBCameraManager {
         musicBox = nil
         musicMan = nil
         springtrap = nil
+        if musicManMuted { FBAudio.shared.setMusicManAudioMuted(false); musicManMuted = false }
         FBAudio.shared.stopSFX("sfxMangleGarble")
     }
 
@@ -331,8 +333,18 @@ final class FBCameraManager {
     private func updateMusicMan() {
         guard let mm = musicMan else { return }
         let ai = Double(level(for: Self.musicManID))
-        // AI 21 is the game's "mute Music Man" sentinel.
-        guard ai != 21 else { return }
+        // `oMusicMan` `AI==21`: `audio_group_set_gain(...,0,0); exit`.
+        if ai == 21 {
+            if !musicManMuted {
+                FBAudio.shared.setMusicManAudioMuted(true)
+                musicManMuted = true
+            }
+            return
+        }
+        if musicManMuted {
+            FBAudio.shared.setMusicManAudioMuted(false)
+            musicManMuted = false
+        }
 
         if !mm.playing && mm.frame >= (30 - ai) {
             // 2.2.3 oMusicMan_Step_0: pick random cue sound, play it, reset frame.
