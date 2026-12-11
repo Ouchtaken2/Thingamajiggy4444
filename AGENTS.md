@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `f649d1707a` (Round 3 B4 `sfxInstanceRate`, `setSFXInstanceRate`, `audio_sound_pitch`, `SOUND_*`, `PlayingSound`)
+- Last code commit built: `e7b3b31a79` (Round 3 B5 `pauseSFXInstance`, `resumeSFXInstance`, `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`, `SOUND_*`, `PlayingSound`, `HippoSound`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48696246491`
-- Artifact: `Frickbears3Native-IPA` (`16479441318`)
+- Successful workflow run: `48696794045`
+- Artifact: `Frickbears3Native-IPA` (`16478964321`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48696246491/artifacts/16479441318`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48696794045/artifacts/16478964321`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,461,374` bytes (unsigned).
+- Local IPA size: `150,461,376` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -96,6 +96,8 @@ At handoff:
 - **Batch 3 `sfxInstanceGain`.** `61a30b5aa4`, run `48695665659`, artifact `16479440618`, IPA `150,461,376`. `FBAudio.sfxInstanceGain`, `setSFXInstanceGain`. `sfxBaseVolumes`, `applySFXGains`, `sfxOutputGain`. `gain`. Clamp `[0,1]`. GML `audio_sound_gain`, `audio_sound_get_gain`, `PlayingSound`, `SOUND_*`. Immediate set + read. No timed per-instance `audio_sound_gain`. No new sounds.
 
 - **Batch 4 `sfxInstanceRate`.** `f649d1707a`, run `48696246491`, artifact `16479441318`, IPA `150,461,374`. `FBAudio.sfxInstanceRate`, `setSFXInstanceRate`. `AVAudioPlayer.rate`. `rate`. Clamp `0.1...2.0`. GML `audio_sound_pitch`, `PlayingSound`, `SOUND_*`, `setSFXRate`. No new sounds.
+
+- **Batch 5 `pauseSFXInstance`.** `e7b3b31a79`, run `48696794045`, artifact `16478964321`, IPA `150,461,376`. `FBAudio.pauseSFXInstance`, `resumeSFXInstance`. `AVAudioPlayer.pause`, `AVAudioPlayer.play`. `isSFXPlayingInstance`. `PlayingSound`, `HippoSound`, `SOUND_*`. GML `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`. `resumeSFXInstance` continues `currentTime`, not restart. Reverb `HippoSound`, `SOUND_BlockedDeathcoin`, `Funny`, `audio_sound_gain`, `SOUND_Monologue`. No new sounds.
 
 ## 4. Repository layout
 
