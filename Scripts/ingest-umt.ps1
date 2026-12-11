@@ -226,7 +226,7 @@ if (-not $SkipAudio) {
         "voc_JJ_HelloThere2", "voc_JJ_ByeBye1", "voc_JJ_ByeBye2", "voc_JJ_Shades1", "voc_JJ_Shades2", "voc_JJ_Oopsies",
         "voc_Lefty_Shhhhhhhhhh", "sfxVentSqueak2",
         "voc_WitheredChica_InHereSomewhere", "voc_WitheredChica_NeedAHug", "voc_WitheredChica_SqueezePastHere", "voc_WitheredChica_MySensors", "voc_WitheredChica_SeeingThings", "voc_WitheredChica_TheWind", "voc_WitheredChica_Shades", "voc_WitheredChica_BigButt",
-        "voc_MrHippo_FakeDeathcoin",
+        "voc_MrHippo_FakeDeathcoin", "voc_MrHippo_Ramble_Magic", "voc_MrHippo_Ramble_Monty", "voc_MrHippo_Ramble_Toys", "voc_MrHippo_Ramble_VideoGames",
         "sfxJackOBonnieRun",
         "sfxCartoonPop", "sfxMarioKick", "sfxMetalFootstep", "sfxWitheredFreddyBlocked", "sfxStareStatic",
         "sfxPlushtrapScrape", "voc_Plushtrap_ACK", "sfxNightmarionneAppear", "sfxNightmarionneGarble",
