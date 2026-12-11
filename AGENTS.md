@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `30a9b767f5` (Music Man `SoundLibrary`, `AudioPitch`, `AudioGain`, `SOUND_*`, `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `sfxRecordScratch`, `PlayingSound`, `sfxFan`, `Silencer`, `AI==21`, `SOUND_*`, `pan`, `arg1`,`arg2`, `priority`, `offset`, `SavedMusicLevel`, `audio_sound_gain`, restoration matching)
+- Last code commit built: `9b746b9bd7` (Round 2 B1 per-instance `FBAudio`, `sfxFan`, `PlayingSound`, `stopSFXInstance`, `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`, `AI==21`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48469917197`
-- Artifact: `Frickbears3Native-IPA` (`16365723905`)
+- Successful workflow run: `48687472351`
+- Artifact: `Frickbears3Native-IPA` (`16475886022`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48469917197/artifacts/16365723905`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48687472351/artifacts/16475886022`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,457,970` bytes (unsigned).
+- Local IPA size: `150,458,200` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -63,7 +63,7 @@ At handoff:
 - **Batch 5 `SOUND_*` + `reverb_sound` + `simple_sound`.** `3c87b2652b`, run `48456568417` success, artifact `16358902612`, IPA `150,457,875`. `FBAudio.playSFX` `pan`; `playSFXReverb` `reverbSize`, `reverbMix`, `reverbGain`, `AVAudioEngine`, `AVAudioPlayerNode`, `AVAudioUnitVarispeed`, `AVAudioUnitReverb`, `AVAudioUnitEQ`, `reverbEngines`, `stopAll`. `SOUND_Creak` `simple_sound` `rate`,`volume`; `SOUND_Appear`, `SOUND_Slam`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Win` `reverb_sound` `reverbGain`,`reverbSize`,`reverbMix`; `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`. `SOUND_BeatEnd` `volume=0.5`; `SOUND_BeatEnd`->`SOUND_Win`. Failed attempt `48456389018` `AVAudioUnitReverb.Preset`; fixed type `AVAudioUnitReverbPreset` in `3c87b2652b`. Simplified preset reverb, not GM `Reverb1`; `SOUND_Creak` `simple_sound` output gain `2` clamped; positional `arg1`,`arg2`,`pan` simplified. GML `reverb_sound`, `simple_sound`, `oDJMusicMan*`. No new sounds; 271 remain.
 - **Still simplified / not added.** `KillTime`, `YStretchSpeed` unread; no per-instance `skin_sprite` deletion; shared `FBAssets` frames; `SavedMusicLevel`, `audio_sound_gain(global.Music)` gain fade, `reverb` bus reuse, reverb completion cleanup, `pan` positional mapping, `Completed` separate from `cleared`, `image_xscale`, `image_yscale`, original 3D projection. `oLaserDoor`, `RhythmBar`, `Remove`, `CleanUp`, `SOUND_*`, reverb/positional effects now partially wired, not full parity.
 
-### Latest code batches (this round - Core audio matching 5-batch)
+### Previous round - Core audio matching 5-batch
 
 - **Batch 1 Freddy `SOUND_*`.** `d7bae3ff93`, run `48467341173`, artifact `16364279139`, IPA `150,458,012`. `SOUND_Laugh1`, `SOUND_Laugh2`, `sfxSteps`, `sfxBlock`, `sfxFreddyLaugh2`, `sfxFreddyLaugh1`. `sfxSteps` `.5`,`.5`,`1`; `SOUND_Laugh2` `sfxFreddyLaugh2` `volume=.8`; `sfxBlock`. `SOUND_Laugh1` not registered; `pan`, `arg1`,`arg2`, `priority`, `rate`, `offset` remain simplified. GML `oFreddy_Step_0`, `oFreddy_Create_0`, `SimpleScripts`. No new sounds.
 
@@ -74,6 +74,10 @@ At handoff:
 - **Batch 4 Office `sfxDoor`.** `4f521e85c3`, run `48469254188`, artifact `16363734050`, IPA `150,458,010`. `FBOfficeScene`. Left/right `oCamera_Step_0` `sfxDoor`. `rate` `1/1.1` `global.Doors[n]`, `pan -.4/+.4`, `volume=1`. `sfxDoor`, `sfxError`, `arg1`,`arg2`, `arg4`, `arg5`, `arg6`, `priority`, `offset`, `oLaserDoor`, `BossMode`, `Tools.Doors`, `DoorSpeed`, `Bounce`, `Side`. `sfxError` blocked paths already present. `powerdown`, `disable_doors`, `Lockdown`, power-out `sfxDoor`, remaining `simple_sound`, `reverb`, `pan`, `pitch`, `SOUND_*` simplified. GML `oCamera_Step_0`, `SimpleScripts`, `oDoor`. No new sounds.
 
 - **Batch 5 Music Man `SoundLibrary`.** source `e52dc18062`, built `headSha=30a9b767f5`, run `48469917197`, artifact `16365723905`, IPA `150,457,970`. `FBCameraManager`. `oMusicMan_Create_0`, `oMusicMan_Step_0`, `SoundLibrary`, `add_sound`, `ChosenSound`, `AudioLength`, `AudioPitch`, `AudioGain`, `SoundMax`, `PlayingSound`, `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`. `Cue` `sound`,`length`,`rate`,`volume`; FBAudio `playSFX` `rate`,`volume`. `sfxPhoneRing`, `sfxSteps`, `sfxGrowl`, `sfxEndoCreak`, `sfxFoxyRun`, `sfxFreddyLaugh2`, `sfxGoldenFreddyGiggle`, `sfxBlock`, `sfxKnocking`, `sfxDiscordPing`, `voc_ToyBonnie_OhSecurityGuy`, `voc_BB_Hi`, `voc_JJ_Hello`, `sfxMoltenFreddyClatter`, `sfxClatter`, `sfxWindowScare`. `SOUND_*`, `sfxRecordScratch`, `audio_play_sound`, `audio_stop_sound`, `audio_is_playing`. `sfxFan`, `SOUND_Fakeout`, `UseCustomSounds`, `Silencer`, `AI==21`, per-instance `PlayingSound`, `HippoSound`, `pan`, `arg1`,`arg2`, `priority`, `offset`, `SavedMusicLevel`, `audio_sound_gain`, `Chuckle`, `HeadDown`, `HeadYSpeed`, `HeadYOffset`, music ducking, restoration, full parity simplified. No new sounds; count 271.
+
+### Latest code batches (this round - Per-instance audio + event matching 5-batch)
+
+- **Batch 1 per-instance `FBAudio`.** `9b746b9bd7`, run `48687472351`, artifact `16475886022`, IPA `150,458,200`. `sfxPlayers` keyed `UUID`; `sfxSoundIDs`. `playSFX` returns `UUID?`, `@discardableResult`. `stopSFX`, `stopSFXInstance`, `stopSFX` vs `stopSFXInstance`, `setSFXRate`, `isSFXPlaying`, `playLoopedSFX`, `stopAll`. `FBCameraManager.MusicMan.currentCueInstanceID` `PlayingSound`. Added `sfxFan`, `AudioPitch=.96`, `AudioGain=1`, `AudioLength=3`. `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`, `SOUND_*`. GML `oMusicMan`, `audio_play_sound`, `audio_stop_sound`. No new registered sounds; count 271.
 
 ## 4. Repository layout
 
