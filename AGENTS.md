@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `e37b2515f6` (Round 4 B3 Music Man `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Chuckle`, `sfxNOTHING`, `choose_from_array`, `audio_is_playing`, `audio_play_sound`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_*`)
+- Last code commit built: `16217687af` (Round 4 B4 `set_audio_volumes`, `audio_group_set_gain`, `FBAudioGroup`, `SoundEffects`, `Music`, `JumpScreams`, `Voicelines_*`, `FBGameState.Settings`, `SOUND_*`, `SOUND_Fakeout`, `SOUND_Laugh`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48892625472`
-- Artifact: `Frickbears3Native-IPA` (`16578807613`)
+- Successful workflow run: `48894074312`
+- Artifact: `Frickbears3Native-IPA` (`16578273561`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48892625472/artifacts/16578807613`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48894074312/artifacts/16578273561`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `250,965,501` bytes (unsigned).
+- Local IPA size: `250,966,509` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -115,9 +115,13 @@ At handoff:
 
 - **B2 `SOUND_Fakeout`.** `c393cc7`, built `6fd7d86875`, run `48891613706`, artifact `16578565824`, IPA `250,965,009`. `FBCameraManager`. `oMusicMan`. Converted + registered `sfxJumpscare_Funny_Pingas`. `SOUND_Fakeout`, `SOUND_Laugh`, `SOUND_*`, `Chuckle`, `ChosenSound`, `SoundLibrary`. `SOUND_Fakeout=[sfxJumpscare_Funny_Pingas];`. `MusicMan.soundFakeout`. `SOUND_Laugh`, `sfxNOTHING`, `Misc_Laugh`, `[sfxNOTHING];`. `Assets/manifest`, `Assets/Sounds`, `Scripts/ingest-umt.ps1`. Total 276. No `UseCustomSounds`, custom `SOUND_Fakeout`, `SOUND_Laugh`, `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`. 
 
-### Latest code batch - Music Man `SOUND_Laugh`
+### Previous round B3 - Music Man `SOUND_Laugh`
 
 - **B3 `SOUND_Laugh`.** `e37b2515f6`, run `48892625472`, artifact `16578807613`, IPA `250,965,501`. `FBCameraManager`. `oMusicMan`. Converted + registered `sfxNOTHING`. `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Chuckle`, `ChosenSound`, `SoundLibrary`. `Misc_Laugh`, `[sfxNOTHING];`. `SOUND_Laugh`, `Chuckle`. `MusicMan.soundLaugh`, `choose_from_array`. `mm.chuckleInstanceID`. `audio_play_sound`, `audio_is_playing`, `audio_stop_sound`. `sfxRecordScratch`. `soundFakeout`, `sfxJumpscare_Funny_Pingas`. `Assets/manifest`, `Assets/Sounds`, `Scripts/ingest-umt.ps1`. Total 277. No `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`. 
+
+### Latest code batch - `set_audio_volumes`, `audio_group_set_gain`
+
+- **B4 `set_audio_volumes`.** `16217687af`, run `48894074312`, artifact `16578273561`, IPA `250,966,509`. `FBAudio`. `FBAudioGroup`. `soundEffectsGain`, `musicGain`, `jumpScreamsGain`. `voicelinesIngameGain`, `voicelinesDeathGain`, `voicelinesDeathcoinGain`, `voicelinesSelectionGain`. `setAudioGroupGain`. `setAudioVolumes`. `audio_group_set_gain`, `set_audio_volumes`. `FBGameState`, `FBRecordsSave`, `records`, `records.settings`, `global.Settings`, `Settings`, `Settings[2]`. `SoundEffects`, `Music`, `JumpScreams`, `Voicelines_Ingame`, `Voicelines_Death`, `Voicelines_Deathcoin`, `Voicelines_Selection`, `Voicelines_*`. `SOUND_*`. `SOUND_Fakeout`, `SOUND_Laugh`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`. `sfxOutputGain`, `applySFXGains`, `musicPlayer`. `FBCameraManager`. `oMusicMan`, `oMusicMan_CleanUp`. `master`, `soundEffectsScale`, `musicScale`, `voicelinesScale`, `vocalDisableMode`. `Settings[2][0..5]`. `audio_group_set_gain(...,0);`. Simplified classification + `[0,1]`; no timed `audio_group_set_gain`. No new sounds; total 277.
 
 ## 4. Repository layout
 
