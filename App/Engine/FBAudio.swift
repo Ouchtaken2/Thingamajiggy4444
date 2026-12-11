@@ -5,15 +5,17 @@ import Foundation
 /// (OGG -> CAF/M4A) and registered in Assets/manifest.json.
 final class FBAudio {
     static let shared = FBAudio()
-    private var sfxPlayers: [String: AVAudioPlayer] = [:]
+    private var sfxPlayers: [UUID: AVAudioPlayer] = [:]
+    private var sfxSoundIDs: [UUID: String] = [:]
     private var reverbEngines: [AVAudioEngine] = []
     private var musicPlayer: AVAudioPlayer?
     private var currentMusic: String?
 
     private init() {}
 
-    func playSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0, pan: Float = 0.0) {
-        guard let url = FBAssets.shared.soundURL(id) else { return }
+    @discardableResult
+    func playSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0, pan: Float = 0.0) -> UUID? {
+        guard let url = FBAssets.shared.soundURL(id) else { return nil }
         do {
             let player = try AVAudioPlayer(contentsOf: url)
             player.enableRate = true
@@ -22,9 +24,13 @@ final class FBAudio {
             player.pan = max(-1.0, min(1.0, pan))
             player.prepareToPlay()
             player.play()
-            sfxPlayers[id] = player
+            let instanceID = UUID()
+            sfxPlayers[instanceID] = player
+            sfxSoundIDs[instanceID] = id
+            return instanceID
         } catch {
             FBLog.caught(error, context: "FBAudio.playSFX(\(id))")
+            return nil
         }
     }
 
@@ -82,10 +88,11 @@ final class FBAudio {
     }
 
     func playLoopedSFX(_ id: String, rate: Float = 1.0, volume: Float = 1.0) {
-        if let existing = sfxPlayers[id], existing.isPlaying {
-            existing.enableRate = true
-            existing.rate = max(0.1, min(2.0, rate))
-            existing.volume = max(0.0, min(1.0, volume))
+        if let existingInstanceID = sfxPlayers.keys.first(where: { sfxSoundIDs[$0] == id && sfxPlayers[$0]?.isPlaying == true }) {
+            let existing = sfxPlayers[existingInstanceID]
+            existing?.enableRate = true
+            existing?.rate = max(0.1, min(2.0, rate))
+            existing?.volume = max(0.0, min(1.0, volume))
             return
         }
         guard let url = FBAssets.shared.soundURL(id) else { return }
@@ -97,25 +104,41 @@ final class FBAudio {
             player.volume = max(0.0, min(1.0, volume))
             player.prepareToPlay()
             player.play()
-            sfxPlayers[id] = player
+            let instanceID = UUID()
+            sfxPlayers[instanceID] = player
+            sfxSoundIDs[instanceID] = id
         } catch {
             FBLog.caught(error, context: "FBAudio.playLoopedSFX(\(id))")
         }
     }
 
     func setSFXRate(_ id: String, rate: Float) {
-        guard let player = sfxPlayers[id] else { return }
-        player.enableRate = true
-        player.rate = max(0.5, min(2.0, rate))
+        for (instanceID, soundID) in sfxSoundIDs where soundID == id {
+            sfxPlayers[instanceID]?.enableRate = true
+            sfxPlayers[instanceID]?.rate = max(0.5, min(2.0, rate))
+        }
     }
 
     func stopSFX(_ id: String) {
-        sfxPlayers[id]?.stop()
-        sfxPlayers.removeValue(forKey: id)
+        let matchingIDs = sfxSoundIDs.keys.filter { sfxSoundIDs[$0] == id }
+        for instanceID in matchingIDs {
+            sfxPlayers[instanceID]?.stop()
+            sfxPlayers.removeValue(forKey: instanceID)
+            sfxSoundIDs.removeValue(forKey: instanceID)
+        }
+    }
+
+    func stopSFXInstance(_ instanceID: UUID) {
+        sfxPlayers[instanceID]?.stop()
+        sfxPlayers.removeValue(forKey: instanceID)
+        sfxSoundIDs.removeValue(forKey: instanceID)
     }
 
     func isSFXPlaying(_ id: String) -> Bool {
-        sfxPlayers[id]?.isPlaying ?? false
+        for (instanceID, soundID) in sfxSoundIDs where soundID == id {
+            if sfxPlayers[instanceID]?.isPlaying == true { return true }
+        }
+        return false
     }
 
     func playMusic(_ id: String, loop: Bool = true) {
@@ -146,6 +169,7 @@ final class FBAudio {
             player.stop()
         }
         sfxPlayers.removeAll()
+        sfxSoundIDs.removeAll()
         for engine in reverbEngines {
             engine.stop()
         }

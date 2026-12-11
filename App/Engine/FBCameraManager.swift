@@ -91,7 +91,8 @@ final class FBCameraManager {
             .init(sound: "sfxFoxyRun", length: 1.2, rate: 0.9, volume: 1),
             .init(sound: "sfxFreddyLaugh2", length: 2, rate: 0.95, volume: 1),
             .init(sound: "sfxGoldenFreddyGiggle", length: 2, rate: 0.92, volume: 1),
-            // sfxFan omitted (conflicts with office fan loop); GML add_sound(sfxFan,3,.96,1).
+            // `sfxFan`, `AudioLength=3`, `AudioPitch=.96`, `AudioGain=1`; per-instance stop preserves office fan.
+            .init(sound: "sfxFan", length: 3, rate: 0.96, volume: 1),
             .init(sound: "sfxBlock", length: 0.5, rate: 0.85, volume: 1),
             .init(sound: "sfxKnocking", length: 1.25, rate: 1, volume: 1),
             .init(sound: "sfxDiscordPing", length: 0.5, rate: 1, volume: 1),
@@ -114,6 +115,7 @@ final class FBCameraManager {
         var cueLength: Double = 2
         var chuckle: Double = 0
         var currentCueID: String?
+        var currentCueInstanceID: UUID?
         var chucklePlaying = false
     }
 
@@ -342,17 +344,20 @@ final class FBCameraManager {
             mm.cueElapsed = 0
             mm.playing = true
             mm.frame = Double.random(in: -1...1)
-            FBAudio.shared.playSFX(cue.sound, rate: cue.rate, volume: cue.volume)
+            mm.currentCueInstanceID = FBAudio.shared.playSFX(cue.sound, rate: cue.rate, volume: cue.volume)
         }
 
         if mm.playing {
             mm.cueElapsed += 1.0 / 60.0
             if mm.cueElapsed > mm.cueLength {
-                if let cueID = mm.currentCueID {
+                if let instanceID = mm.currentCueInstanceID {
+                    FBAudio.shared.stopSFXInstance(instanceID)
+                } else if let cueID = mm.currentCueID {
                     FBAudio.shared.stopSFX(cueID)
                 }
                 mm.playing = false
                 mm.currentCueID = nil
+                mm.currentCueInstanceID = nil
                 // GML: play sfxRecordScratch, then a chuckle; head drops until chuckle ends.
                 FBAudio.shared.playSFX("sfxRecordScratch")
                 FBAudio.shared.playSFX(MusicMan.laughSound)
