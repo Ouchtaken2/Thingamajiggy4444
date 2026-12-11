@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `07f3c0b947` (Mr. Hippo `SOUND_BlockedDeathcoin`, `Funny`, `HippoSound`, `SOUND_*`, per-instance reverb `audio_sound_gain`, `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`, `reverb_sound`)
+- Last code commit built: `59b84af814` (Round 4 B1 Mr. Hippo `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `Funny`, `HippoSound`, `SOUND_*`, `reverb_sound`, `SOUND_Monologue`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48886293648`
-- Artifact: `Frickbears3Native-IPA` (`16574602455`)
+- Successful workflow run: `48890350392`
+- Artifact: `Frickbears3Native-IPA` (`16575089480`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48886293648/artifacts/16574602455`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48890350392/artifacts/16575089480`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,465,857` bytes (unsigned).
+- Local IPA size: `250,853,349` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -99,13 +99,17 @@ At handoff:
 
 - **Batch 5 `pauseSFXInstance`.** `e7b3b31a79`, run `48696794045`, artifact `16478964321`, IPA `150,461,376`. `FBAudio.pauseSFXInstance`, `resumeSFXInstance`. `AVAudioPlayer.pause`, `AVAudioPlayer.play`. `isSFXPlayingInstance`. `PlayingSound`, `HippoSound`, `SOUND_*`. GML `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`. `resumeSFXInstance` continues `currentTime`, not restart. Reverb `HippoSound`, `SOUND_BlockedDeathcoin`, `Funny`, `audio_sound_gain`, `SOUND_Monologue`. No new sounds.
 
-### Latest code batch - Mr. Hippo `SOUND_BlockedDeathcoin`, `Funny`, `HippoSound`
+### Previous round - Mr. Hippo `SOUND_BlockedDeathcoin`, `Funny`, `HippoSound`
 
 - **`SOUND_BlockedDeathcoin`.** `07f3c0b947`, run `48886293648`, artifact `16574602455`, IPA `150,465,857`. `voc_MrHippo_FakeDeathcoin` was registered but previously unreferenced; now played. GML `oMrHippo`, `oVentParent`, `oShopItem_DeathCoin`. No new sounds; count 271.
 - **Original event.** `ID==32`, `Mode=="InOffice"`, `Funny`, `Funny==1`, `Funny==2`, `Funny=0`. `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`, `HippoSound`. On `Funny==1`: `Funny=2`; `audio_sound_gain(HippoSound,0,0);`; `reverb_sound(SOUND_BlockedDeathcoin,0,0,false,1.75,1,0.1);`; `audio_pause_sound(HippoSound);`. On `Funny==2 && !audio_is_playing(SOUND_BlockedDeathcoin)`: `Funny=0`; `audio_resume_sound(HippoSound);`; `audio_sound_gain(HippoSound,1,1000);`. `audio_is_playing(HippoSound)`.
 - **FBAudio.** `FBReverbInstance`, per-instance `reverbEngines`. `playSFXReverb` returns `UUID?`. `pauseSFXReverbInstance`, `resumeSFXReverbInstance`. `isSFXReverbPlayingInstance`, `isSFXReverbPlaying`, `sfxReverbInstanceGain`, `setSFXReverbInstanceGain`, `durationMilliseconds`. `updateReverbInstanceGains`, `applyReverbInstanceGain`, `stopSFXReverbInstance`, `stopAll`. `FBOfficeScene.update`. `reverbGain`, `reverbSize`, `reverbMix`, `reverb`, `Reverb1`, `Gain`. `audio_sound_gain`, `audio_sound_get_gain`, `audio_sound_gain` `1000`,`0`,`1`. 
 - **FBVentManager.** `mrHippoID`, `soundBlockedDeathcoin`, `hippoSoundInstanceID`. `funny`. `stepInOffice`. `returnToVents`. `triggerMrHippoFakeDeathcoin`. Original `oShopItem_DeathCoin` `CurrentChar==32`, `CanKill=false`, `Funny=1`. 
-- **Not added.** `SOUND_Monologue`, `voc_MrHippo_Ramble_Magic`, `voc_MrHippo_Ramble_Toys`, `voc_MrHippo_Ramble_VideoGames`, `voc_MrHippo_Ramble_Monty`, `sfxNOTHING`, `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`. Full shop `DeathCoin`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`, `reverb`, `pan`, `arg1`,`arg2`, full `Reverb1`, `set_audio_volumes`, original `audio_sound_gain`, `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`, `audio_stop_sound`, `audio_play_sound` call sites not added unless listed. 
+- **Not added.** `sfxNOTHING`, `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`. Full shop `DeathCoin`, `SOUND_BlockedDeathcoin`, `SOUND_*`, `reverb`, `pan`, `arg1`,`arg2`, full `Reverb1`, `set_audio_volumes`, original `audio_sound_gain`, `audio_pause_sound`, `audio_resume_sound`, `audio_is_playing`, `audio_stop_sound`, `audio_play_sound` call sites not added unless listed. 
+
+### Latest code batch - Mr. Hippo `SOUND_Monologue`
+
+- **B1 `SOUND_Monologue`.** `59b84af814`, run `48890350392`, artifact `16575089480`, IPA `250,853,349`. Converted + registered `voc_MrHippo_Ramble_Magic`, `voc_MrHippo_Ramble_Monty`, `voc_MrHippo_Ramble_Toys`, `voc_MrHippo_Ramble_VideoGames`. `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`, `Funny`, `HippoSound`. `Misc_Ramble`, `get_misc_voicelines`, `SOUND_Monologue=skin_sound_generate_array`. `soundMonologue`, `choose_from_array`. `reverb_sound(...,500,0,false,3,.75,.1,2);`. `reverbGain=3`, `reverbSize=.75`, `reverbMix=.1`. `Mode`, `InOffice`, `ID==32`. No `arg1`,`arg2`, `arg7`, shared `AudioBus`, `AudioBusSPECIAL0..5`, `get_bus`, `Reverb1`, `Gain`. `Scripts/ingest-umt.ps1`. `Assets/manifest`, `Assets/Sounds`, `FBVentManager`. No full `set_audio_volumes`. No new app beyond sounds; total 275.
 
 ## 4. Repository layout
 
