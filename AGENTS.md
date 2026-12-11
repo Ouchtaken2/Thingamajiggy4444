@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `6fd7d86875` (Round 4 B2 Music Man `SOUND_Fakeout`, `SOUND_Laugh`, `SOUND_*`, `sfxJumpscare_Funny_Pingas`, `SOUND_Fakeout`, `Chuckle`, `ChosenSound`, `SoundLibrary`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`)
+- Last code commit built: `e37b2515f6` (Round 4 B3 Music Man `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Chuckle`, `sfxNOTHING`, `choose_from_array`, `audio_is_playing`, `audio_play_sound`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48891613706`
-- Artifact: `Frickbears3Native-IPA` (`16578565824`)
+- Successful workflow run: `48892625472`
+- Artifact: `Frickbears3Native-IPA` (`16578807613`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48891613706/artifacts/16578565824`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48892625472/artifacts/16578807613`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `250,965,009` bytes (unsigned).
+- Local IPA size: `250,965,501` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -111,9 +111,13 @@ At handoff:
 
 - **B1 `SOUND_Monologue`.** `59b84af814`, run `48890350392`, artifact `16575089480`, IPA `250,853,349`. Converted + registered `voc_MrHippo_Ramble_Magic`, `voc_MrHippo_Ramble_Monty`, `voc_MrHippo_Ramble_Toys`, `voc_MrHippo_Ramble_VideoGames`. `SOUND_Monologue`, `SOUND_BlockedDeathcoin`, `SOUND_*`, `Funny`, `HippoSound`. `Misc_Ramble`, `get_misc_voicelines`, `SOUND_Monologue=skin_sound_generate_array`. `soundMonologue`, `choose_from_array`. `reverb_sound(...,500,0,false,3,.75,.1,2);`. `reverbGain=3`, `reverbSize=.75`, `reverbMix=.1`. `Mode`, `InOffice`, `ID==32`. No `arg1`,`arg2`, `arg7`, shared `AudioBus`, `AudioBusSPECIAL0..5`, `get_bus`, `Reverb1`, `Gain`. `Scripts/ingest-umt.ps1`. `Assets/manifest`, `Assets/Sounds`, `FBVentManager`. No full `set_audio_volumes`. No new app beyond sounds; total 275.
 
-### Latest code batch - Music Man `SOUND_Fakeout`
+### Previous round B2 - Music Man `SOUND_Fakeout`
 
 - **B2 `SOUND_Fakeout`.** `c393cc7`, built `6fd7d86875`, run `48891613706`, artifact `16578565824`, IPA `250,965,009`. `FBCameraManager`. `oMusicMan`. Converted + registered `sfxJumpscare_Funny_Pingas`. `SOUND_Fakeout`, `SOUND_Laugh`, `SOUND_*`, `Chuckle`, `ChosenSound`, `SoundLibrary`. `SOUND_Fakeout=[sfxJumpscare_Funny_Pingas];`. `MusicMan.soundFakeout`. `SOUND_Laugh`, `sfxNOTHING`, `Misc_Laugh`, `[sfxNOTHING];`. `Assets/manifest`, `Assets/Sounds`, `Scripts/ingest-umt.ps1`. Total 276. No `UseCustomSounds`, custom `SOUND_Fakeout`, `SOUND_Laugh`, `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`. 
+
+### Latest code batch - Music Man `SOUND_Laugh`
+
+- **B3 `SOUND_Laugh`.** `e37b2515f6`, run `48892625472`, artifact `16578807613`, IPA `250,965,501`. `FBCameraManager`. `oMusicMan`. Converted + registered `sfxNOTHING`. `SOUND_Laugh`, `SOUND_Fakeout`, `SOUND_*`, `Chuckle`, `ChosenSound`, `SoundLibrary`. `Misc_Laugh`, `[sfxNOTHING];`. `SOUND_Laugh`, `Chuckle`. `MusicMan.soundLaugh`, `choose_from_array`. `mm.chuckleInstanceID`. `audio_play_sound`, `audio_is_playing`, `audio_stop_sound`. `sfxRecordScratch`. `soundFakeout`, `sfxJumpscare_Funny_Pingas`. `Assets/manifest`, `Assets/Sounds`, `Scripts/ingest-umt.ps1`. Total 277. No `Silencer`, `SOUND_Creak`, `SOUND_Slam`, `SOUND_Cue`, `SOUND_NotePlace`, `SOUND_NotePlay`, `SOUND_Pass`, `SOUND_Fail`, `SOUND_Beat`, `SOUND_BeatEnd`, `SOUND_Win`, `SOUND_Appear`, `SOUND_Left`, `SOUND_Right`, `SOUND_YourTurn`, `SOUND_Blocked`, `SOUND_BlockedRare`, `SOUND_Anticheese`, `SOUND_Run`, `SOUND_Steps`, `SOUND_Growl`, `SOUND_Laugh1`, `SOUND_Laugh2`, `SOUND_Move`, `SOUND_MoveClose`, `SOUND_Monologue`, `SOUND_BlockedDeathcoin`. 
 
 ## 4. Repository layout
 
