@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `9b746b9bd7` (Round 2 B1 per-instance `FBAudio`, `sfxFan`, `PlayingSound`, `stopSFXInstance`, `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`, `AI==21`, `SOUND_*`)
+- Last code commit built: `7bc474f7d9` (Round 2 B2 `Chuckle`, `SOUND_Laugh`, `HeadDown`, `HeadYSpeed`, `HeadYOffset`, `audio_is_playing`, `PlayingSound`, `SOUND_*`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48687472351`
-- Artifact: `Frickbears3Native-IPA` (`16475886022`)
+- Successful workflow run: `48688322003`
+- Artifact: `Frickbears3Native-IPA` (`16475162551`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48687472351/artifacts/16475886022`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48688322003/artifacts/16475162551`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,458,200` bytes (unsigned).
+- Local IPA size: `150,457,804` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -78,6 +78,8 @@ At handoff:
 ### Latest code batches (this round - Per-instance audio + event matching 5-batch)
 
 - **Batch 1 per-instance `FBAudio`.** `9b746b9bd7`, run `48687472351`, artifact `16475886022`, IPA `150,458,200`. `sfxPlayers` keyed `UUID`; `sfxSoundIDs`. `playSFX` returns `UUID?`, `@discardableResult`. `stopSFX`, `stopSFXInstance`, `stopSFX` vs `stopSFXInstance`, `setSFXRate`, `isSFXPlaying`, `playLoopedSFX`, `stopAll`. `FBCameraManager.MusicMan.currentCueInstanceID` `PlayingSound`. Added `sfxFan`, `AudioPitch=.96`, `AudioGain=1`, `AudioLength=3`. `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`, `SOUND_*`. GML `oMusicMan`, `audio_play_sound`, `audio_stop_sound`. No new registered sounds; count 271.
+
+- **Batch 2 `Chuckle`.** `7bc474f7d9`, run `48688322003`, artifact `16475162551`, IPA `150,457,804`. `FBAudio.isSFXPlayingInstance`. `MusicMan.chuckleInstanceID`. Replaces synthetic `chuckle`, `chucklePlaying`, `laughLength`; checks `audio_is_playing`. `Chuckle`, `SOUND_Laugh`, `HeadDown`, `HeadYSpeed`, `HeadYOffset`, `SOUND_*`. `MusicMan.laughSound`, `voc_MusicMan_Chuckle`. `SOUND_Laugh` base `Misc_Laugh` absent; `Misc` `voc_MusicMan_Chuckle`; `sfxNOTHING` unregistered. No new sounds.
 
 ## 4. Repository layout
 
