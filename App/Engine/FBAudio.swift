@@ -1,6 +1,33 @@
 import AVFoundation
 import Foundation
 
+
+/// Per-instance `reverb_sound`, `audio_sound_gain`, `audio_pause_sound`, `audio_resume_sound`.
+final class FBReverbInstance {
+    let instanceID: UUID
+    let soundID: String
+    let engine: AVAudioEngine
+    let player: AVAudioPlayerNode
+    let gainNode: AVAudioUnitEQ
+    let instanceGainNode: AVAudioUnitEQ
+    var paused = false
+    var instanceGain = 1.0
+    var gainStart = 1.0
+    var gainTarget = 1.0
+    var gainElapsed = 0.0
+    var gainDuration = 0.0
+
+    init(instanceID: UUID, soundID: String, engine: AVAudioEngine, player: AVAudioPlayerNode,
+         gainNode: AVAudioUnitEQ, instanceGainNode: AVAudioUnitEQ) {
+        self.instanceID = instanceID
+        self.soundID = soundID
+        self.engine = engine
+        self.player = player
+        self.gainNode = gainNode
+        self.instanceGainNode = instanceGainNode
+    }
+}
+
 /// Minimal manifest-driven audio. Curated sounds are converted by ingest-umt.ps1
 /// (OGG -> CAF/M4A) and registered in Assets/manifest.json.
 final class FBAudio {
@@ -14,7 +41,7 @@ final class FBAudio {
     private var savedSoundEffectsGainForMusicMan: Float?
     private var savedVoicelinesIngameGainForMusicMan: Float?
     private var savedVoicelinesDeathcoinGainForMusicMan: Float?
-    private var reverbEngines: [AVAudioEngine] = []
+    private var reverbEngines: [FBReverbInstance] = []
     private var musicPlayer: AVAudioPlayer?
     private var currentMusic: String?
     private var musicGain: Float = 1.0
@@ -47,6 +74,7 @@ final class FBAudio {
 
     /// `reverb_sound` simplified match:
     /// `reverbGain`=arg4, `reverbSize`=arg5, `reverbMix`=arg6; `pan` is native stereo.
+    @discardableResult
     func playSFXReverb(
         _ id: String,
         rate: Float = 1.0,
@@ -55,14 +83,15 @@ final class FBAudio {
         reverbSize: Float = 1.0,
         reverbMix: Float = 0.2,
         reverbGain: Float = 1.0
-    ) {
-        guard let url = FBAssets.shared.soundURL(id) else { return }
+    ) -> UUID? {
+        guard let url = FBAssets.shared.soundURL(id) else { return nil }
         do {
             let engine = AVAudioEngine()
             let player = AVAudioPlayerNode()
             let varispeed = AVAudioUnitVarispeed()
             let reverb = AVAudioUnitReverb()
             let gain = AVAudioUnitEQ(numberOfBands: 0)
+            let instanceGain = AVAudioUnitEQ(numberOfBands: 0)
             let file = try AVAudioFile(forReading: url)
             varispeed.rate = max(0.1, min(2.0, rate))
             player.pan = max(-1.0, min(1.0, pan))
@@ -71,22 +100,105 @@ final class FBAudio {
             reverb.loadFactoryPreset(Self.reverbPreset(forSize: reverbSize))
             let safeGain = max(0.0001, reverbGain)
             gain.globalGain = Float(20.0 * log10(Double(safeGain)))
+            instanceGain.globalGain = 0
             engine.attach(player)
             engine.attach(varispeed)
             engine.attach(reverb)
             engine.attach(gain)
+            engine.attach(instanceGain)
             engine.connect(player, to: varispeed, format: nil)
             engine.connect(varispeed, to: reverb, format: nil)
             engine.connect(reverb, to: gain, format: nil)
-            engine.connect(gain, to: engine.mainMixerNode, format: nil)
+            engine.connect(gain, to: instanceGain, format: nil)
+            engine.connect(instanceGain, to: engine.mainMixerNode, format: nil)
             try engine.start()
             player.scheduleFile(file, at: nil)
             player.play()
-            reverbEngines.append(engine)
-            if reverbEngines.count > 16 { reverbEngines.removeFirst().stop() }
+            let instanceID = UUID()
+            reverbEngines.append(FBReverbInstance(
+                instanceID: instanceID,
+                soundID: id,
+                engine: engine,
+                player: player,
+                gainNode: gain,
+                instanceGainNode: instanceGain
+            ))
+            if reverbEngines.count > 16 { reverbEngines.removeFirst().engine.stop() }
+            return instanceID
         } catch {
             FBLog.caught(error, context: "FBAudio.playSFXReverb(\(id))")
+            return nil
         }
+    }
+
+    func pauseSFXReverbInstance(_ instanceID: UUID) {
+        guard let instance = reverbEngines.first(where: { $0.instanceID == instanceID }) else { return }
+        instance.player.pause()
+        instance.paused = true
+    }
+
+    func resumeSFXReverbInstance(_ instanceID: UUID) {
+        guard let instance = reverbEngines.first(where: { $0.instanceID == instanceID }) else { return }
+        instance.player.play()
+        instance.paused = false
+    }
+
+    func isSFXReverbPlayingInstance(_ instanceID: UUID) -> Bool {
+        guard let instance = reverbEngines.first(where: { $0.instanceID == instanceID }) else { return false }
+        return instance.engine.isRunning && instance.player.isPlaying && !instance.paused
+    }
+
+    func isSFXReverbPlaying(_ soundID: String) -> Bool {
+        reverbEngines.contains { instance in
+            instance.soundID == soundID && instance.engine.isRunning && instance.player.isPlaying && !instance.paused
+        }
+    }
+
+    func sfxReverbInstanceGain(_ instanceID: UUID) -> Float {
+        guard let instance = reverbEngines.first(where: { $0.instanceID == instanceID }) else { return 0 }
+        return Float(instance.instanceGain)
+    }
+
+    func setSFXReverbInstanceGain(_ instanceID: UUID, gain: Float, durationMilliseconds: Float = 0) {
+        guard let instance = reverbEngines.first(where: { $0.instanceID == instanceID }) else { return }
+        let target = max(0.0, Double(gain))
+        let duration = max(0.0, Double(durationMilliseconds)) / 1000.0
+        instance.gainStart = instance.instanceGain
+        instance.gainTarget = target
+        instance.gainElapsed = 0
+        instance.gainDuration = duration
+        if duration == 0 {
+            instance.instanceGain = target
+            applyReverbInstanceGain(instance)
+        }
+    }
+
+    func updateReverbInstanceGains(dt: TimeInterval) {
+        for instance in reverbEngines where instance.gainDuration > 0 {
+            instance.gainElapsed += dt
+            let progress = min(1.0, instance.gainElapsed / instance.gainDuration)
+            instance.instanceGain = instance.gainStart + ((instance.gainTarget - instance.gainStart) * progress)
+            applyReverbInstanceGain(instance)
+            if progress >= 1 {
+                instance.gainStart = instance.gainTarget
+                instance.gainElapsed = 0
+                instance.gainDuration = 0
+            }
+        }
+    }
+
+    private func applyReverbInstanceGain(_ instance: FBReverbInstance) {
+        if instance.instanceGain <= 0.0001 {
+            instance.instanceGainNode.globalGain = -80
+        } else {
+            instance.instanceGainNode.globalGain = Float(20.0 * log10(instance.instanceGain))
+        }
+    }
+
+    func stopSFXReverbInstance(_ instanceID: UUID) {
+        guard let index = reverbEngines.firstIndex(where: { $0.instanceID == instanceID }) else { return }
+        reverbEngines[index].engine.stop()
+        reverbEngines.remove(at: index)
     }
 
     private static func reverbPreset(forSize size: Float) -> AVAudioUnitReverbPreset {
@@ -293,8 +405,8 @@ final class FBAudio {
         sfxPlayers.removeAll()
         sfxSoundIDs.removeAll()
         sfxBaseVolumes.removeAll()
-        for engine in reverbEngines {
-            engine.stop()
+        for instance in reverbEngines {
+            instance.engine.stop()
         }
         reverbEngines.removeAll()
     }
