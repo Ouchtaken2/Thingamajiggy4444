@@ -218,7 +218,7 @@ if (-not $SkipAudio) {
         "sfxFlashlightOn", "sfxFlashlightOff",
         "sfxDoor", "sfxFan", "sfxWindowScare", "sfxVentRumble",
         "sfxServo", "sfxMetalSlam", "sfxShortCircuit", "sfxFireImpact",
-        "sfxJumpscareNormal", "sfxJumpscareHigh", "sfxJumpscareLow", "sfxJumpscareLowest", "sfxJumpscareRetro", "sfxJumpscareDemonic", "sfxJumpscareSalvage", "sfxJumpscarePhony", "sfxJumpscareOrville", "sfxJumpscareEXE", "sfxJumpscarePhantom", "sfxFredbearGrowl2",
+        "sfxJumpscareNormal", "sfxJumpscareHigh", "sfxJumpscare_Funny_Pingas", "sfxJumpscareLow", "sfxJumpscareLowest", "sfxJumpscareRetro", "sfxJumpscareDemonic", "sfxJumpscareSalvage", "sfxJumpscarePhony", "sfxJumpscareOrville", "sfxJumpscareEXE", "sfxJumpscarePhantom", "sfxFredbearGrowl2",
         "sfxPowerDown", "sfxGoldenFreddyGiggle",
         "sfxPhoneRing", "sfxSteps", "sfxGrowl", "sfxEndoCreak", "sfxFoxyRun", "sfxFreddyLaugh2", "sfxBlock", "sfxKnocking", "sfxDiscordPing", "sfxMoltenFreddyClatter", "sfxClatter", "sfxRecordScratch", "voc_MusicMan_Chuckle", "voc_ToyBonnie_OhSecurityGuy", "voc_BB_Hi", "voc_JJ_Hello",
         "voc_ToyBonnie_ISeeYou", "voc_ToyBonnie_ISpy", "voc_ToyBonnie_JustFreddy", "voc_ToyBonnie_FindYouEventually", "voc_ToyBonnie_TimeForThis", "voc_ToyBonnie_Shades1", "voc_ToyBonnie_Shades2",

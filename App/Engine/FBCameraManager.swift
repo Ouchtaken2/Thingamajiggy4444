@@ -103,7 +103,8 @@ final class FBCameraManager {
             .init(sound: "sfxClatter", length: 2, rate: 0.9, volume: 0.5),
             .init(sound: "sfxWindowScare", length: 1, rate: 0.95, volume: 0.8),
         ]
-        static let laughSound = "voc_MusicMan_Chuckle"
+        static let soundFakeout = ["sfxJumpscare_Funny_Pingas"] // `SOUND_Fakeout`, `SOUND_*`.
+        static let laughSound = "voc_MusicMan_Chuckle" // `SOUND_Laugh`, `Chuckle`.
 
         var frame: Double = 0
         var headOffset: Double = -128
