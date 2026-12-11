@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `709b85de42` (Round 3 B1 `soundLength`, `audio_sound_length`, `soundTrackPosition`, `SOUND_*`, `PlayingSound`)
+- Last code commit built: `1b5f50483a` (Round 3 B2 `setSoundTrackPosition`, `audio_sound_set_track_position`, `audio_sound_get_track_position`, `SOUND_*`, `PlayingSound`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48693785888`
-- Artifact: `Frickbears3Native-IPA` (`16476953521`)
+- Successful workflow run: `48694769716`
+- Artifact: `Frickbears3Native-IPA` (`16478414130`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48693785888/artifacts/16476953521`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48694769716/artifacts/16478414130`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,461,377` bytes (unsigned).
+- Local IPA size: `150,461,376` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -90,6 +90,8 @@ At handoff:
 ### Latest code batches (this round - FBAudio per-instance controls 5-batch)
 
 - **Batch 1 `soundLength`.** `709b85de42`, run `48693785888`, artifact `16476953521`, IPA `150,461,377`. `FBAudio.soundLength`, `AVAudioPlayer.duration`. GML `audio_sound_length`. `soundTrackPosition`, `audio_sound_get_track_position`, `PlayingSound`, `SOUND_*`. No new sounds.
+
+- **Batch 2 `setSoundTrackPosition`.** `1b5f50483a`, run `48694769716`, artifact `16478414130`, IPA `150,461,376`. `FBAudio.setSoundTrackPosition`. `AVAudioPlayer.currentTime`. `seconds`. Clamp `[0,duration]`. GML `audio_sound_set_track_position`, `audio_sound_get_track_position`, `PlayingSound`, `SOUND_*`. `soundTrackPosition`, `soundLength`. No new sounds.
 
 ## 4. Repository layout
 
