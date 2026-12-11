@@ -168,6 +168,12 @@ final class FBAudio {
         sfxPlayers[instanceID]?.duration ?? 0
     }
 
+    func setSoundTrackPosition(_ instanceID: UUID, seconds: Double) {
+        guard let player = sfxPlayers[instanceID] else { return }
+        let duration = player.duration.isFinite ? player.duration : seconds
+        player.currentTime = max(0, min(seconds, max(0, duration)))
+    }
+
     func currentMusicGain() -> Float {
         musicGain
     }
