@@ -161,6 +161,14 @@ final class FBAudio {
         }
     }
 
+    func pauseSFXInstance(_ instanceID: UUID) {
+        sfxPlayers[instanceID]?.pause()
+    }
+
+    func resumeSFXInstance(_ instanceID: UUID) {
+        sfxPlayers[instanceID]?.play()
+    }
+
     func stopSFXInstance(_ instanceID: UUID) {
         sfxPlayers[instanceID]?.stop()
         sfxPlayers.removeValue(forKey: instanceID)
