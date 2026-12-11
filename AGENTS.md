@@ -39,15 +39,15 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `d202b13ae5` (Round 2 B5 `AI==21`, `audio_group_set_gain`, `set_audio_volumes`, `SOUND_*`, `SoundEffects`, `Voicelines_Ingame`, `Voicelines_Deathcoin`, restoration matching)
+- Last code commit built: `709b85de42` (Round 3 B1 `soundLength`, `audio_sound_length`, `soundTrackPosition`, `SOUND_*`, `PlayingSound`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48690386676`
-- Artifact: `Frickbears3Native-IPA` (`16475559032`)
+- Successful workflow run: `48693785888`
+- Artifact: `Frickbears3Native-IPA` (`16476953521`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48690386676/artifacts/16475559032`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48693785888/artifacts/16476953521`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
-- Local IPA size: `150,461,375` bytes (unsigned).
+- Local IPA size: `150,461,377` bytes (unsigned).
 - IPA is unsigned and needs Sideloadly.
 - Progress: **~82%** (48/55 tracked PORT_PLAN items Done; 1 Active, 6 Pending, 0 Blocked; 72/145 animatronic IDs have behavior, Helpy timing-only; remaining 73 data-table entries audited as boss/shopkeeper/story/data-only, not normal office AI).
 - Durable roadmap: `PORT_PLAN.md`
@@ -75,7 +75,7 @@ At handoff:
 
 - **Batch 5 Music Man `SoundLibrary`.** source `e52dc18062`, built `headSha=30a9b767f5`, run `48469917197`, artifact `16365723905`, IPA `150,457,970`. `FBCameraManager`. `oMusicMan_Create_0`, `oMusicMan_Step_0`, `SoundLibrary`, `add_sound`, `ChosenSound`, `AudioLength`, `AudioPitch`, `AudioGain`, `SoundMax`, `PlayingSound`, `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`. `Cue` `sound`,`length`,`rate`,`volume`; FBAudio `playSFX` `rate`,`volume`. `sfxPhoneRing`, `sfxSteps`, `sfxGrowl`, `sfxEndoCreak`, `sfxFoxyRun`, `sfxFreddyLaugh2`, `sfxGoldenFreddyGiggle`, `sfxBlock`, `sfxKnocking`, `sfxDiscordPing`, `voc_ToyBonnie_OhSecurityGuy`, `voc_BB_Hi`, `voc_JJ_Hello`, `sfxMoltenFreddyClatter`, `sfxClatter`, `sfxWindowScare`. `SOUND_*`, `sfxRecordScratch`, `audio_play_sound`, `audio_stop_sound`, `audio_is_playing`. `sfxFan`, `SOUND_Fakeout`, `UseCustomSounds`, `Silencer`, `AI==21`, per-instance `PlayingSound`, `HippoSound`, `pan`, `arg1`,`arg2`, `priority`, `offset`, `SavedMusicLevel`, `audio_sound_gain`, `Chuckle`, `HeadDown`, `HeadYSpeed`, `HeadYOffset`, music ducking, restoration, full parity simplified. No new sounds; count 271.
 
-### Latest code batches (this round - Per-instance audio + event matching 5-batch)
+### Previous round - Per-instance audio + event matching 5-batch
 
 - **Batch 1 per-instance `FBAudio`.** `9b746b9bd7`, run `48687472351`, artifact `16475886022`, IPA `150,458,200`. `sfxPlayers` keyed `UUID`; `sfxSoundIDs`. `playSFX` returns `UUID?`, `@discardableResult`. `stopSFX`, `stopSFXInstance`, `stopSFX` vs `stopSFXInstance`, `setSFXRate`, `isSFXPlaying`, `playLoopedSFX`, `stopAll`. `FBCameraManager.MusicMan.currentCueInstanceID` `PlayingSound`. Added `sfxFan`, `AudioPitch=.96`, `AudioGain=1`, `AudioLength=3`. `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `Silencer`, `SOUND_*`. GML `oMusicMan`, `audio_play_sound`, `audio_stop_sound`. No new registered sounds; count 271.
 
@@ -86,6 +86,10 @@ At handoff:
 - **Batch 4 `SavedMusicLevel`.** `eac027fe8f`, run `48689667711`, artifact `16475643188`, IPA `150,458,641`. `FBAudio`. `musicGain`, `currentMusicGain`, `setMusicGain`. `savedMusicGainForDJMM`. `saveAndDuckMusicForDJMM`, `restoreDJMusicManMusicGain`. `audio_sound_get_gain`, `audio_sound_gain`, `global.Music`, `Music`, `SavedMusicLevel`. `playMusic`. `FBMicMinigameThreatManager`. DJMM `Active`, `SOUND_Win`, `SOUND_BeatEnd`, `Remove`, `CleanUp`, `Completed`, `BarOffset`, `SOUND_*`. `oDJMusicMan_Alarm_0`, `oDJMusicMan_CleanUp_0`, `RhythmBar`. `audio_sound_gain(global.Music,0,1000)`, `audio_sound_gain(global.Music,SavedMusicLevel,2000)`, `audio_sound_gain(global.Music,SavedMusicLevel,1000)`. Simplified immediate fade; no timed `audio_sound_gain`; saved-level restoration. No new sounds.
 
 - **Batch 5 `AI==21`.** `d202b13ae5`; source `176c32b9d1`, run `48690386676`, artifact `16475559032`, IPA `150,461,375`. `FBAudio`. `sfxBaseVolumes`. `SoundEffects`, `Voicelines_Ingame`, `Voicelines_Deathcoin`. `soundEffectsGain`, `voicelinesIngameGain`, `voicelinesDeathcoinGain`. `savedSoundEffectsGainForMusicMan`, `savedVoicelinesIngameGainForMusicMan`, `savedVoicelinesDeathcoinGainForMusicMan`. `setMusicManAudioMuted`, `applySFXGains`, `sfxOutputGain`. `FBCameraManager`. `musicManMuted`. `oMusicMan`, `oMusicMan_CleanUp`. `audio_group_set_gain`, `set_audio_volumes`. `SOUND_Fakeout`, `SOUND_Laugh`, `Chuckle`, `SOUND_*`, `PlayingSound`, `Silencer`, `SOUND_Creak`, `SOUND_Slam`. AI==21 silences `SoundEffects`, `Voicelines_Ingame`, `Voicelines_Deathcoin`; restore saved levels. `voc_`, `sfx`, `deathcoin`. Simplified `audio_group_set_gain`, no reverb, no Music, no timed `audio_group_set_gain`, saved current not `Settings`. `Silencer`, `SOUND_Fakeout`, `sfxJumpscare_Funny_Pingas`, `sfxNOTHING`. No new sounds.
+
+### Latest code batches (this round - FBAudio per-instance controls 5-batch)
+
+- **Batch 1 `soundLength`.** `709b85de42`, run `48693785888`, artifact `16476953521`, IPA `150,461,377`. `FBAudio.soundLength`, `AVAudioPlayer.duration`. GML `audio_sound_length`. `soundTrackPosition`, `audio_sound_get_track_position`, `PlayingSound`, `SOUND_*`. No new sounds.
 
 ## 4. Repository layout
 
