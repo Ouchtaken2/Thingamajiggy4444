@@ -164,6 +164,10 @@ final class FBAudio {
         sfxPlayers[instanceID]?.currentTime ?? 0
     }
 
+    func soundLength(_ instanceID: UUID) -> Double {
+        sfxPlayers[instanceID]?.duration ?? 0
+    }
+
     func currentMusicGain() -> Float {
         musicGain
     }
