@@ -39,12 +39,12 @@ continue the port without needing the original conversation.
 
 At handoff:
 
-- Last code commit built: `1b5f50483a` (Round 3 B2 `setSoundTrackPosition`, `audio_sound_set_track_position`, `audio_sound_get_track_position`, `SOUND_*`, `PlayingSound`)
+- Last code commit built: `61a30b5aa4` (Round 3 B3 `sfxInstanceGain`, `setSFXInstanceGain`, `audio_sound_gain`, `audio_sound_get_gain`, `SOUND_*`, `PlayingSound`)
 - Latest repo commit may be a docs-only commit after that.
-- Successful workflow run: `48694769716`
-- Artifact: `Frickbears3Native-IPA` (`16478414130`)
+- Successful workflow run: `48695665659`
+- Artifact: `Frickbears3Native-IPA` (`16479440618`)
 - Artifact page:
-  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48694769716/artifacts/16478414130`
+  `https://github.com/Ouchtaken2/Thingamajiggy4444/actions/runs/48695665659/artifacts/16479440618`
 - Local IPA:
   `C:\Users\coolt\OneDrive\Documents\Default Project\Frickbears3Native\build\artifact\Frickbears3Native.ipa`
 - Local IPA size: `150,461,376` bytes (unsigned).
@@ -92,6 +92,8 @@ At handoff:
 - **Batch 1 `soundLength`.** `709b85de42`, run `48693785888`, artifact `16476953521`, IPA `150,461,377`. `FBAudio.soundLength`, `AVAudioPlayer.duration`. GML `audio_sound_length`. `soundTrackPosition`, `audio_sound_get_track_position`, `PlayingSound`, `SOUND_*`. No new sounds.
 
 - **Batch 2 `setSoundTrackPosition`.** `1b5f50483a`, run `48694769716`, artifact `16478414130`, IPA `150,461,376`. `FBAudio.setSoundTrackPosition`. `AVAudioPlayer.currentTime`. `seconds`. Clamp `[0,duration]`. GML `audio_sound_set_track_position`, `audio_sound_get_track_position`, `PlayingSound`, `SOUND_*`. `soundTrackPosition`, `soundLength`. No new sounds.
+
+- **Batch 3 `sfxInstanceGain`.** `61a30b5aa4`, run `48695665659`, artifact `16479440618`, IPA `150,461,376`. `FBAudio.sfxInstanceGain`, `setSFXInstanceGain`. `sfxBaseVolumes`, `applySFXGains`, `sfxOutputGain`. `gain`. Clamp `[0,1]`. GML `audio_sound_gain`, `audio_sound_get_gain`, `PlayingSound`, `SOUND_*`. Immediate set + read. No timed per-instance `audio_sound_gain`. No new sounds.
 
 ## 4. Repository layout
 
