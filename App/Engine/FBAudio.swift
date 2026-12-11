@@ -125,6 +125,16 @@ final class FBAudio {
         }
     }
 
+    func sfxInstanceGain(_ instanceID: UUID) -> Float {
+        sfxBaseVolumes[instanceID] ?? 0
+    }
+
+    func setSFXInstanceGain(_ instanceID: UUID, gain: Float) {
+        guard sfxPlayers[instanceID] != nil else { return }
+        sfxBaseVolumes[instanceID] = max(0.0, min(1.0, gain))
+        applySFXGains()
+    }
+
     func setSFXRate(_ id: String, rate: Float) {
         for (instanceID, soundID) in sfxSoundIDs where soundID == id {
             sfxPlayers[instanceID]?.enableRate = true
