@@ -181,6 +181,7 @@ final class FBCameraManager {
         musicMan = nil
         springtrap = nil
         if musicManMuted { FBAudio.shared.setMusicManAudioMuted(false); musicManMuted = false }
+        FBAudio.shared.setAudioVolumes() // `oMusicMan_CleanUp_0`, `set_audio_volumes`.
         FBAudio.shared.stopSFX("sfxMangleGarble")
     }
 

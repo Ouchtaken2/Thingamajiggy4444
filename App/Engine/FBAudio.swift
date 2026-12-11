@@ -28,6 +28,17 @@ final class FBReverbInstance {
     }
 }
 
+/// `audio_group_set_gain`, `set_audio_volumes`, `SoundEffects`, `Music`, `Voicelines_*`, `JumpScreams`.
+enum FBAudioGroup {
+    case soundEffects
+    case music
+    case jumpScreams
+    case voicelinesIngame
+    case voicelinesDeath
+    case voicelinesDeathcoin
+    case voicelinesSelection
+}
+
 /// Minimal manifest-driven audio. Curated sounds are converted by ingest-umt.ps1
 /// (OGG -> CAF/M4A) and registered in Assets/manifest.json.
 final class FBAudio {
@@ -36,8 +47,11 @@ final class FBAudio {
     private var sfxSoundIDs: [UUID: String] = [:]
     private var sfxBaseVolumes: [UUID: Float] = [:]
     private var soundEffectsGain: Float = 1.0
+    private var jumpScreamsGain: Float = 1.0
     private var voicelinesIngameGain: Float = 1.0
+    private var voicelinesDeathGain: Float = 1.0
     private var voicelinesDeathcoinGain: Float = 1.0
+    private var voicelinesSelectionGain: Float = 1.0
     private var savedSoundEffectsGainForMusicMan: Float?
     private var savedVoicelinesIngameGainForMusicMan: Float?
     private var savedVoicelinesDeathcoinGainForMusicMan: Float?
@@ -317,6 +331,51 @@ final class FBAudio {
         musicGain
     }
 
+    func setAudioGroupGain(_ group: FBAudioGroup, gain: Float) {
+        let clamped = max(0.0, min(1.0, gain))
+        switch group {
+        case .soundEffects: soundEffectsGain = clamped
+        case .music:
+            musicGain = clamped
+            musicPlayer?.volume = clamped
+        case .jumpScreams: jumpScreamsGain = clamped
+        case .voicelinesIngame: voicelinesIngameGain = clamped
+        case .voicelinesDeath: voicelinesDeathGain = clamped
+        case .voicelinesDeathcoin: voicelinesDeathcoinGain = clamped
+        case .voicelinesSelection: voicelinesSelectionGain = clamped
+        }
+        applySFXGains()
+    }
+
+    /// `set_audio_volumes`, `FBGameState.records`, `FBRecordsSave`, `global.Settings`.
+    func setAudioVolumes() {
+        let records = FBGameState.shared.records
+        let audioSettings = records.settings.count > 2 ? records.settings[2] : []
+        func value(at index: Int, defaultValue: Int) -> Int {
+            audioSettings.indices.contains(index) ? audioSettings[index] : defaultValue
+        }
+        let master = Float(value(at: 0, defaultValue: 10)) / 100.0
+        let soundEffectsScale = master * Float(value(at: 1, defaultValue: 10)) / 100.0
+        let musicScale = master * Float(value(at: 2, defaultValue: 10)) / 100.0
+        let voicelinesScale = master * Float(value(at: 3, defaultValue: 10)) / 100.0
+        let vocalDisableMode = value(at: 5, defaultValue: 0)
+
+        soundEffectsGain = max(0.0, min(1.0, soundEffectsScale))
+        musicGain = max(0.0, min(1.0, musicScale))
+        musicPlayer?.volume = musicGain
+        jumpScreamsGain = soundEffectsGain
+        voicelinesIngameGain = max(0.0, min(1.0, voicelinesScale))
+        voicelinesDeathGain = voicelinesIngameGain
+        voicelinesDeathcoinGain = voicelinesIngameGain
+        voicelinesSelectionGain = voicelinesIngameGain
+        // `JumpScreams`, `SoundEffects`, `Vocal`, `Voicelines_*`.
+        if vocalDisableMode == 1 || vocalDisableMode == 2 || vocalDisableMode == 4 { voicelinesDeathGain = 0 }
+        if vocalDisableMode == 3 || vocalDisableMode == 4 { voicelinesIngameGain = 0 }
+        if vocalDisableMode == 2 || vocalDisableMode == 3 || vocalDisableMode == 4 { voicelinesDeathcoinGain = 0 }
+        if vocalDisableMode == 2 || vocalDisableMode == 3 || vocalDisableMode == 4 { voicelinesSelectionGain = 0 }
+        applySFXGains()
+    }
+
     func setMusicGain(_ value: Float) {
         let clamped = max(0.0, min(1.0, value))
         musicGain = clamped
@@ -359,11 +418,15 @@ final class FBAudio {
     }
 
     private func sfxOutputGain(forSoundID id: String) -> Float {
+        let lower = id.lowercased()
         if id.hasPrefix("voc_") {
-            let lower = id.lowercased()
             if lower.contains("deathcoin") { return voicelinesDeathcoinGain }
+            if lower.contains("selection") { return voicelinesSelectionGain }
+            if lower.contains("death") { return voicelinesDeathGain }
             return voicelinesIngameGain
         }
+        if lower.hasPrefix("sfxjumpscare") || lower == "sfx fredbear" || lower == "sfx_fredbear"
+            || lower == "sfxfredbeargrowl2" || lower.contains("jumpscare") { return jumpScreamsGain }
         return soundEffectsGain
     }
 
