@@ -1,4 +1,4 @@
-﻿import AVFoundation
+import AVFoundation
 import Foundation
 
 /// Minimal manifest-driven audio. Curated sounds are converted by ingest-umt.ps1
@@ -139,6 +139,10 @@ final class FBAudio {
             if sfxPlayers[instanceID]?.isPlaying == true { return true }
         }
         return false
+    }
+
+    func isSFXPlayingInstance(_ instanceID: UUID) -> Bool {
+        sfxPlayers[instanceID]?.isPlaying ?? false
     }
 
     func playMusic(_ id: String, loop: Bool = true) {

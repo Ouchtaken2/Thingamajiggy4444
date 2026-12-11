@@ -104,7 +104,6 @@ final class FBCameraManager {
             .init(sound: "sfxWindowScare", length: 1, rate: 0.95, volume: 0.8),
         ]
         static let laughSound = "voc_MusicMan_Chuckle"
-        static let laughLength = 1.0
 
         var frame: Double = 0
         var headOffset: Double = -128
@@ -113,10 +112,9 @@ final class FBCameraManager {
         var playing = false
         var cueElapsed: Double = 0
         var cueLength: Double = 2
-        var chuckle: Double = 0
         var currentCueID: String?
         var currentCueInstanceID: UUID?
-        var chucklePlaying = false
+        var chuckleInstanceID: UUID?
     }
 
     /// `oSpringtrap`: stage 0...4, with `killing` replacing the GML "Kill"
@@ -360,20 +358,19 @@ final class FBCameraManager {
                 mm.currentCueInstanceID = nil
                 // GML: play sfxRecordScratch, then a chuckle; head drops until chuckle ends.
                 FBAudio.shared.playSFX("sfxRecordScratch")
-                FBAudio.shared.playSFX(MusicMan.laughSound)
+                mm.chuckleInstanceID = FBAudio.shared.playSFX(MusicMan.laughSound)
                 mm.headDown = true
                 mm.headSpeed = 10
-                mm.chuckle = MusicMan.laughLength
-                mm.chucklePlaying = true
+
             }
         }
 
         if mm.headDown {
-            mm.chuckle -= 1.0 / 60.0
-            if mm.chuckle <= 0 {
+            let chucklePlaying = mm.chuckleInstanceID.map { FBAudio.shared.isSFXPlayingInstance($0) } ?? false
+            if !chucklePlaying {
                 mm.headDown = false
                 mm.headSpeed = 15
-                mm.chucklePlaying = false
+                mm.chuckleInstanceID = nil
             }
         }
 
