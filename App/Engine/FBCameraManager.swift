@@ -104,7 +104,7 @@ final class FBCameraManager {
             .init(sound: "sfxWindowScare", length: 1, rate: 0.95, volume: 0.8),
         ]
         static let soundFakeout = ["sfxJumpscare_Funny_Pingas"] // `SOUND_Fakeout`, `SOUND_*`.
-        static let laughSound = "voc_MusicMan_Chuckle" // `SOUND_Laugh`, `Chuckle`.
+        static let soundLaugh = ["sfxNOTHING"] // `SOUND_Laugh`, `Chuckle`, `choose_from_array`.
 
         var frame: Double = 0
         var headOffset: Double = -128
@@ -373,7 +373,8 @@ final class FBCameraManager {
                 mm.currentCueInstanceID = nil
                 // GML: play sfxRecordScratch, then a chuckle; head drops until chuckle ends.
                 FBAudio.shared.playSFX("sfxRecordScratch")
-                mm.chuckleInstanceID = FBAudio.shared.playSFX(MusicMan.laughSound)
+                // `Chuckle`, `SOUND_Laugh`, `choose_from_array`, `audio_play_sound`, `audio_is_playing`.
+                mm.chuckleInstanceID = FBAudio.shared.playSFX(MusicMan.soundLaugh.randomElement() ?? "sfxNOTHING")
                 mm.headDown = true
                 mm.headSpeed = 10
 

@@ -213,7 +213,7 @@ if (-not $SkipAudio) {
     # so we convert to CAF (sfx) / M4A (music) when ffmpeg is available.
     $sfxNames = @(
         "sfxBitCrunch", "sfxBitExplosion", "sfxBitPlace", "sfxBitBoost", "sfxBitFail", "sfxTally", "sfxBitThud", "sfxBitDash", "sfxBitMotor", "sfxBitPunish", "sfxTick", "sfxBitCollect", "sfxChildrenCheering",
-        "sfxMonitor", "sfxBump", "sfxError",
+        "sfxMonitor", "sfxBump", "sfxError", "sfxNOTHING",
         "sfxMaskOn", "sfxMaskOff",
         "sfxFlashlightOn", "sfxFlashlightOff",
         "sfxDoor", "sfxFan", "sfxWindowScare", "sfxVentRumble",
