@@ -347,7 +347,9 @@ final class FBCameraManager {
 
         if mm.playing {
             mm.cueElapsed += 1.0 / 60.0
-            if mm.cueElapsed > mm.cueLength {
+            let trackPosition = mm.currentCueInstanceID.map { FBAudio.shared.soundTrackPosition($0) } ?? mm.cueElapsed
+            // `audio_sound_get_track_position(PlayingSound) > AudioLength`.
+            if trackPosition > mm.cueLength {
                 if let instanceID = mm.currentCueInstanceID {
                     FBAudio.shared.stopSFXInstance(instanceID)
                 } else if let cueID = mm.currentCueID {

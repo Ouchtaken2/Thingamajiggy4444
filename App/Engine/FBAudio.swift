@@ -145,6 +145,10 @@ final class FBAudio {
         sfxPlayers[instanceID]?.isPlaying ?? false
     }
 
+    func soundTrackPosition(_ instanceID: UUID) -> Double {
+        sfxPlayers[instanceID]?.currentTime ?? 0
+    }
+
     func playMusic(_ id: String, loop: Bool = true) {
         if currentMusic == id, musicPlayer?.isPlaying == true { return }
         stopMusic()
