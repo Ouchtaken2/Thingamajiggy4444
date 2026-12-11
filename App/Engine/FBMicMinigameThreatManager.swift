@@ -490,6 +490,7 @@ final class FBMicMinigameThreatManager {
         djMusicMan.success = 0
         FBAudio.shared.stopSFX("sfxDJMMBeat")
         FBAudio.shared.stopSFX("sfxDJMMBeatEnd")
+        FBAudio.shared.restoreDJMusicManMusicGain()
     }
 
     /// 2.2.3 `oDJMusicMan_Head_Step_0` `HeadPos` spring + `Leaving`.
@@ -692,6 +693,7 @@ final class FBMicMinigameThreatManager {
                 FBAudio.shared.playSFX("sfxEndoCreak", rate: 0.75, volume: 1.0)
                 // 2.2.3 oDJMusicMan_RhythmBar_Alarm_0/Step_1: backing beat loop (simplified).
                 FBAudio.shared.playLoopedSFX("sfxDJMMBeat")
+                FBAudio.shared.saveAndDuckMusicForDJMM()
             }
             return
         }

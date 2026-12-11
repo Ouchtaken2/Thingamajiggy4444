@@ -10,6 +10,8 @@ final class FBAudio {
     private var reverbEngines: [AVAudioEngine] = []
     private var musicPlayer: AVAudioPlayer?
     private var currentMusic: String?
+    private var musicGain: Float = 1.0
+    private var savedMusicGainForDJMM: Float?
 
     private init() {}
 
@@ -149,6 +151,29 @@ final class FBAudio {
         sfxPlayers[instanceID]?.currentTime ?? 0
     }
 
+    func currentMusicGain() -> Float {
+        musicGain
+    }
+
+    func setMusicGain(_ value: Float) {
+        let clamped = max(0.0, min(1.0, value))
+        musicGain = clamped
+        musicPlayer?.volume = clamped
+    }
+
+    /// `oDJMusicMan_Alarm_0` `SavedMusicLevel`; `audio_sound_gain(global.Music,0,1000)`.
+    func saveAndDuckMusicForDJMM() {
+        if savedMusicGainForDJMM == nil { savedMusicGainForDJMM = musicGain }
+        setMusicGain(0)
+    }
+
+    /// `RhythmBar` `SOUND_Win`, `Remove`, `CleanUp`; `oDJMusicMan_CleanUp` `SavedMusicLevel`.
+    func restoreDJMusicManMusicGain() {
+        let savedLevel = savedMusicGainForDJMM ?? 1.0
+        setMusicGain(savedLevel)
+        savedMusicGainForDJMM = nil
+    }
+
     func playMusic(_ id: String, loop: Bool = true) {
         if currentMusic == id, musicPlayer?.isPlaying == true { return }
         stopMusic()
@@ -157,6 +182,7 @@ final class FBAudio {
             let player = try AVAudioPlayer(contentsOf: url)
             player.numberOfLoops = loop ? -1 : 0
             player.prepareToPlay()
+            player.volume = musicGain
             player.play()
             musicPlayer = player
             currentMusic = id
