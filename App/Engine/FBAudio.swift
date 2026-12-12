@@ -413,10 +413,10 @@ final class FBAudio {
         func value(at index: Int, defaultValue: Int) -> Int {
             audioSettings.indices.contains(index) ? audioSettings[index] : defaultValue
         }
-        let master = Float(value(at: 0, defaultValue: 10)) / 100.0
-        let soundEffectsScale = master * Float(value(at: 1, defaultValue: 10)) / 100.0
-        let musicScale = master * Float(value(at: 2, defaultValue: 10)) / 100.0
-        let voicelinesScale = master * Float(value(at: 3, defaultValue: 10)) / 100.0
+        let masterVolume = Float(value(at: 0, defaultValue: 10))
+        let soundEffectsScale = masterVolume * Float(value(at: 1, defaultValue: 10)) / 100.0
+        let musicScale = masterVolume * Float(value(at: 2, defaultValue: 10)) / 100.0
+        let voicelinesScale = masterVolume * Float(value(at: 3, defaultValue: 10)) / 100.0
         let vocalDisableMode = value(at: 5, defaultValue: 0)
 
         soundEffectsGain = max(0.0, min(1.0, soundEffectsScale))
