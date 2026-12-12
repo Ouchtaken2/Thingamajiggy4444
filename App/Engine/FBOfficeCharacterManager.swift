@@ -85,7 +85,7 @@ final class FBOfficeCharacterManager {
     private var answeredThisCall = false
     private var tonightsCallID: String?
     private var tonightsCallPlayingInstanceID: UUID?
-    private var phoneCalls = Self.defaultPhoneCalls
+    private var phoneCalls = FBOfficeCharacterManager.defaultPhoneCalls
 
     // `oPhoneGuy_Create_0`. `ShuffleMode`, `ShuffleCalls`, `ShuffleCallsHeard`.
     var shuffleMode = false
