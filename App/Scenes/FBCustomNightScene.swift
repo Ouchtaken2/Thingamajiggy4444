@@ -33,9 +33,12 @@ final class FBCustomNightScene: FBScene {
         case .up:
             selected = max(0, selected - 1)
             ensureVisible()
+            // `oCustomNightMenu`, `oCustomNightTile`, `oCustomNightDurationSelector`: `sfxBump`.
+            FBAudio.shared.playSFX("sfxBump")
         case .down:
             selected = min(totalRows - 1, selected + 1)
             ensureVisible()
+            FBAudio.shared.playSFX("sfxBump")
         case .left:
             adjust(-1)
         case .right, .primary, .extra:
@@ -47,6 +50,8 @@ final class FBCustomNightScene: FBScene {
         case .secondary:
             adjust(-1)
         case .menu, .systemPause:
+            // `oCustomNightSetButton`, custom-night back paths: `sfxClick`.
+            FBAudio.shared.playSFX("sfxClick")
             onBack?()
         case .pointer(let raw, let phase):
             guard phase == .began else { return }
@@ -57,8 +62,12 @@ final class FBCustomNightScene: FBScene {
 
     private func handleTap(_ p: CGPoint) {
         // Back button
-        if CGRect(x: 10, y: 10, width: 60, height: 24).contains(p) { onBack?(); return }
-        // Start button
+        if CGRect(x: 10, y: 10, width: 60, height: 24).contains(p) {
+            FBAudio.shared.playSFX("sfxClick")
+            onBack?()
+            return
+        }
+        // Start button; `oCustomNightSetButton` `sfxClick`.
         if CGRect(x: 520, y: 320, width: 100, height: 30).contains(p) { startNight(); return }
         // Duration row
         let listX: CGFloat = 30
@@ -85,8 +94,11 @@ final class FBCustomNightScene: FBScene {
     private func adjust(_ delta: Int) {
         let state = FBGameState.shared
         if selected == chars.count {
+            let previousDuration = durationHours
             durationHours = max(1, min(9, durationHours + delta))
             state.nightSpeedup = 6.0 / Double(durationHours)
+            // `oCustomNightDurationSelector`: `sfxBump`.
+            if durationHours != previousDuration { FBAudio.shared.playSFX("sfxBump") }
             return
         }
         if selected == chars.count + 1 {
@@ -96,11 +108,16 @@ final class FBCustomNightScene: FBScene {
         let id = chars[selected].id
         ensureAILevelsCapacity(id)
         let current = state.aiLevels[id]
-        state.aiLevels[id] = max(0, min(20, current + delta))
+        let adjusted = max(0, min(20, current + delta))
+        // `oCustomNightTile` / `oCustomNightGuardSelect`: `sfxTick` on AI change.
+        if adjusted != current { FBAudio.shared.playSFX("sfxTick") }
+        state.aiLevels[id] = adjusted
     }
 
     private func startNight() {
         let state = FBGameState.shared
+        // `oCustomNightSetButton`, `oCustomNightMenu`: `sfxClick`.
+        FBAudio.shared.playSFX("sfxClick")
         state.night = .mode("Custom")
         state.nightSpeedup = 6.0 / Double(durationHours)
         // Ensure aiLevels is at least as large as roster.
