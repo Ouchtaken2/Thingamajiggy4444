@@ -33,6 +33,17 @@ final class FBPhoneGuyNightmare {
     ]
     private static let michaelCall1SubtitleTiming = [0.0, 2.7, 7.1, 12.4, 14.6, 17.5, 19.9]
 
+    /// `oPhoneGuy_Nightmare_Create_0`. `CallTimer=3`; `if BossPhase > 0 CallTimer=0`.
+    func start(bossPhase: Int = 0) {
+        callFrame = bossPhase > 0 ? 179 : 0 // `CallTimer`. `BossPhase`. `set_soundclip`.
+        currentSoundID = nil
+        soundPlayingInstanceID = nil
+        subtitleList = [] // `SubtitleList`.
+        subtitleTimingList = [] // `SubtitleTimingList`.
+        subtitleEntry = 0 // `SubtitleEntry`.
+        subtitleSpeaker = "" // `get_call_speaker`.
+    }
+
     func update(dt: TimeInterval) {
         // `oPhoneGuy_Nightmare_Draw_77`. `CallTimer`, `CurrentSound`, `SoundPlaying`.
         if currentSoundID != nil {
@@ -333,7 +344,11 @@ final class FBOfficeCharacterManager {
 
         // `oPhoneGuy_Step_0`. `if oCamera.BossMode==1 ... instance_create(oPhoneGuy_Nightmare); instance_destroy();`
         if bossMode == .happiestDay {
-            if nightmarePhoneGuy == nil { nightmarePhoneGuy = FBPhoneGuyNightmare() }
+            if nightmarePhoneGuy == nil {
+                let nightmare = FBPhoneGuyNightmare()
+                nightmare.start(bossPhase: state.bossPhase) // `BossPhase`. `CallTimer`.
+                nightmarePhoneGuy = nightmare
+            }
             nightmarePhoneGuy?.update(dt: dt)
         } else {
             nightmarePhoneGuy = nil
