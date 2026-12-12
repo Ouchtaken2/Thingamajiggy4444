@@ -33,12 +33,15 @@ final class FBOfficeCharacterManager {
     private var answeredThisCall = false
     private var tonightsCallID: String?
     private var tonightsCallPlayingInstanceID: UUID?
+    // `oPhoneGuy_Create_0`. `NightMusicGain=-1`; `voc_PhoneCall_FrickRoll` saved level.
+    private var nightMusicGain: Float = -1
 
     func configure(night: FBNight, difficulty: Int) {
         // `oPhoneGuy_Create_0`. `TonightsCall`, `PhoneCalls`, `global.CallMuted`.
         callMuted = false
         tonightsCallID = nil
         tonightsCallPlayingInstanceID = nil
+        nightMusicGain = -1
 
         switch night {
         case .number(let value):
@@ -139,6 +142,12 @@ final class FBOfficeCharacterManager {
                 if callID == "voc_PhoneCall_WithLyrics", let instanceID = tonightsCallPlayingInstanceID {
                     FBAudio.shared.setSoundTrackPosition(instanceID, seconds: FBAudio.shared.musicTrackPosition() - 10)
                 }
+
+                // `voc_PhoneCall_FrickRoll`. `NightMusicGain`; `audio_sound_gain(global.Music,0,2000);`
+                if callID == "voc_PhoneCall_FrickRoll" {
+                    nightMusicGain = FBAudio.shared.currentMusicGain() // `audio_sound_get_gain(global.Music);`
+                    FBAudio.shared.setAudioGroupGain(.music, gain: 0, durationMilliseconds: 2000)
+                }
             }
 
             // `oPhoneGuy_Draw_77`. `PhoneActive==2`, `Timer>10`, `TonightsCall!=undefined`.
@@ -150,7 +159,10 @@ final class FBOfficeCharacterManager {
                 // `if (!instance_exists(oJumpscare)) global.CallMuted=true;`
                 callMuted = true
                 tonightsCallPlayingInstanceID = nil
-                // `audio_sound_gain(global.Music,NightMusicGain,1000);` is B4.
+                if nightMusicGain != -1 {
+                    // `audio_sound_gain(global.Music,NightMusicGain,1000);`
+                    FBAudio.shared.setAudioGroupGain(.music, gain: nightMusicGain, durationMilliseconds: 1000)
+                }
             }
         }
 
@@ -164,6 +176,10 @@ final class FBOfficeCharacterManager {
         FBAudio.shared.stopSFX("sfxPhoneRing")
         if let callID = tonightsCallID { FBAudio.shared.stopSFX(callID) } // `audio_stop_sound(TonightsCall);`
         tonightsCallPlayingInstanceID = nil
+        if nightMusicGain != -1 {
+            // `audio_sound_gain(global.Music,NightMusicGain,1000);`
+            FBAudio.shared.setAudioGroupGain(.music, gain: nightMusicGain, durationMilliseconds: 1000)
+        }
         callMuted = true
         phoneActive = false
         answeredThisCall = true
