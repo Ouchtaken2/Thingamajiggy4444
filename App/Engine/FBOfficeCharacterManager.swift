@@ -72,7 +72,7 @@ final class FBPhoneGuyNightmare {
         if id == voiceClip {
             subtitleList = Self.michaelCall1SubtitleList // `subtitle(voc_Michael_Call1)[0]`.
             subtitleTimingList = Self.michaelCall1SubtitleTiming // `subtitle(voc_Michael_Call1)[1]`.
-            subtitleSpeaker = "MICHAEL" // `get_call_speaker`, wired in B4.
+            subtitleSpeaker = "MICHAEL" // `oPhoneGuy_Nightmare`. `MICHAEL: `.
         } else {
             subtitleList = []
             subtitleTimingList = []
@@ -307,6 +307,26 @@ final class FBOfficeCharacterManager {
         shuffleCalls.firstIndex(of: id) ?? -1
     }
 
+    /// `get_call_speaker`. `SubtitleText`. Original `SimpleScripts`.
+    static func getCallSpeaker(_ id: String) -> String {
+        switch id {
+        case "vocPhoneGuy1":
+            return "PHONE GUY"
+        case "vocPhoneGuy2":
+            return "PHONE GEEK"
+        case "vocPhoneGuy3":
+            return "PHONE GAL"
+        case "vocPhoneGuy4", "vocPhoneGuy5":
+            return "PHONE GOON"
+        case "vocPhoneGuy6":
+            return "THE BOSS"
+        case "voc_PhonyCall":
+            return "THE BOSS?"
+        default:
+            return "???"
+        }
+    }
+
     func update(dt: TimeInterval, hour: Int, bossMode: FBBossMode) {
         applySchedule(upToHour: hour)
         updatePhoneGuy(dt: dt, bossMode: bossMode)
@@ -391,7 +411,7 @@ final class FBOfficeCharacterManager {
 
                 // `oPhoneGuy_Create_0` / `oPhoneGuy_Draw_77`. `Subtitles`, `SubtitleEntry=0`.
                 subtitleEntry = 0
-                subtitleSpeaker = "" // `get_call_speaker`, wired in B4.
+                subtitleSpeaker = Self.getCallSpeaker(callID) // `get_call_speaker`.
                 if callID == "vocPhoneGuy1" {
                     subtitleList = Self.phoneGuy1SubtitleList // `subtitle(vocPhoneGuy1)[0]`.
                     subtitleTimingList = Self.phoneGuy1SubtitleTiming // `subtitle(vocPhoneGuy1)[1]`.
