@@ -27,9 +27,9 @@ final class FBPhoneGuyNightmare {
         }
         if callFrame < 180 {
             callFrame += 1 // Original `CallTimer -= dt`; `FBGameLoop` is fixed 1/60.
-        }
-        if callFrame == 180 {
-            setSoundClip(voiceClip) // `if CallTimer==0 set_soundclip(VoiceClip);`
+            if callFrame == 180 {
+                setSoundClip(voiceClip) // `if CallTimer==0 set_soundclip(VoiceClip);`
+            }
         }
         _ = dt
     }
