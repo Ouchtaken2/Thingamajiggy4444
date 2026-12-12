@@ -291,7 +291,7 @@ if (-not $SkipAudio) {
     }
 
     # Nightly Phone Guy calls. Convert to AAC/M4A to keep the curated bundle compact.
-    $m4aSoundNames = @("vocPhoneGuy1", "vocPhoneGuy2", "vocPhoneGuy3", "vocPhoneGuy4", "vocPhoneGuy5", "vocPhoneGuy6", "voc_PhoneCall_FrickRoll", "voc_PhoneCall_WithLyrics")
+    $m4aSoundNames = @("vocPhoneGuy1", "vocPhoneGuy2", "vocPhoneGuy3", "vocPhoneGuy4", "vocPhoneGuy5", "vocPhoneGuy6", "voc_PhoneCall_FrickRoll", "voc_PhoneCall_WithLyrics", "voc_Michael_Call1")
     foreach ($name in $m4aSoundNames) {
         $ogg = Join-Path $srcSounds "$name.ogg"
         if (-not (Test-Path -LiteralPath $ogg)) { continue }

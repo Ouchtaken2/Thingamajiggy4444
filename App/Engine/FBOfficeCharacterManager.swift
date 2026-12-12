@@ -1,5 +1,56 @@
 ﻿import Foundation
 
+/// `oPhoneGuy_Nightmare`. Audio event matching; rendering/subtitles are simplified.
+final class FBPhoneGuyNightmare {
+    let voiceClip = "voc_Michael_Call1" // `VoiceClip=voc_Michael_Call1`.
+    private(set) var currentSoundID: String? // `CurrentSound`, `sfxNOTHING`.
+    private(set) var soundPlayingInstanceID: UUID? // `SoundPlaying`.
+    var callTimer: Double { max(0.0, 3.0 - (Double(callFrame) / 60.0)) } // `CallTimer`.
+    private var callFrame = 0 // Frame-accurate `CallTimer` matching; original starts at `CallTimer=3`.
+
+    func update(dt: TimeInterval) {
+        // `oPhoneGuy_Nightmare_Draw_77`. `CallTimer`, `CurrentSound`, `SoundPlaying`.
+        if currentSoundID != nil {
+            let callPlaying = soundPlayingInstanceID.map { FBAudio.shared.isSFXPlayingInstance($0) } ?? false
+            if !callPlaying {
+                currentSoundID = nil // `CurrentSound=sfxNOTHING`.
+                FBAudio.shared.playSFX("sfxPhonePickup") // `audio_play_sound(sfxPhonePickup,10,false);`
+            }
+        }
+
+        // `if (CallTimer==2)`, `if (CallTimer==1)`, `if (CallTimer>0)`, `if (CallTimer==0)`.
+        if callFrame == 60 { FBAudio.shared.playSFX("sfxPhoneRing") } // `CallTimer==2`.
+        if callFrame == 120 {
+            // `CallTimer==1`. `audio_stop_sound(sfxPhoneRing); audio_play_sound(sfxPhonePickup,...);`
+            FBAudio.shared.stopSFX("sfxPhoneRing")
+            FBAudio.shared.playSFX("sfxPhonePickup")
+        }
+        if callFrame < 180 {
+            callFrame += 1 // Original `CallTimer -= dt`; `FBGameLoop` is fixed 1/60.
+        }
+        if callFrame == 180 {
+            setSoundClip(voiceClip) // `if CallTimer==0 set_soundclip(VoiceClip);`
+        }
+        _ = dt
+    }
+
+    private func setSoundClip(_ id: String) {
+        // `set_soundclip`. `CurrentSound`, `SoundPlaying`, `audio_play_sound`.
+        currentSoundID = id
+        soundPlayingInstanceID = FBAudio.shared.playSFX(id)
+    }
+
+    func skip() {
+        // `oPhoneGuy_Nightmare`. Skip button + `muteCall`.
+        FBAudio.shared.stopSFX("sfxPhoneRing") // `audio_stop_sound(sfxPhoneRing);`
+        FBAudio.shared.stopSFX(voiceClip) // `audio_stop_sound(VoiceClip);`
+        callFrame = 0 // `CallTimer=0`.
+        currentSoundID = nil // `CurrentSound=sfxNOTHING`.
+        soundPlayingInstanceID = nil
+        FBAudio.shared.playSFX("sfxPhonePickup") // `audio_play_sound(sfxPhonePickup,10,false);`
+    }
+}
+
 /// Simplified remaining office characters from the 2.2.3 export:
 /// - Felix (119, `oShaderTest` data / Endless debt challenge): if active and
 ///   token balance is negative at 6 AM, trigger jumpscare. Full Endless/upgrade
@@ -35,6 +86,7 @@ final class FBOfficeCharacterManager {
     private var tonightsCallPlayingInstanceID: UUID?
     // `oPhoneGuy_Create_0`. `NightMusicGain=-1`; `voc_PhoneCall_FrickRoll` saved level.
     private var nightMusicGain: Float = -1
+    private var nightmarePhoneGuy: FBPhoneGuyNightmare?
 
     func configure(night: FBNight, difficulty: Int) {
         // `oPhoneGuy_Create_0`. `TonightsCall`, `PhoneCalls`, `global.CallMuted`.
@@ -70,6 +122,14 @@ final class FBOfficeCharacterManager {
     func update(dt: TimeInterval, hour: Int, bossMode: FBBossMode) {
         applySchedule(upToHour: hour)
         updatePhoneGuy(dt: dt, bossMode: bossMode)
+
+        // `oPhoneGuy_Step_0`. `if oCamera.BossMode==1 ... instance_create(oPhoneGuy_Nightmare); instance_destroy();`
+        if bossMode == .happiestDay {
+            if nightmarePhoneGuy == nil { nightmarePhoneGuy = FBPhoneGuyNightmare() }
+            nightmarePhoneGuy?.update(dt: dt)
+        } else {
+            nightmarePhoneGuy = nil
+        }
     }
 
     private func applySchedule(upToHour hour: Int) {
@@ -170,6 +230,11 @@ final class FBOfficeCharacterManager {
     }
 
     func muteCall() {
+        // `oPhoneGuy_Nightmare`. Skip `sfxPhoneRing`, `VoiceClip`, `sfxPhonePickup`, `CallTimer`, `CurrentSound`.
+        if nightmarePhoneGuy != nil {
+            nightmarePhoneGuy?.skip()
+            return
+        }
         guard phoneActive else { return }
         // 2.2.3 oPhoneGuy_Step_0: click + stop ring (+ stop call) on mute.
         FBAudio.shared.playSFX("sfxClick")
