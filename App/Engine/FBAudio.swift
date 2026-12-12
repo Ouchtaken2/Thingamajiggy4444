@@ -324,6 +324,11 @@ final class FBAudio {
         sfxPlayers[instanceID]?.isPlaying ?? false
     }
 
+    func musicTrackPosition() -> Double {
+        // `audio_sound_get_track_position(global.Music)`.
+        musicPlayer?.currentTime ?? 0
+    }
+
     func soundTrackPosition(_ instanceID: UUID) -> Double {
         sfxPlayers[instanceID]?.currentTime ?? 0
     }

@@ -133,6 +133,12 @@ final class FBOfficeCharacterManager {
             if phoneFrame == 10, let callID = tonightsCallID {
                 // `TonightsCall`, `TonightsCallPlaying`, `audio_play_sound`.
                 tonightsCallPlayingInstanceID = FBAudio.shared.playSFX(callID)
+
+                // `oPhoneGuy_Step_0`. `voc_PhoneCall_WithLyrics`:
+                // `audio_sound_set_track_position(TonightsCallPlaying,audio_sound_get_track_position(global.Music)-10);`
+                if callID == "voc_PhoneCall_WithLyrics", let instanceID = tonightsCallPlayingInstanceID {
+                    FBAudio.shared.setSoundTrackPosition(instanceID, seconds: FBAudio.shared.musicTrackPosition() - 10)
+                }
             }
 
             // `oPhoneGuy_Draw_77`. `PhoneActive==2`, `Timer>10`, `TonightsCall!=undefined`.
