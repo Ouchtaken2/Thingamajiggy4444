@@ -53,7 +53,8 @@ final class FBIntroScene: FBScene {
                 onSelect?(row)
             }
         case .left, .right, .secondary, .menu, .systemPause:
-            break
+            // `oExtras_Minigames`: `sfxBump` for scroll/menu extras; `sfxCamSwitch` + `sfxClick` above.
+            FBAudio.shared.playSFX("sfxBump")
         }
     }
 
