@@ -4,9 +4,9 @@
 /// - Felix (119, `oShaderTest` data / Endless debt challenge): if active and
 ///   token balance is negative at 6 AM, trigger jumpscare. Full Endless/upgrade
 ///   debt system is not ported; this provides the core 6AM debt hook.
-/// - Phone Guy (128, `oPhoneGuy_*`): simplified nightly call indicator/mute state.
-///   Audio/subtitles are not wired in the native port; the office shows a mute
-///   control while a call is active.
+/// - Phone Guy (128, `oPhoneGuy_*`): nightly call indicator/mute state with
+///   `sfxPhoneRing`, `sfxPhonePickup`, `sfxClick`, and `oPhoneGuy_Step_0` cadence.
+///   Registered call-voice assets are not bundled; subtitles remain simplified.
 final class FBOfficeCharacterManager {
     static let felixID = 119
     static let phoneGuyID = 128
@@ -22,7 +22,7 @@ final class FBOfficeCharacterManager {
     // Phone Guy (simplified oPhoneGuy_Step_0/Draw_77)
     private(set) var phoneActive = false
     private(set) var callMuted = false
-    private var phoneTimer: Double = 0
+    private var phoneFrame = 0
     private var rangThisCall = false
     private var answeredThisCall = false
 
@@ -39,7 +39,7 @@ final class FBOfficeCharacterManager {
         appliedHour = -1
         phoneActive = false
         callMuted = false
-        phoneTimer = 0
+        phoneFrame = 0
         rangThisCall = false
         answeredThisCall = false
     }
@@ -77,9 +77,9 @@ final class FBOfficeCharacterManager {
     // MARK: Phone Guy (128)
 
     private func updatePhoneGuy(dt: TimeInterval, bossMode: FBBossMode) {
-        // oPhoneGuy_Step_0: no call during boss modes; otherwise ring briefly then
-        // play call until muted/finished. Native keeps the simplified mute state and
-        // maps the concrete 2.2.3 SFX (ring/pickup/click); call voice+music ducking are not ported.
+        // `oPhoneGuy_Step_0`. Frame-accurate ring/pickup cadence for the
+        // concrete SFX; `TonightsCall` voice lines are not bundled. `dt` is kept
+        // for `FBScene` compatibility; the original `Timer` advances per frame.
         if bossMode != .none {
             if phoneActive || (!callMuted && !answeredThisCall && rangThisCall) {
                 FBAudio.shared.stopSFX("sfxPhoneRing")
@@ -88,25 +88,30 @@ final class FBOfficeCharacterManager {
             return
         }
         if callMuted { phoneActive = false; return }
-        phoneTimer += dt
-        // Activate a short call window at the start of the night.
-        if phoneTimer >= 1.0 && phoneTimer < 45.0 {
-            if !phoneActive && !rangThisCall {
-                // 2.2.3 oPhoneGuy_Step_0: audio_play_sound(sfxPhoneRing,50,false)
+
+        if phoneFrame == 1 {
+            phoneActive = true
+        }
+
+        if phoneActive {
+            // `if ((Timer % 3) == 1 && Timer < 10)`.
+            if phoneFrame % 3 == 1 && phoneFrame < 10 {
+                // `audio_play_sound(sfxPhoneRing,50,false)`.
                 FBAudio.shared.playSFX("sfxPhoneRing")
                 rangThisCall = true
             }
-            phoneActive = true
-        } else if phoneTimer >= 45.0 {
-            if phoneActive && !answeredThisCall {
-                // 2.2.3 oPhoneGuy_Draw_77: end-of-call pickup.
+            // `if (Timer == 8)`.
+            if phoneFrame == 8 {
+                // `audio_stop_sound(sfxPhoneRing); audio_play_sound(sfxPhonePickup,...);`
                 FBAudio.shared.stopSFX("sfxPhoneRing")
                 FBAudio.shared.playSFX("sfxPhonePickup")
                 answeredThisCall = true
             }
-            phoneActive = false
-            callMuted = true
+            // `if (Timer == 10)` `audio_play_sound(TonightsCall...)` is not
+            // added: no registered call voice is bundled.
         }
+
+        phoneFrame += 1
     }
 
     func muteCall() {
