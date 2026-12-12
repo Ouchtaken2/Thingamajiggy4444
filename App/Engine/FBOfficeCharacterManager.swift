@@ -105,6 +105,7 @@ final class FBOfficeCharacterManager {
                 FBAudio.shared.stopSFX("sfxPhoneRing")
             }
             if let callID = tonightsCallID { FBAudio.shared.stopSFX(callID) }
+            tonightsCallPlayingInstanceID = nil
             phoneActive = false
             return
         }
@@ -133,6 +134,18 @@ final class FBOfficeCharacterManager {
                 // `TonightsCall`, `TonightsCallPlaying`, `audio_play_sound`.
                 tonightsCallPlayingInstanceID = FBAudio.shared.playSFX(callID)
             }
+
+            // `oPhoneGuy_Draw_77`. `PhoneActive==2`, `Timer>10`, `TonightsCall!=undefined`.
+            if phoneFrame > 10, let callID = tonightsCallID, !FBAudio.shared.isSFXPlaying(callID) {
+                // `audio_play_sound(sfxPhonePickup,10,false);`, `PhoneActive=0`.
+                FBAudio.shared.playSFX("sfxPhonePickup")
+                phoneActive = false
+                answeredThisCall = true
+                // `if (!instance_exists(oJumpscare)) global.CallMuted=true;`
+                callMuted = true
+                tonightsCallPlayingInstanceID = nil
+                // `audio_sound_gain(global.Music,NightMusicGain,1000);` is B4.
+            }
         }
 
         phoneFrame += 1
@@ -144,6 +157,7 @@ final class FBOfficeCharacterManager {
         FBAudio.shared.playSFX("sfxClick")
         FBAudio.shared.stopSFX("sfxPhoneRing")
         if let callID = tonightsCallID { FBAudio.shared.stopSFX(callID) } // `audio_stop_sound(TonightsCall);`
+        tonightsCallPlayingInstanceID = nil
         callMuted = true
         phoneActive = false
         answeredThisCall = true
