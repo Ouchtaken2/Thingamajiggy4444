@@ -561,6 +561,12 @@
     }
   },
   "sounds": {
+    "vocPhoneGuy1": "Sounds/vocPhoneGuy1.m4a",
+    "vocPhoneGuy2": "Sounds/vocPhoneGuy2.m4a",
+    "vocPhoneGuy3": "Sounds/vocPhoneGuy3.m4a",
+    "vocPhoneGuy4": "Sounds/vocPhoneGuy4.m4a",
+    "vocPhoneGuy5": "Sounds/vocPhoneGuy5.m4a",
+    "vocPhoneGuy6": "Sounds/vocPhoneGuy6.m4a",
     "mus_Animdude": "Sounds/mus_Animdude.m4a",
     "mus_Carnie": "Sounds/mus_Carnie.m4a",
     "sfx6AM": "Sounds/sfx6AM.caf",

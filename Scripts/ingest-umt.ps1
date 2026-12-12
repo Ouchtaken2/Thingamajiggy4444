@@ -290,6 +290,22 @@ if (-not $SkipAudio) {
         }
     }
 
+    # Nightly Phone Guy calls. Convert to AAC/M4A to keep the curated bundle compact.
+    $m4aSoundNames = @("vocPhoneGuy1", "vocPhoneGuy2", "vocPhoneGuy3", "vocPhoneGuy4", "vocPhoneGuy5", "vocPhoneGuy6")
+    foreach ($name in $m4aSoundNames) {
+        $ogg = Join-Path $srcSounds "$name.ogg"
+        if (-not (Test-Path -LiteralPath $ogg)) { continue }
+        Copy-Item -LiteralPath $ogg -Destination $sfxDest -Force
+        $m4a = Join-Path $sfxDest "$name.m4a"
+        if ($ffmpeg) {
+            & $ffmpeg.Source -y -loglevel error -i $ogg -c:a aac -b:a 128k -ar 44100 $m4a
+            if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for $name" }
+        }
+        if (Test-Path -LiteralPath $m4a) {
+            $manifestSounds += [pscustomobject]@{ id = $name; path = "Sounds/$name.m4a" }
+        }
+    }
+
     $musicNames = @("mus_Carnie")
     foreach ($name in $musicNames) {
         $ogg = Join-Path $srcSounds "$name.ogg"

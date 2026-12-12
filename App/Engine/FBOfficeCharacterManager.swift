@@ -5,11 +5,17 @@
 ///   token balance is negative at 6 AM, trigger jumpscare. Full Endless/upgrade
 ///   debt system is not ported; this provides the core 6AM debt hook.
 /// - Phone Guy (128, `oPhoneGuy_*`): nightly call indicator/mute state with
-///   `sfxPhoneRing`, `sfxPhonePickup`, `sfxClick`, and `oPhoneGuy_Step_0` cadence.
-///   Registered call-voice assets are not bundled; subtitles remain simplified.
+///   `sfxPhoneRing`, `sfxPhonePickup`, `sfxClick`, `oPhoneGuy_Step_0` cadence,
+///   and `vocPhoneGuy1…vocPhoneGuy6`. Subtitles remain simplified.
 final class FBOfficeCharacterManager {
     static let felixID = 119
     static let phoneGuyID = 128
+
+    // `oPhoneGuy_Create_0`. `PhoneCalls`, `TonightsCall`.
+    private static let phoneCalls = [
+        "vocPhoneGuy1", "vocPhoneGuy2", "vocPhoneGuy3",
+        "vocPhoneGuy4", "vocPhoneGuy5", "vocPhoneGuy6",
+    ]
 
     var onJumpscare: ((Int) -> Void)?
 
@@ -25,20 +31,34 @@ final class FBOfficeCharacterManager {
     private var phoneFrame = 0
     private var rangThisCall = false
     private var answeredThisCall = false
+    private var tonightsCallID: String?
+    private var tonightsCallPlayingInstanceID: UUID?
 
     func configure(night: FBNight, difficulty: Int) {
+        // `oPhoneGuy_Create_0`. `TonightsCall`, `PhoneCalls`, `global.CallMuted`.
+        callMuted = false
+        tonightsCallID = nil
+        tonightsCallPlayingInstanceID = nil
+
         switch night {
         case .number(let value):
             nightNumber = max(1, value)
             isCustomNight = false
+            if !callMuted {
+                let calls = Self.phoneCalls
+                let index = max(1, value) - 1
+                if index < calls.count { tonightsCallID = calls[index] }
+            }
         case .mode(let m):
             nightNumber = 5
             isCustomNight = (m == "Custom")
+            // `TonightsCall=undefined`; separate `oPhoneGuy_Nightmare` / Endless
+            // call variants are not part of this batch.
+            tonightsCallID = nil
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
         phoneActive = false
-        callMuted = false
         phoneFrame = 0
         rangThisCall = false
         answeredThisCall = false
@@ -77,13 +97,14 @@ final class FBOfficeCharacterManager {
     // MARK: Phone Guy (128)
 
     private func updatePhoneGuy(dt: TimeInterval, bossMode: FBBossMode) {
-        // `oPhoneGuy_Step_0`. Frame-accurate ring/pickup cadence for the
-        // concrete SFX; `TonightsCall` voice lines are not bundled. `dt` is kept
-        // for `FBScene` compatibility; the original `Timer` advances per frame.
+        // `oPhoneGuy_Step_0`. Frame-accurate ring/pickup/call cadence for the
+        // concrete SFX; `dt` is kept for `FBScene` compatibility; original `Timer`
+        // advances per frame. Subtitles are simplified.
         if bossMode != .none {
             if phoneActive || (!callMuted && !answeredThisCall && rangThisCall) {
                 FBAudio.shared.stopSFX("sfxPhoneRing")
             }
+            if let callID = tonightsCallID { FBAudio.shared.stopSFX(callID) }
             phoneActive = false
             return
         }
@@ -107,8 +128,11 @@ final class FBOfficeCharacterManager {
                 FBAudio.shared.playSFX("sfxPhonePickup")
                 answeredThisCall = true
             }
-            // `if (Timer == 10)` `audio_play_sound(TonightsCall...)` is not
-            // added: no registered call voice is bundled.
+            // `if (Timer == 10)` `audio_play_sound(TonightsCall,50,false);`
+            if phoneFrame == 10, let callID = tonightsCallID {
+                // `TonightsCall`, `TonightsCallPlaying`, `audio_play_sound`.
+                tonightsCallPlayingInstanceID = FBAudio.shared.playSFX(callID)
+            }
         }
 
         phoneFrame += 1
@@ -119,6 +143,7 @@ final class FBOfficeCharacterManager {
         // 2.2.3 oPhoneGuy_Step_0: click + stop ring (+ stop call) on mute.
         FBAudio.shared.playSFX("sfxClick")
         FBAudio.shared.stopSFX("sfxPhoneRing")
+        if let callID = tonightsCallID { FBAudio.shared.stopSFX(callID) } // `audio_stop_sound(TonightsCall);`
         callMuted = true
         phoneActive = false
         answeredThisCall = true
