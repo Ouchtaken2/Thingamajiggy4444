@@ -1,6 +1,6 @@
 ﻿import Foundation
 
-/// `oPhoneGuy_Nightmare`. Audio event matching; rendering/subtitles are simplified.
+/// `oPhoneGuy_Nightmare`. Audio event matching; rendering is simplified.
 final class FBPhoneGuyNightmare {
     let voiceClip = "voc_Michael_Call1" // `VoiceClip=voc_Michael_Call1`.
     private(set) var currentSoundID: String? // `CurrentSound`, `sfxNOTHING`.
@@ -8,10 +8,40 @@ final class FBPhoneGuyNightmare {
     var callTimer: Double { max(0.0, 3.0 - (Double(callFrame) / 60.0)) } // `CallTimer`.
     private var callFrame = 0 // Frame-accurate `CallTimer` matching; original starts at `CallTimer=3`.
 
+    // `set_soundclip`. `subtitle`. Original `voc_Michael_Call1`.
+    private(set) var subtitleList: [String] = [] // `SubtitleList`.
+    private(set) var subtitleTimingList: [Double] = [] // `SubtitleTimingList`.
+    private(set) var subtitleEntry = 0 // `SubtitleEntry`.
+    private(set) var subtitleSpeaker = "" // `get_call_speaker`.
+    var subtitleEndpoint: Double { // `SubtitleEndpoint`.
+        if subtitleTimingList.count > subtitleEntry + 1 { return subtitleTimingList[subtitleEntry + 1] }
+        return 999
+    }
+    var subtitleText: String { // `SubtitleText`.
+        guard subtitleList.indices.contains(subtitleEntry) else { return "" }
+        return subtitleSpeaker + ": " + subtitleList[subtitleEntry]
+    }
+
+    private static let michaelCall1SubtitleList = [
+        "Well, here we are.",
+        "Seems they cut power to a lot of the systems around the building...",
+        "Figures, seeing as we're...not exactly meant to be here.",
+        "But that shouldn't be a problem.",
+        "We have all we need.",
+        "Boot that game up when you're ready.",
+        "I'm counting on you.",
+    ]
+    private static let michaelCall1SubtitleTiming = [0.0, 2.7, 7.1, 12.4, 14.6, 17.5, 19.9]
+
     func update(dt: TimeInterval) {
         // `oPhoneGuy_Nightmare_Draw_77`. `CallTimer`, `CurrentSound`, `SoundPlaying`.
         if currentSoundID != nil {
             let callPlaying = soundPlayingInstanceID.map { FBAudio.shared.isSFXPlayingInstance($0) } ?? false
+
+            // `oPhoneGuy_Nightmare_Draw_77`. `Subtitle*`, `audio_sound_get_track_position`, `audio_is_playing`.
+            let trackPosition = soundPlayingInstanceID.map { FBAudio.shared.soundTrackPosition($0) } ?? 0
+            if trackPosition > subtitleEndpoint { subtitleEntry += 1 }
+
             if !callPlaying {
                 currentSoundID = nil // `CurrentSound=sfxNOTHING`.
                 FBAudio.shared.playSFX("sfxPhonePickup") // `audio_play_sound(sfxPhonePickup,10,false);`
@@ -38,6 +68,16 @@ final class FBPhoneGuyNightmare {
         // `set_soundclip`. `CurrentSound`, `SoundPlaying`, `audio_play_sound`.
         currentSoundID = id
         soundPlayingInstanceID = FBAudio.shared.playSFX(id)
+        subtitleEntry = 0 // `SubtitleEntry=0`.
+        if id == voiceClip {
+            subtitleList = Self.michaelCall1SubtitleList // `subtitle(voc_Michael_Call1)[0]`.
+            subtitleTimingList = Self.michaelCall1SubtitleTiming // `subtitle(voc_Michael_Call1)[1]`.
+            subtitleSpeaker = "MICHAEL" // `get_call_speaker`, wired in B4.
+        } else {
+            subtitleList = []
+            subtitleTimingList = []
+            subtitleSpeaker = ""
+        }
     }
 
     func skip() {
@@ -47,6 +87,10 @@ final class FBPhoneGuyNightmare {
         callFrame = 0 // `CallTimer=0`.
         currentSoundID = nil // `CurrentSound=sfxNOTHING`.
         soundPlayingInstanceID = nil
+        subtitleList = [] // `SubtitleList`.
+        subtitleTimingList = [] // `SubtitleTimingList`.
+        subtitleEntry = 0 // `SubtitleEntry`.
+        subtitleSpeaker = "" // `get_call_speaker`.
         FBAudio.shared.playSFX("sfxPhonePickup") // `audio_play_sound(sfxPhonePickup,10,false);`
     }
 }
