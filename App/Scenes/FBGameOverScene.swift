@@ -12,8 +12,20 @@ final class FBGameOverScene: FBScene {
     private let surface = CGSize(width: 320, height: 180)
     private var selection = 0
     private let entries = ["Retry Night", "Quit to Menu"]
+    private var frame = 0
 
-    func update(_ dt: TimeInterval) {}
+    private var isEndless: Bool {
+        if case .mode(let text) = FBGameState.shared.night { return text == "Endless" }
+        return false
+    }
+
+    func update(_ dt: TimeInterval) {
+        frame += 1
+        // `oGameOver_Draw_0`, Endless `Frame == 40`: `audio_play_sound(sfxBitExplosion,50,false,0.75);`.
+        if frame == 40 && isEndless {
+            FBAudio.shared.playSFX("sfxBitExplosion", volume: 0.75)
+        }
+    }
 
     func suspend() {}
     func resume() {}
