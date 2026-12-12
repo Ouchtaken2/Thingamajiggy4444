@@ -63,7 +63,7 @@ final class FBOfficeCharacterManager {
     static let phoneGuyID = 128
 
     // `oPhoneGuy_Create_0`. `PhoneCalls`, `TonightsCall`.
-    private static let phoneCalls = [
+    private static let defaultPhoneCalls = [
         "vocPhoneGuy1", "vocPhoneGuy2", "vocPhoneGuy3",
         "vocPhoneGuy4", "vocPhoneGuy5", "vocPhoneGuy6",
     ]
@@ -79,11 +79,23 @@ final class FBOfficeCharacterManager {
     // Phone Guy (simplified oPhoneGuy_Step_0/Draw_77)
     private(set) var phoneActive = false
     private(set) var callMuted = false
+    private(set) var muteDisabled = false
     private var phoneFrame = 0
     private var rangThisCall = false
     private var answeredThisCall = false
     private var tonightsCallID: String?
     private var tonightsCallPlayingInstanceID: UUID?
+    private var phoneCalls = Self.defaultPhoneCalls
+
+    // `oPhoneGuy_Create_0`. `ShuffleMode`, `ShuffleCalls`, `ShuffleCallsHeard`.
+    var shuffleMode = false
+    var shuffleCalls: [String] = []
+    var shuffleCallsHeard: [Int] = []
+
+    // `oPhoneGuy_Create_0`. `EndlessInventory.BossCall`, `EndlessRound`, `UnlockedAnimatronics`.
+    var endlessBossCall = false
+    var endlessRound = 0
+    var unlockedAnimatronic127 = false
     // `oPhoneGuy_Create_0`. `NightMusicGain=-1`; `voc_PhoneCall_FrickRoll` saved level.
     private var nightMusicGain: Float = -1
     private var nightmarePhoneGuy: FBPhoneGuyNightmare?
@@ -91,25 +103,40 @@ final class FBOfficeCharacterManager {
     func configure(night: FBNight, difficulty: Int) {
         // `oPhoneGuy_Create_0`. `TonightsCall`, `PhoneCalls`, `global.CallMuted`.
         callMuted = false
+        muteDisabled = false
         tonightsCallID = nil
         tonightsCallPlayingInstanceID = nil
         nightMusicGain = -1
+
+        // `ShuffleMode`. `PhoneCalls=global.ShuffleData.PhoneCalls`; caller can
+        // provide `shuffleCalls`; otherwise use `PhoneCalls`.
+        if shuffleMode && !shuffleCalls.isEmpty { phoneCalls = shuffleCalls } else { phoneCalls = Self.defaultPhoneCalls }
 
         switch night {
         case .number(let value):
             nightNumber = max(1, value)
             isCustomNight = false
             if !callMuted {
-                let calls = Self.phoneCalls
+                let calls = phoneCalls
                 let index = max(1, value) - 1
                 if index < calls.count { tonightsCallID = calls[index] }
+                // `!array_contains(global.ShuffleCallsHeard,get_call_id(voc_PhoneCallTutorial))`
+                if !shuffleCallsHeard.contains(getCallID("voc_PhoneCallTutorial"))
+                    && tonightsCallID == "voc_PhoneCallTutorial" {
+                    muteDisabled = true
+                }
             }
         case .mode(let m):
             nightNumber = 5
             isCustomNight = (m == "Custom")
-            // `TonightsCall=undefined`; separate `oPhoneGuy_Nightmare` / Endless
-            // call variants are not part of this batch.
-            tonightsCallID = nil
+            if m == "Endless" && endlessBossCall && endlessRound != 10 {
+                // `oPhoneGuy_Create_0`. `TonightsCall=voc_PhonyCall`.
+                tonightsCallID = "voc_PhonyCall"
+                if !unlockedAnimatronic127 { muteDisabled = true } // `UnlockedAnimatronics[127]`.
+                endlessBossCall = false // `global.EndlessInventory.BossCall=false`.
+            } else {
+                tonightsCallID = nil
+            }
         }
         self.difficulty = max(1, difficulty)
         appliedHour = -1
@@ -117,6 +144,11 @@ final class FBOfficeCharacterManager {
         phoneFrame = 0
         rangThisCall = false
         answeredThisCall = false
+    }
+
+    /// `get_call_id`. Returns index in original `voiceline_database(128).ShuffleCalls`, or `-1`.
+    func getCallID(_ id: String) -> Int {
+        shuffleCalls.firstIndex(of: id) ?? -1
     }
 
     func update(dt: TimeInterval, hour: Int, bossMode: FBBossMode) {
@@ -197,6 +229,10 @@ final class FBOfficeCharacterManager {
                 // `TonightsCall`, `TonightsCallPlaying`, `audio_play_sound`.
                 tonightsCallPlayingInstanceID = FBAudio.shared.playSFX(callID)
 
+                // `if (!array_contains(global.ShuffleCallsHeard,get_call_id(TonightsCall))) array_push(...);`
+                let callNumber = getCallID(callID)
+                if !shuffleCallsHeard.contains(callNumber) { shuffleCallsHeard.append(callNumber) }
+
                 // `oPhoneGuy_Step_0`. `voc_PhoneCall_WithLyrics`:
                 // `audio_sound_set_track_position(TonightsCallPlaying,audio_sound_get_track_position(global.Music)-10);`
                 if callID == "voc_PhoneCall_WithLyrics", let instanceID = tonightsCallPlayingInstanceID {
@@ -230,6 +266,11 @@ final class FBOfficeCharacterManager {
     }
 
     func muteCall() {
+        if muteDisabled {
+            FBAudio.shared.playSFX("sfxError") // `MuteDisabled`. `error()` -> `audio_play_sound(sfxError,10,false);`
+            return
+        }
+
         // `oPhoneGuy_Nightmare`. Skip `sfxPhoneRing`, `VoiceClip`, `sfxPhonePickup`, `CallTimer`, `CurrentSound`.
         if nightmarePhoneGuy != nil {
             nightmarePhoneGuy?.skip()

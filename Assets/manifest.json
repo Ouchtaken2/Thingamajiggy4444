@@ -562,6 +562,8 @@
   },
   "sounds": {
     "voc_Michael_Call1": "Sounds/voc_Michael_Call1.m4a",
+    "voc_PhoneCallTutorial": "Sounds/voc_PhoneCallTutorial.m4a",
+    "voc_PhonyCall": "Sounds/voc_PhonyCall.m4a",
     "vocPhoneGuy1": "Sounds/vocPhoneGuy1.m4a",
     "vocPhoneGuy2": "Sounds/vocPhoneGuy2.m4a",
     "vocPhoneGuy3": "Sounds/vocPhoneGuy3.m4a",
